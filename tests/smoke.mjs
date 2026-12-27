@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 const base = process.argv[2];
 const b = await chromium.launch();
-for (const colorScheme of ['light', 'dark']) for (const path of ["", "credits/", 'components/', 'components/button/']) {
+for (const colorScheme of ['light', 'dark']) for (const path of ["", "credits/", "search/?q=button", 'components/', 'components/button/']) {
   const ctx = await b.newContext({ colorScheme, reducedMotion: 'reduce' }); const p = await ctx.newPage();
   await p.goto(base + path);
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();

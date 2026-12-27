@@ -22,7 +22,7 @@ keyboard:
   - { key: Tab, action: Moves to the button }
   - { key: Enter, action: Presses the button or follows the link }
   - { key: Space, action: Presses the button. Does nothing on a link }
-tokens: [action, action-hover, action-edge, on-action, action-subtle, danger, on-danger, focus, focus-band]
+tokens: [action, action-hover, on-action, action-subtle, danger, on-danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
 ---

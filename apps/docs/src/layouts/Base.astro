@@ -35,7 +35,7 @@ const { title, description = site.description } = Astro.props;
   <body>
     <a class="skip" href="#main">Skip to main content</a>
     <Header />
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
     <Footer />
     <script>import '../lib/theme';</script>
   </body>

@@ -33,8 +33,8 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   .stage[data-narrow] .frame { max-inline-size: 20rem; }
   details { border-block-start: 1px solid var(--gs-color-border); }
   summary { padding: 0.625rem 1.25rem; min-block-size: var(--gs-target); font-weight: 600; color: var(--gs-color-action); cursor: pointer; }
-  summary:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
-  summary:focus-visible { color: var(--gs-color-on-gold); }
+  summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  summary:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--gs-color-focus); }
   .code { position: relative; background: var(--gs-color-surface); }
   .copy { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; background: var(--gs-color-page); z-index: 1; }
   .code :global(pre) { margin: 0; padding: 1.25rem; padding-block-start: 3.5rem; overflow-x: auto; background: transparent !important; line-height: 1.55; }

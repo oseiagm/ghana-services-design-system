@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -14,6 +14,7 @@
     "@ghana-services/font": "workspace:*",
     "@ghana-services/tokens": "workspace:*",
     "astro": "^7.5.3",
+    "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6"
   }

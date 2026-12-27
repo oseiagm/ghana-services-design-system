@@ -4,7 +4,7 @@ import { site } from '../lib/site';
 import { url } from '../lib/url';
 const columns = [
   { title: 'Use the system', links: [['Get started', '/get-started/'], ['Components', '/components/'], ['Patterns', '/patterns/'], ['Example services', '/examples/']] },
-  { title: 'About', links: [['Foundations', '/foundations/'], ['Photo and data credits', '/credits/']] },
+  { title: 'About', links: [['Foundations', '/foundations/'], ['Search', '/search/'], ['Photo and data credits', '/credits/']] },
 ];
 ---
 <footer>
@@ -32,7 +32,7 @@ const columns = [
   .lead p { max-inline-size: 36ch; }
   h2 { font-size: var(--gs-text-md); letter-spacing: -0.01em; padding-block-end: var(--gs-space-3); border-block-end: 1px solid rgb(255 255 255 / 0.28); }
   ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); } li { padding-block: 0.375rem; }
-  footer a:not(:focus-visible) { color: inherit; }
+  footer a { color: inherit; }
   nav a { text-decoration-color: rgb(255 255 255 / 0.5); } a:hover { text-decoration-color: var(--gs-color-block-gold); }
   .arms { align-self: end; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
   .base { border-block-start: 1px solid rgb(255 255 255 / 0.28); padding-block: var(--gs-space-5); }

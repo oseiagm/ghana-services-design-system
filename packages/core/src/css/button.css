@@ -2,35 +2,31 @@
   --_bg: var(--gs-color-action);
   --_fg: var(--gs-color-on-action);
   --_hover: var(--gs-color-action-hover);
-  --_edge: var(--gs-color-action-edge);
-  position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--gs-space-2);
   min-block-size: var(--gs-target);
-  padding: 0.5625rem 1.25rem;
+  padding: 0.625rem 1.5rem;
   border: 2px solid transparent; border-radius: var(--gs-radius-field);
   background: var(--_bg); color: var(--_fg);
   font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
-  box-shadow: 0 3px 0 var(--_edge);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--gs-duration-fast) var(--gs-ease);
 }
 .gs-button:hover { background: var(--_hover); color: var(--_fg); text-decoration: none; }
-/* Pressing pushes the button down onto its edge. */
-.gs-button:active { inset-block-start: 3px; box-shadow: none; }
-.gs-button:focus-visible { background: var(--_bg); color: var(--_fg); outline: 3px solid var(--gs-color-focus-band); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gs-color-focus); }
+.gs-button:active { box-shadow: inset 0 0 0 99rem rgb(0 0 0 / 0.14); }
+.gs-button:focus-visible { border-radius: var(--gs-radius-field); }
 
-.gs-button--secondary, .gs-button--tonal, .gs-button--quiet { --_edge: transparent; --_fg: var(--gs-color-action); --_hover: var(--gs-color-action-subtle); }
+.gs-button--secondary, .gs-button--tonal, .gs-button--quiet { --_fg: var(--gs-color-action); --_hover: var(--gs-color-action-subtle); }
 .gs-button--secondary { --_bg: var(--gs-color-page); border-color: currentColor; }
 .gs-button--tonal { --_bg: var(--gs-color-action-subtle); --_hover: var(--gs-color-surface-strong); }
 .gs-button--quiet { --_bg: transparent; padding-inline: 0.75rem; text-decoration: underline; text-underline-offset: 0.18em; }
-.gs-button--quiet:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.gs-button--danger { --_bg: var(--gs-color-danger); --_fg: var(--gs-color-on-danger); --_hover: var(--gs-color-danger-hover); --_edge: var(--gs-color-danger-hover); }
+.gs-button--quiet:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.gs-button--danger { --_bg: var(--gs-color-danger); --_fg: var(--gs-color-on-danger); --_hover: var(--gs-color-danger-hover); }
 
 .gs-button--large { min-block-size: 3.5rem; padding: 0.75rem 1.75rem; font-size: var(--gs-text-lg); }
 .gs-button--full { display: flex; inline-size: 100%; }
 
 .gs-button[aria-disabled="true"], .gs-button:disabled {
-  --_bg: var(--gs-color-surface-strong); --_fg: var(--gs-color-text-muted); --_hover: var(--gs-color-surface-strong); --_edge: transparent;
+  --_bg: var(--gs-color-surface-strong); --_fg: var(--gs-color-text-muted); --_hover: var(--gs-color-surface-strong);
   cursor: not-allowed;
 }
 .gs-button__spinner { inline-size: 1.125em; block-size: 1.125em; border: 3px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: gs-spin 900ms linear infinite; }

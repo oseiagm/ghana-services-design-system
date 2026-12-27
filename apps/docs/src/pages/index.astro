@@ -22,8 +22,14 @@ const links = [
 
   <section class="start">
     <div class="wrap">
-      <h2>What do you need?</h2>
-      <ul>{links.map((l) => <li><a href={url(l.path)}>{l.label}</a><p>{l.text}</p></li>)}</ul>
+      <h2>Where do you want to start?</h2>
+      <form class="search" action={url('/search/')} role="search">
+        <label for="q">Search the design system</label>
+        <input id="q" class="gs-input" type="search" name="q" />
+        <Button type="submit" icon="search">Search</Button>
+      </form>
+      <p class="suggest"><span>Try</span>{['button', 'keyboard', 'colours', 'licence'].map((q) => <a href={url(`/search/?q=${q}`)}>{q}</a>)}</p>
+      <ul>{links.map((l) => <li><h3><a href={url(l.path)}>{l.label}</a></h3><p>{l.text}</p></li>)}</ul>
     </div>
   </section>
 
@@ -78,18 +84,24 @@ const links = [
   h1 { font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; }
   .hero :global(.gs-button) { margin-block-start: var(--gs-space-2); }
 
-  .start { background: var(--gs-color-surface); padding-block: var(--gs-space-8); }
-  .start ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-6); margin-block-start: var(--gs-space-6); }
-  .start li { border-block-start: 4px solid var(--gs-color-action); padding-block-start: var(--gs-space-4); }
-  .start a { font-size: var(--gs-text-xl); font-weight: 700; letter-spacing: -0.02em; } .start p { margin-block-start: var(--gs-space-2); }
+  .start { background: var(--gs-color-surface); padding-block: var(--gs-space-9); }
+  .search { display: grid; grid-template-columns: 1fr auto; gap: var(--gs-space-2) var(--gs-space-4); align-items: end; margin-block-start: var(--gs-space-6); padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
+  .search label { grid-column: 1 / -1; font-weight: 600; } .search :global(.gs-input) { max-inline-size: none; } .search :global(.gs-button) { min-block-size: 3rem; }
+  .suggest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); margin-block-start: var(--gs-space-5); } .suggest span { font-weight: 600; margin-inline-end: var(--gs-space-2); }
+  .suggest a { padding: 0.375rem 1rem; border: 1px solid currentColor; border-radius: var(--gs-radius-field); font-weight: 600; font-size: var(--gs-text-sm); text-decoration: none; } .suggest a:hover { background: var(--gs-color-action); color: var(--gs-color-on-action); }
+  .start ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-7); }
+  .start li { position: relative; padding: var(--gs-space-5); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
+  .start h3 { font-size: var(--gs-text-xl); } .start li a { text-decoration: none; } .start li a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } .start li:hover a { text-decoration: underline; }
+  .start li p { margin-block-start: var(--gs-space-2); }
 
   .flip .text { grid-column: 2; padding-inline: clamp(1.5rem, 5vw, 5rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .flip .image { grid-column: 1; grid-row: 1; }
   .points { padding-inline-start: 1.25rem; } .points li + li { margin-block-start: var(--gs-space-3); }
 
-  .try { background: var(--gs-color-surface); padding-block: var(--gs-space-8); margin-block-end: calc(-1 * var(--gs-space-9)); }
+  .try { background: var(--gs-color-surface); padding-block: var(--gs-space-9); margin-block-end: calc(-1 * var(--gs-space-9)); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-8); } .grid p { max-inline-size: 44ch; } .grid h2 + p { margin-block-start: var(--gs-space-3); }
-  form { display: grid; gap: var(--gs-space-4); justify-items: start; } form :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
+  .try form { display: grid; gap: var(--gs-space-4); justify-items: start; } .try form :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
 
+  @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } }
   @media (max-width: 56rem) {
     .split, .grid { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
     .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 9; } .flip .image { grid-row: auto; aspect-ratio: 3 / 2; min-block-size: 0; }

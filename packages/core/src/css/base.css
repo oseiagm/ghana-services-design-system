@@ -17,22 +17,16 @@ img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; }
 code, pre { font-family: var(--gs-font-code); font-size: 0.9em; }
 
-/* Links are always underlined. The line thickens on hover and never moves the text. */
-a { color: var(--gs-color-action); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625rem); text-underline-offset: 0.18em; }
-a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: max(3px, 0.1875rem); text-decoration-skip-ink: none; }
+/* Links are always underlined, so nobody has to rely on colour to find them. */
+a { color: var(--gs-color-action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: 2px; }
 
-/* Focused links turn gold with a heavy dark base, readable on any background. */
-a:focus-visible, summary:focus-visible {
-  outline: 3px solid transparent; /* shows in high contrast mode */
-  background: var(--gs-color-block-gold); color: var(--gs-color-on-gold);
-  box-shadow: 0 -2px var(--gs-color-block-gold), 0 4px var(--gs-color-on-gold);
-  text-decoration: none;
-}
-/* Controls get a gold ring beside a dark band, so one of the two always shows. */
+/* One focus style everywhere: a gold ring beside a dark band, so one of the two always shows. */
 :focus-visible {
   outline: 3px solid var(--gs-color-focus-band);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--gs-color-focus);
+  border-radius: 2px;
 }
 .gs-visually-hidden:not(:focus):not(:active) {
   position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;

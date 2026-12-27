@@ -33,7 +33,7 @@ const toc = [
 ];
 ---
 <Doc title={data.title} description={data.summary} navLabel="Components" groups={await componentGroups()} toc={toc}>
-  <Opener slot="opener" title={data.title} lede={data.summary} trail={[{ label: 'Components', path: '/components/' }]} status={data.status} />
+  <Opener slot="opener" title={data.title} lede={data.summary} trail={[{ label: 'Components', path: '/components/' }]} status={data.status === 'Draft' ? undefined : data.status} />
   <Demo id={main.id} title={main.title} source={main.source}><main.View /></Demo>
 
   <section id="when-to-use" class="when">

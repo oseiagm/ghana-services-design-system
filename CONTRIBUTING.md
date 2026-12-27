@@ -11,7 +11,7 @@
 
 ## Status
 
-- **Draft**: new, and may change.
+- **Draft**: new, and may change. The website shows no label for this, because everything starts here.
 - **Ready to try**: used in at least one real service.
 - **Stable**: tested with disabled people, and will not change without warning.
 

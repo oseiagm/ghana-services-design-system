@@ -12,7 +12,8 @@ for (const p of pages) {
     if (/^(https?:|mailto:|tel:)/.test(href)) continue;
     seen++;
     const [path, hash] = href.replace(/&#38;|&amp;/g, '&').split('#');
-    const file = path.split('?')[0];
+    const here = `${base}/${p.replaceAll('\\', '/')}`.replace(/index\.html$/, '');
+    const file = path && new URL(path.split('?')[0], `http://x${here}`).pathname;
     if (file && !file.startsWith(`${base}/`)) { bad++; console.log('FAIL outside base', p, href); continue; }
     const target = file ? file.slice(base.length + 1) + (file.endsWith('/') ? 'index.html' : '') : p;
     if (!existsSync(new URL(target.replaceAll('\\', '/'), dist))) { bad++; console.log('FAIL missing', p, href); continue; }

@@ -4,7 +4,7 @@ const sources = import.meta.glob<string>('../demos/**/*.astro', { eager: true, q
 export function componentMarkdown({ id, data, body }: CollectionEntry<'components'>) {
   const demos = data.demos.map((d) => `### ${d.title}\n\n${d.note ? `${d.note}\n\n` : ''}\`\`\`astro\n${sources[`../demos/${id}/${d.id}.astro`].trim()}\n\`\`\``);
   return [
-    `# ${data.title}`, data.summary, `Status: ${data.status}`,
+    `# ${data.title}`, data.summary, data.status === 'Draft' ? '' : `Status: ${data.status}`,
     '## Use it when', data.use.map((u) => `- ${u}`).join('\n'),
     '## Use something else when', data.avoid.map((a) => `- ${a.when} ${a.instead}`).join('\n'),
     '## Code', ...demos, body?.trim(),

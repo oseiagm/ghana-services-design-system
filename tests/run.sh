@@ -7,11 +7,12 @@ out=$(mktemp -d)
 part() { name=$1; began=$(date +%s); shift; timeout 100 "$@" > "$out/$name" 2>&1; code=$?; echo "$name $(($(date +%s)-began))s" >> "$out/times"; [ $code -eq 0 ] || echo "FAIL $name stopped with code $code" >> "$out/$name"; echo done >> "$out/$name.end"; }
 # Two waves, so that many browsers at once do not starve each other.
 want=0
-if [ "$2" != 2 ]; then want=$((want+7))
+if [ "$2" != 2 ]; then want=$((want+8))
 for p in forms focus header parts; do part "$p" node tests/smoke.mjs "$1" "$p" & done
 part unit node --test "tests/unit/*.test.mjs" &
 part links node tests/links.mjs &
 part pages-narrow node tests/smoke-pages.mjs "$1" narrow &
+part pages-alone node tests/smoke-pages.mjs "$1" alone &
 wait
 fi
 if [ "$2" != 1 ]; then want=$((want+4))

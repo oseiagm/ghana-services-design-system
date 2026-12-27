@@ -10,6 +10,7 @@ for (const p of pages) {
   const html = read(p);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) { bad++; console.log('FAIL repeated id', p, id); }
+  if (/^preview[\\/]/.test(p)) continue; // Links inside demos lead nowhere on purpose.
   for (const [, href] of strip(html).matchAll(/<(?:a|link)\b[^>]*?\shref="([^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:)/.test(href)) continue;
     seen++;

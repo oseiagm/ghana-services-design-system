@@ -6,6 +6,6 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !/\/examples\/.+/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(examples|preview)\/.+/.test(page) })],
   devToolbar: { enabled: false },
 });

@@ -89,6 +89,9 @@ if (runs('parts')) {
   await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
   const copied = []; for (const tab of ['HTML', 'Astro', 'WordPress']) { await demo.getByRole('tab', { name: tab }).click(); await demo.getByRole('button', { name: `Copy ${tab}` }).click(); await demo.getByRole('button', { name: 'Copied' }).waitFor(); copied.push(await m.evaluate(() => navigator.clipboard.readText())); }
   check('copy code', copied[0].startsWith('<div class="gs-notice"') && copied[1].startsWith('---') && copied[2].startsWith('<!-- wp:group'));
+  // Each demo opens alone in a new tab.
+  await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
+  check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();
   // The preview button offers the mode the page is not in.
   await m.goto(base + 'components/notice/'); const look = m.locator('[data-preview-theme]').first(); const ground = () => m.evaluate(() => getComputedStyle(document.querySelector('[data-stage]')).backgroundColor);
   const toMode = async (mode) => { await m.evaluate((x) => { document.documentElement.dataset.theme = x; document.documentElement.dataset.mode = x; }, mode); await m.waitForTimeout(400); };

@@ -1,0 +1,35 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import tokens from '@ghana-services/tokens/tokens.json';
+const spaces = Object.entries(tokens.size).filter(([k]) => k.startsWith('space-'));
+---
+<Guide section="foundations" toc={[['spacing', 'Spacing'], ['page', 'Page width'], ['grids', 'Grids'], ['screens', 'Small screens first']]}>
+  <h2 id="spacing">Spacing</h2>
+  <p>Use these nine spaces. Things that belong together sit closer than things that do not.</p>
+  <ul class="spaces">{spaces.map(([k, v]) => <li><code>--gs-{k}</code><span aria-hidden="true" style={`inline-size:${v}`}></span>{parseFloat(v) * 16} px</li>)}</ul>
+  <h2 id="page">Page width</h2>
+  <p>Content is at most 72rem wide (<code>--gs-page</code>), with a gutter at each side that grows with the screen (<code>--gs-gutter</code>).</p>
+  <Snippet lang="css" code={`.wrap {
+  inline-size: min(100% - 2 * var(--gs-gutter), var(--gs-page));
+  margin-inline: auto;
+}`} />
+  <h2 id="grids">Grids</h2>
+  <p>Let the browser decide how many columns fit. This needs no breakpoints.</p>
+  <Snippet lang="css" code={`.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--gs-space-5);
+}`} />
+  <h2 id="screens">Small screens first</h2>
+  <ul>
+    <li>Design for a phone 360 pixels wide, then add room.</li>
+    <li>Forms are one column at every size.</li>
+    <li>Everything people press is at least 44 pixels tall (<code>--gs-target</code>).</li>
+    <li>Pages must work at 320 pixels wide without sideways scrolling. This is also what people see at 400% zoom.</li>
+  </ul>
+</Guide>
+<style>
+  .spaces { list-style: none; padding: 0; } .spaces li { display: grid; grid-template-columns: 11rem 6rem auto; align-items: center; gap: var(--gs-space-4); margin: 0; padding-block: var(--gs-space-2); } .spaces span { block-size: 1.25rem; background: var(--gs-color-action); }
+  @media (max-width: 30rem) { .spaces li { grid-template-columns: 1fr 4rem; } .spaces span { grid-row: 2; } }
+</style>

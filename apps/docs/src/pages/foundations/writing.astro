@@ -1,0 +1,24 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { Table } from '@ghana-services/astro';
+---
+<Guide section="foundations" toc={[['plain', 'Plain English'], ['formats', 'Dates, money and numbers'], ['names', 'Names'], ['errors', 'Errors'], ['languages', 'Other languages']]}>
+  <h2 id="plain">Plain English</h2>
+  <ul>
+    <li>Put what people need most at the top.</li>
+    <li>Talk to the reader as "you", and call your agency "we".</li>
+    <li>Keep sentences short, with one idea in each.</li>
+    <li>Use the words people use. "Pay", not "remit".</li>
+    <li>Spell out an abbreviation the first time.</li>
+  </ul>
+  <h2 id="formats">Dates, money and numbers</h2>
+  <Table id="formats-table" caption="How to write them" columns={[{ label: 'What' }, { label: 'Write' }, { label: 'Not' }]} rows={[
+    ['Date', '6 March 2027', '06/03/27'], ['Time', '8am to 4:30pm', '08:00-16:30hrs'], ['Money', 'GH₵ 1,250.00', '1250 cedis'], ['Large amount', 'GH₵ 2.5 million', 'GH₵ 2,500,000.00'], ['Phone number', '024 000 0000', '0240000000'], ['Digital address', 'GA-000-0000', 'GA0000000'],
+  ]} />
+  <h2 id="names">Names</h2>
+  <p>Ask for a full name in one box. People may have one name or five, a day name, or a title that matters to them. Do not force a first and last name, and do not reject hyphens, spaces or letters such as ɛ and ɔ.</p>
+  <h2 id="errors">Errors</h2>
+  <p>Say what to do next. "Enter your phone number" helps. "Invalid input" does not. Do not say sorry, and do not blame people.</p>
+  <h2 id="languages">Other languages</h2>
+  <p>English is the official language, but it is not everyone's first. Short sentences help people who read it as a second language. If you translate, have speakers write and check the text. Do not publish machine translation.</p>
+</Guide>

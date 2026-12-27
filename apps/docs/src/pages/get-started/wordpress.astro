@@ -1,0 +1,26 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import { url } from '../../lib/url';
+---
+<Guide section="get-started" toc={[['files', 'Add the files'], ['load', 'Load them'], ['editor', 'Use it in the editor'], ['care', 'Take care with']]}>
+  <h2 id="files">1. Add the files to your theme</h2>
+  <p>Use a child theme, so updates do not remove your changes. <a href={url('/get-started/html/')}>Download the three files</a> and put them in <code>assets/gs</code> inside it.</p>
+  <h2 id="load">2. Load them</h2>
+  <p>Add this to the child theme's <code>functions.php</code>:</p>
+  <Snippet lang="php" code={`<?php
+add_action( 'wp_enqueue_scripts', function () {
+    $base = get_stylesheet_directory_uri() . '/assets/gs';
+    wp_enqueue_style( 'gs', "$base/gs.min.css", [], '0.1.0' );
+    wp_enqueue_script_module( 'gs', "$base/gs.min.js", [], '0.1.0' );
+} );`} />
+  <p><code>wp_enqueue_script_module</code> needs WordPress 6.5 or later.</p>
+  <h2 id="editor">3. Use it in the editor</h2>
+  <p>Add a Custom HTML block and paste the HTML from any <a href={url('/components/')}>component</a>. For a button block, open Advanced and add the class <code>gs-button</code> to the link.</p>
+  <h2 id="care">Take care with</h2>
+  <ul>
+    <li><strong>Your theme's own styles.</strong> They win over the design system, because its styles sit in a CSS layer. Remove theme rules that clash.</li>
+    <li><strong>Page builders.</strong> They often add their own colours and sizes. Turn those off where you can.</li>
+    <li><strong>Accessibility plugins.</strong> You do not need one that adds a floating widget.</li>
+  </ul>
+</Guide>

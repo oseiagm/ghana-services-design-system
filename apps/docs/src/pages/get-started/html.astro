@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import { url } from '../../lib/url';
+const page = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apply for a permit</title>
+    <link rel="stylesheet" href="/assets/gs.min.css">
+    <script type="module" src="/assets/gs.min.js"></script>
+  </head>
+  <body>
+    <a class="gs-skip-link" href="#main">Skip to main content</a>
+    <main id="main" tabindex="-1">
+      <h1>Apply for a permit</h1>
+      <a class="gs-button" href="/apply/">Start now</a>
+    </main>
+  </body>
+</html>`;
+---
+<Guide section="get-started" toc={[['download', 'Download'], ['page', 'Your first page'], ['components', 'Add components'], ['script', 'The script']]}>
+  <h2 id="download">1. Download three files</h2>
+  <ul>
+    <li><a href={url('/download/gs.min.css').replace(/\/$/, '')} download>gs.min.css</a>, all the styles</li>
+    <li><a href={url('/download/okoh.woff2').replace(/\/$/, '')} download>okoh.woff2</a>, the typeface</li>
+    <li><a href={url('/download/gs.min.js').replace(/\/$/, '')} download>gs.min.js</a>, optional extras</li>
+  </ul>
+  <p>Put them together in one folder, such as <code>assets</code>. The stylesheet looks for the font beside it.</p>
+  <h2 id="page">2. Make your first page</h2>
+  <Snippet code={page} />
+  <h2 id="components">3. Add components</h2>
+  <p>Open any <a href={url('/components/')}>component</a>, choose the HTML tab and copy the code. Change the words, the links and each <code>id</code>.</p>
+  <h2 id="script">What the script does</h2>
+  <p>Everything works without it. It adds the character counter, tabs, the folding header menu, links from errors to their fields, and dialogs in older browsers. It also has the checks for Ghanaian formats:</p>
+  <Snippet lang="js" code={`import { parsePhone } from '/assets/gs.min.js';
+
+const phone = parsePhone('+233 (0)24 000 0000');
+if (phone.ok) save(phone.value); // +233240000000
+else showError(phone.message);`} />
+  <p>Always check again on your server. People can switch scripts off.</p>
+</Guide>

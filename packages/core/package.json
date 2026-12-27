@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "exports": {
     ".": "./src/js/index.js",
     "./ghana": "./src/js/ghana.js",
@@ -11,5 +14,8 @@
     "./css/*": "./src/css/*",
     "./gs.min.css": "./dist/gs.min.css",
     "./gs.min.js": "./dist/gs.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

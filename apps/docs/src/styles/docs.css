@@ -17,3 +17,6 @@ html { scroll-padding-block-start: 5.5rem; }
 
 /* Cross-fade between light and dark */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--gs-duration-slow); }
+
+.astro-code, .astro-code span { color: var(--shiki-light); }
+html[data-mode="dark"] :is(.astro-code, .astro-code span) { color: var(--shiki-dark); }

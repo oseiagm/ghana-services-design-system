@@ -1,0 +1,23 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import tokens from '@ghana-services/tokens/tokens.json';
+import { Table } from '@ghana-services/astro';
+import { url } from '../../lib/url';
+const groups = [['size', 'Sizes'], ['type', 'Type'], ['motion', 'Motion']] as const;
+---
+<Guide section="foundations" toc={[['what', 'What they are'], ['use', 'Use them'], ['list', 'All values']]}>
+  <h2 id="what">What they are</h2>
+  <p>A design token is a value with a name. Components use only the names, so one change reaches everything. They live in one file, <code>packages/tokens/src/tokens.json</code>, which makes both the CSS variables and a JSON file for design tools.</p>
+  <h2 id="use">Use them</h2>
+  <Snippet lang="css" code={`.reminder {
+  padding: var(--gs-space-5);
+  background: var(--gs-color-surface);
+  color: var(--gs-color-text);
+  border-radius: var(--gs-radius-field);
+}`} />
+  <h2 id="list">All values</h2>
+  <p>Colours have <a href={url('/foundations/colour/')}>their own page</a>.</p>
+  {groups.map(([key, title]) => <div class="table"><Table id={`tokens-${key}`} caption={title} columns={[{ label: 'Name' }, { label: 'Value' }]} rows={Object.entries(tokens[key]).map(([k, v]) => [`--gs-${k}`, v as string])} /></div>)}
+</Guide>
+<style>.table { margin-block-start: var(--gs-space-6); } .table :global(td) { overflow-wrap: anywhere; }</style>

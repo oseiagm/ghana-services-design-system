@@ -1,0 +1,24 @@
+---
+import Doc from './Doc.astro';
+import Opener from '../components/Opener.astro';
+import { sections, type Section } from '../lib/site';
+import { url } from '../lib/url';
+interface Props { section: Section; toc?: [string, string][] }
+const { section, toc = [] } = Astro.props;
+const { title, items } = sections[section];
+const at = items.findIndex((i) => url(i.path) === Astro.url.pathname);
+const page = items[at];
+if (!page) throw new Error(`${Astro.url.pathname} is not listed under "${section}" in lib/site.ts`);
+const next = items[at + 1];
+---
+<Doc title={page.label} description={page.text} navLabel={title} groups={[{ title, items }]} toc={toc.map(([id, label]) => ({ id, label }))}>
+  <Opener slot="opener" title={page.label} lede={page.text} trail={[{ label: title, path: `/${section}/` }]} />
+  <div class="prose guide"><slot /></div>
+  {next && <p class="next">Next: <a href={url(next.path)}>{next.label}</a></p>}
+</Doc>
+<style>
+  .guide { max-inline-size: none; } .guide > :global(:is(p, ul, ol)) { max-inline-size: var(--gs-measure); } .guide > :global(h2:first-child) { margin-block-start: 0; }
+  .guide :global(.demo), .guide :global(.astro-code) { margin-block: var(--gs-space-5); }
+  .guide > :global(.astro-code) { padding: var(--gs-space-5); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); background: var(--gs-color-surface) !important; overflow-x: auto; }
+  .next { margin-block-start: var(--gs-space-8); padding-block-start: var(--gs-space-5); border-block-start: 1px solid var(--gs-color-border); font-size: var(--gs-text-lg); } .next a { font-weight: 700; }
+</style>

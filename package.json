@@ -10,8 +10,11 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "build": "pnpm run tokens && node packages/core/build.mjs && node scripts/downloads.mjs && pnpm --filter ./apps/docs build",
+    "dev": "pnpm --filter ./apps/docs dev",
     "tokens": "node packages/tokens/build.mjs",
-    "test:unit": "node --test \"tests/unit/*.test.mjs\""
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:browser": "sh tests/run.sh http://localhost:4321/"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

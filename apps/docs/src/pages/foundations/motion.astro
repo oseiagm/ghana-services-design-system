@@ -1,0 +1,16 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import tokens from '@ghana-services/tokens/tokens.json';
+import { Table } from '@ghana-services/astro';
+const uses: Record<string, string> = { 'duration-fast': 'Hover and press', 'duration-base': 'Something small opens or moves', 'duration-slow': 'The whole page changes, such as light to dark' };
+const rows = Object.entries(tokens.motion).filter(([k]) => uses[k]).map(([k, v]) => [`--gs-${k}`, uses[k], v]);
+---
+<Guide section="foundations" toc={[['why', 'Move for a reason'], ['times', 'Times'], ['less', 'Less motion']]}>
+  <h2 id="why">Move for a reason</h2>
+  <p>Movement should show what changed after someone did something: a menu opening, or a tick appearing. Nothing should move by itself, and nobody should have to wait for it.</p>
+  <h2 id="times">Times</h2>
+  <Table id="durations" caption="How long things take" columns={[{ label: 'Name' }, { label: 'Use it for' }, { label: 'Time', number: true }]} rows={rows} />
+  <p>Use <code>--gs-ease</code> with all of them. It starts fast and settles gently.</p>
+  <h2 id="less">Less motion</h2>
+  <p>Some people feel sick when things move. When a device asks for less motion, every time above becomes almost zero. You get this for free if you use the names and not your own numbers.</p>
+</Guide>

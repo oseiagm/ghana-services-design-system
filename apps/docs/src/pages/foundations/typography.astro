@@ -1,0 +1,26 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { url } from '../../lib/url';
+const sizes = [['text-display', 'Home page headline'], ['text-3xl', 'Page heading'], ['text-2xl', 'Section heading'], ['text-xl', 'Opening line'], ['text-lg', 'Small heading'], ['text-md', 'Main text'], ['text-sm', 'Supporting text']];
+---
+<Guide section="foundations" toc={[['typeface', 'Typeface'], ['sizes', 'Sizes'], ['setting', 'Setting text'], ['numbers', 'Numbers']]}>
+  <h2 id="typeface">Typeface</h2>
+  <p>Everything is set in Okoh, named after the woman who designed Ghana's flag. <a href={url('/typeface/')}>Read her story</a>. It comes in one file of about 60 KB with weights from 400 to 700. Until it loads, people see their device's own font, so they never wait to read.</p>
+  <h2 id="sizes">Sizes</h2>
+  <ul class="sizes">{sizes.map(([t, use]) => <li><span style={`font-size:var(--gs-${t})`}>{use}</span><code>--gs-{t}</code></li>)}</ul>
+  <p>Larger sizes shrink on small screens. Main text is 18 pixels and never smaller than 16, and it grows when people make text larger in their browser.</p>
+  <h2 id="setting">Setting text</h2>
+  <ul>
+    <li>Keep lines to about 68 characters. Use <code>--gs-measure</code>.</li>
+    <li>Line text up on the left. Do not centre or justify paragraphs.</li>
+    <li>Use bold for a few important words. Do not use capitals or underlining for emphasis.</li>
+    <li>Use headings in order, without skipping a level.</li>
+  </ul>
+  <h2 id="numbers">Numbers</h2>
+  <p>In tables, add <code>font-variant-numeric: tabular-nums</code> so figures line up. For numbers people must copy exactly, use the class <code>gs-input--code</code> or <code>font-feature-settings: "ss02"</code>.</p>
+  <p class="compare"><span>Il1 O0</span><span class="clear">Il1 O0</span></p>
+</Guide>
+<style>
+  .sizes { list-style: none; padding: 0; max-inline-size: none !important; } .sizes li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); line-height: 1.2; }
+  .compare { display: flex; flex-wrap: wrap; gap: var(--gs-space-4) var(--gs-space-7); font-size: var(--gs-text-3xl); } .clear { font-feature-settings: "ss02"; font-weight: 700; }
+</style>

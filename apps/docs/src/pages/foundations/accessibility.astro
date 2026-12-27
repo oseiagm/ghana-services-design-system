@@ -1,0 +1,33 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { url } from '../../lib/url';
+---
+<Guide section="foundations" toc={[['built-in', 'Built in'], ['you', 'Your part'], ['test', 'Test it yourself'], ['people', 'Test with people']]}>
+  <h2 id="built-in">What the components do for you</h2>
+  <ul>
+    <li>Colours that are easy to read in light and dark.</li>
+    <li>A clear ring around whatever has keyboard focus.</li>
+    <li>Real HTML elements, so keyboards and screen readers work as people expect.</li>
+    <li>Labels, hints and errors that are tied to their fields.</li>
+    <li>Pages that work without JavaScript.</li>
+  </ul>
+  <h2 id="you">What is left for you</h2>
+  <ul>
+    <li>Give every page its own title and one main heading.</li>
+    <li>Write link text that makes sense alone. "Renew a permit", not "Click here".</li>
+    <li>Describe pictures that carry information. Leave the description empty for ones that decorate.</li>
+    <li>Add captions to videos.</li>
+    <li>Set the language of the page, such as <code>lang="en"</code>.</li>
+    <li>Do not sign people out without warning them.</li>
+  </ul>
+  <h2 id="test">Test it yourself</h2>
+  <ol>
+    <li>Put the mouse away. Finish the whole task with the Tab, Enter, Space and arrow keys.</li>
+    <li>Zoom in to 400%. Nothing should be cut off or overlap.</li>
+    <li>Turn on TalkBack on an Android phone and close your eyes.</li>
+    <li>Look at your phone outside in bright sun.</li>
+    <li>Run an automatic checker such as axe. It finds only some problems, so do the rest too.</li>
+  </ol>
+  <h2 id="people">Test with people</h2>
+  <p>Invite disabled people to try your service, and pay them for their time. We have not done this for the design system yet. See <a href={url('/accessibility/')}>what we have and have not checked</a>.</p>
+</Guide>

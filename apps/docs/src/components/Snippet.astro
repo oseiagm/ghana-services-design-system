@@ -1,0 +1,6 @@
+---
+import { Code } from 'astro:components';
+interface Props { code: string; lang?: string }
+const { code, lang = 'html' } = Astro.props;
+---
+<Code code={code.trim()} lang={lang as 'html'} themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }} defaultColor={false} />

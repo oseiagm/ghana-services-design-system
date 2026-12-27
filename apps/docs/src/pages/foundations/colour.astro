@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import tokens from '@ghana-services/tokens/tokens.json';
+const roles = Object.entries(tokens.roles as Record<string, { use: string }>);
+const light = tokens.light as Record<string, string>, dark = tokens.dark as Record<string, string>;
+const groups = [
+  ['Pages and text', ['page', 'surface', 'surface-strong', 'text', 'text-muted', 'border', 'border-control']],
+  ['Actions', ['action', 'action-hover', 'on-action', 'action-subtle']],
+  ['Status', ['danger', 'danger-hover', 'on-danger', 'danger-subtle', 'warning', 'warning-subtle', 'success', 'success-subtle', 'info', 'info-subtle']],
+  ['Focus', ['focus', 'focus-band']],
+  ['Blocks', ['block-green', 'block-gold', 'block-red', 'block-deep', 'on-block', 'on-gold']],
+] as [string, string[]][];
+const listed = groups.flatMap(([, names]) => names);
+const missing = roles.map(([n]) => n).filter((n) => !listed.includes(n));
+if (missing.length) throw new Error(`Colour page does not list: ${missing.join(', ')}`);
+const use = Object.fromEntries(roles.map(([n, r]) => [n, r.use]));
+---
+<Guide section="foundations" toc={[['choose', 'Choose by job'], ['roles', 'All colours'], ['contrast', 'Contrast'], ['dark', 'Dark mode']]}>
+  <h2 id="choose">Choose by job, not by colour</h2>
+  <p>Every colour has a name that says what it is for. Use <code>--gs-color-danger</code> for an error, not "red". The right shade then follows in light and dark, and contrast stays safe.</p>
+  <p>Green leads. Gold marks where people are. Red is for errors and destructive actions, so do not use it to decorate.</p>
+  <h2 id="roles">All colours</h2>
+  {groups.map(([title, names]) => <>
+    <h3>{title}</h3>
+    <ul class="roles">{names.map((n) => <li>
+      <span class="pair" aria-hidden="true"><i style={`background:${light[n]}`}></i><i style={`background:${dark[n]}`}></i></span>
+      <div><code>--gs-color-{n}</code><p>{use[n]}</p></div>
+      <p class="hex">{light[n]}<br />{dark[n]}</p>
+    </li>)}</ul>
+  </>)}
+  <p>The first value is for light and the second is for dark.</p>
+  <h2 id="contrast">Contrast</h2>
+  <p>Our tests check the text and background pairs the components use. Text has a contrast of at least 4.5:1, and the edges of form fields at least 3:1, in both themes. If you make a new pair, check it yourself.</p>
+  <p>Never use colour alone to say something. Add words.</p>
+  <h2 id="dark">Dark mode</h2>
+  <p>Dark mode follows the person's device. To let people choose, set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the <code>html</code> element. You can also set it on one part of a page.</p>
+</Guide>
+<style>
+  .roles { list-style: none; padding: 0; max-inline-size: none !important; border-block-start: 1px solid var(--gs-color-border); }
+  .roles li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: var(--gs-space-4); align-items: center; margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; block-size: 3.5rem; border: 1px solid var(--gs-color-border-control); } .hex { font-size: var(--gs-text-sm); text-align: end; font-variant-numeric: tabular-nums; }
+  @media (max-width: 36rem) { .roles li { grid-template-columns: 4rem minmax(0, 1fr); } .hex { display: none; } }
+</style>

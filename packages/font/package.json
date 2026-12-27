@@ -1,0 +1,7 @@
+{
+  "name": "@ghana-services/font",
+  "version": "0.1.0",
+  "license": "OFL-1.1",
+  "files": ["dist", "OFL.txt", "README.md"],
+  "exports": { "./gs-sans.css": "./dist/gs-sans.css", "./gs-sans.woff2": "./dist/gs-sans.woff2" }
+}

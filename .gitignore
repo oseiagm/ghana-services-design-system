@@ -1,5 +1,6 @@
 node_modules/
 dist/
+!packages/font/dist/
 .astro/
 test-results/
 playwright-report/

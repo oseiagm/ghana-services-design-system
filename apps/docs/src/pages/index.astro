@@ -9,16 +9,15 @@ import { url } from '../lib/url';
     <div class="text">
       <h1>Build public services that work for everyone in Ghana</h1>
       <p class="lede">Use these components, patterns and guidance to make government services that are clear, consistent and easy to use on any phone.</p>
-      <Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button>
+      <p class="go"><Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button><a href={url('/components/')}>See the components</a></p>
     </div>
     <div class="image"><Photo name="independence-arch" eager sizes="(max-width: 56rem) 100vw, 50vw" position="60% 40%" /></div>
   </section>
 
   <section class="start">
     <div class="wrap">
-      <h2>Where do you want to start?</h2>
       <form class="search" action={url('/search/')} role="search">
-        <label for="q">Search the design system</label>
+        <label for="q">What are you looking for?</label>
         <input id="q" class="gs-input" type="search" name="q" />
         <Button type="submit" icon="search">Search</Button>
       </form>
@@ -102,13 +101,16 @@ import { url } from '../lib/url';
 <style>
   .split { display: grid; grid-template-columns: 1fr 1fr; }
   .split .text { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-5); padding: clamp(2.5rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(2.5rem, 6vw, 6rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
-  .hero { min-block-size: min(36rem, 72vh); }
+  /* The header's green runs on behind the headline, and the search box sits across the bottom edge. */
+  .hero { min-block-size: min(42rem, 82vh); grid-template-columns: 11fr 9fr; background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .hero .text { padding-block: clamp(3rem, 6vw, 5rem) clamp(8rem, 11vw, 10rem); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-4) var(--gs-space-6); margin-block-start: var(--gs-space-2); } .go > a:last-child { color: inherit; font-weight: 600; }
+  .hero :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-green); --_hover: var(--gs-color-block-gold); } .hero :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
   .image { position: relative; min-block-size: 18rem; overflow: hidden; } .image :global(.photo) { position: absolute; inset: 0; }
   h1 { font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; }
-  .hero :global(.gs-button) { margin-block-start: var(--gs-space-2); }
 
-  .start { padding-block: var(--gs-space-9); }
-  .search { border: 1px solid var(--gs-color-border); display: grid; grid-template-columns: 1fr auto; gap: var(--gs-space-2) var(--gs-space-4); align-items: end; margin-block-start: var(--gs-space-6); padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
+  .start { position: relative; margin-block-start: -5rem; padding-block-end: var(--gs-space-8); }
+  .search { border: 1px solid var(--gs-color-border); display: grid; grid-template-columns: 1fr auto; gap: var(--gs-space-2) var(--gs-space-4); align-items: end; padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
   .search label { grid-column: 1 / -1; font-weight: 600; } .search :global(.gs-input) { max-inline-size: none; } .search :global(.gs-button) { min-block-size: 3rem; }
   .suggest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); margin-block-start: var(--gs-space-5); } .suggest span { font-weight: 600; margin-inline-end: var(--gs-space-2); }
   .suggest a { padding: 0.375rem 1rem; border: 1px solid currentColor; border-radius: var(--gs-radius-field); font-weight: 600; font-size: var(--gs-text-sm); text-decoration: none; } .suggest a:hover { background: var(--gs-color-action); color: var(--gs-color-on-action); }
@@ -140,8 +142,9 @@ import { url } from '../lib/url';
   @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } .card { padding: var(--gs-space-5) var(--gs-space-4); } }
   @media (max-width: 56rem) {
     .split { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
-    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 9; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
-    .examples { display: block; min-block-size: 0; padding-block-end: var(--gs-space-7); } .scene { position: static; aspect-ratio: 3 / 2; } .panel { max-inline-size: none; margin-block-start: calc(-1 * var(--gs-space-7)); padding: var(--gs-space-5); }
-    .start, .tools { padding-block: var(--gs-space-8); }
+    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 10; } .hero .image :global(img) { object-position: 60% 12% !important; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
+    .examples { display: block; min-block-size: 0; padding-block-end: 4.5rem; } .scene { position: static; aspect-ratio: 3 / 2; } .examples .panel { max-inline-size: none; margin-block-start: calc(-1 * var(--gs-space-7)); padding: var(--gs-space-5); }
+    .hero { min-block-size: 0; } .hero .text { padding-block-end: 7rem; }
+    .tools { padding-block: var(--gs-space-8); }
   }
 </style>

@@ -12,11 +12,9 @@ const columns = [
 ];
 ---
 <footer>
+  <div class="wrap edge"><a class="up" href="#top">Back to top<Icon name="arrow-right" /></a></div>
   <div class="wrap main">
-    <div class="lead">
-      <p class="name">Ghana Services <span>Design System</span></p>
-      <a class="up" href="#top"><Icon name="arrow-right" />Back to top</a>
-    </div>
+    <p class="name">Ghana Services <span>Design System</span></p>
     {columns.map((c) => <nav aria-label={`${c.title}, footer`}><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}</ul></nav>)}
   </div>
   <div class="base">
@@ -33,20 +31,21 @@ const columns = [
 <style>
   footer { margin-block-start: var(--gs-space-9); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
   .main { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-7) var(--gs-space-6); padding-block: var(--gs-space-8); }
-  .lead { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--gs-space-6); }
   .name { font-size: var(--gs-text-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; } .name span { display: block; font-weight: 400; }
   footer a { color: inherit; } footer a:hover { color: var(--gs-color-block-gold); }
-  .up { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); padding-inline: 1rem 1.25rem; border: 1px solid rgb(255 255 255 / 0.6); border-radius: var(--gs-radius-field); font-weight: 600; text-decoration: none; }
-  .up:hover { border-color: currentColor; } .up :global(.gs-icon) { rotate: -90deg; }
+  /* A tab on the footer's top edge, so it takes no room from the links. */
+  .edge { position: relative; }
+  .up { position: absolute; inset-block-end: 0; inset-inline-end: 0; display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); padding-inline: 1.25rem 1rem; border-radius: var(--gs-radius-panel) var(--gs-radius-panel) 0 0; background: var(--gs-color-block-deep); font-weight: 600; text-decoration: none; }
+  .up:hover { text-decoration: underline; text-underline-offset: 0.2em; } .up :global(.gs-icon) { rotate: -90deg; }
   h2 { font-size: var(--gs-text-lg); letter-spacing: -0.015em; }
   ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); } li a { display: inline-block; padding-block: 0.4375rem; text-decoration: none; } li a:hover { text-decoration: underline; }
   .base { background: rgb(0 0 0 / 0.28); font-size: var(--gs-text-sm); }
   .base .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-6); }
   .legal { display: grid; gap: var(--gs-space-2); max-inline-size: 46rem; } .legal p { text-wrap: pretty; }
   .arms { flex: none; inline-size: 11rem; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
-  @media (max-width: 62rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-column: 1 / -1; flex-direction: row; align-items: flex-end; } }
+  @media (max-width: 62rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .name { grid-column: 1 / -1; } }
   @media (max-width: 40rem) {
-    .main { grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-5); padding-block: var(--gs-space-7); } .lead { flex-direction: column; align-items: flex-start; }
+    .main { grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-5); padding-block: var(--gs-space-7); }
     .base .wrap { flex-direction: column; align-items: flex-start; } .arms { inline-size: 9rem; }
   }
 </style>

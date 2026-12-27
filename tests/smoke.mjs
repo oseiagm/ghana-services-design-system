@@ -126,6 +126,9 @@ if (runs('parts')) {
     for (const path of list) { const id = (await (await fetch(base + path)).text()).match(/class="caption"[^>]*href="[^"]*#([\w-]+)"/)?.[1]; if (id) { pics.add(id); const region = stories.slice(0, stories.indexOf(`id="${id}"`)).match(/id="region-[\w-]+/g)?.at(-1); if (!region) lost++; used[region] = (used[region] ?? 0) + 1; } }
     const n = Object.values(used); check('regions share the pictures', n.length === 16 && pics.size === 32 && Math.max(...n) - Math.min(...n) <= 1 && lost === 0, { used, lost, pics: pics.size });
   }
+  // The picture shown when someone shares a link is there and is the size we say.
+  await m.goto(base); const share = await m.evaluate(async () => { const at = (p) => document.querySelector(`meta[property="og:${p}"]`).content; const i = new Image(); i.src = new URL(at('image')).pathname; await i.decode(); return [i.naturalWidth, i.naturalHeight].join() === [at('image:width'), at('image:height')].join(); });
+  check('share picture', share);
   // Each demo opens alone in a new tab.
   await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
   check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();

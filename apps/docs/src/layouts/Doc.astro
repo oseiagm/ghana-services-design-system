@@ -14,7 +14,7 @@ const { title, description, navLabel, groups, toc = [] } = Astro.props;
 </Base>
 <style>
   .doc { --edge: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); display: grid; grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr); column-gap: var(--gs-space-7); padding-inline-end: var(--edge); align-items: start; margin-block-end: calc(-1 * var(--gs-space-9)); }
-  .has-toc { grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr) 11rem; }
+  .has-toc { grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr) 11rem; /* "On this page" sits a little past the page edge, so the middle has more room. */ padding-inline-end: max(var(--gs-gutter), var(--edge) - 6rem); }
   .rail { align-self: stretch; padding: var(--gs-space-6) var(--gs-space-5) var(--gs-space-6) var(--edge); background: var(--gs-color-surface); border-inline-end: 1px solid var(--gs-color-border); }
   article { padding-block: var(--gs-space-6) var(--gs-space-9); } .toc { margin-block-start: var(--gs-space-6); }
   .toc { position: sticky; inset-block-start: 5rem; font-size: var(--gs-text-sm); }

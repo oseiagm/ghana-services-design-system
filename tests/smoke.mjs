@@ -89,6 +89,15 @@ if (runs('parts')) {
   await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
   const copied = []; for (const tab of ['HTML', 'Astro', 'WordPress']) { await demo.getByRole('tab', { name: tab }).click(); await demo.getByRole('button', { name: `Copy ${tab}` }).click(); await demo.getByRole('button', { name: 'Copied' }).waitFor(); copied.push(await m.evaluate(() => navigator.clipboard.readText())); }
   check('copy code', copied[0].startsWith('<div class="gs-notice"') && copied[1].startsWith('---') && copied[2].startsWith('<!-- wp:group'));
+  // "On this page" follows the content and stops above previous and next, on long and short pages.
+  const stops = []; await m.setViewportSize({ width: 1366, height: 900 });
+  for (const path of ['components/button/', 'components/back-link/', 'patterns/mobile-money/', 'foundations/typography/']) { await m.goto(base + path); stops.push(await m.evaluate(async () => { const box = (x) => document.querySelector(x).getBoundingClientRect(); let worst = -1e9; for (let y = 0; y < document.body.scrollHeight; y += 150) { scrollTo(0, y); await new Promise(requestAnimationFrame); worst = Math.max(worst, box('.toc').bottom - box('.steps').top); } return Math.round(worst); })); }
+  check('on this page stops above next', stops.every((x) => x <= 0), stops);
+  // Links that stand alone are underlined on hover. Links in a sentence always are.
+  const line = (at) => at.evaluate((e) => getComputedStyle(e).textDecorationLine);
+  const lone = {}; for (const [path, at] of [['tile/main', '.gs-tile a'], ['card/main', '.gs-card h2 a'], ['breadcrumbs/main', '.gs-breadcrumbs a'], ['news-list/main', '.gs-news-list a']]) { await m.goto(`${base}preview/${path}/`); const a = m.locator(at).first(); const rest = await line(a); await a.hover(); lone[path] = `${rest} ${await line(a)}`; await m.mouse.move(0, 0); }
+  await m.goto(base + 'preview/phase-banner/main/'); const inText = await line(m.locator('.gs-phase-banner a').first());
+  check('underlines wait for hover, except in text', Object.values(lone).every((x) => x === 'none underline') && inText === 'underline', { ...lone, inText });
   // Each demo opens alone in a new tab.
   await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
   check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();

@@ -15,7 +15,7 @@ const { title, lede, trail = [], status } = Astro.props;
 <style>
   .opener { background: var(--gs-color-block-green); color: var(--gs-color-on-block); padding-block: var(--gs-space-6) var(--gs-space-8); }
   ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; font-size: var(--gs-text-sm); } li + li::before { content: '\203A' / ''; margin-inline: 0.625rem; }
-  a { color: inherit; font-weight: 600; } a:hover { color: inherit; }
+  a { color: inherit; font-weight: 600; } a:hover { color: inherit; } a:not(:hover) { text-decoration: none; }
   h1 { margin-block-start: var(--gs-space-7); font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; } .lede { margin-block-start: var(--gs-space-4); }
   .status { display: inline-block; margin-block-start: var(--gs-space-5); padding: 0.25rem 0.875rem; border: 1px solid currentColor; border-radius: var(--gs-radius-field); font-size: var(--gs-text-sm); font-weight: 600; }
   @media (max-width: 48rem) { .opener { padding-block: var(--gs-space-5) var(--gs-space-7); } h1 { margin-block-start: var(--gs-space-6); } }

@@ -70,7 +70,9 @@ pnpm deploy:site --dry-run    # does everything except upload
 pnpm deploy:site              # makes it public
 ```
 
-The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. Those rules only let the website run its own scripts. If you change `ThemeScript.astro`, run `node tests/security.mjs hash` after a build and put the new value in that file. To use another domain, change `domains` in `cloudflare.config.ts` and `SITE_URL` in `scripts/deploy.mjs`.
+The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. Those rules only let the website run its own scripts. If you change `ThemeScript.astro`, run `node tests/security.mjs hash` after a build and put the new value in that file. To use another domain, change `domains` in `cloudflare.config.ts` and `SITE_URL` in `scripts/deploy.mjs`, and the address in `apps/docs/astro.config.mjs`.
+
+Cloudflare can also build and publish the website each time `main` changes. Connect the repository to the Worker, with `pnpm build` as the build command and `pnpm exec cf deploy apps/docs/dist` as the deploy command.
 
 ### Anywhere else
 

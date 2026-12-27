@@ -3,7 +3,8 @@ import sitemap from '@astrojs/sitemap';
 
 // Set SITE_URL and BASE_PATH when deploying, for example BASE_PATH=/ghana-services-design-system
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'http://localhost:4321',
+  // Cloudflare sets WORKERS_CI when it builds the live website.
+  site: process.env.SITE_URL ?? (process.env.WORKERS_CI ? 'https://gsds.oseiagm.com' : 'http://localhost:4321'),
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !/\/(examples|preview)\/.+/.test(page) })],

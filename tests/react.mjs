@@ -77,7 +77,7 @@ if (runs('cases')) {
   await m.goto(new URL('react-cases/', base).href); await m.waitForSelector('#parts');
   const state = async () => JSON.parse(await m.textContent('#state'));
   check('summary takes focus', await focused(m) === 'gs-error-summary');
-  await m.click('#again'); check('drawing again leaves focus alone', await focused(m) === 'again');
+  await m.click('#again'); check('drawing again leaves focus alone', !['gs-error-summary', 'name'].includes(await focused(m))); // Safari does not focus a button when it is clicked.
   await m.click('#focus'); check('ref reaches the field', await focused(m) === 'name');
   await m.click('text=Reject extra cookies'); check('cookies are saved', (await m.context().cookies()).some((k) => k.name === 'case-cookies' && k.value === 'no'));
   await m.fill('#name', 'Kofi'); await m.fill('#why', 'x'.repeat(12)); await m.check('#docs'); await m.check('#who-2'); await m.fill('#date-month', '3'); await m.selectOption('#office', 'Wa'); await m.locator('label', { hasText: /^Q$/ }).click();

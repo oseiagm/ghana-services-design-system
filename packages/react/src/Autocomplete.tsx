@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { matches, matchesText, plain } from '@ghana-services/core/shared';
 import { FieldText } from './FieldText.js';
 import type { SelectProps } from './Select.js';
@@ -26,8 +26,8 @@ export function Autocomplete({ id, label, options, name = id, hint, error, place
   const read = () => { const now = labelOf(select().value); if (now || !select().value) setText(now); };
   useEffect(() => { read(); return () => clearTimeout(timer.current); }, []);
   useReset(box, () => { sent.current = select().value; read(); close(); });
-  // When the page sets a new value, show it. When the value only follows what people typed, leave the box alone.
-  useEffect(() => { if (rest.value !== undefined && rest.value !== sent.current) { sent.current = rest.value; setText(labelOf(rest.value)); } }, [rest.value]);
+  // When the page sets a new value, show it. When the value only follows what people typed, leave the box alone. A layout effect, so the old words never show.
+  useLayoutEffect(() => { if (rest.value !== undefined && rest.value !== sent.current) { sent.current = rest.value; setText(labelOf(rest.value)); } }, [rest.value]);
   useEffect(() => { if (active >= 0) document.getElementById(`${id}-option-${active}`)?.scrollIntoView({ block: 'nearest' }); }, [active, id]);
 
   const close = () => { setShown(null); setActive(-1); };

@@ -8,7 +8,7 @@ const components = (await componentGroups()).flatMap((g) => g.items).slice(0, 5)
 const columns = [
   { title: 'Use the system', links: [{ label: 'Get started', path: '/get-started/' }, { label: 'Foundations', path: '/foundations/' }, { label: 'Patterns', path: '/patterns/' }, { label: 'Example services', path: '/examples/' }] },
   { title: 'Components', links: [...components, { label: 'All components', path: '/components/' }] },
-  { title: 'About this site', links: [{ label: 'Accessibility', path: '/accessibility/' }, { label: 'Search', path: '/search/' }, { label: 'Our typeface', path: '/typeface/' }, { label: 'Photo and data credits', path: '/credits/' }] },
+  { title: 'About this site', links: [{ label: 'Accessibility', path: '/accessibility/' }, { label: 'Search', path: '/search/' }, { label: 'Our typeface', path: '/typeface/' }] },
 ];
 ---
 <footer>
@@ -25,8 +25,7 @@ const columns = [
     <div class="wrap">
       <div class="legal">
         <p>This is an independent proposal. It is not run or endorsed by the Government of Ghana.</p>
-        <p>Code is under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Photographs, the typeface and national symbols have <a href={url('/credits/')}>their own terms</a>.</p>
-        <p>Version {site.version}</p>
+        <p class="small"><a href={url('/credits/')}>Licences and credits</a><span>Version {site.version}</span></p>
       </div>
       <div class="arms"><slot name="emblem"><CoatOfArms /></slot></div>
     </div>
@@ -47,7 +46,7 @@ const columns = [
   ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-4); } li a { display: inline-block; padding-block: 0.5rem; text-decoration: none; } li a:hover { text-decoration: underline; }
   .base { background: rgb(0 0 0 / 0.32); font-size: var(--gs-text-sm); }
   .base .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-7); }
-  .legal { display: grid; gap: var(--gs-space-3); max-inline-size: 42rem; } .legal p { text-wrap: pretty; }
+  .legal { display: grid; gap: var(--gs-space-3); max-inline-size: 42rem; } .legal p { text-wrap: pretty; } .small { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-5); }
   .arms { flex: none; inline-size: 15rem; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
   @media (max-width: 68rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-column: 1 / -1; } }
   @media (max-width: 40rem) {

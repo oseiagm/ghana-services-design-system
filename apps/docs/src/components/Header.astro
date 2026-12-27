@@ -10,15 +10,13 @@ const current = (p: string) => (isInside(path, p) ? (path === url(p) ? 'page' : 
 const groups = await componentGroups();
 ---
 <header class="site" data-site>
-  <div class="strip"><div class="wrap">
-    <p><span class="long">A design system for</span><span class="short">For</span> Ghana's public services</p>
-    <ThemeToggle /></div></div>
   <div class="wrap identity">
     <a class="brand" href={url('/')}>
       <Flag />
       <span class="words">Ghana Services <span>Design System</span></span>
     </a>
-    <a class="find" href={url('/search/')}><span class="word">Search</span><span class="disc"><Icon name="search" /></span></a>
+    <div class="actions"><ThemeToggle />
+      <a class="find" href={url('/search/')}><span class="word">Search</span><span class="disc"><Icon name="search" /></span></a></div>
   </div>
   <div class="wrap mini" aria-hidden="true"><a class="mini-find" href={url('/search/')} tabindex="-1"><Icon name="search" /></a></div>
   <nav class="wide wrap" aria-label="Main">
@@ -65,13 +63,13 @@ const groups = await componentGroups();
   }, { passive: true });
 </script>
 <style>
-  .site { --strip: 2.75rem; --identity: 6rem; --bar: 4rem; --top-row: calc(var(--strip) + var(--identity)); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .site { --identity: 6rem; --bar: 4rem; --top-row: var(--identity); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
   .identity { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--identity); }
-  .strip { background: rgb(0 0 0 / 0.24); font-size: 0.9375rem; line-height: 1.3; } .strip > div { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--strip); } .strip :global(.theme-toggle) { font-size: inherit; margin-inline-end: -0.5rem; }
+  .actions { display: flex; align-items: center; flex: none; gap: var(--gs-space-5); }
   /* Scrolled away with the page, unless a menu is open or the keyboard is in it. */
   .site[data-away]:not(:has(:focus-visible, details[open])) { inset-block-start: calc(-1 * var(--top-row) - var(--bar) - 1.5rem); }
   /* Bring the top row back when the keyboard reaches it, so focus is never hidden. */
-  .site:has(:is(.strip, .identity) :focus-visible) { inset-block-start: 0; }
+  .site:has(.identity :focus-visible) { inset-block-start: 0; }
   .mini { position: relative; } .mini-find { position: absolute; z-index: 1; inset-inline-end: 0; inset-block-start: calc((var(--bar) - 2.75rem) / 2); display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; background: var(--gs-color-on-block); color: var(--gs-color-block-green); }
   .mini-find:hover { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
   .mini-find { opacity: 0; visibility: hidden; transition: opacity var(--gs-duration-base) var(--gs-ease); }
@@ -108,9 +106,8 @@ const groups = await componentGroups();
   .inside { padding-block: var(--gs-space-2) var(--gs-space-5); } .inside .all { min-block-size: var(--gs-target); } .inside > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--gs-space-5) var(--gs-space-4); margin-block-start: var(--gs-space-3); } .inside p { font-weight: 700; }
   .inside li a { display: flex; align-items: center; min-block-size: var(--gs-target); font-size: var(--gs-text-sm); text-decoration: none; } .inside li a[aria-current] { font-weight: 700; }
   @media (hover: hover) { .narrow summary:hover, .narrow a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
-  .short { display: none; }
-  @media (max-width: 30rem) { .long { display: none; } .short { display: inline; } }
-  @media (max-width: 48rem) { .wide { display: none; } .narrow { display: block; } .site { --identity: 5rem; } .word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 48rem) { .wide { display: none; } .narrow { display: block; } .site { --identity: 5rem; } .identity { gap: var(--gs-space-3); } .actions { gap: 0.375rem; } .actions :global(.theme-toggle), .disc { inline-size: 2.75rem; block-size: 2.75rem; } .word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 22.4rem) { .brand { font-size: 1rem; } }
   /* Short screens and high zoom need the room more than the bar. */
   @media (max-height: 30rem) { .site, .site[data-away] { position: relative; inset-block-start: 0 !important; } .narrow > nav, [data-stuck] .narrow > nav { position: static; max-block-size: none; } }
   @media (prefers-reduced-motion: reduce) { .site, .mini-find { transition: none; } }

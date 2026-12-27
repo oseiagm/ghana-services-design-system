@@ -76,11 +76,13 @@ if (runs('header')) for (const [width, height, from] of [[360, 740, 0], [360, 74
   const ok = r.opened && r.says === 'Close menu' && r.still && r.reach && r.count > 40 && r.big && r.wide && !r.axe && r.escape && r.outside !== false && r.tabout && r.shutAfter;
   console.log('phone menu', `${width}x${height} from ${from}`, ok ? 'ok' : 'FAIL', JSON.stringify(r));
 }
-// The strip at the top stays on one line and never claims to be official.
-if (runs('header')) for (const width of [1280, 360, 320]) {
-  const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
-  const r = await m.evaluate(() => { const p = document.querySelector('.strip p'), q = p.getBoundingClientRect(), t = document.querySelector('.strip button').getBoundingClientRect(); return { oneLine: q.height < 2 * parseFloat(getComputedStyle(p).lineHeight), apart: q.right <= t.left, wide: document.documentElement.scrollWidth <= innerWidth, honest: !/official/i.test(document.querySelector('.strip').textContent) }; });
-  console.log('strip', width, Object.values(r).every(Boolean) ? 'ok' : `FAIL ${JSON.stringify(r)}`);
+// The name, mode switch and search share one row without touching, and the switch says what it does.
+if (runs('header')) for (const width of [1280, 800, 360, 320]) {
+  const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', colorScheme: 'light' })).newPage(); await m.goto(base);
+  const button = m.getByRole('button', { name: 'Switch to dark mode' }); const named = await button.count() === 1;
+  const r = await m.evaluate(() => { const box = (x) => document.querySelector(x).getBoundingClientRect(); const [name, mode, find] = ['.brand', '[data-theme-toggle]', '.find'].map(box); return { apart: name.right < mode.left && mode.right < find.right - 40 && mode.right <= box('.disc').left, big: mode.width >= 44 && mode.height >= 44, wide: document.documentElement.scrollWidth <= innerWidth, honest: !/official/i.test(document.querySelector('[data-site]').firstElementChild.textContent) }; });
+  await button.click(); await m.waitForTimeout(300); const after = await m.getByRole('button', { name: 'Switch to light mode' }).count() === 1;
+  console.log('top row', width, named && after && Object.values(r).every(Boolean) ? 'ok' : `FAIL ${JSON.stringify({ named, after, ...r })}`);
 }
 // Components with optional JavaScript, with it and without it.
 if (runs('parts')) {

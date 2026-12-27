@@ -8,7 +8,7 @@ const choice = (): Choice => (root.dataset.theme as Choice) ?? 'system';
 function sync() {
   const mode = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
   root.dataset.mode = mode;
-  document.querySelectorAll('[data-theme-label]').forEach((el) => { el.textContent = `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`; });
+  document.querySelectorAll('[data-theme-label]').forEach((el) => { el.textContent = `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`; el.closest('button')!.title = el.textContent; });
   document.querySelectorAll<HTMLInputElement>('[data-theme-choice]').forEach((el) => { el.checked = el.value === choice(); });
 }
 

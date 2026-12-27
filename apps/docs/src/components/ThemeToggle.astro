@@ -3,14 +3,13 @@ import { Icon } from '@ghana-services/astro';
 ---
 <button class="theme-toggle" type="button" data-theme-toggle hidden>
   <Icon name="moon" class="to-dark" /><Icon name="sun" class="to-light" />
-  <span class="words" data-theme-label>Switch to dark mode</span>
+  <span class="gs-visually-hidden" data-theme-label>Switch to dark mode</span>
 </button>
 <style>
-  .theme-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: var(--gs-target); min-inline-size: var(--gs-target); justify-content: center; padding: 0 0.5rem; border: 0; background: none; color: inherit; font-size: var(--gs-text-sm); cursor: pointer; }
+  .theme-toggle { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color var(--gs-duration-fast); }
   .theme-toggle[hidden] { display: none; }
-  .theme-toggle:hover .words { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .theme-toggle:hover { background: var(--gs-color-block-gold); border-color: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
   .theme-toggle :global(.to-light) { display: none; }
   :global(html[data-mode="dark"]) .theme-toggle :global(.to-light) { display: block; }
   :global(html[data-mode="dark"]) .theme-toggle :global(.to-dark) { display: none; }
-  @media (max-width: 40rem) { .words { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 </style>

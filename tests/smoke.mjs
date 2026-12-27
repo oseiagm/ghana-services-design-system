@@ -79,7 +79,7 @@ if (runs('parts')) {
   await m.fill('#name', 'Kofi Example'); await m.fill('#phone', '+233 24 111 1111'); await m.fill('#address', 'ga 111 1111'); await m.selectOption('#market', 'Sample Market'); await m.click('text=Continue');
   await m.waitForURL('**/check/'); const shownAnswers = await m.locator('.gs-summary-list').textContent();
   check('form answers', ['Kofi Example', '024 111 1111', 'GA-111-1111'].every((t) => shownAnswers.includes(t)) && !m.url().includes('Kofi'));
-  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); await m.waitForURL('**/done/'); check('form done', (await m.textContent('main')).includes('024 111 1111'));
+  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); await m.waitForURL(/\/done\//); check('form done', (await m.textContent('main')).includes('024 111 1111'));
   // Cookies: asks once, remembers, and can be changed.
   await m.goto(base + 'examples/agency/'); const cookies = m.locator('.gs-cookie-banner');
   const asked = await cookies.isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-example-cookies');
@@ -91,6 +91,9 @@ if (runs('parts')) {
   await m.goto(base + 'components/cookie-banner/'); await m.click('.stage >> text=Accept extra cookies'); check('cookies preview saves nothing', !(await c.cookies()).some((k) => k.name === 'gs-cookies'));
   const slow = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await slow.goto(base + 'examples/permit/details/'); await slow.click('text=Continue'); await slow.waitForTimeout(300);
   check('form without JS stops when empty', slow.url().endsWith('/details/'));
+  await slow.fill('#name', 'Kofi Example'); await slow.fill('#phone', '0241111111'); await slow.selectOption('#market', 'Sample Market'); await slow.click('text=Continue'); await slow.waitForURL(/\/check\//); const first = slow.url();
+  await slow.goto(base + 'examples/permit/pay/'); await slow.click('button:has-text("Pay GH")'); await slow.waitForURL(/\/done\//);
+  check('form without JS keeps answers out of the address', !/Kofi|024/.test(first + slow.url()));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
   await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.gs-tabs__panel:visible').count() === 3);
   await plain.goto(base + 'components/header/'); check('header without JS', await plain.locator('.gs-header__nav').first().isVisible());

@@ -8,9 +8,10 @@ import { url } from '../../../lib/url';
   <h1>Your details</h1>
   <p class="intro">Please use made-up details. This is only an example.</p>
   <form class="gs-stack" action={url('/examples/permit/check/')} data-details>
-    <TextInput id="name" label="Full name" autocomplete="off" required />
-    <TextInput id="phone" label="Phone number" hint="For example, 024 000 0000" type="tel" width="medium" autocomplete="off" required />
-    <TextInput id="address" label="Digital address" hint="For example, GA-000-0000. Leave it empty if you do not know it." width="medium" code autocapitalize="characters" autocomplete="off" />
+    {/* No names, so answers never end up in the web address, even before the script loads. */}
+    <TextInput id="name" name="" label="Full name" autocomplete="off" required />
+    <TextInput id="phone" name="" label="Phone number" hint="For example, 024 000 0000" type="tel" width="medium" autocomplete="off" required />
+    <TextInput id="address" name="" label="Digital address" hint="For example, GA-000-0000. Leave it empty if you do not know it." width="medium" code autocapitalize="characters" autocomplete="off" />
     <Select id="market" label="Which market?" required options={['Sample Market', 'Example Lorry Park', 'Test Junction Market']} />
     <Button type="submit">Continue</Button>
   </form>

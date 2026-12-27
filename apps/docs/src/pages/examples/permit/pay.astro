@@ -8,7 +8,8 @@ import { url } from '../../../lib/url';
   <form class="gs-stack" action={url('/examples/permit/done/')} data-pay>
     <SummaryList rows={[{ label: 'You are paying', value: 'Sample Permits Office' }, { label: 'For', value: 'Market stall permit, 1 year' }, { label: 'Amount', value: 'GH₵ 120.00' }]} />
     <Radios id="network" legend="Which mobile money service do you use?" options={[{ value: 'mtn', label: 'MTN MoMo' }, { value: 'telecel', label: 'Telecel Cash' }, { value: 'at', label: 'AT Money' }]} />
-    <TextInput id="wallet" label="Mobile money number" type="tel" width="medium" value="024 000 0000" autocomplete="off" />
+    {/* No name, so the number never ends up in the web address, even before the script loads. */}
+    <TextInput id="wallet" name="" label="Mobile money number" type="tel" width="medium" value="024 000 0000" autocomplete="off" />
     <Notice kind="warning" title="We will never ask for your PIN"><p>You enter it only on your own phone. In this example no request is sent and no money moves.</p></Notice>
     <Button type="submit">Pay GH₵ 120.00</Button>
   </form>

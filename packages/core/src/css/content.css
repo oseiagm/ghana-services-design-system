@@ -42,3 +42,5 @@
 .gs-dialog { inline-size: min(100% - 2rem, 34rem); padding: var(--gs-space-6); border: 0; border-radius: var(--gs-radius-panel); background: var(--gs-color-page); color: var(--gs-color-text); box-shadow: 0 24px 80px rgb(0 0 0 / 0.4); }
 .gs-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .gs-dialog__body { display: grid; gap: var(--gs-space-4); } .gs-dialog h2 { font-size: var(--gs-text-xl); }
+/* Several tags together. */
+.gs-tags { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-3); margin: 0; padding: 0; list-style: none; }

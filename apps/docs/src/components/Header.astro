@@ -46,6 +46,15 @@ const groups = await componentGroups();
   const site = document.querySelector<HTMLElement>('[data-site]')!;
   new IntersectionObserver(([entry]) => site.toggleAttribute('data-stuck', !entry.isIntersecting), { rootMargin: '-2px 0px 0px' }).observe(site.querySelector('.identity')!);
 
+  // Out of the way while scrolling down, back as soon as you scroll up. A few pixels of slack ignore a shaky finger.
+  let turn = 0;
+  let down = false;
+  addEventListener('scroll', () => {
+    const y = Math.min(Math.max(scrollY, 0), document.documentElement.scrollHeight - innerHeight);
+    if (down ? y > turn : y < turn) turn = y;
+    else if (Math.abs(y - turn) > 8) { down = !down; turn = y; site.toggleAttribute('data-away', down); }
+  }, { passive: true });
+
   // The menu opens and closes without this. It adds Escape and closing when you click or tab away.
   const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
   if (menu) {
@@ -56,12 +65,14 @@ const groups = await componentGroups();
   }
 </script>
 <style>
-  .site { --strip: 2.75rem; --identity: 6rem; --top-row: calc(var(--strip) + var(--identity)); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .site { --strip: 2.75rem; --identity: 6rem; --bar: 4rem; --top-row: calc(var(--strip) + var(--identity)); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
   .identity { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--identity); }
   .strip { background: rgb(0 0 0 / 0.24); font-size: 0.9375rem; line-height: 1.3; } .strip > div { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--strip); } .strip :global(.theme-toggle) { font-size: inherit; margin-inline-end: -0.5rem; }
+  /* Scrolled away with the page, unless a menu is open or the keyboard is in it. */
+  .site[data-away]:not(:has(:focus-visible, details[open])) { inset-block-start: calc(-1 * var(--top-row) - var(--bar) - 1.5rem); }
   /* Bring the top row back when the keyboard reaches it, so focus is never hidden. */
   .site:has(:is(.strip, .identity) :focus-visible) { inset-block-start: 0; }
-  .mini { position: relative; } .mini-find { position: absolute; z-index: 1; inset-inline-end: 0; inset-block-start: 0.375rem; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; background: var(--gs-color-on-block); color: var(--gs-color-block-green); }
+  .mini { position: relative; } .mini-find { position: absolute; z-index: 1; inset-inline-end: 0; inset-block-start: calc((var(--bar) - 2.75rem) / 2); display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; background: var(--gs-color-on-block); color: var(--gs-color-block-green); }
   .mini-find:hover { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
   .mini-brand { flex: none; inline-size: 0; overflow: hidden; white-space: nowrap; color: inherit; font-size: var(--gs-text-lg); font-weight: 700; letter-spacing: -0.025em; text-decoration: none; } .mini-brand:hover { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
   .mini-find, .mini-brand { opacity: 0; visibility: hidden; transition: opacity var(--gs-duration-base) var(--gs-ease), inline-size var(--gs-duration-base) var(--gs-ease); }
@@ -74,18 +85,18 @@ const groups = await componentGroups();
   summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
   .wide { position: relative; display: flex; align-items: center; }
   .wide > ul { display: flex; margin-inline-start: -1rem; }
-  .top { display: flex; align-items: center; gap: 0.375rem; min-block-size: 3.5rem; padding: 4px 1rem 0; border-block-end: 4px solid transparent; color: inherit; font-weight: 600; text-decoration: none; transition: border-color var(--gs-duration-base) var(--gs-ease), background-color var(--gs-duration-base) var(--gs-ease); }
+  .top { display: flex; align-items: center; gap: 0.375rem; min-block-size: var(--bar); padding: 4px 1rem 0; border-block-end: 4px solid transparent; color: inherit; font-weight: 600; text-decoration: none; transition: border-color var(--gs-duration-base) var(--gs-ease), background-color var(--gs-duration-base) var(--gs-ease); }
   .top:hover { color: inherit; background: rgb(0 0 0 / 0.16); border-block-end-color: rgb(255 255 255 / 0.75); }
   .top[aria-current] { background: rgb(0 0 0 / 0.24); border-block-end-color: var(--gs-color-block-gold); }
   .top :global(.gs-icon) { inline-size: 1rem; block-size: 1rem; transition: rotate var(--gs-duration-base) var(--gs-ease); } details[open] > .top :global(.gs-icon) { rotate: 180deg; }
   .site summary:focus-visible, .top:focus-visible, .narrow a:focus-visible { outline-offset: 0; box-shadow: inset 0 0 0 3px var(--gs-color-focus); }
-  .panel { position: absolute; inset-inline: 0; inset-block-start: 100%; display: grid; grid-template-columns: 14rem 1fr; gap: var(--gs-space-6); max-block-size: calc(100vh - 5rem); overflow-y: auto; padding: var(--gs-space-6); background: var(--gs-color-page); color: var(--gs-color-text); border-radius: 0 0 var(--gs-radius-panel) var(--gs-radius-panel); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
+  .panel { position: absolute; inset-inline: 0; inset-block-start: 100%; display: grid; grid-template-columns: 14rem 1fr; gap: var(--gs-space-6); max-block-size: calc(100vh - var(--bar) - 1.5rem); overflow-y: auto; padding: var(--gs-space-6); background: var(--gs-color-page); color: var(--gs-color-text); border-radius: 0 0 var(--gs-radius-panel) var(--gs-radius-panel); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
   .thumb { block-size: 8rem; border-radius: var(--gs-radius-field); overflow: hidden; } .about p { margin-block-start: var(--gs-space-4); }
   .all { display: inline-flex; align-items: center; gap: var(--gs-space-2); font-size: var(--gs-text-lg); font-weight: 700; text-decoration: none; }
   .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-4); padding-block-start: var(--gs-space-4); border-block-start: 1px solid var(--gs-color-border); }
   .groups p { font-weight: 700; } .groups ul { margin-block-start: var(--gs-space-1); font-size: var(--gs-text-sm); } .groups li a { display: block; padding-block: 0.25rem; } .groups a { text-decoration: none; } .panel a:hover { text-decoration: underline; }
   .narrow { display: none; border-block-start: 1px solid rgb(255 255 255 / 0.3); }
-  .narrow summary { display: flex; align-items: center; gap: 0.5rem; min-block-size: 3.25rem; font-weight: 600; }
+  .narrow summary { display: flex; align-items: center; gap: 0.5rem; min-block-size: var(--bar); font-weight: 600; }
   .narrow summary:hover, .narrow a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
   .narrow nav { padding-block-end: var(--gs-space-5); }
   .narrow a { display: flex; align-items: center; min-block-size: 3.25rem; color: inherit; font-weight: 600; text-decoration: none; border-block-end: 1px solid rgb(255 255 255 / 0.3); padding-inline-start: 0.875rem; border-inline-start: 4px solid transparent; }

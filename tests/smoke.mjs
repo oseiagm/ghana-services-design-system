@@ -32,14 +32,18 @@ if (runs('focus')) for (const colorScheme of ['light', 'dark']) for (const [path
   }
   console.log('focus', colorScheme, path || 'home', width, `${count} stops`, bad.length ? 'FAIL ' + bad.join('; ') : 'ok');
 }
-// The menu bar stays when scrolling, and tabbing back to the top row brings it into view.
+// The menu bar leaves when scrolling down and returns when scrolling up, with room around its search button.
+// It stays for the keyboard, and tabbing back to the top row brings that into view.
 if (runs('header')) for (const width of [1280, 360]) {
   const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
-  await m.evaluate(() => scrollTo(0, 1500)); await m.waitForTimeout(400);
-  const r = await m.evaluate(() => { const h = document.querySelector('[data-site]').getBoundingClientRect(); return { bar: Math.round(h.bottom), stuck: document.querySelector('[data-site]').hasAttribute('data-stuck') }; });
+  const bar = () => m.evaluate(() => { const s = document.querySelector('[data-site]'), h = s.getBoundingClientRect(), f = s.querySelector('.mini-find').getBoundingClientRect(), row = [...s.querySelectorAll('.wide, .narrow')].find((e) => e.offsetParent).getBoundingClientRect(); return { bar: Math.round(h.bottom), above: Math.round(f.top - Math.max(row.top, 0)), below: Math.round(h.bottom - f.bottom) }; });
+  const wheel = async (y) => { await m.mouse.wheel(0, y); await m.waitForTimeout(400); };
+  await m.mouse.move(width / 2, 400);
+  await wheel(1500); const down = await bar(); await wheel(-4); const nudge = await bar(); await wheel(-60); const up = await bar(); await wheel(200); const again = await bar();
   await m.keyboard.press('Tab'); await m.evaluate(() => document.querySelector('[data-theme-toggle]').focus({ preventScroll: true })); await m.waitForTimeout(300);
   const shown = await m.evaluate(() => document.querySelector('[data-theme-toggle]').getBoundingClientRect().top >= 0);
-  console.log('sticky', width, r.stuck && r.bar > 48 && r.bar < 64 && shown ? 'ok' : 'FAIL', JSON.stringify({ ...r, shown }));
+  const ok = down.bar <= 0 && nudge.bar <= 0 && up.bar >= 62 && up.bar <= 68 && up.above >= 8 && up.below >= 8 && again.bar <= 0 && shown;
+  console.log('sticky', width, ok ? 'ok' : 'FAIL', JSON.stringify({ down, nudge, up, again, shown }));
 }
 // The drop-down menu: Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
 if (runs('header')) for (const colorScheme of ['light', 'dark']) {

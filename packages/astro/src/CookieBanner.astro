@@ -11,17 +11,11 @@ interface Props {
 const { service, href, name = 'gs-cookies' } = Astro.props;
 ---
 <section class="gs-cookie-banner" aria-label={`Cookies on ${service}`} data-gs-cookies={name} hidden>
-  <div data-gs-cookies-ask>
-    <h2>Cookies on {service}</h2>
-    <div class="gs-cookie-banner__text"><slot><p>We use some cookies to make this service work. We would also like to use extra cookies to see how people use it, so we can improve it.</p></slot></div>
-    <div class="gs-cookie-banner__actions">
-      <Button data-gs-cookies-set="yes">Accept extra cookies</Button>
-      <Button data-gs-cookies-set="no">Reject extra cookies</Button>
-      <a href={href}>See our cookies</a>
-    </div>
-  </div>
-  <div data-gs-cookies-done tabindex="-1" hidden>
-    <p>You <span data-gs-cookies-answer>rejected</span> extra cookies. You can <a href={href}>change this at any time</a>.</p>
-    <div class="gs-cookie-banner__actions"><Button variant="secondary" data-gs-cookies-hide>Hide this message</Button></div>
+  <h2>Cookies on {service}</h2>
+  <div class="gs-cookie-banner__text"><slot><p>We use some cookies to make this service work. We would also like to use extra cookies to see how people use it, so we can improve it.</p></slot></div>
+  <div class="gs-cookie-banner__actions">
+    <Button data-gs-cookies-set="yes" data-gs-cookies-said="You accepted extra cookies.">Accept extra cookies</Button>
+    <Button data-gs-cookies-set="no" data-gs-cookies-said="You rejected extra cookies.">Reject extra cookies</Button>
+    <a href={href}>See our cookies</a>
   </div>
 </section>

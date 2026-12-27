@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: string; address: string; level?: 2 | 3 | 4;
+  /** GhanaPostGPS address. */
+  digitalAddress?: string;
+  /** A place people know, for those who do not use a map. */
+  near?: string;
+  hours?: string;
+  /** Steps, ramps, lifts and toilets. */
+  access?: string;
+  /** A link that opens the place in a map. */
+  mapHref?: string;
+}
+const { name, address, level = 3, digitalAddress, near, hours, access, mapHref } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const rows = [['Address', address], ['Digital address', digitalAddress], ['Near', near], ['Open', hours], ['Getting in', access]].filter(([, value]) => value);
+---
+<div class="gs-office">
+  <Heading>{name}</Heading>
+  <dl>{rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  {mapHref && <p><a href={mapHref}>Find it on a map<span class="gs-visually-hidden">: {name}</span></a></p>}
+  <slot />
+</div>

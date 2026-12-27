@@ -8,13 +8,19 @@ import { url } from '../lib/url';
   <Opener title="Cookies" lede="This site does not track you, so it has no cookie banner." />
   <div class="wrap page"><div class="prose">
     <h2>What we keep on your device</h2>
-    <p>Nothing here is sent to us, and none of it is used to follow you.</p>
+    <p>Nothing in this first list is sent to us, and none of it is used to follow you.</p>
     <Table id="kept" caption="What is kept, and when" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[
       ['gs-theme', 'Remembers light or dark mode, if you choose one', 'Until you clear it'],
       ['gs-example-permit', 'Keeps your answers in the example application', 'Until you close the tab'],
       ['gs-example-cookies', 'Remembers your answer to the example cookie banner', '1 year'],
     ]} />
     <p>Only the last one is a cookie. The others use your browser's own storage.</p>
+    <h2>What Cloudflare adds</h2>
+    <p>Cloudflare delivers this site to you. It also checks that visitors are people and not harmful software, and it keeps two cookies to do that. We do not use them.</p>
+    <Table id="cloudflare" caption="Cookies from Cloudflare" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[
+      ['cf_clearance', 'Remembers that you passed the check', 'Up to 1 year'],
+      ['__cf_ob', 'Helps the check, using details of your visit such as the page and your scrolling', 'Until you close the browser'],
+    ]} />
     <h2>Building a service?</h2>
     <p>If yours uses cookies it does not need, use the <a href={url('/components/cookie-banner/')}>cookie banner</a>. You can <a href={url('/examples/agency/')}>see it working on the example agency</a>.</p>
   </div></div>

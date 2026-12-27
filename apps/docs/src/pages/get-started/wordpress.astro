@@ -1,26 +1,55 @@
 ---
+import { Accordion, AccordionItem, Button, Notice, SummaryList } from '@ghana-services/astro';
 import Guide from '../../layouts/Guide.astro';
 import Snippet from '../../components/Snippet.astro';
 import { url } from '../../lib/url';
 ---
-<Guide section="get-started" toc={[['files', 'Add the files'], ['load', 'Load them'], ['editor', 'Use it in the editor'], ['care', 'Take care with']]}>
-  <h2 id="files">1. Add the files to your theme</h2>
-  <p>Use a child theme, so updates do not remove your changes. <a href={url('/get-started/html/')}>Download the three files</a> and put them in <code>assets/gs</code> inside it.</p>
-  <h2 id="load">2. Load them</h2>
-  <p>Add this to the child theme's <code>functions.php</code>:</p>
+<Guide section="get-started" toc={[['install', 'Install the theme'], ['pages', 'Build your pages'], ['check', 'Check before you go live'], ['change', 'What staff can change'], ['limits', 'What it does not do'], ['needs', 'What you need'], ['questions', 'Questions'], ['own-theme', 'Keep your own theme']]}>
+  <h2 id="install">1. Install the theme</h2>
+  <p>The Ghana Services theme gives a WordPress website the look and the parts of this design system. Anyone can download it. You do not need to ask us.</p>
+  <p><Button href={url('/download/ghana-services-theme.zip')} download>Download the theme</Button></p>
+  <ol>
+    <li>In WordPress, go to Appearance, Themes, Add New Theme, Upload Theme.</li>
+    <li>Choose the zip file, install it and activate it.</li>
+    <li>Go to Appearance, Set up website, and add the starter pages.</li>
+    <li>Go to Appearance, Editor to add your logo and choose the pages in your menu.</li>
+  </ol>
+  <Notice kind="warning" title="Try it on a copy first"><p>Changing the theme changes every page. Pages made with a page builder, such as Elementor, need to be built again.</p></Notice>
+  <h2 id="pages">2. Build your pages</h2>
+  <p>When you add a page, WordPress offers ready-made ones: home, service, documents, contact, privacy and accessibility. Replace the words with your own.</p>
+  <p>To add one part, press the plus button, open Patterns and choose "Design system: parts". You will find notices, cards, tiles, steps, questions and answers, key figures, contact details, leadership, office location, events and news.</p>
+  <p>For the home page, set the template to "Home page or landing page". For a file, use the File download block. It shows the type and size for you.</p>
+  <h2 id="check">3. Check before you go live</h2>
+  <p>Appearance, Set up website also checks your website. It finds sample text you forgot to replace, links that go nowhere, pictures with no description, and a missing logo, contact page or secure address.</p>
+  <h2 id="change">What staff can change</h2>
+  <ul>
+    <li><strong>Words, pictures and the order of parts:</strong> freely.</li>
+    <li><strong>Colours:</strong> only by choosing a style, such as "Green section". Each style is safe to read in light and dark mode.</li>
+    <li><strong>Sizes:</strong> from a short list that matches the design system.</li>
+  </ul>
+  <h2 id="limits">What it does not do</h2>
+  <ul>
+    <li><strong>Applications and payments.</strong> Build those as a proper service and link to it.</li>
+    <li><strong>The coat of arms.</strong> It is not included, because its use needs a licence. Add your own approved logo.</li>
+    <li><strong>The "official website" banner.</strong> It shows only on an address that ends in .gov.gh.</li>
+  </ul>
+  <p>This is a first version. We have tested it on a new WordPress website, but not yet with a real office or with disabled people.</p>
+  <h2 id="needs">What you need</h2>
+  <SummaryList rows={[{ label: 'WordPress', value: '6.8 or later. We tested it on 7.2.' }, { label: 'PHP', value: '7.4 or later. We tested it on 8.3. Ask your web host if you are not sure.' }, { label: 'Plugins', value: 'None' }]} />
+  <h2 id="questions">Questions</h2>
+  <Accordion>
+    <AccordionItem title="Will it change my existing website?"><p>Yes. A new theme changes how every page looks. Your words and pictures stay, but pages made with a page builder need work.</p></AccordionItem>
+    <AccordionItem title="Can I go back to my old theme?"><p>Yes. Activate the old theme again under Appearance, Themes. Pages you built with our parts will lose their look.</p></AccordionItem>
+    <AccordionItem title="Does it track visitors?"><p>No. It remembers only the light or dark mode a person picks, on their own device.</p></AccordionItem>
+    <AccordionItem title="How do I update it?"><p>Download the new version here and upload it again. WordPress asks if you want to replace the old one.</p></AccordionItem>
+  </Accordion>
+  <h2 id="own-theme">Keep your own theme</h2>
+  <p>You can use the styles without our theme. <a href={url('/get-started/html/')}>Download the three files</a>, put them in <code>assets/gs</code> in a child theme, and add this to its <code>functions.php</code>:</p>
   <Snippet lang="php" code={`<?php
 add_action( 'wp_enqueue_scripts', function () {
     $base = get_stylesheet_directory_uri() . '/assets/gs';
     wp_enqueue_style( 'gs', "$base/gs.min.css", [], '0.1.0' );
     wp_enqueue_script_module( 'gs', "$base/gs.min.js", [], '0.1.0' );
 } );`} />
-  <p><code>wp_enqueue_script_module</code> needs WordPress 6.5 or later.</p>
-  <h2 id="editor">3. Use it in the editor</h2>
-  <p>Add a Custom HTML block and paste the HTML from any <a href={url('/components/')}>component</a>.</p>
-  <h2 id="care">Take care with</h2>
-  <ul>
-    <li><strong>Your theme's own styles.</strong> They win over the design system, because its styles sit in a CSS layer. Remove theme rules that clash.</li>
-    <li><strong>Page builders.</strong> They often add their own colours and sizes. Turn those off where you can.</li>
-    <li><strong>Accessibility plugins.</strong> You do not need one that adds a floating widget.</li>
-  </ul>
+  <p>Then add a Custom HTML block and paste the HTML from any <a href={url('/components/')}>component</a>. Your theme's own styles win over ours, so remove the ones that clash.</p>
 </Guide>

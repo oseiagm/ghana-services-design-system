@@ -6,6 +6,7 @@ import Doc from '../../layouts/Doc.astro';
 import Opener from '../../components/Opener.astro';
 import Demo from '../../components/Demo.astro';
 import { componentGroups } from '../../lib/components';
+import { optionsFor } from '../../lib/options';
 
 export async function getStaticPaths() {
   return (await getCollection('components')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -24,6 +25,7 @@ const [main, ...variants] = demos;
 const roles = tokens.roles as Record<string, { use: string }>;
 const light = tokens.light as Record<string, string>;
 const dark = tokens.dark as Record<string, string>;
+const options = optionsFor(entry.id);
 const toc = [
   { id: 'when-to-use', label: 'When to use it' },
   ...(variants.length ? [{ id: 'variants', label: 'Variants' }] : []),
@@ -32,6 +34,7 @@ const toc = [
   { id: 'accessibility', label: 'Accessibility' },
   ...(data.keyboard.length ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
   ...(data.tokens.length ? [{ id: 'tokens', label: 'Colours used' }] : []),
+  ...(options.length ? [{ id: 'options', label: 'Astro options' }] : []),
   { id: 'changes', label: 'Changes' },
 ];
 ---
@@ -65,6 +68,9 @@ const toc = [
   {data.tokens.length > 0 && <section id="tokens"><h2>Colours used</h2>
     <ul class="tokens">{data.tokens.map((t) => <li><span class="swatches" aria-hidden="true"><i style={`background:${light[t]}`}></i><i style={`background:${dark[t]}`}></i></span><code>--gs-color-{t}</code><span>{roles[t].use}</span></li>)}</ul></section>}
 
+  {options.length > 0 && <section id="options"><h2>Astro options</h2>
+    <dl class="options">{options.map((o) => <div><dt><code>{o.name}</code>{o.needed && <span>Needed</span>}</dt><dd>{o.note && <p>{o.note}</p>}<p><code>{o.type}</code></p>{o.start && <p>If you leave it out: <code>{o.start}</code></p>}</dd></div>)}</dl></section>}
+
   <section id="changes"><h2>Changes</h2>
     <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl>
     <p class="markdown"><a href={`${Astro.url.pathname.replace(/\/$/, '')}.md`}>Read this page as Markdown</a></p></section>
@@ -82,6 +88,7 @@ const toc = [
   .good { --_c: var(--gs-color-success); } .bad { --_c: var(--gs-color-danger); } .words .why { grid-column: 1 / -1; padding: 0; border: 0; font-size: inherit; }
   .variant { margin-block-start: var(--gs-space-6); } .variant p { margin-block: var(--gs-space-2) 0; max-inline-size: var(--gs-measure); } .variant :global(.demo) { margin-block-start: var(--gs-space-4); }
   .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } dd { margin: 0; }
+  .options > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .options dt { font-weight: 700; } .options dt span { margin-inline-start: var(--gs-space-3); font-size: var(--gs-text-sm); font-weight: 400; color: var(--gs-color-text-muted); } .options dd { grid-column: span 2; overflow-wrap: anywhere; } @media (max-width: 40rem) { .options > div { grid-template-columns: 1fr; } .options dd { grid-column: auto; } } .options dd p + p { margin-block-start: var(--gs-space-1); }
   kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.25rem; }
   .tokens { list-style: none; padding: 0; } .tokens li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
   .swatches { display: flex; border: 1px solid var(--gs-color-border-control); } .swatches i { inline-size: 1.75rem; block-size: 1.75rem; }

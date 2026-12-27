@@ -14,7 +14,7 @@ export const sections = {
   'get-started': { title: 'Get started', lede: 'Add the design system to a new or existing service.', items: [
     { label: 'HTML and CSS', path: '/get-started/html/', text: 'Two files and a font. Works with any website or framework.' },
     { label: 'Astro', path: '/get-started/astro/', text: 'Ready-made components for Astro projects.' },
-    { label: 'WordPress', path: '/get-started/wordpress/', text: 'Add the styles to your theme and use them in the editor.' },
+    { label: 'WordPress', path: '/get-started/wordpress/', text: 'A free theme with ready-made pages, and a check before you go live.' },
   ] },
   foundations: { title: 'Foundations', lede: 'The colours, type, spacing and writing style that every component shares.', items: [
     { label: 'Colour', path: '/foundations/colour/', text: 'Colours by the job they do, in light and dark.' },
@@ -24,6 +24,7 @@ export const sections = {
     { label: 'Motion', path: '/foundations/motion/', text: 'Short, useful movement that people can turn off.' },
     { label: 'Accessibility', path: '/foundations/accessibility/', text: 'What the components do for you, and what is left for you to do.' },
     { label: 'Writing', path: '/foundations/writing/', text: 'Plain English, dates, money, numbers and names.' },
+    { label: 'Coat of arms', path: '/foundations/coat-of-arms/', text: 'Who may use it, and how to show it with respect.' },
     { label: 'Design tokens', path: '/foundations/tokens/', text: 'Every value by name, as CSS variables and JSON.' },
   ] },
   patterns: { title: 'Patterns', lede: 'Ways to ask for the things Ghanaian services need most.', items: [

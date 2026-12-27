@@ -1,0 +1,61 @@
+---
+import { Notice, Table } from '@ghana-services/astro';
+import CoatOfArms from '../../components/CoatOfArms.astro';
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import { url } from '../../lib/url';
+---
+<Guide section="foundations" toc={[['permission', 'Get permission first'], ['background', 'Background'], ['space', 'Space and size'], ['where', 'Where to put it'], ['never', 'What to avoid'], ['screen-readers', 'Screen readers'], ['add', 'Add it to a page']]}>
+  <p>The coat of arms stands for the whole country. When people see it, they expect to be dealing with the state. Use it only if that is true.</p>
+  <h2 id="permission">Get permission first</h2>
+  <Notice kind="warning" title="The coat of arms is protected by law"><p>The Flag and Arms Protection Act, 1959 (Act 61) limits its use without a minister's licence. Check that your office is allowed to use it, and ask for the approved drawing.</p></Notice>
+  <p>We are an independent project, so we cannot give permission. That is why there is no file to download here. The advice below is our proposal, not an official standard.</p>
+  <h2 id="background">Background</h2>
+  <p>Put it on one plain colour. It works best on white, and on the deep green of our footer. Never put it on a photo or a pattern.</p>
+  <div class="grounds"><div class="light"><CoatOfArms /><p>White</p></div><div class="deep"><CoatOfArms /><p>Deep green</p></div></div>
+  <h2 id="space">Space and size</h2>
+  <p>Keep a clear space on every side, at least a quarter of its height. Nothing else goes inside that space.</p>
+  <div class="space"><div><CoatOfArms /></div></div>
+  <Table id="arms-sizes" caption="Smallest height to use" columns={[{ label: 'Where' }, { label: 'Height' }, { label: 'Why' }]} rows={[
+    ['Header', '48 pixels', 'People should be able to make out the shield'],
+    ['Footer', '96 pixels', 'There is room to show it properly'],
+    ['Printed letters and forms', '15 millimetres', 'People should be able to read the motto'],
+  ]} />
+  <p>In a browser tab the details are lost. Never make a tab icon the only sign of who you are.</p>
+  <h2 id="where">Where to put it</h2>
+  <ul>
+    <li><strong>Header:</strong> on the left, before the name of the office.</li>
+    <li><strong>Footer:</strong> once, near the words that say who runs the website.</li>
+    <li><strong>With other logos:</strong> first in the row, and never smaller than the others.</li>
+  </ul>
+  <p>Once or twice on a page is enough. Do not use it as decoration.</p>
+  <h2 id="never">What to avoid</h2>
+  <ul>
+    <li>Changing its colours, or drawing your own version.</li>
+    <li>Stretching, cropping or turning it.</li>
+    <li>Adding shadows or movement, or making it faint behind text.</li>
+    <li>Copying one from an internet search. Many have mistakes.</li>
+    <li>Relying on it to prove a website is real. Anyone can copy a picture, so people should <a href={url('/components/official-banner/')}>check the address</a> too.</li>
+  </ul>
+  <h2 id="screen-readers">Screen readers</h2>
+  <ul>
+    <li>On its own, describe it as "Coat of arms of Ghana".</li>
+    <li>Beside the name of your office in the same link, leave the description empty. Otherwise people hear two names for one link.</li>
+  </ul>
+  <h2 id="add">Add it to a page</h2>
+  <p>Set the height and let the width follow, so it never stretches.</p>
+  <Snippet lang="html" code={`<!-- On its own -->
+<img src="/coat-of-arms.svg" alt="Coat of arms of Ghana" height="96">
+
+<!-- Beside the name of the office -->
+<a class="gs-header__brand" href="/">
+  <img src="/coat-of-arms.svg" alt="" height="48">
+  Name of the office
+</a>`} />
+  <p>In WordPress, add it as the Site Logo under Appearance, Editor.</p>
+</Guide>
+<style>
+  .grounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--gs-space-4); max-inline-size: none !important; } .grounds div { display: grid; justify-items: center; gap: var(--gs-space-3); padding: var(--gs-space-6); border: 1px solid var(--gs-color-border); } .grounds p { margin: 0; font-weight: 600; } .light { background: #fff; color: #121514; } .deep { background: #00341e; color: #fff; }
+  .grounds :global(img), .space :global(img) { display: block; block-size: 10rem; inline-size: auto; }
+  .space { display: grid; justify-items: center; padding: var(--gs-space-5); border: 1px solid var(--gs-color-border); background: #fff; max-inline-size: none !important; } .space div { padding: 2.5rem; border: 2px dashed #ce1126; }
+</style>

@@ -1,0 +1,17 @@
+---
+interface Event {
+  title: string; href?: string; place: string; time: string;
+  /** Like 2027-03-08. */
+  date: string;
+  /** Keeps the event in the list, and says that it is not happening. */
+  cancelled?: boolean;
+}
+interface Props { items: Event[]; level?: 2 | 3 | 4 }
+const { items, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const part = (date: string, options: Intl.DateTimeFormatOptions) => new Date(date).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+---
+<ul class="gs-events">{items.map((e) => <li data-cancelled={e.cancelled}>
+  <p class="gs-events__date" aria-hidden="true"><strong>{part(e.date, { day: 'numeric' })}</strong>{part(e.date, { month: 'short' })}</p>
+  <div><Heading>{e.cancelled && 'Cancelled: '}{e.href ? <a href={e.href}>{e.title}</a> : e.title}</Heading><p><time datetime={e.date}>{part(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time>, {e.time}</p><p>{e.place}</p></div>
+</li>)}</ul>

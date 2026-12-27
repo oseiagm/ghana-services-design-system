@@ -86,10 +86,13 @@ if (runs('header')) for (const width of [1280, 360, 320]) {
 if (runs('parts')) {
   const check = (name, ok) => console.log('part', name, ok ? 'ok' : 'FAIL');
   const c = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } }); const m = await c.newPage();
+  await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
+  const copied = []; for (const tab of ['HTML', 'Astro', 'WordPress']) { await demo.getByRole('tab', { name: tab }).click(); await demo.getByRole('button', { name: `Copy ${tab}` }).click(); await demo.getByRole('button', { name: 'Copied' }).waitFor(); copied.push(await m.evaluate(() => navigator.clipboard.readText())); }
+  check('copy code', copied[0].startsWith('<div class="gs-notice"') && copied[1].startsWith('---') && copied[2].startsWith('<!-- wp:group'));
   await m.goto(base + 'components/tabs/');
-  const chosen = () => m.locator('.gs-tabs [aria-selected="true"]').textContent();
-  await m.locator('.gs-tabs [role="tab"]').first().focus(); await m.keyboard.press('ArrowRight');
-  check('tabs arrow', await chosen() === 'Bank' && await m.locator('.gs-tabs__panel:visible').count() === 1);
+  const chosen = () => m.locator('.stage .gs-tabs [aria-selected="true"]').textContent();
+  await m.locator('.stage .gs-tabs [role="tab"]').first().focus(); await m.keyboard.press('ArrowRight');
+  check('tabs arrow', await chosen() === 'Bank' && await m.locator('.stage .gs-tabs__panel:visible').count() === 1);
   await m.keyboard.press('End'); await m.keyboard.press('ArrowRight'); check('tabs wrap', await chosen() === 'Mobile money');
   await m.goto(base + 'components/button/');
   const marked = () => m.evaluate(() => [...document.querySelectorAll('.toc [aria-current]')].map((a) => a.hash).join());
@@ -143,19 +146,19 @@ if (runs('parts')) {
   // Cookies: asks once, remembers, and can be changed.
   await m.goto(base + 'examples/agency/'); const cookies = m.locator('.gs-cookie-banner');
   const asked = await cookies.isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-example-cookies');
-  await m.click('text=Reject extra cookies'); const told = await m.evaluate(() => document.activeElement.textContent.includes('You rejected extra cookies'));
-  await m.click('text=Hide this message'); await m.reload(); await m.waitForTimeout(400);
+  await m.click('text=Reject extra cookies'); const told = !(await cookies.isVisible()) && await m.evaluate(() => document.activeElement.tagName === 'MAIN' && document.querySelector('.gs-cookie-banner + [role=status]').textContent === 'You rejected extra cookies.');
+  await m.reload(); await m.waitForTimeout(400);
   check('cookies asked once', asked && told && !(await cookies.isVisible()) && (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'no'));
   await m.goto(base + 'examples/cookies/'); await m.waitForFunction(() => document.querySelector('[data-cookie-form] input:checked')); await m.locator('[data-cookie-form] input[value=yes]').check(); await m.click('text=Save my choice');
   check('cookies changed', (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'yes') && await m.locator('[data-saved]').isVisible());
-  await m.goto(base + 'components/cookie-banner/'); await m.click('.stage >> text=Accept extra cookies'); check('cookies preview saves nothing', !(await c.cookies()).some((k) => k.name === 'gs-cookies'));
+  await m.goto(base + 'components/cookie-banner/'); await m.click('.stage >> text=Accept extra cookies'); const gone = !(await m.locator('.stage .gs-cookie-banner').isVisible()); await m.click('text=Show the banner again'); check('cookies preview saves nothing', gone && await m.locator('.stage .gs-cookie-banner').isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-cookies'));
   const slow = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await slow.goto(base + 'examples/permit/details/'); await slow.click('text=Continue'); await slow.waitForTimeout(300);
   check('form without JS stops when empty', slow.url().endsWith('/details/'));
   await slow.fill('#name', 'Kofi Example'); await slow.fill('#phone', '0241111111'); await slow.selectOption('#market', 'Sample Market'); await slow.click('text=Continue'); await slow.waitForURL(/\/check\//); const first = slow.url();
   await slow.goto(base + 'examples/permit/pay/'); await slow.click('button:has-text("Pay GH")'); await slow.waitForURL(/\/done\//);
   check('form without JS keeps answers out of the address', !/Kofi|024/.test(first + slow.url()));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
-  await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.gs-tabs__panel:visible').count() === 3);
+  await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.stage .gs-tabs__panel:visible').count() === 3);
   await plain.goto(base + 'components/autocomplete/'); check('autocomplete without JS', await plain.locator('select#region').isVisible());
   await plain.goto(base + 'components/header/'); check('header without JS', await plain.locator('.gs-header__nav').first().isVisible());
 }

@@ -13,15 +13,17 @@ demos:
   - { id: main, title: "Cookie banner" }
 keyboard:
   - { key: "Tab", action: "Moves to each button and link" }
-  - { key: "Enter or Space", action: "Chooses, then moves to the message that confirms it" }
+  - { key: "Enter or Space", action: "Saves the choice, closes the banner and moves to the main content" }
 access:
   built:
     - "It comes near the start of the page and does not cover anything."
     - "Accept and reject are equally easy to see and press."
+    - "Screen readers hear the choice when the banner closes."
   you:
     - "Keep the page usable while the banner shows."
 tokens: [surface, text, border-control, action, on-action, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "One press now closes the banner. The second message is gone." }
   - { date: 2026-12-27, text: First version. }
 ---
 
@@ -31,7 +33,7 @@ The best cookie banner is none. If you do not need to track people, do not ask t
 
 ## Make it a fair choice
 
-Accept and reject look the same and take one press each. Do not hide "reject" behind settings, and do not treat scrolling as a yes.
+Accept and reject look the same and take one press each. That press also closes the banner, and it does not come back for a year. Do not hide "reject" behind settings, and do not treat scrolling as a yes.
 
 ## Wait for a yes
 

@@ -13,25 +13,23 @@ export function setCookieChoice(choice, name = 'gs-cookies') {
   document.dispatchEvent(new CustomEvent('gs:cookies', { detail: { choice } }));
 }
 
-/** Shows the banner until someone chooses. Without scripts it stays hidden, as there is nothing to agree to. */
+/** Shows the banner until someone chooses, then closes it. Without scripts it stays hidden, as there is nothing to agree to. */
 export function cookieBanner(banner) {
   const name = banner.dataset.gsCookies;
   const preview = banner.closest('[data-gs-preview]');
   if (!preview && cookieChoice(name)) return;
-  const ask = banner.querySelector('[data-gs-cookies-ask]');
-  const done = banner.querySelector('[data-gs-cookies-done]');
+  // Screen readers hear the answer. Everyone else sees the banner close.
+  const spoken = document.createElement('p');
+  spoken.className = 'gs-visually-hidden';
+  spoken.setAttribute('role', 'status');
+  banner.after(spoken);
   banner.hidden = false;
   banner.addEventListener('click', (event) => {
-    const choice = event.target.closest('[data-gs-cookies-set]')?.dataset.gsCookiesSet;
-    if (choice) {
-      if (!preview) setCookieChoice(choice, name);
-      done.querySelector('[data-gs-cookies-answer]').textContent = choice === 'yes' ? 'accepted' : 'rejected';
-      ask.hidden = true;
-      done.hidden = false;
-      done.focus();
-    } else if (event.target.closest('[data-gs-cookies-hide]')) {
-      banner.hidden = true;
-      document.querySelector('main')?.focus({ preventScroll: true });
-    }
+    const button = event.target.closest('[data-gs-cookies-set]');
+    if (!button) return;
+    if (!preview) setCookieChoice(button.dataset.gsCookiesSet, name);
+    banner.hidden = true;
+    spoken.textContent = button.dataset.gsCookiesSaid ?? '';
+    if (!preview) document.querySelector('main')?.focus({ preventScroll: true });
   });
 }

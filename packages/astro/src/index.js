@@ -54,3 +54,7 @@ export { default as Quote } from './Quote.astro';
 export { default as Share } from './Share.astro';
 export { default as Tile } from './Tile.astro';
 export { default as ViewSwitcher } from './ViewSwitcher.astro';
+export { default as EventList } from './EventList.astro';
+export { default as NewsList } from './NewsList.astro';
+export { default as OfficeLocation } from './OfficeLocation.astro';
+export { default as PersonCard } from './PersonCard.astro';

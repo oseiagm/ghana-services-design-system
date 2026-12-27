@@ -12,6 +12,7 @@ Components, patterns and guidance for public services in Ghana that are clear, c
 | `packages/font` | Okoh, the typeface, named after the designer of Ghana's flag |
 | `packages/core` | The CSS, the optional JavaScript, and checks for Ghanaian formats |
 | `packages/astro` | Astro components that write the same HTML |
+| `packages/wordpress` | A WordPress theme. `pnpm wordpress` starts a temporary site to try it, and `pnpm test:wordpress` checks it |
 | `apps/docs` | The website |
 
 ## Run it

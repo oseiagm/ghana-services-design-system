@@ -1,0 +1,8 @@
+---
+interface Story { title: string; href: string; /** Like 2027-03-08. */ date: string; kind?: string; text?: string }
+interface Props { items: Story[]; level?: 2 | 3 | 4 }
+const { items, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const say = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<ul class="gs-news-list">{items.map((n) => <li><Heading><a href={n.href}>{n.title}</a></Heading><p class="gs-news-list__about">{n.kind && <span>{n.kind}</span>}<time datetime={n.date}>{say(n.date)}</time></p>{n.text && <p>{n.text}</p>}</li>)}</ul>

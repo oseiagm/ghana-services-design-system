@@ -1,0 +1,317 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "useRootPaddingAwareAlignments": true,
+    "appearanceTools": false,
+    "border": {
+      "color": false,
+      "radius": false,
+      "style": false,
+      "width": false
+    },
+    "shadow": {
+      "defaultPresets": false
+    },
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "customDuotone": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "text": false,
+      "background": false,
+      "link": false,
+      "gradients": [],
+      "palette": [
+        {
+          "slug": "page",
+          "name": "Page",
+          "color": "var(--gs-color-page)"
+        },
+        {
+          "slug": "surface",
+          "name": "Soft background",
+          "color": "var(--gs-color-surface)"
+        },
+        {
+          "slug": "text",
+          "name": "Text",
+          "color": "var(--gs-color-text)"
+        },
+        {
+          "slug": "text-muted",
+          "name": "Quiet text",
+          "color": "var(--gs-color-text-muted)"
+        },
+        {
+          "slug": "action",
+          "name": "Action green",
+          "color": "var(--gs-color-action)"
+        },
+        {
+          "slug": "action-subtle",
+          "name": "Pale green",
+          "color": "var(--gs-color-action-subtle)"
+        },
+        {
+          "slug": "border",
+          "name": "Line",
+          "color": "var(--gs-color-border)"
+        },
+        {
+          "slug": "block-green",
+          "name": "Green section",
+          "color": "var(--gs-color-block-green)"
+        },
+        {
+          "slug": "block-deep",
+          "name": "Deep green section",
+          "color": "var(--gs-color-block-deep)"
+        },
+        {
+          "slug": "block-gold",
+          "name": "Gold section",
+          "color": "var(--gs-color-block-gold)"
+        },
+        {
+          "slug": "on-block",
+          "name": "Text on green",
+          "color": "var(--gs-color-on-block)"
+        },
+        {
+          "slug": "on-gold",
+          "name": "Text on gold",
+          "color": "var(--gs-color-on-gold)"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "44rem",
+      "wideSize": "72rem"
+    },
+    "spacing": {
+      "blockGap": true,
+      "margin": false,
+      "padding": false,
+      "customSpacingSize": false,
+      "defaultSpacingSizes": false,
+      "units": [
+        "rem",
+        "%"
+      ],
+      "spacingSizes": [
+        {
+          "slug": "20",
+          "name": "2",
+          "size": "var(--gs-space-2)"
+        },
+        {
+          "slug": "30",
+          "name": "3",
+          "size": "var(--gs-space-3)"
+        },
+        {
+          "slug": "40",
+          "name": "4",
+          "size": "var(--gs-space-4)"
+        },
+        {
+          "slug": "50",
+          "name": "5",
+          "size": "var(--gs-space-5)"
+        },
+        {
+          "slug": "60",
+          "name": "6",
+          "size": "var(--gs-space-6)"
+        },
+        {
+          "slug": "70",
+          "name": "7",
+          "size": "var(--gs-space-7)"
+        },
+        {
+          "slug": "80",
+          "name": "8",
+          "size": "var(--gs-space-8)"
+        },
+        {
+          "slug": "90",
+          "name": "9",
+          "size": "var(--gs-space-9)"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fluid": false,
+      "fontStyle": false,
+      "fontWeight": false,
+      "letterSpacing": false,
+      "lineHeight": false,
+      "textDecoration": false,
+      "textTransform": false,
+      "writingMode": false,
+      "fontFamilies": [
+        {
+          "slug": "okoh",
+          "name": "Okoh",
+          "fontFamily": "var(--gs-font)"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Small",
+          "size": "var(--gs-text-sm)"
+        },
+        {
+          "slug": "medium",
+          "name": "Normal",
+          "size": "var(--gs-text-md)"
+        },
+        {
+          "slug": "large",
+          "name": "Large",
+          "size": "var(--gs-text-lg)"
+        },
+        {
+          "slug": "x-large",
+          "name": "Heading",
+          "size": "var(--gs-text-xl)"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--gs-color-page)",
+      "text": "var(--gs-color-text)"
+    },
+    "typography": {
+      "fontFamily": "var(--gs-font)",
+      "fontSize": "var(--gs-text-md)",
+      "lineHeight": "1.5"
+    },
+    "spacing": {
+      "blockGap": "var(--gs-space-5)",
+      "padding": {
+        "top": "0",
+        "bottom": "0",
+        "left": "var(--gs-gutter)",
+        "right": "var(--gs-gutter)"
+      }
+    },
+    "elements": {
+      "button": {
+        "border": {
+          "radius": "var(--gs-radius-field)",
+          "width": "2px",
+          "style": "solid",
+          "color": "var(--gs-color-action)"
+        },
+        "color": {
+          "background": "var(--gs-color-action)",
+          "text": "var(--gs-color-on-action)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.625rem",
+            "bottom": "0.625rem",
+            "left": "1.5rem",
+            "right": "1.5rem"
+          }
+        },
+        "typography": {
+          "fontSize": "var(--gs-text-md)",
+          "fontWeight": "600",
+          "lineHeight": "1.4",
+          "textDecoration": "none"
+        },
+        ":hover": {
+          "border": {
+            "color": "var(--gs-color-action-hover)"
+          },
+          "color": {
+            "background": "var(--gs-color-action-hover)",
+            "text": "var(--gs-color-on-action)"
+          }
+        }
+      },
+      "caption": {
+        "color": {
+          "text": "var(--gs-color-text-muted)"
+        },
+        "typography": {
+          "fontSize": "var(--gs-text-sm)"
+        }
+      }
+    },
+    "blocks": {
+      "core/site-title": {
+        "typography": {
+          "fontSize": "var(--gs-text-2xl)",
+          "fontWeight": "700",
+          "lineHeight": "1.15",
+          "letterSpacing": "-0.025em"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "inherit"
+            },
+            "typography": {
+              "textDecoration": "none"
+            },
+            ":hover": {
+              "color": {
+                "text": "inherit"
+              },
+              "typography": {
+                "textDecoration": "underline"
+              }
+            }
+          }
+        }
+      },
+      "core/separator": {
+        "color": {
+          "text": "var(--gs-color-border-control)"
+        }
+      },
+      "core/post-date": {
+        "color": {
+          "text": "var(--gs-color-text-muted)"
+        },
+        "typography": {
+          "fontSize": "var(--gs-text-sm)"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-sections",
+      "title": "Home page or landing page",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
+}

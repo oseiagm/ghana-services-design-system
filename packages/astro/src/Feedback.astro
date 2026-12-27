@@ -1,0 +1,16 @@
+---
+import Button from './Button.astro';
+interface Props {
+  /** Where the answer is sent. */
+  action: string;
+  question?: string;
+  /** A page where people can report something that is wrong. */
+  problemHref?: string;
+}
+const { action, question = 'Was this page useful?', problemHref } = Astro.props;
+---
+<form class="gs-feedback" method="post" action={action} aria-label="Feedback">
+  <p>{question}</p>
+  <div class="gs-feedback__answers"><Button type="submit" name="useful" value="yes" variant="secondary">Yes</Button><Button type="submit" name="useful" value="no" variant="secondary">No</Button></div>
+  {problemHref && <a href={problemHref}>Report a problem with this page</a>}
+</form>

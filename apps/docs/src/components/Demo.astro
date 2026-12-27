@@ -22,7 +22,7 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   ))}
 </figure>
 <style>
-  .demo { margin: 0; border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-panel); overflow: clip; background: var(--gs-color-page); }
+  .demo { margin: 0; border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-panel); background: var(--gs-color-page); }
   .tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gs-space-1); padding: var(--gs-space-2); border-block-end: 1px solid var(--gs-color-border); }
   .tools[hidden] { display: none; }
   .tools button, .copy { min-block-size: 2.25rem; padding-inline: 0.875rem; border: 0; border-radius: var(--gs-radius-field); background: transparent; color: var(--gs-color-action); font-size: var(--gs-text-sm); font-weight: 600; cursor: pointer; }
@@ -35,7 +35,7 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   summary { padding: 0.625rem 1.25rem; min-block-size: var(--gs-target); font-weight: 600; color: var(--gs-color-action); cursor: pointer; }
   summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   summary:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--gs-color-focus); }
-  .code { position: relative; background: var(--gs-color-surface); }
+  .code { position: relative; background: var(--gs-color-surface); } details:last-child { overflow: clip; border-end-start-radius: inherit; border-end-end-radius: inherit; }
   .copy { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; background: var(--gs-color-page); z-index: 1; }
   .code :global(pre) { margin: 0; padding: 1.25rem; padding-block-start: 3.5rem; overflow-x: auto; background: transparent !important; line-height: 1.55; }
   .code :global(pre), .code :global(pre span) { color: var(--shiki-light); }

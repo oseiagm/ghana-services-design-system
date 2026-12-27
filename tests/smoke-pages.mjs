@@ -25,7 +25,7 @@ for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) problems.push(`${over}px too wide`);
       } else {
-        const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+        const { violations } = await new AxeBuilder({ page: p }).options({ resultTypes: ['violations'] }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         problems.push(...violations.map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.html.slice(0, 160)).join(' | ')}`));
       }
       if (problems.length) { failed++; console.log('FAIL', mode, path || 'home', problems.join('\n  ')); }

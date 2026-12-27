@@ -55,15 +55,32 @@ if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   await m.click('.wide [data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
   console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
 }
-// The line at the top opens to show how to spot an official website, and never claims to be one.
-if (runs('header')) for (const width of [1280, 320]) {
+// The phone menu: opens over the page, reaches every link by scrolling, closes by Escape, outside press and tabbing out.
+if (runs('header')) for (const [width, height, from] of [[360, 740, 0], [360, 740, 900], [320, 568, 900], [740, 360, 0]]) {
+  const m = await (await b.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce', colorScheme: from ? 'dark' : 'light' })).newPage(); await m.goto(base + 'components/tag/');
+  if (from) { await m.mouse.move(100, 300); await m.mouse.wheel(0, from); await m.waitForTimeout(400); await m.mouse.wheel(0, -60); await m.waitForTimeout(400); }
+  const toggle = m.locator('.narrow > summary'), menu = m.locator('.narrow > nav'); const open = () => menu.isVisible();
+  const spot = () => m.evaluate(() => Math.round(document.querySelector('main').getBoundingClientRect().top)); const before = await spot();
+  const at = await toggle.boundingBox(); await m.touchscreen.tap(at.x + 40, at.y + at.height / 2); await m.waitForTimeout(150); const r = { opened: await open(), says: (await toggle.innerText()).trim(), still: height < 500 || before === await spot() };
+  await menu.locator('.more > summary').tap();
+  const last = menu.locator('a').last(); await last.scrollIntoViewIfNeeded(); await m.waitForTimeout(150);
+  r.reach = await last.evaluate((el) => { const q = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(q.x + 20, q.y + q.height / 2)); }) && await open();
+  r.count = await menu.locator('a').count();
+  r.big = await menu.evaluate((n) => [...n.querySelectorAll('a, summary')].every((e) => e.getBoundingClientRect().height >= 44));
+  r.wide = await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  r.axe = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id).join();
+  await m.keyboard.press('Escape'); r.escape = !(await open()) && await toggle.evaluate((e) => e === document.activeElement);
+  if (height > 500) { await toggle.tap(); await m.evaluate(() => document.querySelector('main').click()); r.outside = !(await open()); }
+  await toggle.tap(); await last.scrollIntoViewIfNeeded(); await last.focus(); await m.keyboard.press('Tab'); r.tabout = !(await open());
+  await toggle.tap(); await menu.locator('a.row').first().tap(); await m.waitForURL('**/get-started/'); r.shutAfter = !(await open());
+  const ok = r.opened && r.says === 'Close menu' && r.still && r.reach && r.count > 40 && r.big && r.wide && !r.axe && r.escape && r.outside !== false && r.tabout && r.shutAfter;
+  console.log('phone menu', `${width}x${height} from ${from}`, ok ? 'ok' : 'FAIL', JSON.stringify(r));
+}
+// The strip at the top stays on one line and never claims to be official.
+if (runs('header')) for (const width of [1280, 360, 320]) {
   const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
-  const facts = m.locator('.facts'); const shut = !(await facts.isVisible());
-  await m.click('.about-site summary'); const opened = await facts.isVisible() && (await facts.textContent()).includes('not run or endorsed');
-  const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
-  const fits = await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.strip').getBoundingClientRect().height <= parseFloat(getComputedStyle(document.querySelector('.strip > div')).height) + 1 && document.querySelector('.about-site summary').getBoundingClientRect().bottom <= document.querySelector('.strip').getBoundingClientRect().bottom + 1);
-  await m.keyboard.press('Escape'); const closed = !(await facts.isVisible());
-  console.log('strip', width, shut && opened && closed && fits && !v.length ? 'ok' : `FAIL ${JSON.stringify({ shut, opened, closed, fits, v })}`);
+  const r = await m.evaluate(() => { const p = document.querySelector('.strip p'), q = p.getBoundingClientRect(), t = document.querySelector('.strip button').getBoundingClientRect(); return { oneLine: q.height < 2 * parseFloat(getComputedStyle(p).lineHeight), apart: q.right <= t.left, wide: document.documentElement.scrollWidth <= innerWidth, honest: !/official/i.test(document.querySelector('.strip').textContent) }; });
+  console.log('strip', width, Object.values(r).every(Boolean) ? 'ok' : `FAIL ${JSON.stringify(r)}`);
 }
 // Components with optional JavaScript, with it and without it.
 if (runs('parts')) {
@@ -88,6 +105,19 @@ if (runs('parts')) {
   await m.goto(base + 'components/textarea/'); await m.fill('#reason', 'x'.repeat(203));
   check('count', await m.locator('#reason ~ .gs-count').textContent() === 'You have 3 characters too many' && (await m.inputValue('#reason')).length === 203);
   await m.goto(base + 'components/error-summary/'); await m.click('.gs-error-summary a >> nth=1'); check('error link', await m.evaluate(() => document.activeElement.id === 'mobile'));
+  // Newer components.
+  await m.goto(base + 'components/password-input/'); await m.fill('#password', 'three random words'); await m.locator('[data-gs-password] button').first().click();
+  const seen = await m.getAttribute('#password', 'type'); await m.locator('[data-gs-password] button').first().click(); check('password', seen === 'text' && await m.getAttribute('#password', 'type') === 'password');
+  await m.goto(base + 'components/autocomplete/'); await m.locator('#region').pressSequentially('east'); const found = await m.locator('#region-list [role=option]').allTextContents();
+  const listAxe = (await new AxeBuilder({ page: m }).include('.stage').analyze()).violations.map((v) => v.id);
+  await m.keyboard.press('ArrowDown'); const pointed = await m.evaluate(() => document.getElementById(document.activeElement.getAttribute('aria-activedescendant'))?.textContent);
+  await m.keyboard.press('Enter'); const sent = () => m.locator('#region-select').inputValue();
+  check(`autocomplete keys ${found} ${listAxe}`, found.join() === 'Eastern,Bono East,North East,Upper East' && pointed === 'Eastern' && await sent() === 'Eastern' && !listAxe.length && await m.locator('#region-list').isHidden());
+  await m.fill('#region', 'east'); check('autocomplete filters', (await m.locator('#region-list [role=option]').count()) === 4 && await sent() === '');
+  await m.locator('#region-list [role=option]', { hasText: 'Upper East' }).click(); check('autocomplete mouse', await m.inputValue('#region') === 'Upper East' && await sent() === 'Upper East');
+  await m.fill('#region', 'nowhere'); await m.keyboard.press('Tab'); check('autocomplete no match sends nothing', await sent() === '');
+  await m.route('https://www.google.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'weather' })); await m.goto(base + 'components/exit-this-page/'); await m.click('[data-gs-exit]'); await m.waitForURL('https://www.google.com/**'); await m.goBack().catch(() => {});
+  check('exit skips the back button', !m.url().includes('exit-this-page'));
   await m.goto(base + 'components/header/'); await m.locator('[data-preview-width]').first().click(); await m.waitForTimeout(700);
   const nav = m.locator('.gs-header__nav').first(); const folded = !(await nav.isVisible()); await m.locator('.gs-header__menu').first().click(); const shown = await nav.isVisible(); await m.keyboard.press('Escape');
   check('header menu', folded && shown && !(await nav.isVisible()));
@@ -116,6 +146,7 @@ if (runs('parts')) {
   check('form without JS keeps answers out of the address', !/Kofi|024/.test(first + slow.url()));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
   await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.gs-tabs__panel:visible').count() === 3);
+  await plain.goto(base + 'components/autocomplete/'); check('autocomplete without JS', await plain.locator('select#region').isVisible());
   await plain.goto(base + 'components/header/'); check('header without JS', await plain.locator('.gs-header__nav').first().isVisible());
 }
 await b.close();

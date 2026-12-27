@@ -9,32 +9,9 @@ const { title, description, navLabel, groups, toc = [] } = Astro.props;
   <div class:list={['doc', toc.length && 'has-toc']}>
     <div class="rail"><SideNav label={navLabel} groups={groups} /></div>
     <article><slot /></article>
-    {toc.length > 0 && <nav class="toc" aria-label="On this page"><p>On this page</p><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
+    {toc.length > 0 && <nav class="toc" aria-label="On this page" data-gs-on-this-page><p>On this page</p><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
   </div>
 </Base>
-<script>
-  // Marks the section you are reading in "On this page".
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  const parts = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
-  if (links.length && parts.every(Boolean)) {
-    const mark = () => {
-      const line = Math.min(innerHeight * 0.3, 200);
-      let now = parts.findLastIndex((p) => p.getBoundingClientRect().top <= line);
-      // Short sections at the end can never reach the line, so go by the link that was pressed, or the last one.
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) {
-        const pressed = links.findIndex((a) => a.hash === location.hash);
-        now = pressed >= now && pressed > -1 ? pressed : links.length - 1;
-      }
-      links.forEach((a, i) => { if (i === Math.max(now, 0)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    };
-    let waiting = false;
-    const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; mark(); }); } };
-    addEventListener('scroll', soon, { passive: true });
-    addEventListener('resize', soon);
-    addEventListener('hashchange', soon);
-    mark();
-  }
-</script>
 <style>
   .doc { --edge: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); display: grid; grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr); column-gap: var(--gs-space-7); padding-inline-end: var(--edge); align-items: start; margin-block-end: calc(-1 * var(--gs-space-9)); }
   .has-toc { grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr) 11rem; }

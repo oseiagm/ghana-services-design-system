@@ -23,3 +23,17 @@
 .gs-tabs[data-ready] .gs-tabs__list a { display: flex; align-items: center; min-block-size: 3rem; padding-inline: 1rem; margin-block-end: -1px; border-block-end: 4px solid transparent; font-weight: 600; text-decoration: none; }
 .gs-tabs[data-ready] .gs-tabs__list a:hover { border-color: var(--gs-color-border-control); }
 .gs-tabs[data-ready] .gs-tabs__list a[aria-selected="true"] { color: var(--gs-color-text); border-color: var(--gs-color-action); }
+
+.gs-steps { container-type: inline-size; inline-size: 100%; font-size: var(--gs-text-sm); } .gs-steps > p { font-weight: 600; }
+.gs-steps ol { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--gs-space-2); margin-block-start: var(--gs-space-2); padding: 0; list-style: none; }
+.gs-steps li { padding-block-start: var(--gs-space-2); border-block-start: 6px solid var(--gs-color-border-control); color: var(--gs-color-text-muted); }
+.gs-steps li[data-done] { border-color: var(--gs-color-action); color: var(--gs-color-text); } .gs-steps li[aria-current] { border-color: var(--gs-color-action); color: var(--gs-color-text); font-weight: 700; } .gs-steps li:not([data-done], [aria-current]) { border-block-start-style: dotted; }
+@container (min-width: 34.01rem) { .gs-steps > p > span { display: none; } }
+@container (max-width: 34rem) { .gs-steps li { padding: 0; font-size: 0; } }
+
+.gs-on-this-page { font-size: var(--gs-text-sm); } .gs-on-this-page > p { font-weight: 700; } .gs-on-this-page ul { list-style: none; margin-block-start: var(--gs-space-2); padding: 0; }
+.gs-on-this-page a { display: block; padding: 0.4rem 0 0.4rem 0.875rem; border-inline-start: 4px solid transparent; text-decoration: none; } .gs-on-this-page a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.gs-on-this-page a[aria-current] { border-color: var(--gs-color-action); font-weight: 700; }
+
+.gs-exit { position: sticky; z-index: 4; inset-block-start: var(--gs-space-3); display: flex; justify-content: flex-end; }
+@media print { .gs-exit { display: none; } }

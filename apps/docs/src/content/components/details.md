@@ -1,0 +1,28 @@
+---
+title: Details
+group: Content
+status: Draft
+summary: "Hides extra help that only some people need."
+use:
+  - "A few people need more explanation, and it would slow down the rest."
+avoid:
+  - when: "Most people need it."
+    instead: "Show it on the page."
+  - when: "There are several sections to choose from."
+    instead: "Use an accordion."
+demos:
+  - { id: main, title: "Details" }
+keyboard:
+  - { key: "Enter or Space", action: "Opens or closes it" }
+tokens: [action, action-hover, border-control, focus, focus-band]
+changes:
+  - { date: 2026-12-27, text: First version. }
+---
+
+## Write the link as a question
+
+Use the question people have in their heads. Avoid "More information".
+
+## Do not hide what matters
+
+Never put costs, deadlines or warnings in here. Many people will not open it.

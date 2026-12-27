@@ -1,7 +1,7 @@
 ---
 import Example from '../../layouts/Example.astro';
 import Photo from '../../components/Photo.astro';
-import { Button, Card, Notice, Search } from '@ghana-services/astro';
+import { Button, Card, ContactDetails, Notice, Search } from '@ghana-services/astro';
 import { url } from '../../lib/url';
 ---
 <Example title="Sample Permits Office">
@@ -19,7 +19,7 @@ import { url } from '../../lib/url';
       </div>
     </section>
     <section><h2>Looking for something else?</h2><Search id="agency-search" label="Search permits" action={url('/search/')} /></section>
-    <section><h2>Visit or call</h2><p>Open 8am to 4:30pm, Monday to Friday. Call 030 000 0000. Calls cost your normal rate.</p></section>
+    <ContactDetails title="Visit or call" phone="030 000 0000" hours="Monday to Friday, 8am to 4:30pm. Calls cost your normal rate." email="help@example.com" address="Sample House, Example Street, Accra" digitalAddress="GA-000-0000" />
   </div>
 </Example>
 <style>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string; level?: 2 | 3 | 4;
+  phone?: string; hours?: string; email?: string; address?: string;
+  /** GhanaPostGPS address. */
+  digitalAddress?: string;
+}
+const { title, level = 2, phone, hours, email, address, digitalAddress } = Astro.props;
+const H = `h${level}` as 'h2';
+---
+<div class="gs-contact">
+  <H>{title}</H>
+  <dl>
+    {phone && <div><dt>Phone</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>{hours && <span>{hours}</span>}</dd></div>}
+    {email && <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+    {address && <div><dt>Visit</dt><dd>{address}{digitalAddress && <span>Digital address: {digitalAddress}</span>}</dd></div>}
+  </dl>
+  <slot />
+</div>

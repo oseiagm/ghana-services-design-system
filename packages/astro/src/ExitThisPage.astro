@@ -1,0 +1,9 @@
+---
+import Button from './Button.astro';
+interface Props {
+  /** An ordinary website that nobody would wonder about, such as a weather page. */
+  href: string;
+}
+const { href } = Astro.props;
+---
+<div class="gs-exit"><Button variant="danger" href={href} rel="nofollow noreferrer" data-gs-exit>Exit this page</Button></div>

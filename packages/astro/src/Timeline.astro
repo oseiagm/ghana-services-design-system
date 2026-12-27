@@ -1,0 +1,7 @@
+---
+interface Event { title: string; date?: string; text?: string; /** done: it happened. now: it is happening. next: still to come. */ state: 'done' | 'now' | 'next' }
+interface Props { label: string; events: Event[] }
+const { label, events } = Astro.props;
+const words = { done: 'Done', now: 'Now', next: 'Still to come' };
+---
+<ol class="gs-timeline" aria-label={label}>{events.map((e) => <li data-state={e.state} aria-current={e.state === 'now' ? 'step' : undefined}><p><strong>{e.title}</strong><span class="gs-visually-hidden">. {words[e.state]}</span></p>{e.date && <p class="gs-hint">{e.date}</p>}{e.text && <p>{e.text}</p>}</li>)}</ol>

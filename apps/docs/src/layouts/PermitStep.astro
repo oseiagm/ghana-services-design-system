@@ -8,5 +8,5 @@ const { title, back } = Astro.props;
   <div class="wrap step">{back && <BackLink href={back} />}<slot /></div>
 </Example>
 <style is:global>
-  .step { padding-block-start: var(--gs-space-5); } .step > * { max-inline-size: 42rem; } .step > .gs-back-link { margin-block-end: var(--gs-space-4); } .step h1 { margin-block-end: var(--gs-space-5); }
+  .step { padding-block-start: var(--gs-space-5); } .step > * { max-inline-size: 42rem; } .step > .gs-back-link { margin-block-end: var(--gs-space-4); } .step > .gs-steps { margin-block-end: var(--gs-space-6); } .step h1 { margin-block-end: var(--gs-space-5); }
 </style>

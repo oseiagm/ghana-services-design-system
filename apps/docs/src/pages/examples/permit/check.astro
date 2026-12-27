@@ -1,11 +1,12 @@
 ---
 import PermitStep from '../../../layouts/PermitStep.astro';
-import { Button, SummaryList } from '@ghana-services/astro';
+import { Button, StepIndicator, SummaryList } from '@ghana-services/astro';
 import { sample } from '../../../lib/permit';
 import { url } from '../../../lib/url';
 const edit = url('/examples/permit/details/');
 ---
 <PermitStep title="Check your answers" back={edit}>
+  <StepIndicator steps={['Your details', 'Check', 'Pay']} current={2} />
   <h1>Check your answers</h1>
   <SummaryList rows={[
     { label: 'Full name', value: sample.name, change: `${edit}#name` }, { label: 'Phone number', value: sample.phone, change: `${edit}#phone` },

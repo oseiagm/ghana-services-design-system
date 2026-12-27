@@ -1,0 +1,8 @@
+---
+interface Props { title?: string; links: { id: string; label: string }[] }
+const { title = 'On this page', links } = Astro.props;
+---
+<nav class="gs-on-this-page" aria-label={title} data-gs-on-this-page>
+  <p>{title}</p>
+  <ul>{links.map((l) => <li><a href={`#${l.id}`}>{l.label}</a></li>)}</ul>
+</nav>

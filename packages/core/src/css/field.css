@@ -70,3 +70,13 @@ textarea.gs-input { max-inline-size: 40rem; min-block-size: 8rem; resize: vertic
 .gs-error-summary > ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); }
 .gs-error-summary li { padding-block: var(--gs-space-1); }
 .gs-error-summary a { color: var(--gs-color-danger); font-weight: 600; } .gs-error-summary a:hover { color: var(--gs-color-danger-hover); }
+
+.gs-password { display: flex; gap: var(--gs-space-2); inline-size: 100%; max-inline-size: 28rem; } .gs-password > .gs-button { flex: none; min-inline-size: 5.5rem; }
+/* One box, not six: it can be pasted into, filled by the phone and read as one answer. */
+.gs-input--otp { inline-size: calc(var(--digits) * 1ch + (var(--digits) + 2) * 0.35em + 2rem); font-size: var(--gs-text-xl); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.35em; }
+
+.gs-autocomplete .gs-combo { position: relative; inline-size: 100%; max-inline-size: 28rem; }
+.gs-combo > ul { position: absolute; z-index: 3; inset-inline: 0; inset-block-start: calc(100% + 0.25rem); max-block-size: 17rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; background: var(--gs-color-page); border: 2px solid var(--gs-color-border-control); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); }
+.gs-combo li { display: flex; align-items: center; min-block-size: var(--gs-target); padding: 0.5rem 0.875rem; cursor: pointer; } .gs-combo li + li { border-block-start: 1px solid var(--gs-color-border); }
+.gs-combo [role="option"]:hover { background: var(--gs-color-action-subtle); } .gs-combo [role="option"][data-active] { background: var(--gs-color-action); color: var(--gs-color-on-action); outline: 2px solid transparent; outline-offset: -4px; }
+.gs-combo li[role="presentation"] { color: var(--gs-color-text-muted); cursor: default; }

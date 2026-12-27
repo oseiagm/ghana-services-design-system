@@ -36,3 +36,4 @@ a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: 2px; }
 /* Even space between the parts of a form or page. */
 .gs-stack { display: grid; gap: var(--gs-space-6); justify-items: start; } .gs-stack > * { max-inline-size: 100%; } .gs-stack > :is(.gs-summary-list, .gs-notice, .gs-field, .gs-error-summary, .gs-task-list) { inline-size: 100%; }
 .gs-stack > :is(h2, h3) + p, .gs-stack > p + p { margin-block-start: calc(-1 * var(--gs-space-4)); }
+[hidden] { display: none !important; }

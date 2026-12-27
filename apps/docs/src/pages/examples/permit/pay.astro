@@ -1,9 +1,10 @@
 ---
 import PermitStep from '../../../layouts/PermitStep.astro';
-import { Button, Notice, Radios, SummaryList, TextInput } from '@ghana-services/astro';
+import { Button, Notice, Radios, StepIndicator, SummaryList, TextInput } from '@ghana-services/astro';
 import { url } from '../../../lib/url';
 ---
 <PermitStep title="Pay for your permit" back={url('/examples/permit/check/')}>
+  <StepIndicator steps={['Your details', 'Check', 'Pay']} current={3} />
   <h1>Pay for your permit</h1>
   <form class="gs-stack" action={url('/examples/permit/done/')} data-pay>
     <SummaryList rows={[{ label: 'You are paying', value: 'Sample Permits Office' }, { label: 'For', value: 'Market stall permit, 1 year' }, { label: 'Amount', value: 'GH₵ 120.00' }]} />

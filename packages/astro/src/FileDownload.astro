@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; href: string; /** Such as PDF or CSV. */ type: string; /** Such as 240 KB. People pay for data, so always say it. */ size: string; pages?: number }
+const { title, href, type, size, pages } = Astro.props;
+---
+<div class="gs-download"><Icon name="download" /><p><a href={href} download>{title}</a><span>{type}, {size}{pages && `, ${pages} ${pages === 1 ? 'page' : 'pages'}`}</span></p></div>

@@ -11,14 +11,7 @@ const groups = await componentGroups();
 ---
 <header class="site" data-site>
   <div class="strip"><div class="wrap">
-    <details class="about-site" data-menu>
-      <summary><span>{site.banner}</span><span class="ask">{site.bannerAction}<Icon name="chevron-down" /></span></summary>
-      <div class="facts"><div class="wrap">
-        <p><strong>Look at the address</strong>Official Ghana government websites use addresses that end in .gov.gh. Be careful if it ends in anything else.</p>
-        <p><strong>Look for https</strong>It means your connection is private. It does not prove who runs the website, so check the address too.</p>
-        <p><strong>About this website</strong>This is an independent proposal. It is not run or endorsed by the Government of Ghana.</p>
-      </div></div>
-    </details>
+    <p><span class="long">A design system for</span><span class="short">For</span> Ghana's public services</p>
     <ThemeToggle /></div></div>
   <div class="wrap identity">
     <a class="brand" href={url('/')}>Ghana Services <span>Design System</span></a>
@@ -45,9 +38,18 @@ const groups = await componentGroups();
       ) : <a class="top" href={url(n.path)} aria-current={current(n.path)}>{n.label}</a>}</li>
     ))}</ul>
   </nav>
-  <details class="narrow">
-    <summary class="wrap"><Icon name="menu" />Menu</summary>
-    <nav class="wrap" aria-label="Main menu"><ul>{nav.map((n) => <li><a href={url(n.path)} aria-current={current(n.path)}>{n.label}</a></li>)}</ul></nav>
+  <details class="narrow" data-menu>
+    <summary class="wrap"><Icon name="menu" class="when-shut" /><Icon name="close" class="when-open" /><span class="when-shut">Menu</span><span class="when-open">Close menu</span></summary>
+    <nav aria-label="Main menu"><ul class="wrap">{nav.map((n) => (
+      <li>{n.path === '/components/' ? (
+        <details class="more">
+          <summary class="row" aria-current={current(n.path)}>{n.label}<Icon name="chevron-down" /></summary>
+          <div class="inside"><a class="all" href={url(n.path)}>See all components<Icon name="arrow-right" /></a>
+            <div>{groups.map((g) => <div><p>{g.title}</p><ul>{g.items.map((i) => <li><a href={url(i.path)} aria-current={current(i.path)}>{i.label}</a></li>)}</ul></div>)}</div>
+          </div>
+        </details>
+      ) : <a class="row" href={url(n.path)} aria-current={current(n.path)}>{n.label}</a>}</li>
+    ))}</ul></nav>
   </details>
 </header>
 <script>
@@ -55,7 +57,6 @@ const groups = await componentGroups();
   const site = document.querySelector<HTMLElement>('[data-site]')!;
   new IntersectionObserver(([entry]) => {
     site.toggleAttribute('data-stuck', !entry.isIntersecting);
-    if (!entry.isIntersecting) site.querySelector<HTMLDetailsElement>('.about-site')!.open = false;
   }, { rootMargin: '-2px 0px 0px' }).observe(site.querySelector('.identity')!);
 
   // Out of the way while scrolling down, back as soon as you scroll up. A few pixels of slack ignore a shaky finger.
@@ -77,11 +78,6 @@ const groups = await componentGroups();
 </script>
 <style>
   .site { --strip: 2.75rem; --identity: 6rem; --bar: 4rem; --top-row: calc(var(--strip) + var(--identity)); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
-  .about-site summary { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--gs-space-4); min-block-size: var(--strip); }
-  .ask { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; } .about-site summary:hover .ask { text-decoration-thickness: 2px; }
-  .ask :global(.gs-icon) { inline-size: 1rem; block-size: 1rem; transition: rotate var(--gs-duration-base) var(--gs-ease); } .about-site[open] .ask :global(.gs-icon) { rotate: 180deg; }
-  .facts { position: absolute; z-index: 2; inset-inline: 0; inset-block-start: var(--strip); max-block-size: calc(100vh - var(--strip)); overflow-y: auto; background: var(--gs-color-page); color: var(--gs-color-text); font-size: var(--gs-text-sm); line-height: 1.5; box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
-  .facts > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-5) var(--gs-space-7); padding-block: var(--gs-space-5) var(--gs-space-6); } .facts strong { display: block; }
   .identity { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--identity); }
   .strip { background: rgb(0 0 0 / 0.24); font-size: 0.9375rem; line-height: 1.3; } .strip > div { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: var(--strip); } .strip :global(.theme-toggle) { font-size: inherit; margin-inline-end: -0.5rem; }
   /* Scrolled away with the page, unless a menu is open or the keyboard is in it. */
@@ -105,20 +101,28 @@ const groups = await componentGroups();
   .top:hover { color: inherit; background: rgb(0 0 0 / 0.16); border-block-end-color: rgb(255 255 255 / 0.75); }
   .top[aria-current] { background: rgb(0 0 0 / 0.24); border-block-end-color: var(--gs-color-block-gold); }
   .top :global(.gs-icon) { inline-size: 1rem; block-size: 1rem; transition: rotate var(--gs-duration-base) var(--gs-ease); } details[open] > .top :global(.gs-icon) { rotate: 180deg; }
-  .site summary:focus-visible, .top:focus-visible, .narrow a:focus-visible { outline-offset: 0; box-shadow: inset 0 0 0 3px var(--gs-color-focus); }
+  .site summary:focus-visible, .top:focus-visible, .narrow .row:focus-visible { outline-offset: 0; box-shadow: inset 0 0 0 3px var(--gs-color-focus); }
   .panel { position: absolute; inset-inline: 0; inset-block-start: 100%; display: grid; grid-template-columns: 14rem 1fr; gap: var(--gs-space-6); max-block-size: calc(100vh - var(--bar) - 1.5rem); overflow-y: auto; padding: var(--gs-space-6); background: var(--gs-color-page); color: var(--gs-color-text); border-radius: 0 0 var(--gs-radius-panel) var(--gs-radius-panel); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
   .thumb { block-size: 8rem; border-radius: var(--gs-radius-field); overflow: hidden; } .about p { margin-block-start: var(--gs-space-4); }
   .all { display: inline-flex; align-items: center; gap: var(--gs-space-2); font-size: var(--gs-text-lg); font-weight: 700; text-decoration: none; }
   .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-4); padding-block-start: var(--gs-space-4); border-block-start: 1px solid var(--gs-color-border); }
   .groups p { font-weight: 700; } .groups ul { margin-block-start: var(--gs-space-1); font-size: var(--gs-text-sm); } .groups li a { display: block; padding-block: 0.25rem; } .groups a { text-decoration: none; } .panel a:hover { text-decoration: underline; }
-  .narrow { display: none; border-block-start: 1px solid rgb(255 255 255 / 0.3); }
-  .narrow summary { display: flex; align-items: center; gap: 0.5rem; min-block-size: var(--bar); font-weight: 600; }
-  .narrow summary:hover, .narrow a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
-  .narrow nav { padding-block-end: var(--gs-space-5); }
-  .narrow a { display: flex; align-items: center; min-block-size: 3.25rem; color: inherit; font-weight: 600; text-decoration: none; border-block-end: 1px solid rgb(255 255 255 / 0.3); padding-inline-start: 0.875rem; border-inline-start: 4px solid transparent; }
-  .narrow a[aria-current] { border-inline-start-color: var(--gs-color-block-gold); }
-  @media (max-width: 48rem) { .about-site summary > span:first-child { display: none; } .wide { display: none; } .narrow { display: block; } .site { --identity: 5rem; } .word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  /* The phone menu opens over the page, so nothing jumps, and scrolls inside itself when it is taller than the screen. */
+  .narrow { position: relative; display: none; border-block-start: 1px solid rgb(255 255 255 / 0.3); }
+  .narrow > summary { display: flex; align-items: center; gap: 0.5rem; min-block-size: var(--bar); font-weight: 600; }
+  .narrow:not([open]) > summary :global(.when-open), .narrow[open] > summary :global(.when-shut) { display: none; }
+  .narrow > nav { position: absolute; inset-inline: 0; inset-block-start: 100%; max-block-size: calc(100vh - var(--top-row) - var(--bar)); max-block-size: calc(100dvh - var(--top-row) - var(--bar)); overflow-y: auto; overscroll-behavior: contain; padding-block-end: var(--gs-space-5); background: var(--gs-color-page); color: var(--gs-color-text); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+  [data-stuck] .narrow > nav { max-block-size: calc(100vh - var(--bar)); max-block-size: calc(100dvh - var(--bar)); }
+  .row { display: flex; align-items: center; justify-content: space-between; min-block-size: 3.5rem; padding-inline: 0.875rem; margin-inline: -0.875rem; border-inline-start: 4px solid transparent; color: var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 600; text-decoration: none; }
+  .narrow > nav > ul > li + li { border-block-start: 1px solid var(--gs-color-border); } .row[aria-current] { border-inline-start-color: var(--gs-color-action); }
+  .row :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; color: var(--gs-color-action); transition: rotate var(--gs-duration-base) var(--gs-ease); } .more[open] > .row :global(.gs-icon) { rotate: 180deg; }
+  .inside { padding-block: var(--gs-space-2) var(--gs-space-5); } .inside .all { min-block-size: var(--gs-target); } .inside > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--gs-space-5) var(--gs-space-4); margin-block-start: var(--gs-space-3); } .inside p { font-weight: 700; }
+  .inside li a { display: flex; align-items: center; min-block-size: var(--gs-target); font-size: var(--gs-text-sm); text-decoration: none; } .inside li a[aria-current] { font-weight: 700; }
+  @media (hover: hover) { .narrow summary:hover, .narrow a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
+  .short { display: none; }
+  @media (max-width: 30rem) { .long { display: none; } .short { display: inline; } }
+  @media (max-width: 48rem) { .wide { display: none; } .narrow { display: block; } .site { --identity: 5rem; } .word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   /* Short screens and high zoom need the room more than the bar. */
-  @media (max-height: 30rem) { .site { position: relative; inset-block-start: 0; } }
+  @media (max-height: 30rem) { .site, .site[data-away] { position: relative; inset-block-start: 0 !important; } .narrow > nav, [data-stuck] .narrow > nav { position: static; max-block-size: none; } }
   @media (prefers-reduced-motion: reduce) { .site, .mini-find, .mini-brand { transition: none; } }
 </style>

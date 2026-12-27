@@ -87,7 +87,7 @@ if (runs('header')) for (const width of [1280, 800, 360, 320]) {
 }
 // Components with optional JavaScript, with it and without it.
 if (runs('parts')) {
-  const check = (name, ok) => console.log('part', name, ok ? 'ok' : 'FAIL');
+  const check = (name, ok, more) => console.log('part', name, ok ? 'ok' : `FAIL ${JSON.stringify(more ?? '')}`);
   const c = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } }); const m = await c.newPage();
   // Only Chromium lets a test read the clipboard. In the others, note what the page successfully copies.
   if (engineName === 'chromium') await c.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -120,6 +120,12 @@ if (runs('parts')) {
   await btn.click(); says.push((await btn.innerText()).trim(), await m.locator('.gs-header__search').isVisible()); await btn.click(); says.push((await btn.innerText()).trim(), await m.locator('.gs-header__nav').isVisible());
   check('ministry header', one === 'false,true' && shut === 0 && level && says.join() === 'Menu,Close,true,Menu,false', { one, shut, level, says });
   await m.goto(base + 'components/button/'); const side = m.locator('.side summary'); const label = [(await side.innerText()).trim()]; await side.click(); label.push((await side.innerText()).replace(/\s+/g, ' ').trim()); check('side menu says close', label.join() === 'Components,Components Close', label); await m.setViewportSize({ width: 1366, height: 900 });
+  }
+  // Every picture on the components page shows the whole part.
+  for (const width of [1280, 800, 360]) {
+    const w = await (await b.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })).newPage(); await w.goto(base + 'components/'); await w.waitForFunction(() => document.querySelector('.part').style.zoom); await w.waitForTimeout(300);
+    const cut = await w.evaluate(() => [...document.querySelectorAll('.sheet')].filter((s) => { const o = s.getBoundingClientRect(); const seen = [...s.querySelectorAll('.part *')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true, contentVisibilityAuto: true })).map((e) => e.getBoundingClientRect()).filter((q) => q.width > 4 && q.height > 4); return !seen.length || seen.some((q) => q.left < o.left - 2 || q.right > o.right + 2 || q.top < o.top - 2 || q.bottom > o.bottom + 2); }).map((s) => s.closest('.art').parentElement.querySelector('.body h3').textContent));
+    check(`pictures show the whole part ${width}`, !cut.length, cut); await w.close();
   }
   // Every region gets its share of the page pictures, and each caption leads to its story.
   {

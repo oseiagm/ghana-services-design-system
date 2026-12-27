@@ -55,9 +55,11 @@ const toc = [
     <ul class="tokens">{data.tokens.map((t) => <li><span class="swatches" aria-hidden="true"><i style={`background:${light[t]}`}></i><i style={`background:${dark[t]}`}></i></span><code>--gs-color-{t}</code><span>{roles[t].use}</span></li>)}</ul></section>}
 
   <section id="changes"><h2>Changes</h2>
-    <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl></section>
+    <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl>
+    <p class="markdown"><a href={`${Astro.url.pathname.replace(/\/$/, '')}.md`}>Read this page as Markdown</a></p></section>
 </Doc>
 <style>
+  .markdown { margin-block-start: var(--gs-space-6); }
   section { margin-block-start: var(--gs-space-8); }
   section > h2 { margin-block-end: var(--gs-space-4); }
   .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); }

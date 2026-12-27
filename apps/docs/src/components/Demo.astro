@@ -13,7 +13,7 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
     <button type="button" data-preview-theme aria-pressed="false">Dark preview</button>
     <button type="button" data-preview-width aria-pressed="false">Phone width</button>
   </div>
-  <div class="stage" data-stage><div class="frame" set:html={rendered} /></div>
+  <div class="stage" data-gs-preview data-stage><div class="frame" set:html={rendered} /></div>
   {[['HTML', html, 'html'], ['Astro', source.trim(), 'astro']].map(([label, code, lang]) => (
     <details name={`code-${id}`}>
       <summary>{label}</summary>

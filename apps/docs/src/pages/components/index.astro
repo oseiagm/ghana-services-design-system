@@ -11,7 +11,7 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
   <Opener title="Components" lede="Working parts for forms and pages. Each has a live demo, guidance and code to copy." />
   <div class="wrap page">
     {groups.map((g) => <section><h2>{g.title}</h2><ul>{g.entries.map((e) => { const View = preview(e); return (
-      <li><div class="art" inert data-pagefind-ignore><View /></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
+      <li><div class="art" data-gs-preview inert data-pagefind-ignore><View /></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
     ); })}</ul></section>)}
   </div>
 </Base>
@@ -19,7 +19,7 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
   .page { padding-block-start: var(--gs-space-8); } section + section { margin-block-start: var(--gs-space-8); }
   ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-5); }
   li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
-  .art { display: grid; place-items: safe center; place-content: safe center stretch; block-size: 14rem; padding: var(--gs-space-6); background: var(--gs-color-action-subtle); overflow: hidden; zoom: 0.85; } .art > :global(*) { max-inline-size: 100%; } .art > :global(:is(header, footer, section, nav, .gs-notice, .gs-tabs, .gs-accordion, .gs-summary-list, .gs-task-list, .gs-card, .gs-table-scroll, .gs-phase-banner)) { inline-size: 100%; }
+  .art { display: grid; place-items: safe center; place-content: safe center stretch; block-size: 14rem; padding: var(--gs-space-6); background: var(--gs-color-action-subtle); overflow: hidden; zoom: 0.85; } .art > :global(*) { max-inline-size: 100%; } .art > :global(:is(header, footer, section, nav, .gs-notice, .gs-tabs, .gs-accordion, .gs-summary-list, .gs-task-list, .gs-card, .gs-table-scroll, .gs-phase-banner, .gs-cookie-banner)) { inline-size: 100%; }
   .art:has(> :global(*:nth-child(2))) { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: var(--gs-space-2); } .art:has(> :global(.gs-error-summary)) { display: block; } .art > :global(br) { display: none; }
   .body { padding: var(--gs-space-5); } h3 { font-size: var(--gs-text-xl); } p { margin-block-start: var(--gs-space-2); } a::after { content: ""; position: absolute; inset: 0; }
 </style>

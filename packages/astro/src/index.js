@@ -29,3 +29,4 @@ export { default as AccordionItem } from './AccordionItem.astro';
 export { default as SummaryList } from './SummaryList.astro';
 export { default as TaskList } from './TaskList.astro';
 export { default as Dialog } from './Dialog.astro';
+export { default as CookieBanner } from './CookieBanner.astro';

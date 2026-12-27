@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
 import { Search } from '@ghana-services/astro';
 import { url } from '../lib/url';
 const links = [['Components', '/components/'], ['Patterns', '/patterns/'], ['Foundations', '/foundations/'], ['Get started', '/get-started/']];
@@ -14,15 +13,19 @@ const links = [['Components', '/components/'], ['Patterns', '/patterns/'], ['Fou
       <h2>Or go to</h2>
       <ul>{links.map(([label, path]) => <li><a href={url(path)}>{label}</a></li>)}<li><a href={url('/')}>Home page</a></li></ul>
     </div>
-    <div class="image"><Photo name="kente-weaver" sizes="(max-width: 56rem) 100vw, 45vw" position="62% 50%" eager /></div>
+    <div class="sign" aria-hidden="true"><span>4</span><svg viewBox="2 3 28 27"><path d="M16.00 4.20L19.36 12.57L28.36 13.18L21.44 18.97L23.64 27.72L16.00 22.92L8.36 27.72L10.56 18.97L3.64 13.18L12.64 12.57z" /></svg><span>4</span></div>
   </div>
 </Base>
 <style>
-  .missing { display: grid; grid-template-columns: 11fr 9fr; min-block-size: min(44rem, 85vh); margin-block-end: calc(-1 * var(--gs-space-9)); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
-  .text { display: grid; align-content: center; gap: var(--gs-space-5); padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  .missing { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); align-items: center; gap: var(--gs-space-7) var(--gs-space-8); min-block-size: min(44rem, 85vh); margin-block-end: calc(-1 * var(--gs-space-9)); padding: clamp(3rem, 6vw, 6rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
+  .text { display: grid; gap: var(--gs-space-5); }
   h1 { font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; } h2 { font-size: var(--gs-text-lg); }
-  .find { padding: var(--gs-space-5); border-radius: var(--gs-radius-field); background: var(--gs-color-page); color: var(--gs-color-text); box-shadow: var(--gs-shadow-card); }
-  ul { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-6); list-style: none; padding: 0; margin-block-start: calc(-1 * var(--gs-space-3)); } li a { display: inline-block; padding-block: 0.375rem; color: inherit; font-weight: 600; } li a:hover { color: var(--gs-color-block-gold); }
-  .image { position: relative; overflow: hidden; } .image :global(.photo) { position: absolute; inset: 0; }
-  @media (max-width: 56rem) { .missing { grid-template-columns: minmax(0, 1fr); } .text { padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-8); } .image { grid-row: 1; aspect-ratio: 16 / 9; } }
+  .find { padding: var(--gs-space-5); border-radius: var(--gs-radius-field); background: var(--gs-color-page); color: var(--gs-color-text); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-5); list-style: none; padding: 0; margin-block-start: calc(-1 * var(--gs-space-3)); } li a { display: inline-block; padding-block: 0.375rem; color: inherit; font-weight: 600; } li a:hover { color: inherit; text-decoration-thickness: 3px; }
+  /* 404, with Ghana's black star for the zero. */
+  .sign { display: flex; align-items: center; justify-content: center; font-size: clamp(8rem, 19vw, 17.5rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em; }
+  .sign svg { flex: none; inline-size: 0.78em; block-size: auto; margin-inline: -0.02em; fill: currentColor; stroke: currentColor; stroke-linejoin: round; animation: settle 700ms var(--gs-ease) both; }
+  @keyframes settle { from { transform: rotate(-72deg) scale(0.6); } }
+  @media (prefers-reduced-motion: reduce) { .sign svg { animation: none; } }
+  @media (max-width: 56rem) { .missing { grid-template-columns: minmax(0, 1fr); align-content: start; padding-block: var(--gs-space-7) var(--gs-space-8); } .sign { grid-row: 1; justify-content: start; font-size: clamp(6rem, 34vw, 14rem); } }
 </style>

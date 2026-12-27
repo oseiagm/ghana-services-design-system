@@ -36,6 +36,7 @@ export const sections = {
     { label: 'Mobile money payment', path: '/patterns/mobile-money/', text: 'Take a payment safely, without ever asking for a PIN.' },
     { label: 'Check your answers', path: '/patterns/check-answers/', text: 'Let people check and change what they entered.' },
     { label: 'Confirmation', path: '/patterns/confirmation/', text: 'Tell people it worked, and what happens next.' },
+    { label: 'Page not found', path: '/patterns/page-not-found/', text: 'Help people who reach a page that is not there.' },
   ] },
   examples: { title: 'Example services', lede: 'Whole pages for an agency we made up, showing the parts working together.', items: [
     { label: 'Agency home page', path: '/examples/agency/', text: 'A front door that puts the most used services first.' },

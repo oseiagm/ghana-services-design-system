@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+import { Table } from '@ghana-services/astro';
+import { url } from '../lib/url';
+---
+<Base title="Cookies" description="This site does not track you. See the few things it keeps on your device.">
+  <Opener title="Cookies" lede="This site does not track you, so it has no cookie banner." />
+  <div class="wrap page"><div class="prose">
+    <h2>What we keep on your device</h2>
+    <p>Nothing here is sent to us, and none of it is used to follow you.</p>
+    <Table id="kept" caption="What is kept, and when" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[
+      ['gs-theme', 'Remembers light or dark mode, if you choose one', 'Until you clear it'],
+      ['gs-example-permit', 'Keeps your answers in the example application', 'Until you close the tab'],
+      ['gs-example-cookies', 'Remembers your answer to the example cookie banner', '1 year'],
+    ]} />
+    <p>Only the last one is a cookie. The others use your browser's own storage.</p>
+    <h2>Building a service?</h2>
+    <p>If yours uses cookies it does not need, use the <a href={url('/components/cookie-banner/')}>cookie banner</a>. You can <a href={url('/examples/agency/')}>see it working on the example agency</a>.</p>
+  </div></div>
+</Base>
+<style>.page { padding-block-start: var(--gs-space-8); }</style>

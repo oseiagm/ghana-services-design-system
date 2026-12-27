@@ -1,10 +1,10 @@
 ---
 import ThemeScript from '../components/ThemeScript.astro';
-import { Footer, Header, SkipLink } from '@ghana-services/astro';
+import { CookieBanner, Footer, Header, SkipLink } from '@ghana-services/astro';
 import '../styles/docs.css';
 import { url } from '../lib/url';
-interface Props { title: string; plain?: boolean; current?: string }
-const { title, plain, current } = Astro.props;
+interface Props { title: string; plain?: boolean; current?: string; askCookies?: boolean }
+const { title, plain, current, askCookies = true } = Astro.props;
 const links = plain ? [] : [
   { label: 'Permits', href: url('/examples/permit/') }, { label: 'Statistics', href: url('/examples/statistics/') },
 ].map((l) => ({ ...l, current: l.label === current }));
@@ -22,12 +22,13 @@ const links = plain ? [] : [
   </head>
   <body>
     <SkipLink />
+    {askCookies && <CookieBanner service="Sample Permits Office" href={url('/examples/cookies/')} name="gs-example-cookies"><p>In this example nobody is counted. We only remember your answer, to show how the banner works.</p></CookieBanner>}
     <aside class="note" aria-label="About this example"><p><strong>Example only.</strong> The Sample Permits Office does not exist. <a href={url('/examples/')}>Back to the design system</a></p></aside>
     <Header name="Sample Permits Office" href={url('/examples/agency/')} links={links} />
     <main id="main" tabindex="-1" data-pagefind-ignore="all"><slot /></main>
     <Footer columns={plain ? [] : [
       { title: 'Services', links: [{ label: 'Market stall permit', href: url('/examples/permit/') }] },
-      { title: 'About us', links: [{ label: 'Statistics', href: url('/examples/statistics/') }, { label: 'Accessibility', href: url('/accessibility/') }] },
+      { title: 'About us', links: [{ label: 'Statistics', href: url('/examples/statistics/') }, { label: 'Accessibility', href: url('/accessibility/') }, { label: 'Cookies', href: url('/examples/cookies/') }] },
     ]}>An example from the Ghana Services Design System</Footer>
     <script>import { enhance } from '@ghana-services/core'; enhance();</script>
   </body>
@@ -35,5 +36,6 @@ const links = plain ? [] : [
 <style>
   body { display: flex; flex-direction: column; min-block-size: 100vh; } main { flex: 1; padding-block-end: var(--gs-space-9); } main:focus { outline: none; box-shadow: none; }
   .note { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); padding: 0.625rem var(--gs-gutter); font-size: var(--gs-text-sm); } .note a { color: inherit; font-weight: 600; }
-  body > :global(.gs-header), body > :global(.gs-footer) { --gs-gutter: max(clamp(1rem, 0.5rem + 2.5vw, 2.5rem), (100vw - var(--gs-page)) / 2); } .note { padding-inline: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  body > :global(.gs-cookie-banner), body > :global(.gs-header), body > :global(.gs-footer) { --gs-gutter: max(clamp(1rem, 0.5rem + 2.5vw, 2.5rem), (100vw - var(--gs-page)) / 2); } .note { padding-inline: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  main > :global(.wrap.prose) { max-inline-size: none; } main > :global(.wrap.prose > *) { max-inline-size: 48rem; }
 </style>

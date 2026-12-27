@@ -3,6 +3,7 @@
 @import "./button.css" layer(gs.components);
 @import "./field.css" layer(gs.components);
 @import "./official-banner.css" layer(gs.components);
+@import "./cookie-banner.css" layer(gs.components);
 @import "./navigation.css" layer(gs.components);
 @import "./page.css" layer(gs.components);
 @import "./content.css" layer(gs.components);

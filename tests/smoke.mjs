@@ -80,6 +80,15 @@ if (runs('parts')) {
   await m.waitForURL('**/check/'); const shownAnswers = await m.locator('.gs-summary-list').textContent();
   check('form answers', ['Kofi Example', '024 111 1111', 'GA-111-1111'].every((t) => shownAnswers.includes(t)) && !m.url().includes('Kofi'));
   await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); await m.waitForURL('**/done/'); check('form done', (await m.textContent('main')).includes('024 111 1111'));
+  // Cookies: asks once, remembers, and can be changed.
+  await m.goto(base + 'examples/agency/'); const cookies = m.locator('.gs-cookie-banner');
+  const asked = await cookies.isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-example-cookies');
+  await m.click('text=Reject extra cookies'); const told = await m.evaluate(() => document.activeElement.textContent.includes('You rejected extra cookies'));
+  await m.click('text=Hide this message'); await m.reload(); await m.waitForTimeout(400);
+  check('cookies asked once', asked && told && !(await cookies.isVisible()) && (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'no'));
+  await m.goto(base + 'examples/cookies/'); await m.waitForFunction(() => document.querySelector('[data-cookie-form] input:checked')); await m.locator('[data-cookie-form] input[value=yes]').check(); await m.click('text=Save my choice');
+  check('cookies changed', (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'yes') && await m.locator('[data-saved]').isVisible());
+  await m.goto(base + 'components/cookie-banner/'); await m.click('.stage >> text=Accept extra cookies'); check('cookies preview saves nothing', !(await c.cookies()).some((k) => k.name === 'gs-cookies'));
   const slow = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await slow.goto(base + 'examples/permit/details/'); await slow.click('text=Continue'); await slow.waitForTimeout(300);
   check('form without JS stops when empty', slow.url().endsWith('/details/'));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();

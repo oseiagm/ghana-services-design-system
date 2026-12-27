@@ -1,0 +1,22 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/page-not-found.astro';
+import source from '../../demos/patterns/page-not-found.astro?raw';
+import { url } from '../../lib/url';
+---
+<Guide section="patterns" toc={[['say', 'What to say'], ['server', 'Set up your server'], ['fix', 'Fix the cause']]}>
+  <Demo id="page-not-found" title="Page not found" source={source}><Pattern /></Demo>
+  <h2 id="say">What to say</h2>
+  <ul>
+    <li>Say what happened in plain words. "404" and "error" mean nothing to most people.</li>
+    <li>Do not blame them. The link is often the problem.</li>
+    <li>Give them a way on: a search, the home page and a phone number.</li>
+    <li>Keep your normal header and footer, so people know they are still in the right place.</li>
+  </ul>
+  <p>You can <a href={url('/404.html').replace(/\/$/, '')}>see the one on this site</a>.</p>
+  <h2 id="server">Set up your server</h2>
+  <p>Send the page with the status code 404, not 200. Search engines then know to drop the address. Do not send people to the home page without saying why.</p>
+  <h2 id="fix">Fix the cause</h2>
+  <p>When you move a page, send the old address to the new one. Check which missing pages people ask for most, and fix those first.</p>
+</Guide>

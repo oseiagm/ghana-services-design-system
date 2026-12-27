@@ -1,0 +1,9 @@
+.gs-cookie-banner { padding: var(--gs-space-5) var(--gs-gutter); background: var(--gs-color-surface); color: var(--gs-color-text); border-block-end: 1px solid var(--gs-color-border-control); }
+.gs-cookie-banner > div:not([hidden]) { display: grid; gap: var(--gs-space-4); }
+.gs-cookie-banner h2 { font-size: var(--gs-text-lg); line-height: 1.3; }
+.gs-cookie-banner p { max-inline-size: var(--gs-measure); }
+.gs-cookie-banner__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3) var(--gs-space-4); }
+.gs-cookie-banner__actions > a { padding-block: 0.625rem; }
+.gs-cookie-banner [data-gs-cookies-done]:focus { outline: none; box-shadow: none; }
+@media (max-width: 30rem) { .gs-cookie-banner__actions > .gs-button { inline-size: 100%; } }
+@media print { .gs-cookie-banner { display: none; } }

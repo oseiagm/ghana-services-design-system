@@ -1,0 +1,36 @@
+---
+import Example from '../../layouts/Example.astro';
+import { Breadcrumbs, Button, Notice, Radios, Table } from '@ghana-services/astro';
+import { url } from '../../lib/url';
+---
+<Example title="Cookies" askCookies={false}>
+  <div class="wrap body prose">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/examples/agency/') }, { label: 'Cookies' }]} />
+    <div data-saved tabindex="-1" hidden><Notice kind="success" title="Your choice is saved"><p>You can change it here at any time.</p></Notice></div>
+    <h1>Cookies</h1>
+    <p>Cookies are small files that a website keeps on your phone or computer.</p>
+    <h2>Cookies we need</h2>
+    <Table id="needed" caption="These are always on" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[['gs-example-cookies', 'Remembers your answer about extra cookies', '1 year']]} />
+    <h2>Extra cookies</h2>
+    <p>A real service would list the cookies it uses to count visits here. This example has none.</p>
+    <form class="gs-stack" data-cookie-form>
+      <Radios id="extra" legend="Can we use extra cookies?" options={[{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }]} />
+      <Button type="submit">Save my choice</Button>
+    </form>
+    <noscript><p>Extra cookies are off, because JavaScript is off in your browser.</p></noscript>
+  </div>
+</Example>
+<style>.body { padding-block-start: var(--gs-space-6); } [data-saved]:focus { outline: none; box-shadow: none; } form { margin-block-start: var(--gs-space-5); }</style>
+<script>
+  import { cookieChoice, setCookieChoice } from '@ghana-services/core';
+  const NAME = 'gs-example-cookies';
+  const form = document.querySelector<HTMLFormElement>('[data-cookie-form]')!;
+  const saved = document.querySelector<HTMLElement>('[data-saved]')!;
+  const wanted = cookieChoice(NAME) ?? 'no';
+  form.querySelectorAll<HTMLInputElement>('input').forEach((i) => { i.checked = i.value === wanted; });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setCookieChoice(form.querySelector<HTMLInputElement>('input:checked')!.value as 'yes' | 'no', NAME);
+    saved.hidden = false; saved.focus();
+  });
+</script>

@@ -56,6 +56,10 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   :global(html[data-mode="dark"]) .code :global(pre), :global(html[data-mode="dark"]) .code :global(pre span) { color: var(--shiki-dark); }
 </style>
 <script>
+  const other = () => {
+    const mode = document.documentElement.dataset.mode ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    return mode === 'dark' ? 'light' : 'dark';
+  };
   document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
     const stage = demo.querySelector<HTMLElement>('[data-stage]')!;
     const theme = demo.querySelector<HTMLButtonElement>('[data-preview-theme]')!;
@@ -64,8 +68,16 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
     theme.addEventListener('click', () => {
       const on = theme.getAttribute('aria-pressed') !== 'true';
       theme.setAttribute('aria-pressed', String(on));
-      if (on) stage.dataset.theme = 'dark'; else delete stage.dataset.theme;
+      if (on) stage.dataset.theme = other(); else delete stage.dataset.theme;
     });
+    // The button offers the mode the page is not in. Changing the page's mode starts it again.
+    const offer = () => {
+      theme.textContent = other() === 'dark' ? 'Dark preview' : 'Light preview';
+      theme.setAttribute('aria-pressed', 'false');
+      delete stage.dataset.theme;
+    };
+    offer();
+    new MutationObserver(offer).observe(document.documentElement, { attributeFilter: ['data-mode'] });
     width.addEventListener('click', () => width.setAttribute('aria-pressed', String(stage.toggleAttribute('data-narrow'))));
     // A cookie banner closes for good on a real website. Here people can bring it back.
     const banner = stage.querySelector<HTMLElement>('[data-gs-cookies]');

@@ -25,6 +25,9 @@ for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only
       if (mode === 'narrow') {
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) problems.push(`${over}px too wide`);
+        // iPhones zoom in when someone presses a field with text smaller than 16px.
+        const small = await p.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox], [type=radio], [type=file], [type=hidden]), select, textarea')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id || e.name));
+        if (small.length) problems.push(`field text under 16px: ${small.join(', ')}`);
       } else {
         if (await p.locator('iframe').count()) problems.push('has an iframe: turn off legacy mode');
         const { violations } = await new AxeBuilder({ page: p }).options({ resultTypes: ['violations'] }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();

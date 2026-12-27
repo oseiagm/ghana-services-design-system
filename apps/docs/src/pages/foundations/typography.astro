@@ -8,7 +8,7 @@ const sizes = [['text-display', 'Home page headline'], ['text-3xl', 'Page headin
   <p>Everything is set in Okoh, named after the woman who designed Ghana's flag. <a href={url('/typeface/')}>Read her story</a>. It comes in one file of about 60 KB with weights from 400 to 700. Until it loads, people see their device's own font, so they never wait to read.</p>
   <h2 id="sizes">Sizes</h2>
   <ul class="sizes">{sizes.map(([t, use]) => <li><span style={`font-size:var(--gs-${t})`}>{use}</span><code>--gs-{t}</code></li>)}</ul>
-  <p>Larger sizes shrink on small screens. Main text is 18 pixels and never smaller than 16, and it grows when people make text larger in their browser.</p>
+  <p>Every size shrinks a little on small screens. Main text is 18 pixels on a computer and 16 on a phone. Supporting text is 16, and 15 on a phone. All of it grows when people make text larger in their browser.</p>
   <h2 id="setting">Setting text</h2>
   <ul>
     <li>Keep lines to about 68 characters. Use <code>--gs-measure</code>.</li>

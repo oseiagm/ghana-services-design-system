@@ -1,6 +1,7 @@
 ---
 import '../styles/docs.css';
 import Header from '../components/Header.astro';
+import { Icon } from '@ghana-services/astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../lib/site';
 import { url } from '../lib/url';
@@ -36,11 +37,19 @@ const { title, description = site.description } = Astro.props;
     <a class="skip" href="#main">Skip to main content</a>
     <Header />
     <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
+    <div class="dock"><a class="up" href="#top"><Icon name="arrow-right" label="Back to top" /></a></div>
     <Footer />
     <script>import '../lib/theme';</script>
   </body>
 </html>
 <style>
+  main { padding-block-end: var(--gs-space-9); }
+  /* Floats at the bottom right, then rests above the footer so it never covers it. */
+  .dock { position: sticky; z-index: 4; inset-block-end: 0; block-size: 0; }
+  .up { position: absolute; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 2px solid var(--gs-color-on-block); border-radius: 50%; background: var(--gs-color-block-green); color: var(--gs-color-on-block); box-shadow: var(--gs-shadow-card); transition: opacity var(--gs-duration-base) var(--gs-ease), visibility var(--gs-duration-base); }
+  .up:hover { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .up:focus-visible { border-radius: 50%; } .up :global(.gs-icon) { rotate: -90deg; }
+  :global(html[data-mode]:not(:has([data-stuck]))) .up { opacity: 0; visibility: hidden; }
+  @media print { .dock { display: none; } }
   main:focus { outline: none; box-shadow: none; }
   .skip { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 20; padding: 0.75rem 1.25rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }
   .skip:focus { inset-block-start: 1rem; }

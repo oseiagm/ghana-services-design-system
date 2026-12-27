@@ -1,5 +1,4 @@
 ---
-import { Icon } from '@ghana-services/astro';
 import CoatOfArms from './CoatOfArms.astro';
 import { componentGroups } from '../lib/components';
 import { site } from '../lib/site';
@@ -8,11 +7,10 @@ const components = (await componentGroups()).flatMap((g) => g.items).slice(0, 5)
 const columns = [
   { title: 'Use the system', links: [{ label: 'Get started', path: '/get-started/' }, { label: 'Foundations', path: '/foundations/' }, { label: 'Patterns', path: '/patterns/' }, { label: 'Example services', path: '/examples/' }] },
   { title: 'Components', links: [...components, { label: 'All components', path: '/components/' }] },
-  { title: 'About this site', links: [{ label: 'Search', path: '/search/' }, { label: 'Photo and data credits', path: '/credits/' }] },
+  { title: 'About this site', links: [{ label: 'Accessibility', path: '/accessibility/' }, { label: 'Search', path: '/search/' }, { label: 'Photo and data credits', path: '/credits/' }] },
 ];
 ---
 <footer>
-  <div class="wrap edge"><a class="up" href="#top">Back to top<Icon name="arrow-right" /></a></div>
   <div class="wrap main">
     <p class="name">Ghana Services <span>Design System</span></p>
     {columns.map((c) => <nav aria-label={`${c.title}, footer`}><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}</ul></nav>)}
@@ -29,14 +27,10 @@ const columns = [
   </div>
 </footer>
 <style>
-  footer { margin-block-start: var(--gs-space-9); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
+  footer { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
   .main { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-7) var(--gs-space-6); padding-block: var(--gs-space-8); }
   .name { font-size: var(--gs-text-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; } .name span { display: block; font-weight: 400; }
   footer a { color: inherit; } footer a:hover { color: var(--gs-color-block-gold); }
-  /* A tab on the footer's top edge, so it takes no room from the links. */
-  .edge { position: relative; }
-  .up { position: absolute; inset-block-end: 0; inset-inline-end: 0; display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); padding-inline: 1.25rem 1rem; border-radius: var(--gs-radius-panel) var(--gs-radius-panel) 0 0; background: var(--gs-color-block-deep); font-weight: 600; text-decoration: none; }
-  .up:hover { text-decoration: underline; text-underline-offset: 0.2em; } .up :global(.gs-icon) { rotate: -90deg; }
   h2 { font-size: var(--gs-text-lg); letter-spacing: -0.015em; }
   ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); } li a { display: inline-block; padding-block: 0.4375rem; text-decoration: none; } li a:hover { text-decoration: underline; }
   .base { background: rgb(0 0 0 / 0.28); font-size: var(--gs-text-sm); }

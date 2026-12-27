@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+---
+<Base title="Accessibility" description="What we check, what we have not checked, and how to change the way pages look.">
+  <Opener title="Accessibility" lede="What we check, what we have not checked yet, and how to change the way pages look." />
+  <div class="wrap page"><div class="prose">
+    <h2>What we aim for</h2>
+    <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. We have not had an independent audit, so we do not claim that we do.</p>
+    <h2>What we check</h2>
+    <ul>
+      <li>Automated checks with axe, in light and dark. These find only some problems.</li>
+      <li>The contrast of every pair of text and background colours in the system.</li>
+      <li>Contrast of text while it has keyboard focus.</li>
+      <li>That pages fit a screen 320 pixels wide without sideways scrolling.</li>
+    </ul>
+    <h2>What we have not done</h2>
+    <ul>
+      <li>We have not tested with disabled people.</li>
+      <li>We have not tested with screen readers such as TalkBack, NVDA or VoiceOver.</li>
+    </ul>
+    <h2>Make pages easier to read</h2>
+    <ul>
+      <li>Switch between light and dark at the top of any page.</li>
+      <li>Zoom in with your browser, or make the text larger in your phone settings. Pages adjust to fit.</li>
+      <li>If you ask your device to reduce motion, we turn animations off.</li>
+    </ul>
+    <h2>Why there is no accessibility widget</h2>
+    <p>Widgets that float over a page and offer larger text or higher contrast repeat what browsers and phones already do. They can also get in the way of screen readers. We build accessibility into the pages instead.</p>
+  </div></div>
+</Base>
+<style>.page { padding-block-start: var(--gs-space-8); }</style>

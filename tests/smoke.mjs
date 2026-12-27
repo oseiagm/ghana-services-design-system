@@ -89,6 +89,9 @@ if (runs('parts')) {
   await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
   const copied = []; for (const tab of ['HTML', 'Astro', 'WordPress']) { await demo.getByRole('tab', { name: tab }).click(); await demo.getByRole('button', { name: `Copy ${tab}` }).click(); await demo.getByRole('button', { name: 'Copied' }).waitFor(); copied.push(await m.evaluate(() => navigator.clipboard.readText())); }
   check('copy code', copied[0].startsWith('<div class="gs-notice"') && copied[1].startsWith('---') && copied[2].startsWith('<!-- wp:group'));
+  // Previous and next: every page in the menu can be reached by pressing Next from the first one.
+  await m.goto(base + 'components/'); const walk = await m.evaluate(async () => { const page = async (path) => new DOMParser().parseFromString(await (await fetch(path)).text(), 'text/html'); const first = [...document.querySelectorAll('main a')].map((a) => a.pathname).find((x) => /components\/autocomplete\/$/.test(x)); const all = [...(await page(first)).querySelectorAll('.side a')].map((a) => a.getAttribute('href')); const seen = []; for (let at = all[0]; at && seen.length < 100; at = (await page(at)).querySelector('.steps [rel=next]')?.getAttribute('href')) seen.push(at); return { all, seen }; });
+  check('next reaches every component', walk.all.length > 50 && walk.all.join() === walk.seen.join());
   await m.goto(base + 'components/tabs/');
   const chosen = () => m.locator('.stage .gs-tabs [aria-selected="true"]').textContent();
   await m.locator('.stage .gs-tabs [role="tab"]').first().focus(); await m.keyboard.press('ArrowRight');

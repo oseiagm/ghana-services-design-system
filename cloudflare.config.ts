@@ -8,6 +8,7 @@ export default defineConfig({
     assets: { htmlHandling: 'force-trailing-slash', notFoundHandling: '404-page' },
     // The public address. Deploying creates its DNS record and certificate.
     domains: ['gsds.oseiagm.com'],
-    workersDev: true,
+    workersDev: false,
+    previewUrls: false,
   },
 });

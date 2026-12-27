@@ -18,8 +18,10 @@ const { title, description = site.description } = Astro.props;
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <meta name="theme-color" content="#005030" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c3f29" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#006b3f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#00552f" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // Runs before paint so the saved theme never flashes.
       (function () {

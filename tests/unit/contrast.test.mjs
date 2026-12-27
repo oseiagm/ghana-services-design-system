@@ -23,7 +23,8 @@ const pairs = [
   ['on-action', 'action', 4.5], ['on-action', 'action-hover', 4.5], ['action', 'action-subtle', 4.5],
   ['on-danger', 'danger', 4.5], ['on-danger', 'danger-hover', 4.5],
   ['on-gold', 'block-gold', 4.5], ['on-block', 'block-green', 4.5],
-  ['on-block', 'block-red', 4.5], ['block-gold', 'block-green', 4.5],
+  ['on-block', 'block-red', 4.5], ['on-block', 'block-black', 4.5],
+  ['block-gold', 'block-green', 3], // the bar under the current menu item
   ['focus', 'focus-band', 3],
 ];
 
@@ -37,7 +38,7 @@ for (const mode of ['light', 'dark']) {
   });
 
   test(`${mode} focus indicator is visible on every background`, () => {
-    for (const bg of [...backgrounds, 'block-gold', 'block-green', 'block-red']) {
+    for (const bg of [...backgrounds, 'block-gold', 'block-green', 'block-red', 'block-black']) {
       const best = Math.max(contrast(tokens[mode].focus, tokens[mode][bg]), contrast(tokens[mode]['focus-band'], tokens[mode][bg]));
       assert.ok(best >= 3, `focus on ${bg}: ${best.toFixed(2)}`);
     }

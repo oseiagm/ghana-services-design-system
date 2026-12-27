@@ -8,6 +8,8 @@ const licences: Record<string, string> = { 'CC BY 2.0': 'https://creativecommons
     <h1>Photo and data credits</h1>
     <p>The photographs come from Wikimedia Commons. We resized and cropped them. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
     <ul>{photos.map((p) => <li><a href={p.source}>{p.title}</a> by {p.author}, <a href={licences[p.licence]}>{p.licence}</a></li>)}</ul>
+    <h2>National symbols</h2>
+    <p>The drawing of the coat of arms is by <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ghana.svg">Sodacan</a> and is in the public domain. The flag and coat of arms themselves are protected by the Flag and Arms Protection Act, 1959 (Act 61). They are not covered by the licence for this project, and using them here does not mean the government endorses it.</p>
     <h2>Facts about Ghanaian formats</h2>
     <p>Some formats and wording draw on the draft <a href="https://ghana-gds.github.io/ggds/">Ghana Government Design System</a>, maintained by the National Information Technology Agency and shared under Apache-2.0. This project is separate from it.</p>
     <h2>Typeface</h2>

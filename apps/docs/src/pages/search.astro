@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
 import { Button } from '@ghana-services/astro';
 import { url } from '../lib/url';
 ---
 <Base title="Search" description="Search components, patterns and guidance.">
-  <div class="wrap page" data-pagefind-ignore="all">
-    <h1>Search</h1>
+  <div data-pagefind-ignore="all"><Opener title="Search" />
+  <div class="wrap page">
     <form action={url('/search/')} role="search" data-search data-index={url('/pagefind/pagefind.js')}>
       <label class="gs-label" for="q">Search the design system</label>
       <div class="row"><input id="q" class="gs-input" type="search" name="q" /><Button type="submit" icon="search">Search</Button></div>
@@ -13,7 +14,7 @@ import { url } from '../lib/url';
     <noscript><p>Search needs JavaScript. You can <a href={url('/components/')}>browse the components</a> instead.</p></noscript>
     <p class="count" role="status"></p>
     <ol class="results"></ol>
-  </div>
+  </div></div>
 </Base>
 <script>
   type Hit = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
@@ -43,7 +44,7 @@ import { url } from '../lib/url';
   run(input.value.trim());
 </script>
 <style>
-  .page { padding-block-start: var(--gs-space-7); } form { margin-block: var(--gs-space-5) var(--gs-space-6); }
+  .page { padding-block-start: var(--gs-space-7); } form { margin-block-end: var(--gs-space-6); }
   .row { display: flex; gap: var(--gs-space-3); margin-block-start: var(--gs-space-2); max-inline-size: 44rem; } .row :global(.gs-input) { max-inline-size: none; } .row :global(.gs-button) { min-block-size: 3rem; }
   .count { font-weight: 600; } .results { list-style: none; padding: 0; max-inline-size: 44rem; }
   .results :global(li) { padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); } .results :global(a) { font-size: var(--gs-text-lg); font-weight: 700; } .results :global(mark) { background: var(--gs-color-warning-subtle); color: inherit; }

@@ -5,6 +5,7 @@ interface Props { title: string; description?: string; navLabel: string; groups:
 const { title, description, navLabel, groups, toc = [] } = Astro.props;
 ---
 <Base title={title} description={description}>
+  <slot name="opener" />
   <div class:list={['doc', toc.length && 'has-toc']}>
     <div class="rail"><SideNav label={navLabel} groups={groups} /></div>
     <article><slot /></article>
@@ -16,7 +17,7 @@ const { title, description, navLabel, groups, toc = [] } = Astro.props;
   .has-toc { grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr) 11rem; }
   .rail { align-self: stretch; padding: var(--gs-space-6) var(--gs-space-5) var(--gs-space-6) var(--edge); background: var(--gs-color-surface); border-inline-end: 1px solid var(--gs-color-border); }
   article { padding-block: var(--gs-space-6) var(--gs-space-9); } .toc { margin-block-start: var(--gs-space-6); }
-  .toc { position: sticky; inset-block-start: 1.5rem; font-size: var(--gs-text-sm); }
+  .toc { position: sticky; inset-block-start: 5rem; font-size: var(--gs-text-sm); }
   .toc p { font-weight: 700; } .toc ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-2); }
   .toc li { padding-block: 0.3rem; } .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   @media (max-width: 78rem) { .has-toc { grid-template-columns: calc(var(--edge) + 14rem) minmax(0, 1fr); } .toc { display: none; } }

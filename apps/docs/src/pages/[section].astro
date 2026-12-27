@@ -1,0 +1,19 @@
+---
+// Openers for sections that are not written yet. Replace each with its own page as it is built.
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+import { Button } from '@ghana-services/astro';
+import { planned } from '../lib/site';
+import { url } from '../lib/url';
+export function getStaticPaths() { return planned.map((s) => ({ params: { section: s.slug }, props: { section: s } })); }
+const { section } = Astro.props;
+---
+<Base title={section.title} description={section.lede}>
+  <Opener title={section.title} lede={section.lede} status="Not written yet" />
+  <div class="wrap page">
+    <h2>What this section will cover</h2>
+    <ul>{section.items.map((i) => <li>{i}</li>)}</ul>
+    <Button href={url('/components/')} iconEnd="arrow-right">See the components</Button>
+  </div>
+</Base>
+<style>.page { padding-block-start: var(--gs-space-8); } ul { padding-inline-start: 1.25rem; margin-block: var(--gs-space-5) var(--gs-space-6); } li + li { margin-block-start: var(--gs-space-3); }</style>

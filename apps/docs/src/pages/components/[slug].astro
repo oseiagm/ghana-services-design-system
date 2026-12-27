@@ -2,9 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import tokens from '@ghana-services/tokens/tokens.json';
 import Doc from '../../layouts/Doc.astro';
+import Opener from '../../components/Opener.astro';
 import Demo from '../../components/Demo.astro';
 import { componentGroups } from '../../lib/components';
-import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   return (await getCollection('components')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -33,12 +33,7 @@ const toc = [
 ];
 ---
 <Doc title={data.title} description={data.summary} navLabel="Components" groups={await componentGroups()} toc={toc}>
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('/')}>Home</a></li><li><a href={url('/components/')}>Components</a></li></ol></nav>
-  <header class="head">
-    <h1>{data.title}</h1>
-    <p class="lede">{data.summary}</p>
-    <p class="status">{data.status}</p>
-  </header>
+  <Opener slot="opener" title={data.title} lede={data.summary} trail={[{ label: 'Components', path: '/components/' }]} status={data.status} />
   <Demo id={main.id} title={main.title} source={main.source}><main.View /></Demo>
 
   <section id="when-to-use" class="when">
@@ -63,9 +58,6 @@ const toc = [
     <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl></section>
 </Doc>
 <style>
-  .head { display: grid; gap: var(--gs-space-3); justify-items: start; margin-block-end: var(--gs-space-6); }
-  .crumbs { font-size: var(--gs-text-sm); margin-block-end: var(--gs-space-4); } .crumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; } .crumbs li + li::before { content: '\203A' / ''; margin-inline: 0.625rem; } .crumbs a { color: var(--gs-color-text); }
-  .status { background: var(--gs-color-warning-subtle); padding: 0.125rem 0.625rem; font-size: var(--gs-text-sm); font-weight: 600; }
   section { margin-block-start: var(--gs-space-8); }
   section > h2 { margin-block-end: var(--gs-space-4); }
   .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); }

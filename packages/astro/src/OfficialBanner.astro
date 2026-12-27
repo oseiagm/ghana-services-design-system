@@ -1,0 +1,18 @@
+---
+interface Props {
+  /** Who runs the website, as it reads after "An official website of". */
+  owner?: string;
+  /** The ending people should look for in the address. */
+  domain?: string;
+}
+const { owner = 'the Government of Ghana', domain = '.gov.gh' } = Astro.props;
+---
+<section class="gs-official-banner" aria-label="Official website">
+  <details>
+    <summary><span>An official website of {owner}</span><span class="gs-official-banner__action">How to check</span></summary>
+    <div class="gs-official-banner__help">
+      <p><strong>Look at the address</strong>This website's address ends in {domain}. Be careful if it ends in anything else.</p>
+      <p><strong>Look for https</strong>It means your connection is private. It does not prove who runs the website, so check the address too.</p>
+    </div>
+  </details>
+</section>

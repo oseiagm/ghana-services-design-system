@@ -1,13 +1,17 @@
 ---
+import { statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import tokens from '@ghana-services/tokens/tokens.json';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { Button, TextInput } from '@ghana-services/astro';
 import { url } from '../lib/url';
-const links = [
-  { path: '/components/', label: 'Components', text: 'Buttons, form fields, notices and tables, each with a live demo and code to copy.' },
-  { path: '/patterns/', label: 'Patterns', text: 'Ask for a Ghana Card number, a digital address or a mobile money payment.' },
-  { path: '/foundations/', label: 'Foundations', text: 'Colour, type, spacing, icons and accessibility, in light and dark.' },
-  { path: '/examples/', label: 'Example services', text: 'Whole pages you can click through, for an agency we made up.' },
+const fontCss = createRequire(process.cwd() + '/package.json').resolve('@ghana-services/font/gs-sans.css');
+const fontSize = Math.round(statSync(fontCss.replace(/gs-sans\.css$/, 'gs-sans.woff2')).size / 1000);
+const facts = [
+  { label: 'Colour roles, each set for light and dark', value: Object.keys(tokens.roles).length },
+  { label: 'Lowest contrast we allow for text', value: '4.5:1' },
+  { label: 'The whole typeface, in every weight', value: `${fontSize} KB` },
 ];
 ---
 <Base>
@@ -29,11 +33,10 @@ const links = [
         <Button type="submit" icon="search">Search</Button>
       </form>
       <p class="suggest"><span>Try</span>{['button', 'keyboard', 'colours', 'licence'].map((q) => <a href={url(`/search/?q=${q}`)}>{q}</a>)}</p>
-      <ul>{links.map((l) => <li><h3><a href={url(l.path)}>{l.label}</a></h3><p>{l.text}</p></li>)}</ul>
     </div>
   </section>
 
-  <section class="split flip">
+  <section class="split flip band">
     <div class="text">
       <h2>Made for the people who depend on it</h2>
       <p>A nurse renewing a licence between shifts. A trader paying a fee by mobile money. A parent registering a birth on a borrowed phone. Every part of this system starts with them.</p>
@@ -46,17 +49,54 @@ const links = [
     <div class="image"><Photo name="nurse" sizes="(max-width: 56rem) 100vw, 50vw" position="70% 30%" /></div>
   </section>
 
-  <section class="try">
-    <div class="wrap grid">
-      <div>
-        <h2>Try a Ghanaian phone number</h2>
-        <p>People write phone numbers in many ways. This field accepts all of them and saves one clean format.</p>
-      </div>
+  <section class="split demo">
+    <div class="text">
+      <h2>Ready for Ghanaian phone numbers</h2>
+      <p>People write phone numbers in many ways. This field accepts all of them and saves one clean format. Try it with your own way of writing one.</p>
+    </div>
+    <div class="stage"><div class="card">
       <form novalidate data-phone-demo>
         <TextInput id="phone" label="Phone number" hint="For example, 024 000 0000 or +233 24 000 0000" type="tel" autocomplete="off" />
         <Button type="submit">Check number</Button>
         <p class="result" role="status"></p>
       </form>
+    </div></div>
+  </section>
+
+  <section class="tools">
+    <div class="wrap">
+      <h2>Build with parts that are ready to use</h2>
+      <p class="lede">Start with a component, follow a pattern, or adjust the foundations underneath.</p>
+      <ul>
+        <li>
+          <div class="art parts" aria-hidden="true"><span class="field"></span><span class="gs-button">Continue</span></div>
+          <div class="body"><h3><a href={url('/components/')}>Components</a></h3><p>Buttons, form fields, notices and tables, each with a live demo and code to copy.</p></div>
+        </li>
+        <li>
+          <div class="art card-art" aria-hidden="true"><span>GHA-000000000-0</span></div>
+          <div class="body"><h3><a href={url('/patterns/')}>Patterns</a></h3><p>Ask for a Ghana Card number, a digital address or a mobile money payment.</p></div>
+        </li>
+        <li>
+          <div class="art type" aria-hidden="true"><b>Aa</b><i></i><i></i><i></i><i></i></div>
+          <div class="body"><h3><a href={url('/foundations/')}>Foundations</a></h3><p>Colour, type, spacing, icons and accessibility, in light and dark.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wide-photo"><Photo name="independence-square" sizes="100vw" position="50% 58%" /></div>
+  <section class="examples">
+    <div class="wrap">
+      <h2>See it working as a whole service</h2>
+      <p class="lede">Follow a permit application from the agency home page to the confirmation. The agency is made up, so you can click anything.</p>
+      <Button href={url('/examples/')} iconEnd="arrow-right">View example services</Button>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div class="wrap">
+      <h2>What is inside</h2>
+      <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
     </div>
   </section>
 </Base>
@@ -84,26 +124,42 @@ const links = [
   h1 { font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; }
   .hero :global(.gs-button) { margin-block-start: var(--gs-space-2); }
 
-  .start { background: var(--gs-color-surface); padding-block: var(--gs-space-9); }
-  .search { display: grid; grid-template-columns: 1fr auto; gap: var(--gs-space-2) var(--gs-space-4); align-items: end; margin-block-start: var(--gs-space-6); padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
+  .start { padding-block: var(--gs-space-9); }
+  .search { border: 1px solid var(--gs-color-border); display: grid; grid-template-columns: 1fr auto; gap: var(--gs-space-2) var(--gs-space-4); align-items: end; margin-block-start: var(--gs-space-6); padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
   .search label { grid-column: 1 / -1; font-weight: 600; } .search :global(.gs-input) { max-inline-size: none; } .search :global(.gs-button) { min-block-size: 3rem; }
   .suggest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); margin-block-start: var(--gs-space-5); } .suggest span { font-weight: 600; margin-inline-end: var(--gs-space-2); }
   .suggest a { padding: 0.375rem 1rem; border: 1px solid currentColor; border-radius: var(--gs-radius-field); font-weight: 600; font-size: var(--gs-text-sm); text-decoration: none; } .suggest a:hover { background: var(--gs-color-action); color: var(--gs-color-on-action); }
-  .start ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-7); }
-  .start li { position: relative; padding: var(--gs-space-5); background: var(--gs-color-page); border-radius: var(--gs-radius-panel); box-shadow: var(--gs-shadow-card); }
-  .start h3 { font-size: var(--gs-text-xl); } .start li a { text-decoration: none; } .start li a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } .start li:hover a { text-decoration: underline; }
-  .start li p { margin-block-start: var(--gs-space-2); }
 
   .flip .text { grid-column: 2; padding-inline: clamp(1.5rem, 5vw, 5rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .flip .image { grid-column: 1; grid-row: 1; }
+  .band { background: var(--gs-color-surface); }
   .points { padding-inline-start: 1.25rem; } .points li + li { margin-block-start: var(--gs-space-3); }
 
-  .try { background: var(--gs-color-surface); padding-block: var(--gs-space-9); margin-block-end: calc(-1 * var(--gs-space-9)); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-8); } .grid p { max-inline-size: 44ch; } .grid h2 + p { margin-block-start: var(--gs-space-3); }
-  .try form { display: grid; gap: var(--gs-space-4); justify-items: start; } .try form :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
+  .demo { background: var(--gs-color-action-subtle); }
+  .stage { display: grid; align-items: center; background: var(--gs-color-block-green); padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 5vw, 5rem); }
+  .card { padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); }
+  .card form { display: grid; gap: var(--gs-space-4); justify-items: start; } .card form :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
 
-  @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } }
+  .tools { padding-block: var(--gs-space-9); } .tools .lede, .examples .lede { margin-block-start: var(--gs-space-3); }
+  .tools ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-7); }
+  .tools li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
+  .body { padding: var(--gs-space-5); } .body p { margin-block-start: var(--gs-space-2); } h3 { font-size: var(--gs-text-xl); } .body a::after { content: ""; position: absolute; inset: 0; }
+  .art { block-size: 14rem; padding: var(--gs-space-6); display: grid; align-content: center; gap: var(--gs-space-4); }
+  .parts { background: var(--gs-color-action-subtle); justify-items: start; } .field { inline-size: 100%; block-size: 3rem; border: 2px solid var(--gs-color-border-control); border-radius: var(--gs-radius-field); background: var(--gs-color-page); }
+  .card-art { background: var(--gs-color-block-green); color: var(--gs-color-on-block); justify-items: center; } .card-art span { font-size: clamp(1.125rem, 5vw, 1.5rem); white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; padding: var(--gs-space-4) var(--gs-space-5); border: 2px solid currentColor; border-radius: var(--gs-radius-panel); }
+  .type { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); grid-template-columns: 1fr repeat(4, 2rem); align-items: end; gap: 0; } .type b { font-size: 6.5rem; line-height: 1; letter-spacing: -0.05em; }
+  .type i { block-size: 7rem; background: var(--gs-color-block-red); } .type i:nth-of-type(2) { background: var(--gs-color-block-green); } .type i:nth-of-type(3) { background: var(--gs-color-on-gold); } .type i:nth-of-type(4) { background: var(--gs-color-on-block); }
+
+  .wide-photo { block-size: clamp(14rem, 40vw, 36rem); overflow: hidden; }
+  .examples { background: var(--gs-color-surface); padding-block: var(--gs-space-8) var(--gs-space-9); } .examples :global(.gs-button) { margin-block-start: var(--gs-space-6); }
+
+  .facts { background: var(--gs-color-block-green); color: var(--gs-color-on-block); padding-block: var(--gs-space-8) var(--gs-space-9); margin-block-end: calc(-1 * var(--gs-space-9)); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-start: var(--gs-space-6); } dl > div { display: grid; align-content: end; }
+  dt { font-weight: 600; } dd { margin: var(--gs-space-2) 0 0; font-size: var(--gs-text-display); line-height: 1.1; letter-spacing: -0.03em; color: var(--gs-color-block-gold); }
+
+  @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } .card { padding: var(--gs-space-5) var(--gs-space-4); } }
   @media (max-width: 56rem) {
-    .split, .grid { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
-    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 9; } .flip .image { grid-row: auto; aspect-ratio: 3 / 2; min-block-size: 0; }
+    .split { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
+    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 9; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
+    .start, .tools { padding-block: var(--gs-space-8); }
   }
 </style>

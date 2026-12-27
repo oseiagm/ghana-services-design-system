@@ -1,0 +1,9 @@
+.gs-official-banner { background: var(--gs-color-surface-strong); color: var(--gs-color-text); font-size: var(--gs-text-sm); line-height: 1.4; }
+.gs-official-banner > details > * { padding-inline: var(--gs-gutter); }
+.gs-official-banner summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--gs-space-4); min-block-size: var(--gs-target); padding-block: var(--gs-space-2); cursor: pointer; list-style: none; }
+.gs-official-banner summary::-webkit-details-marker { display: none; }
+.gs-official-banner summary:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--gs-color-focus); }
+.gs-official-banner__action { color: var(--gs-color-action); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.gs-official-banner summary:hover .gs-official-banner__action { text-decoration-thickness: 2px; }
+.gs-official-banner__help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-4) var(--gs-space-6); padding-block: var(--gs-space-3) var(--gs-space-5); }
+.gs-official-banner__help strong { display: block; }

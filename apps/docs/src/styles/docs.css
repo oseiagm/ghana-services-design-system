@@ -2,7 +2,7 @@
 @import "@ghana-services/font/gs-sans.css";
 @import "@ghana-services/core/index.css";
 
-html { scroll-padding-block-start: 1.5rem; }
+html { scroll-padding-block-start: 5.5rem; }
 .wrap { inline-size: min(100% - 2 * var(--gs-gutter), var(--gs-page)); margin-inline: auto; }
 .lede { font-size: var(--gs-text-xl); line-height: 1.4; letter-spacing: -0.01em; max-inline-size: 56ch; }
 

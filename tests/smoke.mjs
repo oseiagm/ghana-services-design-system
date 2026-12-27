@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 const base = process.argv[2];
 const b = await chromium.launch();
-for (const colorScheme of ['light', 'dark']) for (const path of ["", "credits/", "search/?q=button", 'components/', 'components/button/']) {
+for (const colorScheme of ['light', 'dark']) for (const path of ["", "credits/", "search/?q=button", "patterns/", 'components/', 'components/button/', 'components/official-banner/']) {
   const ctx = await b.newContext({ colorScheme, reducedMotion: 'reduce' }); const p = await ctx.newPage();
   await p.goto(base + path);
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -33,5 +33,24 @@ for (const colorScheme of ['light', 'dark']) for (const [path, width] of [['', 1
     if (f.text && contrast(f.fg, f.bg) < 4.5) bad.push(`${f.text} ${contrast(f.fg, f.bg).toFixed(1)}`);
   }
   console.log('focus', colorScheme, path || 'home', width, `${count} stops`, bad.length ? 'FAIL ' + bad.join('; ') : 'ok');
+}
+// The menu bar stays when scrolling, and tabbing back to the top row brings it into view.
+for (const width of [1280, 360]) {
+  const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
+  await m.evaluate(() => scrollTo(0, 1500)); await m.waitForTimeout(400);
+  const r = await m.evaluate(() => { const h = document.querySelector('[data-site]').getBoundingClientRect(); return { bar: Math.round(h.bottom), stuck: document.querySelector('[data-site]').hasAttribute('data-stuck') }; });
+  await m.keyboard.press('Tab'); await m.evaluate(() => document.querySelector('[data-theme-toggle]').focus({ preventScroll: true })); await m.waitForTimeout(300);
+  const shown = await m.evaluate(() => document.querySelector('[data-theme-toggle]').getBoundingClientRect().top >= 0);
+  console.log('sticky', width, r.stuck && r.bar > 48 && r.bar < 64 && shown ? 'ok' : 'FAIL', JSON.stringify({ ...r, shown }));
+}
+// The drop-down menu: Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
+for (const colorScheme of ['light', 'dark']) {
+  const ctx = await b.newContext({ colorScheme, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const m = await ctx.newPage(); await m.goto(base);
+  const open = () => m.locator('[data-menu]').evaluate((e) => e.open);
+  await m.click('[data-menu] summary'); const opened = await open();
+  const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
+  await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
+  await m.click('[data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
+  console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
 }
 await b.close();

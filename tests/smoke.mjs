@@ -48,11 +48,11 @@ if (runs('header')) for (const width of [1280, 360]) {
 // The drop-down menu: Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
 if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   const ctx = await b.newContext({ colorScheme, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const m = await ctx.newPage(); await m.goto(base);
-  const open = () => m.locator('.wide [data-menu]').evaluate((e) => e.open);
-  await m.click('.wide [data-menu] summary'); const opened = await open();
+  const open = () => m.locator('.wide [data-gs-menu]').evaluate((e) => e.open);
+  await m.click('.wide [data-gs-menu] summary'); const opened = await open();
   const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
   await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
-  await m.click('.wide [data-menu] summary'); const inside = await m.evaluate(() => document.querySelector('.panel').getBoundingClientRect().bottom <= innerHeight); await m.mouse.click(640, 850); const away = inside && !(await open());
+  await m.click('.wide [data-gs-menu] summary'); const inside = await m.evaluate(() => document.querySelector('.panel').getBoundingClientRect().bottom <= innerHeight); await m.mouse.click(640, 850); const away = inside && !(await open());
   console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
 }
 // The phone menu: opens over the page, reaches every link by scrolling, closes by Escape, outside press and tabbing out.

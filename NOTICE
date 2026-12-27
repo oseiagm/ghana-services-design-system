@@ -10,7 +10,7 @@ These parts are not covered by the Apache License in this repository:
 
 - Okoh, in packages/font, is a modified version of Inter by the Inter Project Authors,
   under the SIL Open Font License 1.1. See packages/font/OFL.txt.
-- The photographs in apps/docs/src/assets/photos keep their own Creative Commons licences.
-  See apps/docs/src/lib/photos.json.
+- The photographs in apps/docs/src/assets/photos keep their own licences, or are in
+  the public domain. See apps/docs/src/lib/photos.json.
 - The drawing of the coat of arms, by Sodacan, is in the public domain. The flag and coat
   of arms of Ghana are protected by the Flag and Arms Protection Act, 1959 (Act 61).

@@ -21,7 +21,7 @@ const groups = await componentGroups();
     <a class="mini-brand" href={url('/')} tabindex="-1" aria-hidden="true">Ghana Services</a>
     <ul>{nav.map((n) => (
       <li>{n.path === '/components/' ? (
-        <details data-menu>
+        <details data-gs-menu>
           <summary class="top" aria-current={current(n.path)}>{n.label}<Icon name="chevron-down" /></summary>
           <div class="panel">
             <a class="all" href={url(n.path)}>See all components<Icon name="arrow-right" /></a>
@@ -31,7 +31,7 @@ const groups = await componentGroups();
       ) : <a class="top" href={url(n.path)} aria-current={current(n.path)}>{n.label}</a>}</li>
     ))}</ul>
   </nav>
-  <details class="narrow" data-menu>
+  <details class="narrow" data-gs-menu>
     <summary class="wrap"><Icon name="menu" class="when-shut" /><Icon name="close" class="when-open" /><span class="when-shut">Menu</span><span class="when-open">Close menu</span></summary>
     <nav aria-label="Main menu"><ul class="wrap">{nav.map((n) => (
       <li>{n.path === '/components/' ? (
@@ -60,14 +60,6 @@ const groups = await componentGroups();
     if (down ? y > turn : y < turn) turn = y;
     else if (Math.abs(y - turn) > 8) { down = !down; turn = y; site.toggleAttribute('data-away', down); }
   }, { passive: true });
-
-  // The menus open and close without this. It adds Escape and closing when you click or tab away.
-  document.querySelectorAll<HTMLDetailsElement>('[data-menu]').forEach((menu) => {
-    const outside = (event: Event) => { if (menu.open && !menu.contains(event.target as Node)) menu.open = false; };
-    document.addEventListener('click', outside);
-    document.addEventListener('focusin', outside);
-    menu.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
-  });
 </script>
 <style>
   .site { --strip: 2.75rem; --identity: 6rem; --bar: 4rem; --top-row: calc(var(--strip) + var(--identity)); position: sticky; inset-block-start: calc(-1 * var(--top-row)); z-index: 5; transition: inset-block-start var(--gs-duration-base) var(--gs-ease); box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }

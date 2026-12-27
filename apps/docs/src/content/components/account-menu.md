@@ -26,6 +26,7 @@ access:
     - "Warn people before you sign them out."
 tokens: [page, border-control, action, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Icon } from '@ghana-services/astro';
+import { Icon, Tabs } from '@ghana-services/astro';
 import tokens from '@ghana-services/tokens/tokens.json';
 import Doc from '../../layouts/Doc.astro';
 import Opener from '../../components/Opener.astro';
@@ -25,7 +25,8 @@ const [main, ...variants] = demos;
 const roles = tokens.roles as Record<string, { use: string }>;
 const light = tokens.light as Record<string, string>;
 const dark = tokens.dark as Record<string, string>;
-const options = optionsFor(entry.id);
+const optionLists = [{ id: 'options-astro', label: 'Astro', ...optionsFor(entry.id) }, { id: 'options-react', label: 'React', ...optionsFor(entry.id, 'react') }];
+const hasOptions = optionLists.some((l) => l.options.length);
 const toc = [
   { id: 'when-to-use', label: 'When to use it' },
   ...(variants.length ? [{ id: 'variants', label: 'Variants' }] : []),
@@ -34,7 +35,7 @@ const toc = [
   { id: 'accessibility', label: 'Accessibility' },
   ...(data.keyboard.length ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
   ...(data.tokens.length ? [{ id: 'tokens', label: 'Colours used' }] : []),
-  ...(options.length ? [{ id: 'options', label: 'Astro options' }] : []),
+  ...(hasOptions ? [{ id: 'options', label: 'Options' }] : []),
   { id: 'changes', label: 'Changes' },
 ];
 ---
@@ -68,8 +69,14 @@ const toc = [
   {data.tokens.length > 0 && <section id="tokens"><h2>Colours used</h2>
     <ul class="tokens">{data.tokens.map((t) => <li><span class="swatches" aria-hidden="true"><i style={`background:${light[t]}`}></i><i style={`background:${dark[t]}`}></i></span><code>--gs-color-{t}</code><span>{roles[t].use}</span></li>)}</ul></section>}
 
-  {options.length > 0 && <section id="options"><h2>Astro options</h2>
-    <dl class="options">{options.map((o) => <div><dt><code>{o.name}</code>{o.needed && <span>Needed</span>}</dt><dd>{o.note && <p>{o.note}</p>}<p><code>{o.type}</code></p>{o.start && <p>If you leave it out: <code>{o.start}</code></p>}</dd></div>)}</dl></section>}
+  {hasOptions && <section id="options"><h2>Options</h2>
+    <Tabs label="Options for" tabs={optionLists.map(({ id, label }) => ({ id, label }))}>
+      {optionLists.map((list) => <div slot={list.id}>
+        <dl class="options">{list.options.map((o) => <div><dt><code>{o.name}</code>{o.needed && <span>Needed</span>}</dt><dd>{o.note && <p>{o.note}</p>}<p><code>{o.type}</code></p>{o.start && <p>If you leave it out: <code>{o.start}</code></p>}</dd></div>)}</dl>
+        {list.element && <p class="also">It also takes anything a normal <code>&lt;{list.element}&gt;</code> takes.</p>}
+        {!list.options.length && <p class="also">It has no options.</p>}
+      </div>)}
+    </Tabs></section>}
 
   <section id="changes"><h2>Changes</h2>
     <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl>

@@ -1,9 +1,33 @@
 {
   "name": "@ghana-services/tokens",
   "version": "0.1.0",
+  "description": "Colours, sizes and type for the Ghana Services Design System, as CSS variables and JSON. An independent proposal, not endorsed by the Government of Ghana.",
+  "keywords": [
+    "ghana",
+    "design-system",
+    "accessibility"
+  ],
   "license": "Apache-2.0",
+  "homepage": "https://gsds.oseiagm.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oseiagm/ghana-services-design-system.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": "https://github.com/oseiagm/ghana-services-design-system/issues",
   "type": "module",
-  "files": ["dist", "src"],
-  "exports": { "./tokens.css": "./dist/tokens.css", "./tokens.json": "./dist/tokens.json" },
-  "scripts": { "build": "node build.mjs" }
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
 }

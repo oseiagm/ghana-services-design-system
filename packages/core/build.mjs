@@ -20,6 +20,7 @@ await build({ entryPoints: [path('src/css/index.css')], bundle: true, minify: tr
     .then((base) => writeFileSync(at('dist/gs.min.css'), `${banner}\n${base.outputFiles[0].text}${outputFiles[0].text}`)));
 await build({ stdin: { contents: "import { enhance } from './src/js/index.js'; export * from './src/js/index.js'; enhance();", resolveDir: path('.') }, bundle: true, minify: true, format: 'esm', banner: { js: banner }, outfile: path('dist/gs.min.js'), target: 'es2022' });
 copyFileSync(at('../font/dist/okoh.woff2'), at('dist/okoh.woff2'));
+copyFileSync(at('../font/OFL.txt'), at('dist/OFL.txt'));
 // Types for TypeScript projects, made from the comments in the code.
 rmSync(at('dist/types/'), { recursive: true, force: true });
 const tsc = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin/tsc');

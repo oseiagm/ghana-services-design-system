@@ -1,0 +1,10 @@
+Ghana Services Design System
+
+An independent proposal. It is not run or endorsed by the Government of Ghana.
+
+Some Ghanaian formats and wording draw on the draft Ghana Government Design System
+(https://ghana-gds.github.io/ggds/), maintained by the National Information Technology
+Agency and shared under the Apache License 2.0.
+
+Okoh, the font in dist/okoh.woff2 and dist/gs.min.css, is a modified version of Inter by
+the Inter Project Authors, under the SIL Open Font License 1.1. The licence is in dist/OFL.txt.

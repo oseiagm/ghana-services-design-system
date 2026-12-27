@@ -8,5 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !/\/(examples|preview)\/.+/.test(page) })],
   markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }, defaultColor: false } },
+  // Scripts stay in their own files, so public/_headers can stop any script that is not ours.
+  // The React components say which files need a browser. That is for Next.js, so nothing is lost here.
+  vite: { build: { assetsInlineLimit: 0,  rolldownOptions: { onLog: (level, log, show) => { if (log.code !== 'MODULE_LEVEL_DIRECTIVE') show(level, log); } } } },
   devToolbar: { enabled: false },
 });

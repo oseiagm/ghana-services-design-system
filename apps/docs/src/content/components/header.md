@@ -27,6 +27,7 @@ access:
     - "Keep the links in the same order on every page."
 tokens: [block-green, block-deep, block-gold, block-red, on-block, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

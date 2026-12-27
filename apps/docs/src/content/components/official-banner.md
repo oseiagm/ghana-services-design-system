@@ -25,6 +25,7 @@ access:
     - "The flag is decoration. Keep the words, because they carry the meaning."
 tokens: [surface-strong, text, action, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

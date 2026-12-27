@@ -19,6 +19,7 @@ access:
     - "Mark the language if it is not the language of the page."
 tokens: [block-gold, text-muted]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

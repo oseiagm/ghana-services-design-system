@@ -11,6 +11,9 @@ const rendered = await Astro.slots.render('default');
 const html = (await format(rendered.replace(/<!--.*?-->/gs, '').replace(/ data-astro-[\w-]+(="[^"]*")?/g, ''), { parser: 'html', printWidth: 88, htmlWhitespaceSensitivity: 'css' })).trim();
 const use = themeUse[Astro.params.slug ?? ''];
 const wordpress = use ? use.code : asHtmlBlock(html);
+const reactSources = import.meta.glob<string>('../demos/**/*.tsx', { eager: true, query: '?raw', import: 'default' });
+const react = reactSources[`../demos/${Astro.params.slug ?? 'patterns'}/${id}.tsx`];
+if (!react) throw new Error(`No React demo for ${Astro.params.slug ?? 'patterns'}/${id}`);
 const alone = url(`/preview/${Astro.params.slug ?? 'patterns'}/${id}/`);
 const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } as const;
 ---
@@ -23,9 +26,10 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   </div>
   <div class="stage" data-gs-preview data-stage><div class="frame" set:html={rendered} /></div>
   <div class="tabs">
-    <Tabs label={`Code for ${title}`} tabs={[{ id: `${id}-html`, label: 'HTML' }, { id: `${id}-astro`, label: 'Astro' }, { id: `${id}-wordpress`, label: 'WordPress' }]}>
+    <Tabs label={`Code for ${title}`} tabs={[{ id: `${id}-html`, label: 'HTML' }, { id: `${id}-astro`, label: 'Astro' }, { id: `${id}-react`, label: 'React' }, { id: `${id}-wordpress`, label: 'WordPress' }]}>
       <div class="code" slot={`${id}-html`}><button type="button" class="copy" data-copy hidden>Copy HTML</button><Code code={html} lang="html" themes={themes} defaultColor={false} /></div>
       <div class="code" slot={`${id}-astro`}><button type="button" class="copy" data-copy hidden>Copy Astro</button><Code code={source.trim()} lang="astro" themes={themes} defaultColor={false} /></div>
+      <div class="code" slot={`${id}-react`}><button type="button" class="copy" data-copy hidden>Copy React</button><Code code={react.trim()} lang="tsx" themes={themes} defaultColor={false} /></div>
       <div class="code" slot={`${id}-wordpress`}>
         <p class="words">{use ? use.say : 'This goes in a Custom HTML block.'} {wordpress && <>{use ? 'Or copy this code and paste it' : 'Copy this code and paste it'} into the page editor.</>} <a href={url('/get-started/wordpress/')}>Set up WordPress<span class="gs-visually-hidden"> for {title}</span></a></p>
         {wordpress && <><button type="button" class="copy" data-copy hidden>Copy WordPress</button><Code code={wordpress} lang="html" themes={themes} defaultColor={false} /></>}

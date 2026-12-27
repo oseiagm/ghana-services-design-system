@@ -29,6 +29,7 @@ words:
   - { good: "Work", bad: "Directorate of Labour Affairs", why: "Use the word people would look for." }
 tokens: [border-control, action, action-subtle, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

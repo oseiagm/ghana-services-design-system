@@ -27,6 +27,7 @@ words:
   - { good: "Choose a region", bad: "Select", why: "Say what to choose." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

@@ -28,6 +28,7 @@ access:
     - "Tell screen readers when the number of results changes."
 tokens: [border-control, action, on-action, action-subtle, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

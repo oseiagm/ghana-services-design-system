@@ -14,6 +14,7 @@ export const sections = {
   'get-started': { title: 'Get started', lede: 'Add the design system to a new or existing service.', items: [
     { label: 'HTML and CSS', path: '/get-started/html/', text: 'Two files and a font. Works with any website or framework.' },
     { label: 'Astro', path: '/get-started/astro/', text: 'Ready-made components for Astro projects.' },
+    { label: 'React', path: '/get-started/react/', text: 'Ready-made components for React and Next.js.' },
     { label: 'WordPress', path: '/get-started/wordpress/', text: 'A free theme with ready-made pages, and a check before you go live.' },
   ] },
   foundations: { title: 'Foundations', lede: 'The colours, type, spacing and writing style that every component shares.', items: [
@@ -39,6 +40,7 @@ export const sections = {
   examples: { title: 'Example services', lede: 'Whole pages for an agency we made up, showing the parts working together.', items: [
     { label: 'Agency home page', path: '/examples/agency/', text: 'A front door that puts the most used services first.' },
     { label: 'Permit application', path: '/examples/permit/', text: 'From the start page to the confirmation, with errors, answers to check and a payment.' },
+    { label: 'Permit application in React', path: '/examples/permit-react/', text: 'The same application, built with the React components.' },
     { label: 'Statistics announcement', path: '/examples/statistics/', text: 'New figures, with the main point first and the full table below.' },
   ] },
 };

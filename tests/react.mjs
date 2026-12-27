@@ -100,5 +100,25 @@ if (runs('cases')) {
   await m.click('#remove'); for (let i = 0; i < 3; i++) await m.keyboard.press('Shift'); await m.mouse.wheel(0, 200); await m.click('#again'); await m.waitForTimeout(300);
   check('removed parts stop listening', m.url().includes('react-cases') && await m.locator('#parts').count() === 0);
 }
+if (runs('example')) {
+  const m = await open({ viewport: { width: 360, height: 800 } }); const at = `${base}examples/permit-react/`;
+  const whole = async () => (await new AxeBuilder({ page: m }).analyze()).violations.map((v) => v.id);
+  await m.goto(at); await m.waitForTimeout(300); await m.getByRole('link', { name: 'Start now' }).focus(); await m.keyboard.press('Enter'); await m.locator('#name').waitFor();
+  check('example new step', await focused(m) === 'H1' && await m.title() === 'Your details | Example' && m.url().endsWith('?step=details'), await focused(m));
+  await m.click('text=Continue'); const wrong = await m.locator('.gs-error-summary li').count(); const errorAxe = await whole();
+  check('example errors', wrong === 3 && await focused(m) === 'gs-error-summary' && (await m.title()).startsWith('Error: ') && !errorAxe.length, { wrong, errorAxe });
+  await m.click('.gs-error-summary a >> nth=1'); const first = await focused(m); await m.click('#name'); await m.keyboard.type('Kofi Example'); await m.keyboard.press('Tab'); await m.keyboard.type('+233 24 111 1111'); await m.keyboard.press('Tab'); await m.keyboard.type('ga 1');
+  await m.keyboard.press('Enter'); const again = await focused(m); const one = await m.locator('.gs-error-summary li').count(); const kept = await m.inputValue('#name');
+  check('example keeps what people typed', first === 'phone' && again === 'gs-error-summary' && one === 2 && kept === 'Kofi Example', { first, again, one, kept });
+  await m.fill('#address', 'ga 111 1111'); await m.selectOption('#market', 'Sample Market'); await m.focus('#address'); await m.keyboard.press('Enter'); await m.locator('.gs-summary-list').waitFor();
+  const answers = await m.textContent('.gs-summary-list'); check('example answers', ['Kofi Example', '024 111 1111', 'GA-111-1111', 'Sample Market'].every((t) => answers.includes(t)) && !(await whole()).length, answers);
+  await m.getByRole('link', { name: 'Change phone number' }).click(); const edited = await focused(m); await m.fill('#phone', '0202222222'); await m.click('text=Continue'); await m.locator('.gs-summary-list').waitFor();
+  check('example change an answer', edited === 'phone' && (await m.textContent('.gs-summary-list')).includes('020 222 2222'), edited);
+  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); const pay = await m.locator('.gs-error-summary li').count() === 1 && !(await whole()).length; await m.goBack(); await m.locator('text=Continue to payment').waitFor(); const back = await m.title(); await m.goForward();
+  await m.locator('label', { hasText: 'Telecel Cash' }).click(); const urls = [m.url()]; await m.click('button:has-text("Pay GH")'); await m.locator('text=Your reference is').waitFor(); urls.push(m.url());
+  check('example payment and Back', pay && back === 'Check your answers | Example' && (await m.textContent('main')).includes('020 222 2222') && !(await whole()).length, { pay, back });
+  check('example keeps answers out of the address', !/Kofi|024|020|111/.test(urls.join().replaceAll(base, '')));
+  await m.goto(`${at}?step=check`); await m.locator('.gs-summary-list').waitFor(); check('example survives a refresh', (await m.textContent('.gs-summary-list')).includes('Kofi Example') && await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
 check('no errors in the console', !problems.length, problems.slice(0, 6));
 await b.close();

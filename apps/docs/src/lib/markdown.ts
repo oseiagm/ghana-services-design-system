@@ -1,8 +1,9 @@
 import type { CollectionEntry } from 'astro:content';
 const sources = import.meta.glob<string>('../demos/**/*.astro', { eager: true, query: '?raw', import: 'default' });
+const reactSources = import.meta.glob<string>('../demos/**/*.tsx', { eager: true, query: '?raw', import: 'default' });
 /** One component page as plain Markdown, for people and tools that read text. */
 export function componentMarkdown({ id, data, body }: CollectionEntry<'components'>) {
-  const demos = data.demos.map((d) => `### ${d.title}\n\n${d.note ? `${d.note}\n\n` : ''}\`\`\`astro\n${sources[`../demos/${id}/${d.id}.astro`].trim()}\n\`\`\``);
+  const demos = data.demos.map((d) => `### ${d.title}\n\n${d.note ? `${d.note}\n\n` : ''}\`\`\`astro\n${sources[`../demos/${id}/${d.id}.astro`].trim()}\n\`\`\`\n\n\`\`\`tsx\n${reactSources[`../demos/${id}/${d.id}.tsx`].trim()}\n\`\`\``);
   return [
     `# ${data.title}`, data.summary, data.also ? `Also called: ${data.also}` : '', data.status === 'Draft' ? '' : `Status: ${data.status}`,
     '## Use it when', data.use.map((u) => `- ${u}`).join('\n'),

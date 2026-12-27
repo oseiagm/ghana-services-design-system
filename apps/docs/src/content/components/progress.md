@@ -24,6 +24,7 @@ words:
   - { good: "Uploading passport.jpg", bad: "Please wait", why: "Say what is happening." }
 tokens: [action, border-control, surface-strong]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

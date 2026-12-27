@@ -27,6 +27,7 @@ words:
   - { good: "Use at least 12 characters", bad: "Use 1 capital, 1 number and 1 symbol", why: "Length protects people better, and is easier to do." }
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band, on-action]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

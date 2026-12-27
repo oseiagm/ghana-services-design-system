@@ -23,6 +23,7 @@ words:
   - { good: "Opposite the main lorry station", bad: "Located within the CBD", why: "Many people find places by what is nearby." }
 tokens: [border-control, text, action]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

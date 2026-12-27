@@ -23,6 +23,7 @@ words:
   - { good: "Market stall rules 2027. PDF, 240 KB", bad: "Click here to download", why: "Say what it is and how big." }
 tokens: [border-control, action, action-subtle, text-muted, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

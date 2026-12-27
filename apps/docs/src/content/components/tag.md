@@ -22,6 +22,7 @@ words:
   - { good: "In review", bad: "Your application is currently being processed", why: "One or two words." }
 tokens: [surface-strong, info, success, warning, danger]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

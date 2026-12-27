@@ -22,6 +22,7 @@ access:
     - "Move people to a page that says thank you."
 tokens: [surface, border-control, action, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

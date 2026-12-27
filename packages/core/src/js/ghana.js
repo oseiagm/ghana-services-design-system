@@ -4,7 +4,7 @@
 /**
  * What every check returns: the tidied value and how to show it, or a message that says how to fix it.
  * @template [T=string]
- * @typedef {{ ok: true, value: T, display: string } | { ok: false, message: string }} Checked
+ * @typedef {{ ok: true, value: T, display: string, message?: undefined } | { ok: false, message: string, value?: undefined, display?: undefined }} Checked
  */
 const ok = (value, display = value) => (/** @type {const} */ ({ ok: true, value, display }));
 const fail = (message) => (/** @type {const} */ ({ ok: false, message }));

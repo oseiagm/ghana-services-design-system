@@ -4,6 +4,7 @@ import tokens from '@ghana-services/tokens/tokens.json';
 import Doc from '../../layouts/Doc.astro';
 import Demo from '../../components/Demo.astro';
 import { componentGroups } from '../../lib/components';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   return (await getCollection('components')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -32,6 +33,7 @@ const toc = [
 ];
 ---
 <Doc title={data.title} description={data.summary} navLabel="Components" groups={await componentGroups()} toc={toc}>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('/')}>Home</a></li><li><a href={url('/components/')}>Components</a></li></ol></nav>
   <header class="head">
     <h1>{data.title}</h1>
     <p class="lede">{data.summary}</p>
@@ -62,15 +64,16 @@ const toc = [
 </Doc>
 <style>
   .head { display: grid; gap: var(--gs-space-3); justify-items: start; margin-block-end: var(--gs-space-6); }
-  .status { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); padding: 0.125rem 0.625rem; font-size: var(--gs-text-sm); font-weight: 700; }
+  .crumbs { font-size: var(--gs-text-sm); margin-block-end: var(--gs-space-4); } .crumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; } .crumbs li + li::before { content: '\203A' / ''; margin-inline: 0.625rem; } .crumbs a:not(:focus-visible) { color: var(--gs-color-text); }
+  .status { background: var(--gs-color-warning-subtle); padding: 0.125rem 0.625rem; font-size: var(--gs-text-sm); font-weight: 600; }
   section { margin-block-start: var(--gs-space-8); }
   section > h2 { margin-block-end: var(--gs-space-4); }
-  .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .when > div { padding: var(--gs-space-5); background: var(--gs-color-block-cream); } .when > div:first-child { background: var(--gs-color-action-subtle); }
+  .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); }
+  .when > div { padding-block-start: var(--gs-space-4); border-block-start: 4px solid var(--gs-color-danger); } .when > div:first-child { border-color: var(--gs-color-success); }
   .when h2 { font-size: var(--gs-text-lg); letter-spacing: -0.02em; } .when ul { padding-inline-start: 1.25rem; margin-block-start: var(--gs-space-3); } .when li + li { margin-block-start: var(--gs-space-2); }
   .variant { margin-block-start: var(--gs-space-6); } .variant p { margin-block: var(--gs-space-2) 0; max-inline-size: var(--gs-measure); } .variant :global(.demo) { margin-block-start: var(--gs-space-4); }
   .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } dd { margin: 0; }
-  kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.375rem; }
+  kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.25rem; }
   .tokens { list-style: none; padding: 0; } .tokens li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
   .swatches { display: flex; border: 1px solid var(--gs-color-border-control); } .swatches i { inline-size: 1.75rem; block-size: 1.75rem; }
 </style>

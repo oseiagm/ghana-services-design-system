@@ -14,9 +14,9 @@ const { title, description, navLabel, groups, toc = [] } = Astro.props;
 <style>
   .doc { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--gs-space-7); padding-block-start: var(--gs-space-6); align-items: start; }
   .has-toc { grid-template-columns: 14rem minmax(0, 1fr) 11rem; }
-  .toc { position: sticky; inset-block-start: 6rem; font-size: var(--gs-text-sm); }
+  .toc { position: sticky; inset-block-start: 1.5rem; font-size: var(--gs-text-sm); }
   .toc p { font-weight: 700; } .toc ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-2); }
-  .toc a { display: block; padding-block: 0.3rem; color: var(--gs-color-text-muted); text-decoration: none; } .toc a:hover { color: var(--gs-color-action); text-decoration: underline; }
+  .toc li { padding-block: 0.3rem; } .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
   @media (max-width: 78rem) { .has-toc { grid-template-columns: 14rem minmax(0, 1fr); } .toc { display: none; } }
   @media (max-width: 62rem) { .doc, .has-toc { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-5); padding-block-start: var(--gs-space-3); } }
 </style>

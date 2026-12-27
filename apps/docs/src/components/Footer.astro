@@ -1,24 +1,44 @@
 ---
-import { nav, site } from '../lib/site';
+import Flag from './Flag.astro';
+import Star from './Star.astro';
+import { site } from '../lib/site';
 import { url } from '../lib/url';
+const columns = [
+  { title: 'Use the system', links: [['Get started', '/get-started/'], ['Components', '/components/'], ['Patterns', '/patterns/'], ['Example services', '/examples/']] },
+  { title: 'Learn the basics', links: [['Foundations', '/foundations/'], ['Photo and data credits', '/credits/']] },
+];
 ---
 <footer>
-  <div class="weave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="wrap inner">
-    <div>
-      <p class="name">{site.name}</p>
-      <p>Version {site.version}. An independent, open-source proposal. It is not run or endorsed by the Government of Ghana.</p>
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <h2>{site.name}</h2>
+        <p>Components, patterns and guidance for government services that are clear, consistent and easy to use.</p>
+      </div>
+      {columns.map((c) => <nav aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(([label, path]) => <li><a href={url(path)}>{label}</a></li>)}</ul></nav>)}
     </div>
-    <nav aria-label="Footer"><ul>{nav.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul></nav>
+    <div class="base">
+      <div class="legal">
+        <Flag width={48} />
+        <p>An independent, open-source proposal. It is not run or endorsed by the Government of Ghana.</p>
+        <p>Code is available under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Photographs and the typeface have <a href={url('/credits/')}>their own licences</a>.</p>
+        <p>Version {site.version}</p>
+      </div>
+      <div class="emblem"><slot name="emblem"><Star /></slot></div>
+    </div>
   </div>
 </footer>
 <style>
-  footer { margin-block-start: var(--gs-space-9); background: var(--gs-color-surface); }
-  .weave { display: grid; grid-template-columns: 2fr 1fr 5fr 1fr; block-size: 1rem; }
-  .weave i:nth-child(1) { background: var(--gs-color-block-green); } .weave i:nth-child(2) { background: var(--gs-color-block-pale); } .weave i:nth-child(3) { background: var(--gs-color-block-gold); } .weave i:nth-child(4) { background: var(--gs-color-block-red); }
-  .inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gs-space-6); padding-block: var(--gs-space-7); }
-  .name { font-weight: 700; font-size: var(--gs-text-lg); letter-spacing: -0.02em; margin-block-end: var(--gs-space-2); }
-  p { max-inline-size: 48ch; }
-  ul { list-style: none; padding: 0; columns: 2; } a { display: inline-block; padding-block: 0.375rem; }
-  @media (max-width: 48rem) { .inner { grid-template-columns: 1fr; } }
+  footer { margin-block-start: var(--gs-space-9); background: var(--gs-color-surface-strong); border-block-start: 10px solid var(--gs-color-block-green); font-size: var(--gs-text-sm); }
+  h2 { font-size: var(--gs-text-lg); }
+  .top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-7); padding-block: var(--gs-space-7); }
+  .about p { margin-block-start: var(--gs-space-3); max-inline-size: 42ch; }
+  ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); } li { padding-block: 0.3125rem; }
+  footer a { color: var(--gs-color-text); } footer a:focus-visible { color: var(--gs-color-on-gold); }
+  .base { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gs-space-6); border-block-start: 1px solid var(--gs-color-border-control); padding-block: var(--gs-space-6) var(--gs-space-7); }
+  .legal { display: grid; gap: var(--gs-space-3); } .legal p { max-inline-size: 62ch; }
+  .legal :global(.flag) { outline: 1px solid rgb(0 0 0 / 0.2); }
+  .emblem { flex: none; inline-size: clamp(6rem, 14vw, 10rem); } .emblem :global(.star) { display: block; inline-size: 100%; }
+  @media (max-width: 56rem) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 36rem) { .top { grid-template-columns: 1fr; } .base { flex-direction: column; align-items: flex-start; } }
 </style>

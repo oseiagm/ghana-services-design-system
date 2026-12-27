@@ -18,8 +18,8 @@ const { title, description = site.description } = Astro.props;
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c1a15" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#005030" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c3f29" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // Runs before paint so the saved theme never flashes.
       (function () {

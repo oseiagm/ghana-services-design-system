@@ -22,9 +22,8 @@ const pairs = [
   ...statuses.flatMap((s) => [[s, `${s}-subtle`, 4.5], ['text', `${s}-subtle`, 4.5]]),
   ['on-action', 'action', 4.5], ['on-action', 'action-hover', 4.5], ['action', 'action-subtle', 4.5],
   ['on-danger', 'danger', 4.5], ['on-danger', 'danger-hover', 4.5],
-  ['on-gold', 'block-gold', 4.5], ['on-pale', 'block-pale', 4.5], ['on-block', 'block-green', 4.5],
-  ['text', 'block-cream', 4.5],
-  ['on-block', 'block-red', 3], // very large text only
+  ['on-gold', 'block-gold', 4.5], ['on-block', 'block-green', 4.5],
+  ['on-block', 'block-red', 4.5], ['block-gold', 'block-green', 4.5],
   ['focus', 'focus-band', 3],
 ];
 

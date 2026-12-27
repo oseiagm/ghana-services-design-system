@@ -1,0 +1,7 @@
+---
+// The national flag. Act 61 of 1959 limits use of its design without a minister's licence,
+// so it lives in this one file and in public/favicon.svg, where it is easy to replace.
+interface Props { width?: number }
+const { width = 42 } = Astro.props;
+---
+<svg class="flag" viewBox="0 0 9 6" width={width} height={(width * 2) / 3} aria-hidden="true"><path fill="#ce1126" d="M0 0h9v2H0z"/><path fill="#fcd116" d="M0 2h9v2H0z"/><path fill="#006b3f" d="M0 4h9v2H0z"/><path d="M4.500 2.000L4.748 2.764L5.551 2.764L4.902 3.236L5.150 4.000L4.500 3.528L3.850 4.000L4.098 3.236L3.449 2.764L4.252 2.764z"/></svg>

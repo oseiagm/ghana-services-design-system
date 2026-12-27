@@ -5,27 +5,37 @@ body {
   background: var(--gs-color-page);
   color: var(--gs-color-text);
   font: 400 var(--gs-text-md)/var(--gs-leading-body) var(--gs-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: var(--gs-leading-snug); letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: var(--gs-text-3xl); line-height: var(--gs-leading-tight); letter-spacing: -0.035em; }
-h2 { font-size: var(--gs-text-2xl); letter-spacing: -0.03em; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: var(--gs-text-3xl); line-height: 1.12; letter-spacing: -0.025em; }
+h2 { font-size: var(--gs-text-2xl); letter-spacing: -0.02em; }
 h3 { font-size: var(--gs-text-lg); }
 p, ul, ol, dl { margin: 0; }
-a { color: var(--gs-color-action); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
 img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; }
 code, pre { font-family: var(--gs-font-code); font-size: 0.9em; }
 
-/* One focus style everywhere: a gold ring beside a dark band, so one of the two always shows. */
+/* Links are always underlined. The line thickens on hover and never moves the text. */
+a { color: var(--gs-color-action); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625rem); text-underline-offset: 0.18em; }
+a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: max(3px, 0.1875rem); text-decoration-skip-ink: none; }
+
+/* Focused links turn gold with a heavy dark base, readable on any background. */
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid transparent; /* shows in high contrast mode */
+  background: var(--gs-color-block-gold); color: var(--gs-color-on-gold);
+  box-shadow: 0 -2px var(--gs-color-block-gold), 0 4px var(--gs-color-on-gold);
+  text-decoration: none;
+}
+/* Controls get a gold ring beside a dark band, so one of the two always shows. */
 :focus-visible {
   outline: 3px solid var(--gs-color-focus-band);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--gs-color-focus);
-  border-radius: 0.25rem;
 }
 .gs-visually-hidden:not(:focus):not(:active) {
   position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.gs-icon { inline-size: 1.5em; block-size: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.gs-icon { inline-size: 1.375em; block-size: 1.375em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }

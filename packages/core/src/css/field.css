@@ -1,7 +1,7 @@
 .gs-field { display: grid; gap: var(--gs-space-2); justify-items: start; }
-.gs-label { font-weight: 700; }
+.gs-label { font-weight: 600; }
 .gs-hint { color: var(--gs-color-text-muted); max-inline-size: var(--gs-measure); }
-.gs-error { color: var(--gs-color-danger); font-weight: 700; max-inline-size: var(--gs-measure); }
+.gs-error { color: var(--gs-color-danger); font-weight: 600; max-inline-size: var(--gs-measure); }
 .gs-error::before { content: ""; display: inline-block; inline-size: 0.7em; block-size: 0.7em; margin-inline-end: 0.5em; background: currentColor; }
 .gs-input {
   inline-size: 100%; max-inline-size: 28rem; min-block-size: 3rem;
@@ -11,4 +11,6 @@
 }
 .gs-input:hover { border-color: var(--gs-color-action); }
 .gs-input:focus-visible { outline-offset: 1px; box-shadow: 0 0 0 1px var(--gs-color-focus), inset 0 0 0 2px var(--gs-color-focus); border-radius: var(--gs-radius-field); border-color: var(--gs-color-focus-band); }
+/* For numbers people copy exactly: makes I, l, 1 and O, 0 easy to tell apart. */
+.gs-input--code { font-feature-settings: "ss02"; letter-spacing: 0.02em; }
 .gs-input[aria-invalid="true"] { border-color: var(--gs-color-danger); border-width: 3px; }

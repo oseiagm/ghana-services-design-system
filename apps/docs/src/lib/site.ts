@@ -2,7 +2,7 @@ export const site = {
   name: 'Ghana Services Design System',
   short: 'Ghana Services',
   version: '0.1.0',
-  description: "An independent, open-source design system for Ghana's public services. Accessible components, Ghana-specific patterns and a typeface that carries every Ghanaian letter.",
+  description: "An independent, open-source design system for Ghana's public services. Accessible components, patterns and guidance for services that work for everyone.",
 };
 export const nav = [
   { label: 'Get started', path: '/get-started/' },

@@ -1,0 +1,15 @@
+---
+import { Picture } from 'astro:assets';
+import photos from '../lib/photos.json';
+interface Props { name: string; sizes: string; eager?: boolean; position?: string }
+const { name, sizes, eager, position = 'center' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const photo = photos.find((p) => p.file === name);
+const file = files[`../assets/photos/${name}.jpg`];
+if (!photo || !file) throw new Error(`Photo "${name}" needs both an image file and a credit in lib/photos.json`);
+---
+<Picture src={file.default} alt={photo.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes} quality={70}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'photo' }} style={`object-position:${position}`} />
+<style is:global>
+  .photo { display: block; block-size: 100%; } .photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+</style>

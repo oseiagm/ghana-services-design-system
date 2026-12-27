@@ -2,9 +2,9 @@
 @import "@ghana-services/font/gs-sans.css";
 @import "@ghana-services/core/index.css";
 
-html { scroll-padding-block-start: 6rem; }
+html { scroll-padding-block-start: 1.5rem; }
 .wrap { inline-size: min(100% - 2 * var(--gs-gutter), var(--gs-page)); margin-inline: auto; }
-.lede { font-size: var(--gs-text-lg); line-height: 1.5; color: var(--gs-color-text-muted); max-inline-size: 56ch; }
+.lede { font-size: var(--gs-text-xl); line-height: 1.4; letter-spacing: -0.01em; max-inline-size: 56ch; }
 
 .prose { max-inline-size: var(--gs-measure); }
 .prose > * + * { margin-block-start: var(--gs-space-4); }

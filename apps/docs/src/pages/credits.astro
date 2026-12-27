@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import photos from '../lib/photos.json';
+const licences: Record<string, string> = { 'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/' };
+---
+<Base title="Photo and data credits" description="Who made the photographs used on this site, and where the facts come from.">
+  <div class="wrap page prose">
+    <h1>Photo and data credits</h1>
+    <p>The photographs come from Wikimedia Commons. We resized and cropped them. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
+    <ul>{photos.map((p) => <li><a href={p.source}>{p.title}</a> by {p.author}, <a href={licences[p.licence]}>{p.licence}</a></li>)}</ul>
+    <h2>Facts about Ghanaian formats</h2>
+    <p>Some formats and wording draw on the draft <a href="https://ghana-gds.github.io/ggds/">Ghana Government Design System</a>, maintained by the National Information Technology Agency and shared under Apache-2.0. This project is separate from it.</p>
+    <h2>Typeface</h2>
+    <p>GS Sans is based on <a href="https://github.com/rsms/inter">Inter</a> by Rasmus Andersson and the Inter Project Authors, under the SIL Open Font License.</p>
+  </div>
+</Base>
+<style>.page { padding-block-start: var(--gs-space-7); }</style>

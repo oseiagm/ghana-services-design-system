@@ -1,40 +1,45 @@
 ---
 import { Icon } from '@ghana-services/astro';
-import Mark from './Mark.astro';
+import Flag from './Flag.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { nav, site } from '../lib/site';
+import { nav } from '../lib/site';
 import { url, isInside } from '../lib/url';
 const path = Astro.url.pathname;
 const current = (p: string) => (isInside(path, p) ? (path === url(p) ? 'page' : 'true') : undefined);
 ---
-<section class="notice" aria-label="About this site"><p class="wrap">An independent proposal. This is not an official Government of Ghana website.</p></section>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href={url('/')}><Mark /><span>{site.short}<span class="rest"> Design System</span></span></a>
-    <nav class="wide" aria-label="Main"><ul>{nav.map((n) => <li><a href={url(n.path)} aria-current={current(n.path)}>{n.label}</a></li>)}</ul></nav>
+<header class="site">
+  <div class="strip"><p class="wrap">An independent proposal. This is not an official Government of Ghana website.</p></div>
+  <div class="wrap identity">
+    <a class="brand" href={url('/')}><Flag /><span class="name">Ghana Services <span class="light">Design System</span></span></a>
     <ThemeToggle />
-    <details class="narrow">
-      <summary><Icon name="menu" />Menu</summary>
-      <nav aria-label="Main menu"><ul>{nav.map((n) => <li><a href={url(n.path)} aria-current={current(n.path)}>{n.label}</a></li>)}</ul></nav>
-    </details>
   </div>
+  <nav class="wide wrap" aria-label="Main"><ul>{nav.map((n) => <li><a href={url(n.path)} aria-current={current(n.path)}><span>{n.label}</span></a></li>)}</ul></nav>
+  <details class="narrow">
+    <summary class="wrap"><Icon name="menu" />Menu</summary>
+    <nav class="wrap" aria-label="Main menu"><ul>{nav.map((n) => <li><a href={url(n.path)} aria-current={current(n.path)}><span>{n.label}</span></a></li>)}</ul></nav>
+  </details>
 </header>
 <style>
-  .notice { background: var(--gs-color-surface-strong); font-size: var(--gs-text-sm); padding-block: 0.375rem; line-height: 1.4; }
-  .top { position: sticky; inset-block-start: 0; z-index: 10; background: var(--gs-color-page); border-block-end: 1px solid var(--gs-color-border); }
-  .bar { display: flex; align-items: center; gap: var(--gs-space-2); min-block-size: 4.25rem; }
-  .brand { display: flex; align-items: center; gap: var(--gs-space-3); margin-inline-end: auto; padding-block: 0.5rem; color: var(--gs-color-text); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.03em; text-decoration: none; line-height: 1.2; }
+  .site { background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .strip { background: rgb(0 0 0 / 0.24); font-size: 0.9375rem; line-height: 1.4; padding-block: 0.5rem; }
+  .identity { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-5) var(--gs-space-4); }
+  .brand { display: inline-flex; align-items: center; gap: 0.875rem; color: inherit; text-decoration: none; }
+  .brand:hover { color: inherit; } .brand:hover .name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+  .brand :global(.flag) { flex: none; outline: 1px solid rgb(255 255 255 / 0.65); }
+  .name { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; } .light { font-weight: 400; }
   ul { list-style: none; padding: 0; }
-  .wide ul { display: flex; gap: 0.125rem; }
-  .wide a { display: flex; align-items: center; min-block-size: var(--gs-target); padding-inline: 0.875rem; border-radius: var(--gs-radius-pill); color: var(--gs-color-text); text-decoration: none; transition: background-color var(--gs-duration-fast); }
-  .wide a:hover { background: var(--gs-color-surface-strong); }
-  .wide a[aria-current] { background: var(--gs-color-action-subtle); color: var(--gs-color-action); font-weight: 700; }
-  .narrow { display: none; }
-  summary { display: flex; align-items: center; gap: 0.375rem; min-block-size: var(--gs-target); padding-inline: 0.75rem; font-weight: 700; cursor: pointer; list-style: none; border-radius: var(--gs-radius-pill); }
+  .wide ul { display: flex; gap: var(--gs-space-6); }
+  .site nav a { display: flex; align-items: center; color: inherit; font-weight: 600; text-decoration: none; border-block-end: 5px solid transparent; }
+  .wide a { min-block-size: 3.25rem; padding-block-start: 5px; }
+  .site nav a:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }
+  .site .wide a[aria-current] { border-block-end-color: var(--gs-color-block-gold); }
+  .site nav a:focus-visible, .brand:focus-visible, summary:focus-visible { color: var(--gs-color-on-gold); }
+  .narrow { display: none; border-block-start: 1px solid rgb(255 255 255 / 0.3); }
+  summary { display: flex; align-items: center; gap: 0.5rem; min-block-size: 3.25rem; font-weight: 600; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  .narrow nav { position: absolute; inset-inline: 0; inset-block-start: 100%; background: var(--gs-color-page); border-block-end: 1px solid var(--gs-color-border); padding: var(--gs-space-2) var(--gs-gutter) var(--gs-space-5); }
-  .narrow a { display: flex; align-items: center; min-block-size: 3.25rem; border-block-end: 1px solid var(--gs-color-border); color: var(--gs-color-text); font-size: var(--gs-text-lg); text-decoration: none; }
-  .narrow a[aria-current] { color: var(--gs-color-action); font-weight: 700; }
-  @media (max-width: 58rem) { .wide { display: none; } .narrow { display: block; } }
-  @media (max-width: 30rem) { .rest { display: none; } }
+  summary:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+  .narrow nav { padding-block-end: var(--gs-space-5); }
+  .site .narrow a { min-block-size: 3.25rem; border-block-end: 1px solid rgb(255 255 255 / 0.3); padding-inline-start: 0.875rem; border-inline-start: 5px solid transparent; }
+  .site .narrow a[aria-current] { border-inline-start-color: var(--gs-color-block-gold); }
+  @media (max-width: 48rem) { .wide { display: none; } .narrow { display: block; } .identity { padding-block: var(--gs-space-4); } }
 </style>

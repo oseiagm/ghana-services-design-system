@@ -4,6 +4,9 @@ import { chromium } from 'playwright';
 const base = process.argv[2]; const shots = process.argv[3];
 const titles = { '': 'Say what your office does for people', 'services/': 'Services', 'services/get-a-permit/': 'Get a permit', 'documents/': 'Documents', 'contact/': 'Contact', 'all-parts/': 'All parts', 'news/': 'News', 'sample-news-story-1/': 'Sample news story 1', '?s=sample': 'Search results for: “sample”', 'nothing-here/': 'Page not found', 'documents/?gov=1': 'Documents' };
 const pages = Object.keys(titles);
+// The site answers before it has finished setting up, so wait for its real home page.
+const ready = async () => { try { return (await (await fetch(base, { signal: AbortSignal.timeout(5000) })).text()).includes(titles['']); } catch { return false; } };
+for (let n = 0; !(await ready()); n++) { if (n === 30) { console.log('FAIL the test site did not get ready'); process.exit(1); } await new Promise((r) => setTimeout(r, 1500)); }
 const browser = await chromium.launch(); let bad = 0;
 const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : more); };
 // Each page loads once, then is checked in light, dark and on a narrow phone.

@@ -3,6 +3,7 @@ title: On this page
 group: Navigation
 status: Draft
 summary: "Links to the sections of a long page and marks the one being read."
+also: "table of contents, summary"
 use:
   - "A page has four or more sections and people look for one of them."
 avoid:
@@ -15,6 +16,12 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The links are in a named navigation area."
+    - "The section being read is marked for screen readers too."
+  you:
+    - "Link to real headings."
 tokens: [action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

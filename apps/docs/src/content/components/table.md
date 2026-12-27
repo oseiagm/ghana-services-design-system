@@ -17,6 +17,13 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the table when it is too wide for the screen" }
   - { key: "Left and right arrows", action: "Scrolls it" }
+access:
+  built:
+    - "Wide tables scroll by themselves, and the keyboard can scroll them."
+  you:
+    - "Give it a caption."
+    - "Mark the header cells."
+    - "Do not use a table for layout."
 tokens: [text, border, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

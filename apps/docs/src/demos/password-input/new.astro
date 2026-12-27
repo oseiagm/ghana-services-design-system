@@ -1,4 +1,4 @@
 ---
 import { PasswordInput } from '@ghana-services/astro';
 ---
-<PasswordInput id="new-password" label="Make a password" hint="Use at least 12 characters. Three random words work well." autocomplete="new-password" />
+<PasswordInput id="new-password" label="Make a password" hint="Three random words work well." minLength={12} autocomplete="new-password" />

@@ -3,6 +3,7 @@ title: Contact details
 group: Page
 status: Draft
 summary: "Shows how to reach an office by phone, email or in person."
+also: "address"
 use:
   - "People may need help from a person."
 avoid:
@@ -13,6 +14,12 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "Phone numbers and email addresses are links."
+    - "Each detail is paired with its name for screen readers."
+  you:
+    - "Offer at least one way that does not need a phone call, for deaf people."
 tokens: [border-control, text-muted, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

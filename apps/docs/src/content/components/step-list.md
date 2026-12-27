@@ -12,6 +12,13 @@ avoid:
     instead: "Use a timeline or a step indicator."
 demos:
   - { id: main, title: "Step list" }
+access:
+  built:
+    - "It is a numbered list, so screen readers say how many steps there are."
+  you:
+    - "Do not write the numbers yourself in the headings."
+words:
+  - { good: "Pay the fee", bad: "Payment", why: "Start with a verb." }
 tokens: [action, on-action, border-control]
 changes:
   - { date: 2026-12-27, text: First version. }

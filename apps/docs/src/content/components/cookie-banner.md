@@ -3,6 +3,7 @@ title: Cookie banner
 group: Page
 status: Draft
 summary: "Asks people if you can use cookies that the service does not need."
+also: "consent"
 use:
   - "You want to use cookies the service does not need, such as ones that count visits."
 avoid:
@@ -13,6 +14,12 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each button and link" }
   - { key: "Enter or Space", action: "Chooses, then moves to the message that confirms it" }
+access:
+  built:
+    - "It comes near the start of the page and does not cover anything."
+    - "Accept and reject are equally easy to see and press."
+  you:
+    - "Keep the page usable while the banner shows."
 tokens: [surface, text, border-control, action, on-action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

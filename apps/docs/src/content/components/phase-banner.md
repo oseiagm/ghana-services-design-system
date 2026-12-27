@@ -15,6 +15,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The text is in the normal reading order."
+  you:
+    - "Say what the word, such as Trial, means for people."
 tokens: [info, info-subtle, border, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

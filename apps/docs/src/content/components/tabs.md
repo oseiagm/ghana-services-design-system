@@ -19,6 +19,13 @@ keyboard:
   - { key: "Tab", action: "Moves to the chosen tab, then into its content" }
   - { key: "Left and right arrows", action: "Moves between tabs" }
   - { key: "Home or End", action: "Goes to the first or last tab" }
+access:
+  built:
+    - "Arrow keys move between tabs."
+    - "Without JavaScript, people see every section."
+  you:
+    - "Keep tab names short and different."
+    - "Do not put errors inside a hidden tab."
 tokens: [action, text, border, border-control, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

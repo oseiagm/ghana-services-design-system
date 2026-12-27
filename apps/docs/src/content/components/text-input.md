@@ -20,6 +20,15 @@ demos:
   - { id: code, title: "Reference numbers", note: "Makes 1, I and l, and 0 and O, easier to tell apart." }
 keyboard:
   - { key: "Tab", action: "Moves to the field" }
+access:
+  built:
+    - "The hint and the error are read out with the label."
+    - "The border has enough contrast to see."
+  you:
+    - "Never use grey text inside the box as the label."
+    - "Set autocomplete for names, phone numbers and addresses."
+words:
+  - { good: "Full name, as it appears on your Ghana Card", bad: "Name", why: "Say exactly what you need." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

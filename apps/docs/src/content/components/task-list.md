@@ -14,6 +14,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The status is read out with the task."
+  you:
+    - "Use the same few status words everywhere."
 tokens: [success, info, danger, surface-strong, border, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

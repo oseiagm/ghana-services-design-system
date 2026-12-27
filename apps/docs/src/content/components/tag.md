@@ -3,6 +3,7 @@ title: Tag
 group: Content
 status: Draft
 summary: "Shows the status of something in one or two words."
+also: "badge, status label"
 use:
   - "People scan a list to see the state of each item."
 avoid:
@@ -12,6 +13,13 @@ avoid:
     instead: "Use a notice."
 demos:
   - { id: main, title: "Tag" }
+access:
+  built:
+    - "The word gives the meaning, not only the colour."
+  you:
+    - "Do not make it look like a button."
+words:
+  - { good: "In review", bad: "Your application is currently being processed", why: "One or two words." }
 tokens: [surface-strong, info, success, warning, danger]
 changes:
   - { date: 2026-12-27, text: First version. }

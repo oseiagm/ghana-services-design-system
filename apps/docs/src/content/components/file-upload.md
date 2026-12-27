@@ -3,6 +3,7 @@ title: File upload
 group: Forms
 status: Draft
 summary: "Lets people send a document or photo from their device."
+also: "attachment"
 use:
   - "You cannot decide without seeing the document."
 avoid:
@@ -16,6 +17,14 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the upload box" }
   - { key: "Enter or Space", action: "Opens the file chooser" }
+access:
+  built:
+    - "It uses the browser's own control, so people get the one they know."
+  you:
+    - "Say which types and sizes work before people choose."
+    - "Say when the upload is finished, in words."
+words:
+  - { good: "JPG, PNG or PDF, up to 5 MB", bad: "Upload a valid file", why: "Say the rules before people try." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, surface, action]
 changes:
   - { date: 2026-12-27, text: First version. }

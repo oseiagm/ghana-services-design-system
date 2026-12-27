@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Icon } from '@ghana-services/astro';
 import tokens from '@ghana-services/tokens/tokens.json';
 import Doc from '../../layouts/Doc.astro';
 import Opener from '../../components/Opener.astro';
@@ -27,6 +28,8 @@ const toc = [
   { id: 'when-to-use', label: 'When to use it' },
   ...(variants.length ? [{ id: 'variants', label: 'Variants' }] : []),
   { id: 'guidance', label: 'Guidance' },
+  ...(data.words.length ? [{ id: 'words', label: 'Words that work' }] : []),
+  { id: 'accessibility', label: 'Accessibility' },
   ...(data.keyboard.length ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
   ...(data.tokens.length ? [{ id: 'tokens', label: 'Colours used' }] : []),
   { id: 'changes', label: 'Changes' },
@@ -35,6 +38,8 @@ const toc = [
 <Doc title={data.title} description={data.summary} navLabel="Components" groups={await componentGroups()} toc={toc}>
   <Opener slot="opener" title={data.title} lede={data.summary} trail={[{ label: 'Components', path: '/components/' }]} status={data.status === 'Draft' ? undefined : data.status} />
   <Demo id={main.id} title={main.title} source={main.source}><main.View /></Demo>
+
+  {data.also && <p class="also">Also called: {data.also}</p>}
 
   <section id="when-to-use" class="when">
     <div><h2>Use it when</h2><ul>{data.use.map((u) => <li>{u}</li>)}</ul></div>
@@ -47,6 +52,12 @@ const toc = [
   </section>}
 
   <section id="guidance"><div class="prose"><Content /></div></section>
+
+  {data.words.length > 0 && <section id="words"><h2>Words that work</h2>
+    {data.words.map((w) => <div class="words"><p class="good"><span><Icon name="check" />Write</span>{w.good}</p><p class="bad"><span><Icon name="close" />Avoid</span>{w.bad}</p><p class="why">{w.why}</p></div>)}</section>}
+
+  <section id="accessibility"><h2>Accessibility</h2>
+    <div class="access"><div><h3>Built in</h3><ul>{data.access.built.map((x) => <li>{x}</li>)}</ul></div><div><h3>Your part</h3><ul>{data.access.you.map((x) => <li>{x}</li>)}</ul></div></div></section>
 
   {data.keyboard.length > 0 && <section id="keyboard"><h2>Keyboard</h2>
     <dl class="keys">{data.keyboard.map((k) => <div><dt><kbd>{k.key}</kbd></dt><dd>{k.action}</dd></div>)}</dl></section>}
@@ -65,6 +76,10 @@ const toc = [
   .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); }
   .when > div { padding-block-start: var(--gs-space-4); border-block-start: 4px solid var(--gs-color-danger); } .when > div:first-child { border-color: var(--gs-color-success); }
   .when h2 { font-size: var(--gs-text-lg); letter-spacing: -0.02em; } .when ul { padding-inline-start: 1.25rem; margin-block-start: var(--gs-space-3); } .when li + li { margin-block-start: var(--gs-space-2); }
+  .also { margin-block-start: var(--gs-space-4); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .access { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); } .access h3 { font-size: var(--gs-text-lg); } .access ul { margin-block-start: var(--gs-space-3); padding-inline-start: 1.25rem; } .access li + li { margin-block-start: var(--gs-space-2); }
+  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-4); } .words p { padding: var(--gs-space-4) var(--gs-space-5); border: 1px solid var(--gs-color-border); border-block-start: 4px solid var(--_c); font-size: var(--gs-text-lg); } .words span { display: flex; align-items: center; gap: var(--gs-space-2); margin-block-end: var(--gs-space-2); color: var(--_c); font-size: var(--gs-text-sm); font-weight: 700; } .words :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .good { --_c: var(--gs-color-success); } .bad { --_c: var(--gs-color-danger); } .words .why { grid-column: 1 / -1; padding: 0; border: 0; font-size: inherit; }
   .variant { margin-block-start: var(--gs-space-6); } .variant p { margin-block: var(--gs-space-2) 0; max-inline-size: var(--gs-measure); } .variant :global(.demo) { margin-block-start: var(--gs-space-4); }
   .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } dd { margin: 0; }
   kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.25rem; }

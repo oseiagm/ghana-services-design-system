@@ -1,0 +1,14 @@
+---
+import Details from './Details.astro';
+interface Props {
+  caption?: string;
+  /** Who made it, and its licence. */
+  credit?: string;
+}
+const { caption, credit } = Astro.props;
+---
+<figure class="gs-media">
+  <slot />
+  {(caption || credit) && <figcaption>{caption}{credit && <small>{credit}</small>}</figcaption>}
+  {Astro.slots.has('transcript') && <Details summary="Read the transcript"><slot name="transcript" /></Details>}
+</figure>

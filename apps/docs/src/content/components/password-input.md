@@ -16,6 +16,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the box, then to the Show button" }
   - { key: "Enter or Space", action: "Shows or hides the password when the button has focus" }
+access:
+  built:
+    - "The Show button is named, and says when the password is showing."
+    - "Password managers and pasting work."
+  you:
+    - "Say the rules before people type."
+    - "Do not make people remember or work out a puzzle to sign in."
+words:
+  - { good: "Use at least 12 characters", bad: "Use 1 capital, 1 number and 1 symbol", why: "Length protects people better, and is easier to do." }
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band, on-action]
 changes:
   - { date: 2026-12-27, text: First version. }

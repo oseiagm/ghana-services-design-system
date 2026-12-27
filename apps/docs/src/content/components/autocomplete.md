@@ -3,6 +3,7 @@ title: Autocomplete
 group: Forms
 status: Draft
 summary: "Lets people find one option in a long list by typing part of it."
+also: "combobox, typeahead"
 use:
   - "The list is too long to scroll, such as districts, schools or countries."
 avoid:
@@ -16,6 +17,13 @@ keyboard:
   - { key: "Down or Up arrow", action: "Opens the list and moves through it" }
   - { key: "Enter", action: "Chooses the marked option" }
   - { key: "Escape", action: "Closes the list" }
+access:
+  built:
+    - "The box follows the combobox pattern, so screen readers are told how many choices match."
+    - "Without JavaScript, people get an ordinary select."
+  you:
+    - "Give it a visible label."
+    - "Check the answer on the server, because people can leave text that matches nothing."
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band, action-subtle, on-action, border]
 changes:
   - { date: 2026-12-27, text: First version. }

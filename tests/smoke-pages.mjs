@@ -1,4 +1,5 @@
 // Checks every built page with axe, in light and dark, and that nothing scrolls sideways at 320px.
+// Legacy mode skips the extra page axe opens to join results from iframes. No page here has an iframe, and the check below fails if one appears.
 // node tests/smoke-pages.mjs <url> [light|dark|narrow] [1/2]
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
@@ -25,7 +26,8 @@ for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) problems.push(`${over}px too wide`);
       } else {
-        const { violations } = await new AxeBuilder({ page: p }).options({ resultTypes: ['violations'] }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+        if (await p.locator('iframe').count()) problems.push('has an iframe: turn off legacy mode');
+        const { violations } = await new AxeBuilder({ page: p }).options({ resultTypes: ['violations'] }).setLegacyMode(true).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         problems.push(...violations.map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.html.slice(0, 160)).join(' | ')}`));
       }
       if (problems.length) { failed++; console.log('FAIL', mode, path || 'home', problems.join('\n  ')); }

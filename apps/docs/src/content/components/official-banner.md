@@ -16,6 +16,12 @@ demos:
 keyboard:
   - { key: Tab, action: "Moves to \"How to check\"" }
   - { key: Enter or Space, action: Opens or closes the advice }
+access:
+  built:
+    - "It is a labelled region, so screen reader users can find it or skip it."
+    - "The help opens with the keyboard and without JavaScript."
+  you:
+    - "Use it only on real government websites."
 tokens: [surface-strong, text, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
@@ -32,8 +38,3 @@ People use this line to tell real websites from fake ones. It loses its value th
 ## Naming the owner
 
 Set `owner` to name one ministry or agency. Set `domain` if your official address does not end in `.gov.gh`.
-
-## Accessibility
-
-- It works without JavaScript.
-- It is a labelled region, so screen reader users can find it or skip it.

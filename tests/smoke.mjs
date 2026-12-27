@@ -52,7 +52,7 @@ if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   await m.click('.wide [data-menu] summary'); const opened = await open();
   const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
   await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
-  await m.click('.wide [data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
+  await m.click('.wide [data-menu] summary'); const inside = await m.evaluate(() => document.querySelector('.panel').getBoundingClientRect().bottom <= innerHeight); await m.mouse.click(640, 850); const away = inside && !(await open());
   console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
 }
 // The phone menu: opens over the page, reaches every link by scrolling, closes by Escape, outside press and tabbing out.
@@ -116,6 +116,16 @@ if (runs('parts')) {
   await m.fill('#region', 'east'); check('autocomplete filters', (await m.locator('#region-list [role=option]').count()) === 4 && await sent() === '');
   await m.locator('#region-list [role=option]', { hasText: 'Upper East' }).click(); check('autocomplete mouse', await m.inputValue('#region') === 'Upper East' && await sent() === 'Upper East');
   await m.fill('#region', 'nowhere'); await m.keyboard.press('Tab'); check('autocomplete no match sends nothing', await sent() === '');
+  await m.goto(base + 'components/password-input/'); const rule = m.locator('#new-password-rule'); await m.fill('#new-password', 'short'); const early = await rule.getAttribute('data-met'); await m.fill('#new-password', 'three random words'); check('password length', early === null && await rule.getAttribute('data-met') === '');
+  await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/share/'); await m.click('[data-gs-share] button'); await m.waitForTimeout(200);
+  check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://example.com/market-permit/' && (await m.textContent('[data-gs-share] button')).includes('Link copied'));
+  await m.goto(base + 'components/account-menu/'); await m.click('.gs-account summary'); const signOut = m.getByRole('button', { name: 'Sign out' }); const menuOpen = await signOut.isVisible();
+  const menuAxe = (await new AxeBuilder({ page: m }).include('.stage').analyze()).violations.map((v) => v.id); await signOut.focus(); await m.keyboard.press('Escape');
+  check(`account menu ${menuAxe}`, menuOpen && !menuAxe.length && !(await signOut.isVisible()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY'));
+  await m.goto(base + 'components/filters/'); await m.focus('#topic-2'); await m.keyboard.press('Space'); check('filter by keyboard', await m.isChecked('#topic-2') && await m.locator('.gs-chip:has(#topic-2) .gs-icon').isVisible());
+  await m.goto(base + 'components/'); const every = await m.locator('li[data-words]:visible').count(); await m.fill('#find', 'modal'); const one = await m.locator('li[data-words]:visible h3').allTextContents(); await m.waitForTimeout(500);
+  const said = await m.textContent('[data-count]'); await m.fill('#find', 'zzz'); const none = await m.locator('[data-group]:visible').count(); await m.fill('#find', '');
+  check(`find a component ${every} ${one} ${said}`, every > 50 && one.join() === 'Dialog' && said === '1 component' && none === 0 && await m.locator('li[data-words]:visible').count() === every);
   await m.route('https://www.google.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'weather' })); await m.goto(base + 'components/exit-this-page/'); await m.click('[data-gs-exit]'); await m.waitForURL('https://www.google.com/**'); await m.goBack().catch(() => {});
   check('exit skips the back button', !m.url().includes('exit-this-page'));
   await m.goto(base + 'components/header/'); await m.locator('[data-preview-width]').first().click(); await m.waitForTimeout(700);

@@ -1,0 +1,11 @@
+---
+import Button from './Button.astro';
+import TextInput from './TextInput.astro';
+interface Props { id: string; title: string; action: string; /** What people get, and how often. */ text: string; privacyHref: string; level?: 2 | 3; error?: string }
+const { id, title, action, text, privacyHref, level = 2, error } = Astro.props;
+const H = `h${level}` as 'h2';
+---
+<form class="gs-signup" method="post" action={action} aria-labelledby={`${id}-title`}>
+  <div><H id={`${id}-title`}>{title}</H><p>{text}</p></div>
+  <div><TextInput id={id} label="Email address" type="email" autocomplete="email" error={error} required /><Button type="submit">Sign up</Button><p class="gs-hint">You can stop at any time. <a href={privacyHref}>How we use your email address</a></p></div>
+</form>

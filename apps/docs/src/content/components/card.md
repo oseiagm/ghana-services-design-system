@@ -16,6 +16,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "Only the title is a link, so screen readers do not read out the whole card."
+    - "The whole card can be pressed."
+  you:
+    - "Do not put a second link or button inside."
+    - "Leave the alt text empty if the picture only decorates."
+words:
+  - { good: "Renew a permit", bad: "Read more", why: "Make the title say where it goes." }
 tokens: [page, border, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

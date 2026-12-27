@@ -14,6 +14,15 @@ demos:
   - { id: error, title: "With an error", note: "Mark only the box that is wrong." }
 keyboard:
   - { key: "Tab", action: "Moves to the next box" }
+access:
+  built:
+    - "Each box has its own label."
+    - "Phones show the number keyboard."
+  you:
+    - "Accept 3 and 03."
+    - "Say which part is wrong in the error."
+words:
+  - { good: "Date of birth must include a year", bad: "Error in date", why: "Say which part is missing." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

@@ -3,6 +3,7 @@ title: Details
 group: Content
 status: Draft
 summary: "Hides extra help that only some people need."
+also: "disclosure, show and hide"
 use:
   - "A few people need more explanation, and it would slow down the rest."
 avoid:
@@ -14,6 +15,13 @@ demos:
   - { id: main, title: "Details" }
 keyboard:
   - { key: "Enter or Space", action: "Opens or closes it" }
+access:
+  built:
+    - "It is a native element, so it opens with the keyboard and without JavaScript."
+  you:
+    - "Write link text that makes sense when read alone."
+words:
+  - { good: "Where is my Ghana Card number?", bad: "More information", why: "Use the question people have." }
 tokens: [action, action-hover, border-control, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

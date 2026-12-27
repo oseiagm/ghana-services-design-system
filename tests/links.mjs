@@ -8,6 +8,8 @@ const strip = (h) => h.replace(/<figure class="demo"[\s\S]*?<\/figure>/g, '').re
 let bad = 0, seen = 0;
 for (const p of pages) {
   const html = read(p);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) { bad++; console.log('FAIL repeated id', p, id); }
   for (const [, href] of strip(html).matchAll(/<(?:a|link)\b[^>]*?\shref="([^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:)/.test(href)) continue;
     seen++;

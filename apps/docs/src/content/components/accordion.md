@@ -3,6 +3,7 @@ title: Accordion
 group: Content
 status: Draft
 summary: "Folds sections away so people can open only the ones they need."
+also: "collapse, expander"
 use:
   - "There are several sections and most people need one or two."
 avoid:
@@ -15,6 +16,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the next title" }
   - { key: "Enter or Space", action: "Opens or closes it" }
+access:
+  built:
+    - "Each section is a native details element, so it opens with the keyboard and without JavaScript."
+    - "Browsers can find words inside closed sections, where they support it."
+  you:
+    - "Write headings that make sense on their own."
+    - "Use heading levels that follow the rest of the page."
+words:
+  - { good: "How long does it take?", bad: "Timelines", why: "Use the question people have." }
 tokens: [action, action-subtle, border-control, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

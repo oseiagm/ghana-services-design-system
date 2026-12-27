@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import type { icons } from './icons.js';
+interface Props { label?: string; views: { label: string; href: string; icon?: keyof typeof icons; current?: boolean }[] }
+const { label = 'View as', views } = Astro.props;
+---
+<nav class="gs-views" aria-label={label}><p aria-hidden="true">{label}</p><ul>{views.map((v) => <li><a href={v.href} aria-current={v.current ? 'true' : undefined}>{v.icon && <Icon name={v.icon} />}{v.label}</a></li>)}</ul></nav>

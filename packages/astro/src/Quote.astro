@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** The person who said it. Get their permission first. */
+  name: string; role?: string;
+  /** Where the words come from, such as a speech or report. */
+  source?: string; href?: string;
+}
+const { name, role, source, href } = Astro.props;
+---
+<figure class="gs-quote">
+  <blockquote cite={href}><slot /></blockquote>
+  <figcaption><strong>{name}</strong>{role && <span>{role}</span>}{source && <cite>{href ? <a href={href}>{source}</a> : source}</cite>}</figcaption>
+</figure>

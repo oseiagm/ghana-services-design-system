@@ -5,7 +5,7 @@ import Pattern from '../../demos/patterns/mobile-money.astro';
 import source from '../../demos/patterns/mobile-money.astro?raw';
 import { url } from '../../lib/url';
 ---
-<Guide section="patterns" toc={[['pin','Never ask for the PIN'],['steps','The steps'],['network','Ask for the service'],['wrong','When it goes wrong']]}>
+<Guide section="patterns" toc={[['pin','Never ask for the PIN'],['steps','The steps'],['ask-service','Ask for the service'],['wrong','When it goes wrong']]}>
   <Demo id="mobile-money" title="Mobile money" source={source}><Pattern /></Demo>
   <h2 id="pin">Never ask for the PIN</h2>
   <p>People approve the payment on their own phone. A page that asks for a mobile money PIN looks exactly like a scam. Say clearly that you will never ask for it.</p>
@@ -17,7 +17,7 @@ import { url } from '../../lib/url';
     <li>Update the page by yourself when the payment goes through. Give them a button to check again too.</li>
     <li>Show a <a href={url('/patterns/confirmation/')}>confirmation</a>, and send a receipt by text message.</li>
   </ol>
-  <h2 id="network">Ask for the service</h2>
+  <h2 id="ask-service">Ask for the service</h2>
   <p>Do not work it out from the number. People can move their number to another network. Check the current names of the services with your payment provider.</p>
   <h2 id="wrong">When it goes wrong</h2>
   <ul>

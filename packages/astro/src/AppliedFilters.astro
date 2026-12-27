@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  /** Each link opens the same list without that filter. */
+  filters: { label: string; href: string }[];
+  clearHref?: string;
+}
+const { filters, clearHref } = Astro.props;
+---
+<div class="gs-applied"><p>Showing only</p>
+  <ul class="gs-chips">{filters.map((f) => <li><a class="gs-chip" href={f.href}><span class="gs-visually-hidden">Remove filter: </span>{f.label}<Icon name="close" /></a></li>)}</ul>
+  {clearHref && <a href={clearHref}>Clear all filters</a>}
+</div>

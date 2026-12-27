@@ -18,6 +18,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the next checkbox" }
   - { key: "Space", action: "Ticks or clears it" }
+access:
+  built:
+    - "The question is read out with the choices."
+    - "Labels can be pressed, not only the boxes."
+  you:
+    - "Start with nothing chosen."
+    - "Link each error to the first box."
+words:
+  - { good: "Which documents do you have? Choose all that apply", bad: "Documents", why: "Say that people can choose more than one." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action, on-action]
 changes:
   - { date: 2026-12-27, text: First version. }

@@ -1,6 +1,6 @@
 // Optional extras. Every component works without this file.
 import { cookieBanner } from './cookies.js';
-import { autocomplete, exitThisPage, onThisPage, passwordInput } from './fields.js';
+import { autocomplete, exitThisPage, menu, onThisPage, passwordInput, share } from './fields.js';
 
 /** Counts characters as people type. Screen readers hear it after a pause, not on every key. */
 export function characterCount(box) {
@@ -99,7 +99,7 @@ const parts = [
   ['[data-gs-count]', characterCount], ['.gs-error-summary', errorSummary], ['[data-gs-tabs]', tabs],
   ['.gs-header', headerMenu], ['button[command][commandfor]', dialogButton],
   ['[data-gs-cookies]', cookieBanner], ['[data-gs-password]', passwordInput], ['[data-gs-autocomplete]', autocomplete],
-  ['[data-gs-on-this-page]', onThisPage], ['[data-gs-exit]', exitThisPage],
+  ['[data-gs-on-this-page]', onThisPage], ['[data-gs-exit]', exitThisPage], ['[data-gs-share]', share], ['[data-gs-menu]', menu],
 ];
 
 /** Adds the extras to everything inside root. Safe to call again after adding content. */

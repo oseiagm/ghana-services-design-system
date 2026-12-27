@@ -1,0 +1,6 @@
+---
+interface Props { title?: string; level?: 2 | 3 | 4 }
+const { title, level = 2 } = Astro.props;
+const H = `h${level}` as 'h2';
+---
+<div class="gs-callout">{title && <H>{title}</H>}<slot /></div>

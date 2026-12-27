@@ -13,6 +13,14 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The type and size are next to the link."
+  you:
+    - "Make the file accessible too, with headings and alt text."
+    - "Offer the same information as a page."
+words:
+  - { good: "Market stall rules 2027. PDF, 240 KB", bad: "Click here to download", why: "Say what it is and how big." }
 tokens: [border-control, action, action-subtle, text-muted, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

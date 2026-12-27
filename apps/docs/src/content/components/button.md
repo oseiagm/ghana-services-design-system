@@ -22,6 +22,17 @@ keyboard:
   - { key: Tab, action: Moves to the button }
   - { key: Enter, action: Presses the button or follows the link }
   - { key: Space, action: Presses the button. Does nothing on a link }
+access:
+  built:
+    - "The target is at least 44 pixels high."
+    - "Focus is easy to see on any background."
+    - "A button that is not ready can still be reached and read out."
+  you:
+    - "A button marked as disabled can still be pressed. Your code must ignore the press."
+    - "Use a button to do something and a link to go somewhere."
+    - "Say what happens next in the button's words."
+words:
+  - { good: "Send application", bad: "Submit", why: "Say what will happen." }
 tokens: [action, action-hover, on-action, action-subtle, danger, on-danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
@@ -38,9 +49,3 @@ Line buttons up with the left edge of the form. Put the main action first. On a 
 ## Avoid disabled buttons
 
 A greyed-out button does not tell people what is missing. Leave it active, and when someone presses it, show them what to fix.
-
-## Accessibility
-
-- Every button is at least 44 pixels tall. WCAG 2.2 AA asks for 24.
-- The focus ring is gold beside a dark band, so it shows on any background.
-- `aria-disabled` looks and sounds disabled but does not stop a click. Your code must ignore the press.

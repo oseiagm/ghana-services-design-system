@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+interface Props {
+  /** The full address of the page. */
+  url: string; title: string; label?: string;
+}
+const { url, title, label = 'Share this page' } = Astro.props;
+const text = encodeURIComponent(`${title} ${url}`);
+---
+<div class="gs-share" data-gs-share={url}>
+  <p>{label}</p>
+  <ul>
+    <li><Button variant="secondary" href={`https://wa.me/?text=${text}`}>WhatsApp</Button></li>
+    <li><Button variant="secondary" href={`mailto:?subject=${encodeURIComponent(title)}&body=${text}`}>Email</Button></li>
+    <li hidden><Button variant="secondary" icon="link">Copy link</Button></li>
+  </ul>
+</div>

@@ -15,6 +15,13 @@ keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter or Space", action: "Opens or closes the menu on small screens" }
   - { key: "Escape", action: "Closes the menu" }
+access:
+  built:
+    - "The menu button says if it is open or closed."
+    - "Escape closes the menu."
+  you:
+    - "Put a skip link before the header."
+    - "Keep the links in the same order on every page."
 tokens: [block-green, block-gold, on-block, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

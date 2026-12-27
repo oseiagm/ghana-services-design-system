@@ -3,6 +3,7 @@ title: Search
 group: Forms
 status: Draft
 summary: "Lets people find something by typing words."
+also: "search box"
 use:
   - "There is too much content to browse easily."
 avoid:
@@ -13,6 +14,14 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to the box, then the button" }
   - { key: "Enter", action: "Searches" }
+access:
+  built:
+    - "The box has a label, not only grey text inside it."
+    - "The area is marked as search."
+  you:
+    - "Say how many results there are in the results heading."
+words:
+  - { good: "Search permits", bad: "Search...", why: "Say what is being searched." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action, on-action]
 changes:
   - { date: 2026-12-27, text: First version. }

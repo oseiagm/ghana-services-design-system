@@ -11,7 +11,7 @@ import { url } from '../lib/url';
       <p class="lede">Use these components, patterns and guidance to make government services that are clear, consistent and easy to use on any phone.</p>
       <p class="go"><Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button><a href={url('/components/')}>See the components</a></p>
     </div>
-    <div class="image"><Photo name="independence-arch" eager sizes="(max-width: 56rem) 100vw, 50vw" position="60% 40%" /></div>
+    <div class="image"><Photo name="independence-arch" eager sizes="(max-width: 56rem) 100vw, 50vw" position="44% 0%" /></div>
   </section>
 
   <section class="start">
@@ -142,7 +142,7 @@ import { url } from '../lib/url';
   @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } .card { padding: var(--gs-space-5) var(--gs-space-4); } }
   @media (max-width: 56rem) {
     .split { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
-    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 10; } .hero .image :global(img) { object-position: 60% 12% !important; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
+    .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 10; } .hero .image :global(img) { object-position: 50% 0% !important; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
     .examples { display: block; min-block-size: 0; padding-block-end: 4.5rem; } .scene { position: static; aspect-ratio: 3 / 2; } .examples .panel { max-inline-size: none; margin-block-start: calc(-1 * var(--gs-space-7)); padding: var(--gs-space-5); }
     .hero { min-block-size: 0; } .hero .text { padding-block-end: 7rem; }
     .tools { padding-block: var(--gs-space-8); }

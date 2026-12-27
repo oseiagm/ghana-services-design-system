@@ -15,6 +15,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each button and link" }
   - { key: "Enter or Space", action: "Sends the answer" }
+access:
+  built:
+    - "Both answers are ordinary buttons in a form."
+  you:
+    - "Move people to a page that says thank you."
 tokens: [surface, border-control, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

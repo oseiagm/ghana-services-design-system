@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+interface Props { name: string; links: { label: string; href: string }[]; /** Where the sign out form is sent. */ signOut: string; label?: string }
+const { name, links, signOut, label = 'My account' } = Astro.props;
+---
+<details class="gs-account" data-gs-menu>
+  <summary><Icon name="user" />{label}<Icon name="chevron-down" /></summary>
+  <div><p>Signed in as <strong>{name}</strong></p>
+    <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    <form method="post" action={signOut}><Button type="submit" variant="secondary" full>Sign out</Button></form>
+  </div>
+</details>

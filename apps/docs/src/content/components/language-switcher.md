@@ -3,6 +3,7 @@ title: Language switcher
 group: Page
 status: Draft
 summary: "Lets people read the same page in another language."
+also: "translate"
 use:
   - "The whole page, and the pages it leads to, are translated by people."
 avoid:
@@ -13,6 +14,12 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "Each language is marked, so screen readers can choose the right voice where they have one."
+  you:
+    - "Write each language's name in that language."
+    - "Set the language of the page itself."
 tokens: [action, text, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

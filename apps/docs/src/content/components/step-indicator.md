@@ -3,6 +3,7 @@ title: Step indicator
 group: Navigation
 status: Draft
 summary: "Shows how far someone is through a form with a few steps."
+also: "stepper, wizard"
 use:
   - "A form has 3 to 6 steps, always in the same order."
 avoid:
@@ -12,6 +13,12 @@ avoid:
     instead: "Use a task list."
 demos:
   - { id: main, title: "Step indicator" }
+access:
+  built:
+    - "Finished steps are announced as done."
+    - "The current step is marked for screen readers."
+  you:
+    - "Put the step in the page title too."
 tokens: [action, border-control, text, text-muted]
 changes:
   - { date: 2026-12-27, text: First version. }

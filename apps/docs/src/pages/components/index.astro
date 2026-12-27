@@ -1,4 +1,5 @@
 ---
+import { TextInput } from '@ghana-services/astro';
 import Base from '../../layouts/Base.astro';
 import Opener from '../../components/Opener.astro';
 import { componentGroups } from '../../lib/components';
@@ -10,8 +11,9 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
 <Base title="Components" description="Every component, with a live demo, guidance and code to copy.">
   <Opener title="Components" lede="Working parts for forms and pages. Each has a live demo, guidance and code to copy." />
   <div class="wrap page">
-    {groups.map((g) => <section><h2>{g.title}</h2><ul>{g.entries.map((e) => { const View = preview(e); return (
-      <li><div class="art" data-gs-preview inert data-pagefind-ignore><View /></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
+    <div class="narrow-down" data-find hidden><TextInput id="find" label="Find a component" hint={`Type part of a name, such as date. There are ${groups.reduce((n, g) => n + g.entries.length, 0)}.`} type="search" autocomplete="off" /><p role="status" data-count></p></div>
+    {groups.map((g) => <section data-group><h2>{g.title}</h2><ul>{g.entries.map((e) => { const View = preview(e); return (
+      <li data-words={`${e.data.title} ${e.data.also ?? ''} ${e.data.summary}`.toLowerCase()}><div class="art" data-gs-preview inert data-pagefind-ignore><View /></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
     ); })}</ul></section>)}
   <section class="left-out"><h2>What we left out</h2>
     <ul>
@@ -23,11 +25,34 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
   </section>
   </div>
 </Base>
+<script>
+  // Narrows the list as people type. Without this, the whole list shows.
+  const box = document.querySelector<HTMLElement>('[data-find]')!;
+  const input = box.querySelector('input')!;
+  const count = box.querySelector('[data-count]')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+  let timer = 0;
+  const find = () => {
+    const wanted = input.value.trim().toLowerCase().split(/\s+/);
+    let left = 0;
+    for (const g of groups) {
+      let here = 0;
+      g.querySelectorAll<HTMLElement>('li[data-words]').forEach((li) => { li.hidden = !wanted.every((w) => li.dataset.words!.includes(w)); if (!li.hidden) here++; });
+      g.hidden = !here; left += here;
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { count.textContent = !input.value.trim() ? '' : left ? `${left} ${left === 1 ? 'component' : 'components'}` : 'Nothing matches. Try another word.'; }, 300);
+  };
+  box.hidden = false;
+  input.addEventListener('input', find);
+  if (input.value) find();
+</script>
 <style>
+  .narrow-down { margin-block-end: var(--gs-space-7); } .narrow-down p[data-count] { min-block-size: 1.6em; margin-block-start: var(--gs-space-2); font-weight: 600; }
   .page { padding-block-start: var(--gs-space-8); } section + section { margin-block-start: var(--gs-space-8); }
   ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-5); }
   li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
-  .art { display: grid; place-items: safe center; place-content: safe center stretch; block-size: 14rem; padding: var(--gs-space-6); background: var(--gs-color-action-subtle); overflow: hidden; zoom: 0.85; } .art > :global(*) { max-inline-size: 100%; } .art > :global(:is(header, footer, section, nav, .gs-notice, .gs-tabs, .gs-accordion, .gs-summary-list, .gs-task-list, .gs-card, .gs-table-scroll, .gs-phase-banner, .gs-cookie-banner, .gs-steps, .gs-feedback, .gs-contact, .gs-download, .gs-figures, .gs-progress, .gs-step-list, .gs-timeline, .gs-exit)) { inline-size: 100%; }
+  .art { display: grid; place-items: safe center; place-content: safe center stretch; block-size: 14rem; padding: var(--gs-space-6); background: var(--gs-color-action-subtle); overflow: hidden; zoom: 0.85; } .art > :global(*) { max-inline-size: 100%; } .art > :global(:is(header, footer, section, nav, .gs-notice, .gs-tabs, .gs-accordion, .gs-summary-list, .gs-task-list, .gs-card, .gs-table-scroll, .gs-phase-banner, .gs-cookie-banner, .gs-steps, .gs-feedback, .gs-contact, .gs-download, .gs-figures, .gs-progress, .gs-step-list, .gs-timeline, .gs-exit, .gs-callout, .gs-quote, .gs-media, .gs-tiles, .gs-signup, .gs-share, .gs-filters)) { inline-size: 100%; }
   .art:has(> :global(*:nth-child(2))) { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: var(--gs-space-2); } .art:has(> :global(.gs-error-summary)) { display: block; } .art > :global(br) { display: none; }
   .body { padding: var(--gs-space-5); } h3 { font-size: var(--gs-text-xl); } p { margin-block-start: var(--gs-space-2); } a::after { content: ""; position: absolute; inset: 0; }
   .left-out { max-inline-size: var(--gs-measure); } .left-out ul { grid-template-columns: 1fr; gap: var(--gs-space-3); margin-block-start: var(--gs-space-4); } .left-out li { overflow: visible; background: none; border: 0; box-shadow: none; } .left-out a::after { content: none; }

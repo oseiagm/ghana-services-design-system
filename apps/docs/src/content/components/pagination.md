@@ -16,6 +16,12 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The links are in a named navigation area."
+    - "The current page is marked for screen readers."
+  you:
+    - "Put the page number in the page title."
 tokens: [action, on-action, action-subtle, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

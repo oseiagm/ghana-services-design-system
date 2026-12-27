@@ -15,10 +15,20 @@ demos:
   - { id: main, title: "Radios" }
   - { id: hints, title: "With hints", note: "Add a hint only where a choice needs explaining." }
   - { id: error, title: "With an error" }
+  - { id: boxed, title: "In boxes", note: "For 2 to 4 choices that each need a line of explanation." }
 keyboard:
   - { key: "Tab", action: "Moves into or out of the group" }
   - { key: "Arrow keys", action: "Moves between options and chooses one" }
   - { key: "Space", action: "Chooses the current option" }
+access:
+  built:
+    - "The question is read out with the choices."
+    - "Arrow keys move between choices."
+  you:
+    - "Start with nothing chosen."
+    - "Do not send the form when someone chooses."
+words:
+  - { good: "How do you want to pay?", bad: "Payment method selection", why: "Ask a question people would ask." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action]
 changes:
   - { date: 2026-12-27, text: First version. }

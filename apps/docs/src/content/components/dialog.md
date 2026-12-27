@@ -3,6 +3,7 @@ title: Dialog
 group: Content
 status: Draft
 summary: "Interrupts people to confirm something they cannot undo."
+also: "modal, pop-up"
 use:
   - "People are about to delete or cancel something for good."
 avoid:
@@ -16,6 +17,15 @@ keyboard:
   - { key: "Tab", action: "Moves between the buttons and stays inside" }
   - { key: "Escape", action: "Closes it and changes nothing" }
   - { key: "Enter or Space", action: "Presses the button" }
+access:
+  built:
+    - "Focus moves in, stays in and returns to the button."
+    - "Escape closes it."
+  you:
+    - "Give it a clear title."
+    - "Do not open it without someone pressing something."
+words:
+  - { good: "Cancel your application?", bad: "Are you sure?", why: "Say what is about to happen." }
 tokens: [page, text, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
@@ -28,7 +38,3 @@ Use the title to ask it, and name each button after what it does. "Keep applicat
 ## Without JavaScript
 
 New browsers open it on their own. Older ones need the optional script, so link to a page that asks the same question as a fallback.
-
-## Accessibility
-
-It uses the browser's own `dialog` element. Focus moves in when it opens and goes back to the button when it closes.

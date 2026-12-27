@@ -3,6 +3,7 @@ title: Key figures
 group: Content
 status: Draft
 summary: "Shows a few important numbers in large type."
+also: "statistics, stats"
 use:
   - "Two to four numbers are the main point of the page."
 avoid:
@@ -12,6 +13,14 @@ avoid:
     instead: "Write a sentence."
 demos:
   - { id: main, title: "Key figures", note: "The numbers are made up." }
+access:
+  built:
+    - "They are a list, so screen readers say how many there are."
+    - "Each number is read out with its label."
+  you:
+    - "Write out what the number means in the text as well."
+words:
+  - { good: "9 days, the average wait", bad: "9.27 days mean TAT", why: "Round it, and use plain words." }
 tokens: [action, text, text-muted]
 changes:
   - { date: 2026-12-27, text: First version. }

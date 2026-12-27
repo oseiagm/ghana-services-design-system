@@ -13,6 +13,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Goes to the field with the error" }
+access:
+  built:
+    - "Focus moves to it, so screen readers read it first."
+    - "Each link moves to the field with the problem."
+  you:
+    - "Use the same words here and next to the field."
+    - "Add \"Error:\" to the start of the page title."
+words:
+  - { good: "Enter your phone number", bad: "Invalid input", why: "Say how to fix it, not that it is wrong." }
 tokens: [danger, danger-hover, page, text, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

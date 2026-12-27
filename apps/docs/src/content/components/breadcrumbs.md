@@ -15,6 +15,15 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The links are in a named navigation area."
+    - "The current page is marked for screen readers."
+  you:
+    - "If a page has two sets, give each its own label."
+    - "Use the same names as the page headings."
+words:
+  - { good: "Home, Permits, Market stall permit", bad: "Back, Up, Current", why: "Use the names of the pages." }
 tokens: [action, action-hover, text, focus, focus-band, text-muted]
 changes:
   - { date: 2026-12-27, text: First version. }
@@ -23,7 +32,3 @@ changes:
 ## Where it goes
 
 Put it near the top of the page, before the main heading. Use the same names as the pages it links to.
-
-## Accessibility
-
-The last item is the current page. It is marked as current and is not a link. If a page has two sets, give each its own `label`.

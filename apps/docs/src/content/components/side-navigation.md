@@ -3,6 +3,7 @@ title: Side navigation
 group: Navigation
 status: Draft
 summary: "Lists the pages in one section of a website."
+also: "sidebar, side menu"
 use:
   - "A section has several pages of equal importance."
 avoid:
@@ -15,6 +16,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "The current page is marked by a line and bold text, and for screen readers."
+  you:
+    - "Give it a name that is different from other menus on the page."
 tokens: [action, action-subtle, border, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

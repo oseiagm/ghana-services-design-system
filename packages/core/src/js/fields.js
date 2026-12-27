@@ -14,6 +14,12 @@ export function passwordInput(box) {
   button.hidden = false;
   button.addEventListener('click', () => { const on = input.type === 'password'; show(on); spoken.textContent = `Your password is ${on ? 'showing' : 'hidden'}`; });
   input.form?.addEventListener('submit', () => show(false));
+  const rule = document.getElementById(`${input.id}-rule`);
+  if (rule) input.addEventListener('input', () => {
+    const met = input.value.length >= input.minLength;
+    if (met !== rule.hasAttribute('data-met')) spoken.textContent = met ? 'Your password is long enough' : 'Your password is too short';
+    rule.toggleAttribute('data-met', met);
+  });
 }
 
 const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ɛ/g, 'e').replace(/ɔ/g, 'o').replace(/ŋ/g, 'n').trim();
@@ -122,4 +128,33 @@ export function exitThisPage(link) {
     timer = setTimeout(() => { presses = 0; }, 3000);
     if (presses === 3) leave();
   });
+}
+
+/** Adds a button that copies the link. The other ways to share are ordinary links. */
+export function share(box) {
+  const button = box.querySelector('button');
+  if (!button || !navigator.clipboard) return;
+  const label = button.lastChild;
+  const spoken = document.createElement('p');
+  spoken.className = 'gs-visually-hidden';
+  spoken.setAttribute('role', 'status');
+  box.append(spoken);
+  button.parentElement.hidden = false;
+  let timer;
+  button.addEventListener('click', async () => {
+    let text = 'Link copied';
+    try { await navigator.clipboard.writeText(box.dataset.gsShare); } catch { text = 'Could not copy'; }
+    label.textContent = text;
+    spoken.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = 'Copy link'; spoken.textContent = ''; }, 4000);
+  });
+}
+
+/** Closes an open menu with Escape, or when people press or tab outside it. */
+export function menu(details) {
+  const outside = (event) => { if (details.open && !details.contains(event.target)) details.open = false; };
+  document.addEventListener('click', outside);
+  document.addEventListener('focusin', outside);
+  details.addEventListener('keydown', (event) => { if (event.key === 'Escape' && details.open) { details.open = false; details.querySelector('summary').focus(); } });
 }

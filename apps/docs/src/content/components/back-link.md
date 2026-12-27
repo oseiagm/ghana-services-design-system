@@ -14,6 +14,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
+access:
+  built:
+    - "It is an ordinary link, and the arrow is hidden from screen readers."
+  you:
+    - "Take people to the page they came from, with their answers still there."
 tokens: [text, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

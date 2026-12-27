@@ -16,6 +16,11 @@ demos:
   - { id: error, title: "With an error" }
 keyboard:
   - { key: "Tab", action: "Moves to the field" }
+access:
+  built:
+    - "Screen readers hear how many characters are left after a pause, not on every key."
+  you:
+    - "Let people type past the limit and tell them, so that pasted text is not lost."
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
@@ -28,7 +33,3 @@ Only set a limit if there is a good reason. Let people go over it, tell them by 
 ## Size
 
 Set `rows` to suit the answer you expect. People can drag the corner to make it taller.
-
-## Accessibility
-
-Screen readers hear the count one second after typing stops, so it does not interrupt.

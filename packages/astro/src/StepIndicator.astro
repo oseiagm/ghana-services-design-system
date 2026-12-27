@@ -7,6 +7,6 @@ interface Props {
 const { steps, current } = Astro.props;
 ---
 <div class="gs-steps">
-  <p>Step {current} of {steps.length}<span>: {steps[current - 1]}</span></p>
+  <p>Step {current} of {steps.length}<span>: {steps[current - 1]}</span>{steps[current] && <small>Next: {steps[current]}</small>}</p>
   <ol>{steps.map((s, i) => <li data-done={i + 1 < current ? '' : undefined} aria-current={i + 1 === current ? 'step' : undefined}>{s}{i + 1 < current && <span class="gs-visually-hidden">, done</span>}</li>)}</ol>
 </div>

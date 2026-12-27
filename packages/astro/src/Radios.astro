@@ -2,17 +2,19 @@
 interface Choice { value: string; label: string; hint?: string; checked?: boolean; /** Puts the word "or" above this choice. */ or?: boolean }
 interface Props {
   id: string; legend: string; options: Choice[]; name?: string; hint?: string; error?: string;
+  /** Puts each choice in a box. Good for 2 to 4 choices that need explaining. */
+  boxed?: boolean;
   /** Use when this is the only question on the page. The question becomes the page heading. */
   pageHeading?: boolean;
 }
-const { id, legend, options, name = id, hint, error, pageHeading } = Astro.props;
+const { id, legend, options, name = id, hint, error, pageHeading, boxed } = Astro.props;
 const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
 ---
 <fieldset class="gs-fieldset" aria-describedby={describedBy}>
   <legend class:list={['gs-legend', pageHeading && 'gs-legend--page']}>{pageHeading ? <h1>{legend}</h1> : legend}</legend>
   {hint && <p class="gs-hint" id={`${id}-hint`}>{hint}</p>}
   {error && <p class="gs-error" id={`${id}-error`}><span class="gs-visually-hidden">Error: </span>{error}</p>}
-  <div class="gs-choices">
+  <div class:list={['gs-choices', boxed && 'gs-choices--boxed']}>
     {options.map((o, i) => {
       const own = i ? `${id}-${i + 1}` : id;
       return <>{o.or && <p class="gs-or">or</p>}<div class="gs-choice"><input type="radio" id={own} name={name} value={o.value} checked={o.checked} aria-describedby={o.hint ? `${own}-hint` : undefined} /><label for={own}>{o.label}</label>{o.hint && <p class="gs-hint" id={`${own}-hint`}>{o.hint}</p>}</div></>;

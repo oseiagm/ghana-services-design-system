@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; legend: string; name?: string; options: { value: string; label: string; checked?: boolean }[] }
+const { id, legend, name = id, options } = Astro.props;
+---
+<fieldset class="gs-fieldset gs-filters">
+  <legend class="gs-legend">{legend}</legend>
+  <div class="gs-chips">{options.map((o, i) => <label class="gs-chip"><input type="checkbox" id={i ? `${id}-${i + 1}` : id} name={name} value={o.value} checked={o.checked} /><Icon name="check" />{o.label}</label>)}</div>
+</fieldset>

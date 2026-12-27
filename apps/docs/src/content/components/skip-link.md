@@ -13,6 +13,11 @@ demos:
 keyboard:
   - { key: "Tab", action: "Shows the link" }
   - { key: "Enter", action: "Jumps to the main content" }
+access:
+  built:
+    - "It appears when it gets focus, and is the first thing in the page."
+  you:
+    - "Check that it moves focus to the main content on every page."
 tokens: [block-gold, on-gold, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

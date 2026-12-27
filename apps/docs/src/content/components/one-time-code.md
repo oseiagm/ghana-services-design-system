@@ -3,6 +3,7 @@ title: One-time code
 group: Forms
 status: Draft
 summary: "Lets people type a code you sent to their phone."
+also: "OTP, verification code"
 use:
   - "You need to check that a phone number belongs to someone."
 avoid:
@@ -13,6 +14,15 @@ demos:
   - { id: error, title: "Error" }
 keyboard:
   - { key: "Tab", action: "Moves to the box" }
+access:
+  built:
+    - "Phones can fill in the code by themselves."
+    - "There is one box, so it can be pasted into and corrected."
+  you:
+    - "Give people at least 10 minutes."
+    - "Offer a way that does not need a text message."
+words:
+  - { good: "We sent 6 numbers to 024 000 0000", bad: "Enter OTP", why: "Avoid short forms such as OTP." }
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

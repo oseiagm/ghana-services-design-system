@@ -46,7 +46,7 @@ pnpm deploy:site --dry-run    # does everything except upload
 pnpm deploy:site              # makes it public
 ```
 
-The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. If you add your own domain, change `SITE_URL` in `scripts/deploy.mjs`.
+The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. To use another domain, change `domains` in `cloudflare.config.ts` and `SITE_URL` in `scripts/deploy.mjs`.
 
 ### Anywhere else
 

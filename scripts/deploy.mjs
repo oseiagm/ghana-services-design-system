@@ -3,8 +3,8 @@
 //   pnpm deploy:site --dry-run  do everything except upload
 import { execSync } from 'node:child_process';
 
-// The public address, used in the sitemap and link previews. Change it when you add your own domain.
-const SITE_URL = process.env.SITE_URL ?? 'https://ghana-services-design-system.cloudflareos-01eeeb.workers.dev';
+// The public address, used in the sitemap and link previews. Keep it the same as `domains` in cloudflare.config.ts.
+const SITE_URL = process.env.SITE_URL ?? 'https://gsds.oseiagm.com';
 
 const run = (command) => execSync(command, { stdio: 'inherit', env: { ...process.env, SITE_URL, BASE_PATH: '/' } });
 try {

@@ -9,7 +9,8 @@ avoid:
   - when: "The information is needed to finish a task."
     instead: "Put it in the page itself."
 demos:
-  - { id: main, title: "Footer" }
+  - { id: main, title: "For a ministry" }
+  - { id: simple, title: "For a small office" }
 keyboard:
   - { key: "Tab", action: "Moves to each link" }
   - { key: "Enter", action: "Follows the link" }
@@ -21,11 +22,14 @@ access:
 tokens: [block-deep, block-gold, on-block, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "Added the name and mark, contact details, social links and a row for legal links." }
 ---
 
 ## What to include
 
-Always link to contact details, an accessibility page and a privacy page. Say who runs the website.
+Always link to contact details, an accessibility page and a privacy page. Say who runs the website. A ministry can add its mark, opening hours and social accounts. Put your mark in the `mark` slot.
+
+The national flag and coat of arms are protected by the Flag and Arms Protection Act, 1959 (Act 61). Get permission before you use them.
 
 ## What to leave out
 

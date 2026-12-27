@@ -1,4 +1,5 @@
 ---
+import { Icon } from '@ghana-services/astro';
 import { url, isCurrent } from '../lib/url';
 interface Props { label: string; groups: { title: string; items: { label: string; path: string }[] }[] }
 const { label, groups } = Astro.props;
@@ -6,7 +7,7 @@ const path = Astro.url.pathname;
 ---
 <nav class="side" aria-label={label}>
   <details open data-side>
-    <summary>{label}</summary>
+    <summary><span>{label}</span><span class="when-shut"><Icon name="chevron-down" /></span><span class="when-open">Close<Icon name="close" /></span></summary>
     {groups.map((g) => (
       <div class="group"><h2>{g.title}</h2><ul>{g.items.map((i) => <li><a href={url(i.path)} aria-current={isCurrent(path, i.path) ? 'page' : undefined}>{i.label}</a></li>)}</ul></div>
     ))}
@@ -27,5 +28,5 @@ const path = Astro.url.pathname;
   a { text-decoration: none; } a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   a[aria-current] { font-weight: 700; }
   @media (min-width: 62.01rem) { .side { padding: 0.25rem 0.25rem 0.25rem 1rem; margin-inline-start: -1rem; } }
-  @media (max-width: 62rem) { summary { display: list-item; } details[open] { padding-block-end: var(--gs-space-4); } }
+  @media (max-width: 62rem) { summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 3.5rem; list-style: none; } summary::-webkit-details-marker { display: none; } summary > span { display: inline-flex; align-items: center; gap: var(--gs-space-2); } summary :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; } details[open] .when-shut, details:not([open]) .when-open { display: none; } .when-open { color: var(--gs-color-action); } details[open] { padding-block-end: var(--gs-space-4); } }
 </style>

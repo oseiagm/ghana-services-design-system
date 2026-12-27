@@ -110,6 +110,15 @@ if (runs('parts')) {
   const was = await m.getAttribute('html', 'data-mode'); await m.click('.mini-actions [data-theme-toggle]'); await m.waitForTimeout(300); const now = await m.getAttribute('html', 'data-mode');
   const row = await m.evaluate(() => { const [mode, find] = ['.mini-actions [data-theme-toggle]', '.mini-find'].map((x) => document.querySelector(x).getBoundingClientRect()); return mode.right <= find.left && mode.top >= 0 && find.top >= 0; });
   check('mode switch in the scroll header', was !== now && row, { was, now, row }); await m.click('.mini-actions [data-theme-toggle]');
+  // The ministry header: menus open and close, one at a time, and the phone button turns into Close.
+  {
+  await m.goto(base + 'preview/header/main/'); const tops = m.locator('.gs-header__nav summary'); await tops.nth(0).click(); await tops.nth(1).click();
+  const one = await m.evaluate(() => [...document.querySelectorAll('.gs-header__nav details')].map((d) => d.open).join()); await m.keyboard.press('Escape'); const shut = await m.locator('.gs-header__nav details[open]').count();
+  await m.setViewportSize({ width: 360, height: 800 }); const btn = m.locator('.gs-header__menu'); const says = [(await btn.innerText()).trim()]; const level = await m.evaluate(() => { const [x, y] = ['.gs-header__brand', '.gs-header__menu'].map((q) => document.querySelector(q).getBoundingClientRect()); return x.right <= y.left && y.top < x.bottom; });
+  await btn.click(); says.push((await btn.innerText()).trim(), await m.locator('.gs-header__search').isVisible()); await btn.click(); says.push((await btn.innerText()).trim(), await m.locator('.gs-header__nav').isVisible());
+  check('ministry header', one === 'false,true' && shut === 0 && level && says.join() === 'Menu,Close,true,Menu,false', { one, shut, level, says });
+  await m.goto(base + 'components/button/'); const side = m.locator('.side summary'); const label = [(await side.innerText()).trim()]; await side.click(); label.push((await side.innerText()).replace(/\s+/g, ' ').trim()); check('side menu says close', label.join() === 'Components,Components Close', label); await m.setViewportSize({ width: 1366, height: 900 });
+  }
   // Each demo opens alone in a new tab.
   await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
   check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();

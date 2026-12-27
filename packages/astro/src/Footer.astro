@@ -1,8 +1,34 @@
 ---
-interface Props { columns?: { title: string; links: { label: string; href: string }[] }[] }
-const { columns = [] } = Astro.props;
+interface Link { label: string; href: string }
+interface Props {
+  /** The office, shown beside its mark. */
+  name?: string;
+  /** Shown under the name, such as "Republic of Ghana". */
+  parent?: string;
+  columns?: { title: string; links: Link[] }[];
+  /** How to reach the office. Leave out any you do not have. */
+  contact?: { address?: string; phone?: string; email?: string; hours?: string };
+  /** Your accounts elsewhere, by name. */
+  social?: Link[];
+  /** Privacy, accessibility and other links every page needs. */
+  legal?: Link[];
+}
+const { name, parent, columns = [], contact, social = [], legal = [] } = Astro.props;
+const lead = name || contact || social.length > 0;
 ---
 <footer class="gs-footer">
-  {columns.length > 0 && <div class="gs-footer__links">{columns.map((c) => <div><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>)}</div>}
-  <div class="gs-footer__base"><div><slot /></div><slot name="logo" /></div>
+  {(lead || columns.length > 0) && <div class="gs-footer__main">
+    {lead && <div class="gs-footer__lead">
+      {name && <div class="gs-footer__brand">{Astro.slots.has('mark') && <><slot name="mark" /><span class="gs-footer__rule" aria-hidden="true"></span></>}<p>{name}{parent && <small> {parent}</small>}</p></div>}
+      {contact && <address>
+        {contact.address && <p>{contact.address}</p>}
+        {contact.phone && <p>Phone: <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a></p>}
+        {contact.email && <p>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+        {contact.hours && <p>{contact.hours}</p>}
+      </address>}
+      {social.length > 0 && <div class="gs-footer__social"><p>Follow us</p><ul>{social.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>}
+    </div>}
+    {columns.length > 0 && <div class="gs-footer__links">{columns.map((c) => <div><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>)}</div>}
+  </div>}
+  <div class="gs-footer__base"><div>{legal.length > 0 && <ul class="gs-footer__legal">{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}<slot /></div><slot name="logo" /></div>
 </footer>

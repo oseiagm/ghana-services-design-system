@@ -8,14 +8,37 @@
     "src"
   ],
   "exports": {
-    ".": "./src/js/index.js",
-    "./ghana": "./src/js/ghana.js",
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./src/js/index.js"
+    },
+    "./ghana": {
+      "types": "./dist/types/ghana.d.ts",
+      "default": "./src/js/ghana.js"
+    },
+    "./cookies": {
+      "types": "./dist/types/cookies.d.ts",
+      "default": "./src/js/cookies.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons.d.ts",
+      "default": "./src/js/icons.js"
+    },
+    "./shared": {
+      "types": "./dist/types/shared.d.ts",
+      "default": "./src/js/shared.js"
+    },
     "./index.css": "./src/css/index.css",
     "./css/*": "./src/css/*",
     "./gs.min.css": "./dist/gs.min.css",
     "./gs.min.js": "./dist/gs.min.js"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
-  }
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/gs.min.js"
+  ]
 }

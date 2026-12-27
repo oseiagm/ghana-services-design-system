@@ -1,11 +1,20 @@
 // Checks for Ghanaian formats. They accept what people actually type, then tidy it.
 // They check the shape only. They cannot tell you that a number exists or belongs to someone.
 
-const ok = (value, display = value) => ({ ok: true, value, display });
-const fail = (message) => ({ ok: false, message });
+/**
+ * What every check returns: the tidied value and how to show it, or a message that says how to fix it.
+ * @template [T=string]
+ * @typedef {{ ok: true, value: T, display: string } | { ok: false, message: string }} Checked
+ */
+const ok = (value, display = value) => (/** @type {const} */ ({ ok: true, value, display }));
+const fail = (message) => (/** @type {const} */ ({ ok: false, message }));
 const strip = (input) => String(input ?? '').trim().replace(/[\s().\u2010-\u2015-]/g, '');
 
-/** Ghana phone number. value: +233240000000, display: 024 000 0000 */
+/**
+ * Ghana phone number. value: +233240000000, display: 024 000 0000
+ * @param {unknown} input
+ * @returns {Checked}
+ */
 export function parsePhone(input) {
   const raw = strip(input);
   if (!raw) return fail('Enter your phone number');
@@ -19,7 +28,12 @@ export function parsePhone(input) {
   return ok(`+233${local}`, `0${local.slice(0, 2)} ${local.slice(2, 5)} ${local.slice(5)}`);
 }
 
-/** Ghana Card personal ID number. Sources disagree on the length, so it can be changed. */
+/**
+ * Ghana Card personal ID number. Sources disagree on the length, so it can be changed.
+ * @param {unknown} input
+ * @param {{ digits?: number, prefixes?: string[] }} [options]
+ * @returns {Checked}
+ */
 export function parseGhanaCard(input, { digits = 9, prefixes = ['GHA'] } = {}) {
   const raw = strip(input).toUpperCase();
   const example = `${prefixes[0]}-${'0'.repeat(digits)}-0`;
@@ -32,7 +46,11 @@ export function parseGhanaCard(input, { digits = 9, prefixes = ['GHA'] } = {}) {
   return ok(`${prefix}-${rest.slice(0, digits)}-${rest.slice(digits)}`);
 }
 
-/** GhanaPostGPS digital address, such as GA-000-0000 */
+/**
+ * GhanaPostGPS digital address, such as GA-000-0000
+ * @param {unknown} input
+ * @returns {Checked}
+ */
 export function parseDigitalAddress(input) {
   const raw = strip(input).toUpperCase();
   if (!raw) return fail('Enter your digital address, such as GA-000-0000');
@@ -41,7 +59,11 @@ export function parseDigitalAddress(input) {
   return ok(`${m[1]}-${m[2]}-${m[3]}`);
 }
 
-/** Money in cedis. value is a whole number of pesewas, so sums stay exact. */
+/**
+ * Money in cedis. value is a whole number of pesewas, so sums stay exact.
+ * @param {unknown} input
+ * @returns {Checked<number>}
+ */
 export function parseCedis(input) {
   const raw = String(input ?? '').trim().replace(/^(GH₵|GHS|GHC|₵)\s*/i, '').replace(/[\s,]/g, '');
   if (!raw) return fail('Enter an amount in cedis');
@@ -51,5 +73,5 @@ export function parseCedis(input) {
   return ok(pesewas, formatCedis(pesewas));
 }
 
-export const formatCedis = (pesewas) =>
+export const formatCedis = (/** @type {number} */ pesewas) =>
   `GH₵ ${(pesewas / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

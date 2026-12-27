@@ -1,5 +1,6 @@
 // Optional extras. Every component works without this file.
 import { cookieBanner } from './cookies.js';
+import { countText } from './shared.js';
 import { autocomplete, exitThisPage, menu, onThisPage, passwordInput, share } from './fields.js';
 
 /** Counts characters as people type. Screen readers hear it after a pause, not on every key. */
@@ -15,8 +16,7 @@ export function characterCount(box) {
   let timer;
   const update = () => {
     const left = max - input.value.length;
-    const n = Math.abs(left);
-    const text = `You have ${n.toLocaleString('en-GB')} ${n === 1 ? 'character' : 'characters'} ${left < 0 ? 'too many' : 'left'}`;
+    const text = countText(left);
     shown.textContent = text;
     shown.toggleAttribute('data-over', left < 0);
     return text;

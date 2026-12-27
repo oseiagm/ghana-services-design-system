@@ -10,7 +10,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "build": "pnpm run tokens && node packages/core/build.mjs && node scripts/downloads.mjs && node scripts/wordpress.mjs && pnpm --filter ./apps/docs build",
+    "build": "pnpm run tokens && node packages/core/build.mjs && node packages/react/build.mjs && node scripts/downloads.mjs && node scripts/wordpress.mjs && pnpm --filter ./apps/docs build",
     "dev": "pnpm --filter ./apps/docs dev",
     "tokens": "node packages/tokens/build.mjs",
     "share": "node scripts/share-pictures.mjs",

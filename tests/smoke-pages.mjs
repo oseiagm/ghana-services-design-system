@@ -1,0 +1,37 @@
+// Checks every built page with axe, in light and dark, and that nothing scrolls sideways at 320px.
+// node tests/smoke-pages.mjs <url> [light|dark|narrow]
+import { chromium } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
+import { globSync } from 'node:fs';
+const base = process.argv[2];
+const only = process.argv[3];
+const dist = new URL('../apps/docs/dist/', import.meta.url);
+const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort();
+const b = await chromium.launch();
+let failed = 0;
+for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only)) {
+  const queue = [...paths];
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (let path; (path = queue.shift()) !== undefined;) {
+      const ctx = await b.newContext({ colorScheme: mode === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce', viewport: { width: mode === 'narrow' ? 320 : 1280, height: 900 } });
+      const p = await ctx.newPage();
+      const errors = [];
+      p.on('pageerror', (e) => errors.push(e.message));
+      const res = await p.goto(base + path);
+      const problems = [...errors];
+      if (res.status() !== 200) problems.push(`status ${res.status()}`);
+      if (mode === 'narrow') {
+        const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (over > 0) problems.push(`${over}px too wide`);
+      } else {
+        const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+        problems.push(...violations.map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.html.slice(0, 160)).join(' | ')}`));
+      }
+      if (problems.length) { failed++; console.log('FAIL', mode, path || 'home', problems.join('\n  ')); }
+      await ctx.close();
+    }
+  }));
+  console.log(mode, paths.length, 'pages checked');
+}
+await b.close();
+process.exitCode = failed ? 1 : 0;

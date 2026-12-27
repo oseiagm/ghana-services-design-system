@@ -1,17 +1,10 @@
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-// node tests/smoke.mjs <url> [axe-light|axe-dark|forms|focus|header]. Without a part, everything runs.
+// node tests/smoke.mjs <url> [forms|focus|header]. Without a part, everything runs.
 const base = process.argv[2];
 const part = process.argv[3];
 const runs = (name) => !part || part === name;
 const b = await chromium.launch();
-for (const colorScheme of ['light', 'dark'].filter((c) => runs(`axe-${c}`))) for (const path of ["", "credits/", "search/?q=button", "patterns/", 'components/', 'components/button/', 'components/official-banner/']) {
-  const ctx = await b.newContext({ colorScheme, reducedMotion: 'reduce' }); const p = await ctx.newPage();
-  await p.goto(base + path);
-  const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
-  console.log(colorScheme, path || 'home', r.violations.length, JSON.stringify(r.violations.map((v) => [v.id, v.nodes.slice(0, 2).map((n) => n.html.slice(0, 140))])));
-  await ctx.close();
-}
 if (runs('forms')) {
 const p = await (await b.newContext({ colorScheme: 'light' })).newPage(); await p.goto(base);
 await p.fill('#phone', '+233 (0)24-000 0000'); await p.click('text=Check number'); console.log(await p.textContent('.result'));

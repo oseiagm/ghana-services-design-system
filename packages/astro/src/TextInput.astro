@@ -1,14 +1,22 @@
 ---
 interface Props {
   id: string; label: string; name?: string; hint?: string; error?: string; type?: string; class?: string;
+  /** Match the box to the length of the answer. */
+  width?: 'short' | 'medium' | 'full';
+  /** Text shown before the box, such as GH₵. Say it in the label too. */
+  prefix?: string;
+  /** For card and reference numbers: makes similar characters easier to tell apart. */
+  code?: boolean;
   [attribute: string]: unknown;
 }
-const { id, label, name = id, hint, error, type = 'text', class: className, ...rest } = Astro.props;
+const { id, label, name = id, hint, error, type = 'text', width = 'full', prefix, code, class: className, ...rest } = Astro.props;
 const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const input = { id, name, type, 'aria-describedby': describedBy, 'aria-invalid': error ? 'true' : undefined, ...rest };
+const classes = ['gs-input', width !== 'full' && `gs-input--${width}`, code && 'gs-input--code'];
 ---
 <div class:list={['gs-field', className]}>
   <label class="gs-label" for={id}>{label}</label>
   {hint && <p class="gs-hint" id={`${id}-hint`}>{hint}</p>}
   {error && <p class="gs-error" id={`${id}-error`}><span class="gs-visually-hidden">Error: </span>{error}</p>}
-  <input class="gs-input" id={id} name={name} type={type} aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined} {...rest} />
+  {prefix ? <div class="gs-affix"><span aria-hidden="true">{prefix}</span><input class:list={classes} {...input} /></div> : <input class:list={classes} {...input} />}
 </div>

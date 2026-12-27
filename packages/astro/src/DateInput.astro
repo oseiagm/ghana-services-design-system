@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string; legend: string; hint?: string; error?: string;
+  /** Which boxes are wrong. Leave out to mark all three. */
+  errorIn?: ('day' | 'month' | 'year')[];
+  value?: { day?: string; month?: string; year?: string };
+  /** Set for a date of birth, so browsers can fill it in. */
+  birthday?: boolean;
+}
+const { id, legend, hint, error, errorIn = ['day', 'month', 'year'], value = {}, birthday } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const parts = ['day', 'month', 'year'] as const;
+---
+<fieldset class="gs-fieldset" aria-describedby={describedBy}>
+  <legend class="gs-legend">{legend}</legend>
+  {hint && <p class="gs-hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="gs-error" id={`${id}-error`}><span class="gs-visually-hidden">Error: </span>{error}</p>}
+  <div class="gs-date">
+    {parts.map((p) => (
+      <div><label class="gs-label" for={`${id}-${p}`}>{p[0].toUpperCase() + p.slice(1)}</label><input class="gs-input" id={`${id}-${p}`} name={`${id}-${p}`} type="text" inputmode="numeric" value={value[p]} autocomplete={birthday ? `bday-${p}` : undefined} aria-invalid={error && errorIn.includes(p) ? 'true' : undefined} /></div>
+    ))}
+  </div>
+</fieldset>

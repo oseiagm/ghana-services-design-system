@@ -1,0 +1,9 @@
+---
+import Button from './Button.astro';
+interface Props { id: string; label: string; action: string; name?: string; value?: string }
+const { id, label, action, name = 'q', value } = Astro.props;
+---
+<form class="gs-search" action={action} role="search" aria-label={label}>
+  <label class="gs-label" for={id}>{label}</label>
+  <div class="gs-search__row"><input class="gs-input" id={id} name={name} type="search" value={value} /><Button type="submit" icon="search">Search</Button></div>
+</form>

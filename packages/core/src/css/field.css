@@ -1,5 +1,9 @@
 .gs-field { display: grid; gap: var(--gs-space-2); justify-items: start; }
-.gs-label { font-weight: 600; }
+.gs-fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.gs-label, .gs-legend { font-weight: 600; }
+.gs-legend { padding: 0; margin-block-end: var(--gs-space-2); }
+.gs-label--page, .gs-legend--page { font-size: var(--gs-text-2xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.gs-label--page > h1, .gs-legend--page > h1 { font: inherit; letter-spacing: inherit; }
 .gs-hint { color: var(--gs-color-text-muted); max-inline-size: var(--gs-measure); }
 .gs-error { color: var(--gs-color-danger); font-weight: 600; max-inline-size: var(--gs-measure); }
 .gs-error::before { content: ""; display: inline-block; inline-size: 0.7em; block-size: 0.7em; margin-inline-end: 0.5em; background: currentColor; }
@@ -13,4 +17,56 @@
 .gs-input:focus-visible { outline-offset: 1px; box-shadow: 0 0 0 1px var(--gs-color-focus), inset 0 0 0 2px var(--gs-color-focus); border-radius: var(--gs-radius-field); border-color: var(--gs-color-focus-band); }
 /* For numbers people copy exactly: makes I, l, 1 and O, 0 easy to tell apart. */
 .gs-input--code { font-feature-settings: "ss02"; letter-spacing: 0.02em; }
+.gs-input--short { max-inline-size: 6rem; }
+.gs-input--medium { max-inline-size: 14rem; }
 .gs-input[aria-invalid="true"] { border-color: var(--gs-color-danger); border-width: 3px; }
+textarea.gs-input { max-inline-size: 40rem; min-block-size: 8rem; resize: vertical; }
+.gs-count { font-size: var(--gs-text-sm); color: var(--gs-color-text-muted); font-variant-numeric: tabular-nums; }
+.gs-count[data-over] { color: var(--gs-color-danger); font-weight: 600; }
+
+.gs-affix { display: flex; inline-size: 100%; max-inline-size: 14rem; }
+.gs-affix > span { display: grid; place-items: center; padding-inline: 0.875rem; background: var(--gs-color-surface-strong); border: 2px solid var(--gs-color-border-control); border-inline-end: 0; border-radius: var(--gs-radius-field) 0 0 var(--gs-radius-field); }
+.gs-affix > .gs-input { border-start-start-radius: 0; border-end-start-radius: 0; }
+
+.gs-select { position: relative; inline-size: 100%; max-inline-size: 28rem; }
+.gs-select > select { appearance: none; padding-inline-end: 3rem; cursor: pointer; }
+.gs-select::after { content: ""; position: absolute; inset-block-start: calc(50% - 0.4rem); inset-inline-end: 1.125rem; inline-size: 0.6rem; block-size: 0.6rem; border: solid var(--gs-color-text); border-width: 0 2px 2px 0; rotate: 45deg; pointer-events: none; }
+
+.gs-choices { display: grid; gap: var(--gs-space-2); justify-items: start; margin-block-start: var(--gs-space-3); }
+.gs-choice { position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 var(--gs-space-3); align-items: center; min-block-size: var(--gs-target); }
+.gs-choice > input {
+  appearance: none; display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; margin: 0; cursor: pointer;
+  border: 2px solid var(--gs-color-border-control); border-radius: var(--gs-radius-field); background: var(--gs-color-page);
+}
+.gs-choice > input[type="radio"] { border-radius: 50%; }
+.gs-choice > input:hover { border-color: var(--gs-color-action); box-shadow: 0 0 0 4px var(--gs-color-action-subtle); }
+.gs-choice > input::before { content: ""; scale: 0; transition: scale var(--gs-duration-fast) var(--gs-ease); }
+.gs-choice > input[type="checkbox"]::before { inline-size: 1.125rem; block-size: 1.125rem; background: var(--gs-color-on-action); clip-path: polygon(12% 48%, 0 62%, 38% 96%, 100% 22%, 86% 8%, 37% 68%); }
+.gs-choice > input[type="radio"]::before { inline-size: 0.875rem; block-size: 0.875rem; border-radius: 50%; background: var(--gs-color-action); }
+.gs-choice > input:checked { border-color: var(--gs-color-action); }
+.gs-choice > input[type="checkbox"]:checked { background: var(--gs-color-action); }
+.gs-choice > input:checked::before { scale: 1; }
+.gs-choice > input:focus-visible { outline-offset: 3px; box-shadow: 0 0 0 3px var(--gs-color-focus); }
+.gs-choice > input[type="radio"]:focus-visible { border-radius: 50%; }
+.gs-choice > label { padding-block: 0.5rem; cursor: pointer; }
+.gs-choice > .gs-hint { grid-column: 2; margin-block-start: -0.5rem; padding-block-end: 0.25rem; }
+.gs-or { inline-size: 1.75rem; text-align: center; color: var(--gs-color-text-muted); }
+@media (forced-colors: active) { .gs-choice > input { appearance: auto; } .gs-choice > input::before { display: none; } }
+
+.gs-date { display: flex; flex-wrap: wrap; gap: var(--gs-space-4); margin-block-start: var(--gs-space-3); }
+.gs-date > div { display: grid; gap: var(--gs-space-1); }
+.gs-date .gs-input { inline-size: 4.5rem; } .gs-date > div:last-child .gs-input { inline-size: 6.5rem; }
+
+.gs-file { inline-size: 100%; max-inline-size: 40rem; padding: var(--gs-space-4); border: 2px dashed var(--gs-color-border-control); border-radius: var(--gs-radius-field); background: var(--gs-color-surface); color: var(--gs-color-text); cursor: pointer; }
+.gs-file:hover { border-color: var(--gs-color-action); }
+.gs-file[aria-invalid="true"] { border-color: var(--gs-color-danger); }
+.gs-file::file-selector-button { font: inherit; font-weight: 600; min-block-size: var(--gs-target); margin-inline-end: var(--gs-space-4); padding: 0.5rem 1.25rem; border: 2px solid var(--gs-color-action); border-radius: var(--gs-radius-field); background: var(--gs-color-page); color: var(--gs-color-action); cursor: pointer; }
+
+.gs-search { display: grid; gap: var(--gs-space-2); inline-size: 100%; max-inline-size: 40rem; }
+.gs-search__row { display: flex; } .gs-search__row > .gs-input { max-inline-size: none; border-start-end-radius: 0; border-end-end-radius: 0; border-inline-end: 0; } .gs-search__row > .gs-button { flex: none; border-start-start-radius: 0; border-end-start-radius: 0; }
+
+.gs-error-summary { padding: var(--gs-space-5); border: 4px solid var(--gs-color-danger); border-radius: var(--gs-radius-field); background: var(--gs-color-page); }
+.gs-error-summary > h2 { font-size: var(--gs-text-xl); }
+.gs-error-summary > ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); }
+.gs-error-summary li { padding-block: var(--gs-space-1); }
+.gs-error-summary a { color: var(--gs-color-danger); font-weight: 600; } .gs-error-summary a:hover { color: var(--gs-color-danger-hover); }

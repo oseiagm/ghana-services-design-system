@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string; label: string; options: (string | { value: string; label: string })[]; name?: string; hint?: string; error?: string; value?: string;
+  /** The first, empty choice. */
+  placeholder?: string;
+  [attribute: string]: unknown;
+}
+const { id, label, options, name = id, hint, error, value = '', placeholder = 'Choose one', ...rest } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const items = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+---
+<div class="gs-field">
+  <label class="gs-label" for={id}>{label}</label>
+  {hint && <p class="gs-hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="gs-error" id={`${id}-error`}><span class="gs-visually-hidden">Error: </span>{error}</p>}
+  <div class="gs-select">
+    <select class="gs-input" id={id} name={name} aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined} {...rest}>
+      <option value="">{placeholder}</option>
+      {items.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
+    </select>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  errors: { text: string; href: string }[];
+  title?: string;
+  /** Moves focus here when the page loads. Turn it on when a form comes back with errors. */
+  focus?: boolean;
+}
+const { errors, title = 'There is a problem', focus } = Astro.props;
+---
+<div class="gs-error-summary" tabindex="-1" role="group" aria-label={title} data-gs-focus={focus}>
+  <h2>{title}</h2>
+  <ul>{errors.map((e) => <li><a href={e.href}>{e.text}</a></li>)}</ul>
+</div>

@@ -39,7 +39,7 @@ const { title, description = site.description } = Astro.props;
     <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
     <div class="dock"><a class="up" href="#top"><Icon name="arrow-right" label="Back to top" /></a></div>
     <Footer />
-    <script>import '../lib/theme';</script>
+    <script>import '../lib/theme'; import { enhance } from '@ghana-services/core'; enhance();</script>
   </body>
 </html>
 <style>

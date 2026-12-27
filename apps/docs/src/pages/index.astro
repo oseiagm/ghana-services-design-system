@@ -1,18 +1,8 @@
 ---
-import { statSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import tokens from '@ghana-services/tokens/tokens.json';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { Button, TextInput } from '@ghana-services/astro';
 import { url } from '../lib/url';
-const fontCss = createRequire(process.cwd() + '/package.json').resolve('@ghana-services/font/gs-sans.css');
-const fontSize = Math.round(statSync(fontCss.replace(/gs-sans\.css$/, 'gs-sans.woff2')).size / 1000);
-const facts = [
-  { label: 'Colour roles, each set for light and dark', value: Object.keys(tokens.roles).length },
-  { label: 'Lowest contrast we allow for text', value: '4.5:1' },
-  { label: 'The whole typeface, in every weight', value: `${fontSize} KB` },
-];
 ---
 <Base>
   <section class="split hero">
@@ -84,20 +74,13 @@ const facts = [
     </div>
   </section>
 
-  <div class="wide-photo"><Photo name="independence-square" sizes="100vw" position="50% 58%" /></div>
   <section class="examples">
-    <div class="wrap">
+    <div class="scene"><Photo name="independence-square" sizes="(max-width: 56rem) 100vw, 75vw" position="50% 60%" /></div>
+    <div class="wrap"><div class="panel">
       <h2>See it working as a whole service</h2>
-      <p class="lede">Follow a permit application from the agency home page to the confirmation. The agency is made up, so you can click anything.</p>
+      <p>Follow a permit application from the agency home page to the confirmation. The agency is made up.</p>
       <Button href={url('/examples/')} iconEnd="arrow-right">View example services</Button>
-    </div>
-  </section>
-
-  <section class="facts">
-    <div class="wrap">
-      <h2>What is inside</h2>
-      <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-    </div>
+    </div></div>
   </section>
 </Base>
 
@@ -139,7 +122,7 @@ const facts = [
   .card { padding: var(--gs-space-6); background: var(--gs-color-page); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); }
   .card form { display: grid; gap: var(--gs-space-4); justify-items: start; } .card form :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
 
-  .tools { padding-block: var(--gs-space-9); } .tools .lede, .examples .lede { margin-block-start: var(--gs-space-3); }
+  .tools { padding-block: var(--gs-space-9); } .tools .lede { margin-block-start: var(--gs-space-3); }
   .tools ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-7); }
   .tools li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
   .body { padding: var(--gs-space-5); } .body p { margin-block-start: var(--gs-space-2); } h3 { font-size: var(--gs-text-xl); } .body a::after { content: ""; position: absolute; inset: 0; }
@@ -149,17 +132,16 @@ const facts = [
   .type { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); grid-template-columns: 1fr repeat(4, 2rem); align-items: end; gap: 0; } .type b { font-size: 6.5rem; line-height: 1; letter-spacing: -0.05em; }
   .type i { block-size: 7rem; background: var(--gs-color-block-red); } .type i:nth-of-type(2) { background: var(--gs-color-block-green); } .type i:nth-of-type(3) { background: var(--gs-color-on-gold); } .type i:nth-of-type(4) { background: var(--gs-color-on-block); }
 
-  .wide-photo { block-size: clamp(14rem, 40vw, 36rem); overflow: hidden; }
-  .examples { background: var(--gs-color-surface); padding-block: var(--gs-space-8) var(--gs-space-9); } .examples :global(.gs-button) { margin-block-start: var(--gs-space-6); }
-
-  .facts { background: var(--gs-color-block-green); color: var(--gs-color-on-block); padding-block: var(--gs-space-8) var(--gs-space-9); margin-block-end: calc(-1 * var(--gs-space-9)); }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-start: var(--gs-space-6); } dl > div { display: grid; align-content: end; }
-  dt { font-weight: 600; } dd { margin: var(--gs-space-2) 0 0; font-size: var(--gs-text-display); line-height: 1.1; letter-spacing: -0.03em; color: var(--gs-color-block-gold); }
+  .examples { position: relative; display: grid; align-items: center; min-block-size: 40rem; background: var(--gs-color-surface); margin-block-end: calc(-1 * var(--gs-space-9)); }
+  .scene { position: absolute; inset-block: 0; inset-inline: 25% 0; overflow: hidden; }
+  .panel { position: relative; max-inline-size: 28rem; padding: var(--gs-space-7); background: var(--gs-color-page); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); }
+  .panel p { margin-block: var(--gs-space-4) var(--gs-space-5); }
 
   @media (max-width: 36rem) { .search { grid-template-columns: 1fr; padding: var(--gs-space-5) var(--gs-space-4); } .card { padding: var(--gs-space-5) var(--gs-space-4); } }
   @media (max-width: 56rem) {
     .split { grid-template-columns: minmax(0, 1fr); } .split .text, .flip .text { grid-column: 1; padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-7); }
     .hero .image { grid-row: 1; min-block-size: 0; aspect-ratio: 16 / 9; } .flip .image { grid-row: 1; aspect-ratio: 3 / 2; min-block-size: 0; } .flip .text { grid-row: 2; }
+    .examples { display: block; min-block-size: 0; padding-block-end: var(--gs-space-7); } .scene { position: static; aspect-ratio: 3 / 2; } .panel { max-inline-size: none; margin-block-start: calc(-1 * var(--gs-space-7)); padding: var(--gs-space-5); }
     .start, .tools { padding-block: var(--gs-space-8); }
   }
 </style>

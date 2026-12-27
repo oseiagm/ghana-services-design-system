@@ -26,6 +26,7 @@ words:
   - { good: "Home, Permits, Market stall permit", bad: "Back, Up, Current", why: "Use the names of the pages." }
 tokens: [action, action-hover, text, focus, focus-band, text-muted]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

@@ -23,6 +23,7 @@ access:
     - "Keep the page usable while the banner shows."
 tokens: [surface, text, border-control, action, on-action, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

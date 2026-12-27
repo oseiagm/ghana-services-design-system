@@ -1,0 +1,14 @@
+---
+// Each React demo alone on a page. The HTML is made here first, so it shows before any script runs.
+import { createElement, type ComponentType } from 'react';
+import { renderToString } from 'react-dom/server';
+import Alone from '../../../layouts/Alone.astro';
+export function getStaticPaths() {
+  const views = import.meta.glob<{ default: ComponentType }>('../../../demos/**/*.tsx', { eager: true });
+  return Object.entries(views).map(([file, view]) => ({ params: { path: file.slice('../../../demos/'.length, -'.tsx'.length) }, props: { View: view.default } }));
+}
+const { View } = Astro.props;
+const path = Astro.params.path;
+---
+<Alone path={path} kind="React"><div data-react-demo={path} set:html={renderToString(createElement(View))} /></Alone>
+<script>import '../../../lib/react-demos';</script>

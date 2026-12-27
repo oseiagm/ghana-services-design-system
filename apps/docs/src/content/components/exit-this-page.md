@@ -22,6 +22,7 @@ access:
     - "Test that it does not clash with sticky keys, which some people turn on by pressing Shift five times."
 tokens: [danger, danger-hover, on-danger, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

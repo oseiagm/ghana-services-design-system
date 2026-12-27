@@ -45,7 +45,7 @@ if (only === 'alone') {
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) problems.push(`${over}px too wide`);
         // iPhones zoom in when someone presses a field with text smaller than 16px.
-        const small = await p.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox], [type=radio], [type=file], [type=hidden]), select, textarea')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id || e.name));
+        const small = await p.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox], [type=radio], [type=file], [type=hidden]), select, textarea')].filter((e) => !e.closest('[inert]') && parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id || e.name));
         if (small.length) problems.push(`field text under 16px: ${small.join(', ')}`);
       } else {
         if (await p.locator('iframe').count()) problems.push('has an iframe: turn off legacy mode');

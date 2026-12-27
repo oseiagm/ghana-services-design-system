@@ -1,10 +1,36 @@
 {
   "name": "@ghana-services/astro",
   "version": "0.1.0",
+  "description": "Astro components for the Ghana Services Design System. An independent proposal, not endorsed by the Government of Ghana.",
+  "keywords": [
+    "ghana",
+    "design-system",
+    "accessibility",
+    "astro"
+  ],
   "license": "Apache-2.0",
+  "homepage": "https://gsds.oseiagm.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oseiagm/ghana-services-design-system.git",
+    "directory": "packages/astro"
+  },
+  "bugs": "https://github.com/oseiagm/ghana-services-design-system/issues",
   "type": "module",
-  "files": ["src"],
-  "exports": { ".": "./src/index.js", "./*": "./src/*" },
-  "peerDependencies": { "astro": ">=7" },
-  "dependencies": { "@ghana-services/core": "workspace:*" }
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "astro": ">=7"
+  },
+  "dependencies": {
+    "@ghana-services/core": "workspace:*"
+  }
 }

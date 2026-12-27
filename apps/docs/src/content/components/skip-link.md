@@ -20,6 +20,7 @@ access:
     - "Check that it moves focus to the main content on every page."
 tokens: [block-gold, on-gold, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

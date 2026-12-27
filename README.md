@@ -14,6 +14,7 @@ This is an independent proposal. It is not run or endorsed by the Government of 
 | `packages/font` | Okoh, the typeface, named after the designer of Ghana's flag |
 | `packages/core` | The CSS, the optional JavaScript, and checks for Ghanaian formats |
 | `packages/astro` | Astro components that write the same HTML |
+| `packages/react` | React components that write the same HTML, with their own behaviour |
 | `packages/wordpress` | A WordPress theme. `pnpm wordpress` starts a temporary site to try it, and `pnpm test:wordpress` checks it |
 | `apps/docs` | The website |
 
@@ -36,7 +37,7 @@ Run `pnpm build` once before `pnpm dev`, so the CSS variables exist.
 ## Test it
 
 ```sh
-pnpm test:unit                                      # contrast and Ghanaian formats
+pnpm test:unit                                      # contrast, Ghanaian formats, and that React and Astro match
 pnpm --filter ./apps/docs preview --port 4321       # in one terminal
 pnpm test:browser                                   # in another
 ```
@@ -55,6 +56,10 @@ pnpm test:other-browsers webkit
 
 After you add, rename or move a page, run `pnpm build && pnpm share && pnpm build` to remake the pictures that show when someone shares a link. After you change the coat of arms, run `pnpm icons`.
 
+## Publish the packages
+
+`pnpm release:check` builds, tests and packs all five packages, and publishes nothing. To put them on npm, run `npm login`, then `pnpm release`. The `ghana-services` organisation must exist on npm first.
+
 ## Publish the website
 
 On Cloudflare:
@@ -65,7 +70,9 @@ pnpm deploy:site --dry-run    # does everything except upload
 pnpm deploy:site              # makes it public
 ```
 
-The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. To use another domain, change `domains` in `cloudflare.config.ts` and `SITE_URL` in `scripts/deploy.mjs`.
+The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. Those rules only let the website run its own scripts. If you change `ThemeScript.astro`, run `node tests/security.mjs hash` after a build and put the new value in that file. To use another domain, change `domains` in `cloudflare.config.ts` and `SITE_URL` in `scripts/deploy.mjs`, and the address in `apps/docs/astro.config.mjs`.
+
+Cloudflare can also build and publish the website each time `main` changes. Connect the repository to the Worker, with `pnpm build` as the build command and `pnpm exec cf deploy apps/docs/dist` as the deploy command.
 
 ### Anywhere else
 

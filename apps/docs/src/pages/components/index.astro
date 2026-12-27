@@ -7,13 +7,22 @@ import { url } from '../../lib/url';
 const groups = await componentGroups();
 const views = import.meta.glob<{ default: any }>('../../demos/**/*.astro', { eager: true });
 const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.astro`].default;
+// How wide each part is before it shrinks to fit its picture, in rem. "max-content" is as wide as its words. Everything else gets 24.
+const widths: Record<string, number | 'max-content'> = {
+  'account-menu': 'max-content', 'back-link': 'max-content', breadcrumbs: 'max-content', button: 'max-content', details: 'max-content', 'exit-this-page': 'max-content', 'language-switcher': 'max-content', pagination: 'max-content', 'skip-link': 'max-content', 'view-switcher': 'max-content',
+  header: 60, footer: 60, 'cookie-banner': 52, 'official-banner': 42, 'phase-banner': 34,
+  'email-signup': 48, 'key-figures': 40, tile: 22, 'person-card': 22, media: 30, quote: 34, 'news-list': 34, 'event-list': 34, 'office-location': 34, 'contact-details': 30, 'step-list': 30, 'summary-list': 30, 'task-list': 30, table: 30, timeline: 28, tabs: 28, share: 28, feedback: 34, callout: 28, dialog: 34, tag: 20,
+};
+// These touch the edges of a real page, so they do here too.
+const edges = ['header', 'footer', 'cookie-banner', 'official-banner', 'phase-banner'];
+const widthOf = (id: string) => { const w = widths[id] ?? 24; return typeof w === 'number' ? `${w}rem` : w; };
 ---
 <Base title="Components" description="Every component, with a live demo, guidance and code to copy.">
   <Opener title="Components" lede="Working parts for forms and pages. Each has a live demo, guidance and code to copy." />
   <div class="wrap page">
     <div class="narrow-down" data-find hidden><TextInput id="find" label="Find a component" hint={`Type part of a name, such as date. There are ${groups.reduce((n, g) => n + g.entries.length, 0)}.`} type="search" autocomplete="off" /><p role="status" data-count></p></div>
     {groups.map((g) => <section data-group><h2>{g.title}</h2><ul>{g.entries.map((e) => { const View = preview(e); return (
-      <li data-words={`${e.data.title} ${e.data.also ?? ''} ${e.data.summary}`.toLowerCase()}><div class="art" data-gs-preview inert data-pagefind-ignore><View /></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
+      <li data-words={`${e.data.title} ${e.data.also ?? ''} ${e.data.summary}`.toLowerCase()}><div class="art" data-gs-preview inert data-pagefind-ignore><div class:list={['sheet', edges.includes(e.id) && 'edge', e.id === 'footer' && 'end']}><div class="part" style={`inline-size: ${widthOf(e.id)}`}><View /></div></div></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
     ); })}</ul></section>)}
   <section class="left-out"><h2>What we left out</h2>
     <ul>
@@ -26,6 +35,17 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
   </div>
 </Base>
 <script>
+  // Shrinks each picture until the whole part fits. Without this, large ones are cut off.
+  const sheets = [...document.querySelectorAll<HTMLElement>('.sheet')].map((sheet) => ({ sheet, part: sheet.querySelector<HTMLElement>('.part')! }));
+  const fit = () => {
+    for (const { part } of sheets) part.style.zoom = '1';
+    // Read them all, then change them all, so the browser lays out the page once.
+    const sizes = sheets.map(({ sheet, part }) => { const s = getComputedStyle(sheet); return Math.min(1, (sheet.clientWidth - 2 * parseFloat(s.paddingLeft)) / part.offsetWidth, (sheet.clientHeight - 2 * parseFloat(s.paddingTop)) / part.offsetHeight); });
+    sheets.forEach(({ part }, i) => { if (sizes[i] > 0 && Number.isFinite(sizes[i])) part.style.zoom = String(Math.floor(sizes[i] * 1000) / 1000); });
+  };
+  let wide = 0;
+  document.fonts.ready.then(() => new ResizeObserver(([page]) => { if (page.contentRect.width !== wide) { wide = page.contentRect.width; fit(); } }).observe(document.querySelector('.page')!));
+
   // Narrows the list as people type. Without this, the whole list shows.
   const box = document.querySelector<HTMLElement>('[data-find]')!;
   const input = box.querySelector('input')!;
@@ -40,6 +60,7 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
       g.querySelectorAll<HTMLElement>('li[data-words]').forEach((li) => { li.hidden = !wanted.every((w) => li.dataset.words!.includes(w)); if (!li.hidden) here++; });
       g.hidden = !here; left += here;
     }
+    fit();
     clearTimeout(timer);
     timer = window.setTimeout(() => { count.textContent = !input.value.trim() ? '' : left ? `${left} ${left === 1 ? 'component' : 'components'}` : 'Nothing matches. Try another word.'; }, 300);
   };
@@ -52,8 +73,20 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
   .page { padding-block-start: var(--gs-space-8); } section + section { margin-block-start: var(--gs-space-8); }
   ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-5); }
   li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
-  .art { display: grid; place-items: safe center; place-content: safe center stretch; block-size: 14rem; padding: var(--gs-space-6); background: var(--gs-color-action-subtle); overflow: hidden; zoom: 0.85; } .art > :global(*) { max-inline-size: 100%; } .art > :global(:is(header, footer, section, nav, .gs-notice, .gs-tabs, .gs-accordion, .gs-summary-list, .gs-task-list, .gs-card, .gs-table-scroll, .gs-phase-banner, .gs-cookie-banner, .gs-steps, .gs-feedback, .gs-contact, .gs-download, .gs-figures, .gs-progress, .gs-step-list, .gs-timeline, .gs-exit, .gs-callout, .gs-quote, .gs-media, .gs-tiles, .gs-signup, .gs-share, .gs-filters)) { inline-size: 100%; }
-  .art:has(> :global(*:nth-child(2))) { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: var(--gs-space-2); } .art:has(> :global(.gs-error-summary)) { display: block; } .art > :global(br) { display: none; }
+  .art { block-size: 15.5rem; padding: var(--gs-space-4); background: var(--gs-color-action-subtle); }
+  .sheet { display: grid; place-items: safe center; block-size: 100%; padding: var(--gs-space-4); overflow: hidden; border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); background: var(--gs-color-page); }
+  /* Grey lines stand for the rest of the page. */
+  .sheet.edge { place-items: start safe center; padding: 0; background: linear-gradient(var(--gs-color-surface) 0 0) 1.25rem 65% / 45% 0.75rem, linear-gradient(var(--gs-color-surface) 0 0) 1.25rem 77% / 80% 0.5rem, linear-gradient(var(--gs-color-surface) 0 0) 1.25rem 86% / 70% 0.5rem, var(--gs-color-page); background-repeat: no-repeat; } .sheet.end { place-items: end safe center; background: var(--gs-color-page); }
+  .sheet:has(:global(dialog)) { background: color-mix(in srgb, var(--gs-color-page), var(--gs-color-text) 35%); }
+  .part { display: flow-root; } .part > :global(*) { margin-block: 0; } .part > :global(br), .part :global(.gs-error-summary ~ *) { display: none; }
+  /* A dialog and a skip link are hidden until people need them. Here they show. */
+  .part:has(> :global(dialog)) > :global(button), .part > :global(.gs-skip-link ~ p) { display: none; }
+  .part > :global(dialog) { display: block; position: static; inline-size: 100%; max-inline-size: none; box-shadow: none; }
+  .part > :global(.gs-skip-link:not(:focus)) { position: static; display: block; inline-size: auto; block-size: auto; clip-path: none; padding: 0.75rem 1.5rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }
+  .part > :global(.gs-people) { grid-template-columns: 1fr 1fr; } @media (max-width: 30rem) { .part > :global(.gs-people) { grid-template-columns: 1fr; } }
+  .part > :global(.gs-phase-banner) { padding-inline: 1rem; }
+  /* Two are enough to show how a list looks, and leave room to read them. */
+  .part :global(:is(.gs-events, .gs-news-list, .gs-people) > li:nth-child(n + 3)) { display: none; }
   .body { padding: var(--gs-space-5); } h3 { font-size: var(--gs-text-xl); } p { margin-block-start: var(--gs-space-2); } .body a:not(:hover) { text-decoration: none; } a::after { content: ""; position: absolute; inset: 0; }
   .left-out { max-inline-size: var(--gs-measure); } .left-out ul { grid-template-columns: 1fr; gap: var(--gs-space-3); margin-block-start: var(--gs-space-4); } .left-out li { overflow: visible; background: none; border: 0; box-shadow: none; } .left-out a::after { content: none; }
 </style>

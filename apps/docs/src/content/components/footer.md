@@ -21,6 +21,7 @@ access:
     - "Always link to your accessibility page."
 tokens: [block-deep, block-gold, on-block, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

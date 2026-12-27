@@ -1,11 +1,11 @@
 {
  "about": {
   "title": "About the project",
-  "place": "gambaga-escarpment"
+  "place": "ankasa"
  },
  "accessibility": {
   "title": "Accessibility",
-  "place": "ankasa"
+  "place": "aburi-gardens"
  },
  "components-accordion": {
   "title": "Accordion",
@@ -105,7 +105,7 @@
  },
  "components": {
   "title": "Components",
-  "place": "central"
+  "place": "upper-east"
  },
  "components-key-figures": {
   "title": "Key figures",
@@ -241,55 +241,55 @@
  },
  "cookies": {
   "title": "Cookies",
-  "place": "aburi-gardens"
+  "place": "nakore-mosque"
  },
  "credits": {
   "title": "Licences and credits",
-  "place": "nakore-mosque"
+  "place": "boabeng-fiema"
  },
  "examples": {
   "title": "Example services",
-  "place": "mim-lake"
+  "place": "gambaga-escarpment"
  },
  "foundations-accessibility": {
   "title": "Accessibility",
-  "place": "north-east"
+  "place": "western"
  },
  "foundations-coat-of-arms": {
   "title": "Coat of arms",
-  "place": "eastern"
+  "place": "upper-west"
  },
  "foundations-colour": {
   "title": "Colour",
-  "place": "elmina-harbour"
+  "place": "tongo-hills"
  },
  "foundations-icons": {
   "title": "Icons",
-  "place": "oti-river"
+  "place": "ahafo"
  },
  "foundations": {
   "title": "Foundations",
-  "place": "bono"
+  "place": "oti"
  },
  "foundations-layout": {
   "title": "Spacing and layout",
-  "place": "bui-national-park"
+  "place": "oti-river"
  },
  "foundations-motion": {
   "title": "Motion",
-  "place": "ahafo"
+  "place": "north-east"
  },
  "foundations-tokens": {
   "title": "Design tokens",
-  "place": "upper-west"
+  "place": "bono-east"
  },
  "foundations-typography": {
   "title": "Typography",
-  "place": "tongo-hills"
+  "place": "bui-national-park"
  },
  "foundations-writing": {
   "title": "Writing",
-  "place": "western"
+  "place": "eastern"
  },
  "get-started-astro": {
   "title": "Astro",
@@ -301,43 +301,47 @@
  },
  "get-started": {
   "title": "Get started",
-  "place": "upper-east"
+  "place": "bono"
+ },
+ "get-started-react": {
+  "title": "React",
+  "place": "keta-lagoon"
  },
  "get-started-wordpress": {
   "title": "WordPress",
-  "place": "keta-lagoon"
+  "place": "elmina-harbour"
  },
  "patterns-check-answers": {
   "title": "Check your answers",
-  "place": "western-north"
+  "place": "greater-accra"
  },
  "patterns-confirmation": {
   "title": "Confirmation",
-  "place": "greater-accra"
+  "place": "volta"
  },
  "patterns-digital-address": {
   "title": "Digital address",
-  "place": "ashanti"
+  "place": "northern"
  },
  "patterns-ghana-card": {
   "title": "Ghana Card number",
-  "place": "bono-east"
+  "place": "savannah"
  },
  "patterns": {
   "title": "Patterns",
-  "place": "oti"
+  "place": "mim-lake"
  },
  "patterns-mobile-money": {
   "title": "Mobile money payment",
-  "place": "northern"
+  "place": "western-north"
  },
  "patterns-page-not-found": {
   "title": "Page not found",
-  "place": "volta"
+  "place": "central"
  },
  "patterns-phone-number": {
   "title": "Phone number",
-  "place": "savannah"
+  "place": "ashanti"
  },
  "places": {
   "title": "Places in our pictures"
@@ -347,6 +351,6 @@
  },
  "typeface": {
   "title": "Okoh",
-  "place": "boabeng-fiema"
+  "place": "mole-national-park"
  }
 }

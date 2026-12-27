@@ -27,6 +27,7 @@ words:
   - { good: "How long does it take?", bad: "Timelines", why: "Use the question people have." }
 tokens: [action, action-subtle, border-control, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

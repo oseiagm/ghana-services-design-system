@@ -26,6 +26,7 @@ access:
     - "Do not use a table for layout."
 tokens: [text, border, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

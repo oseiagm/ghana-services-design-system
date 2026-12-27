@@ -1,0 +1,92 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Snippet from '../../components/Snippet.astro';
+import { url } from '../../lib/url';
+---
+<Guide section="get-started" toc={[['add', 'Add the packages'], ['styles', 'Load the styles'], ['use', 'Use a component'], ['form', 'Build a form'], ['next', 'Next.js'], ['links', 'Links and routers'], ['differences', 'Good to know']]}>
+  <h2 id="add">1. Add the packages</h2>
+  <p>You need React 19 or later. The packages are not on npm yet. For now, copy the <code>packages</code> folder into a pnpm workspace beside your app, then add them:</p>
+  <Snippet lang="json" code={`"dependencies": {
+  "@ghana-services/core": "workspace:*",
+  "@ghana-services/react": "workspace:*"
+}`} />
+  <p>Then install them, and build them once:</p>
+  <Snippet lang="sh" code={`pnpm install
+node packages/tokens/build.mjs
+node packages/core/build.mjs
+node packages/react/build.mjs`} />
+  <h2 id="styles">2. Load the styles</h2>
+  <p>In the file that starts your app. This one file has the colours, the font and every component:</p>
+  <Snippet lang="tsx" code={`import '@ghana-services/core/gs.min.css';`} />
+  <h2 id="use">3. Use a component</h2>
+  <Snippet lang="tsx" code={`import { Button, TextInput } from '@ghana-services/react';
+
+export function Contact() {
+  return (
+    <form action="/contact" method="post">
+      <TextInput id="phone" label="Phone number" type="tel" autoComplete="tel" />
+      <Button type="submit">Continue</Button>
+    </form>
+  );
+}`} />
+  <p>Every <a href={url('/components/')}>component page</a> has the React code to copy, and a list of options.</p>
+  <h2 id="form">4. Build a form</h2>
+  <p>Fields work like normal React fields. Use <code>value</code> with <code>onChange</code> to hold the answer yourself, or <code>defaultValue</code> to leave it to the browser. When something is wrong, give the field an <code>error</code> and show an error summary:</p>
+  <Snippet lang="tsx" code={`import { useState, type FormEvent } from 'react';
+import { Button, ErrorSummary, TextInput } from '@ghana-services/react';
+import { parsePhone } from '@ghana-services/core/ghana';
+
+export function PhoneForm({ onDone }: { onDone: (phone: string) => void }) {
+  const [phone, setPhone] = useState('');
+  const [error, setError] = useState('');
+  const [tries, setTries] = useState(0);
+
+  function send(event: FormEvent) {
+    event.preventDefault();
+    const checked = parsePhone(phone);
+    if (checked.ok) return onDone(checked.value); // +233240000000
+    setError(checked.message);
+    setTries(tries + 1);
+  }
+
+  return (
+    <form className="gs-stack" onSubmit={send} noValidate>
+      {error && <ErrorSummary key={tries} focus errors={[{ text: error, href: '#phone' }]} />}
+      <TextInput id="phone" label="Phone number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} error={error} />
+      <Button type="submit">Continue</Button>
+    </form>
+  );
+}`} />
+  <p>The new <code>key</code> on each try moves people back to the summary. See it working in the <a href={url('/examples/permit-react/')}>example application</a>.</p>
+  <p>Radios give you the chosen value, checkboxes give you a list of values, and the date gives you <code>day</code>, <code>month</code> and <code>year</code>:</p>
+  <Snippet lang="tsx" code={`<Radios id="who" legend="Who is this for?" value={who} onChange={setWho} options={[{ value: 'me', label: 'Me' }, { value: 'child', label: 'My child' }]} />`} />
+  <h2 id="next">Next.js</h2>
+  <p>Import the styles in <code>app/layout.tsx</code>. You can use every component in a server component. The ones that need JavaScript in the browser, such as tabs, already say so.</p>
+  <h2 id="links">Links and routers</h2>
+  <p>Every link is an ordinary link, so it works before your code loads. To change page without a reload, catch the clicks in one place, around your whole app. This one is for Next.js. With another router, change <code>useRouter</code>:</p>
+  <Snippet lang="tsx" code={`'use client';
+import type { MouseEvent, ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+
+export function FastLinks({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  function follow(event: MouseEvent) {
+    const link = (event.target as Element).closest('a');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target || link.hasAttribute('download') || link.origin !== location.origin) return;
+    // Leave links to a section of the same page to the browser.
+    if (link.hash && link.pathname === location.pathname && link.search === location.search) return;
+    event.preventDefault();
+    router.push(link.pathname + link.search + link.hash);
+  }
+  return <div style={{ display: 'contents' }} onClick={follow}>{children}</div>;
+}`} />
+  <h2 id="differences">Good to know</h2>
+  <ul>
+    <li>Do not call <code>enhance()</code>. It is for HTML and Astro. The React components do that work themselves.</li>
+    <li>The names are the same as in Astro, except where React has its own, such as <code>className</code> and <code>autoComplete</code>.</li>
+    <li>What goes in a slot in Astro is an option here, such as <code>actions</code> on a dialog or <code>logo</code> on a header.</li>
+    <li>A button that is <code>loading</code> or <code>disabled</code> stays where it is for the keyboard, but does not send the form or call <code>onClick</code>.</li>
+    <li>Server rendering works. People see and can use the page before your code loads.</li>
+  </ul>
+</Guide>

@@ -24,6 +24,7 @@ words:
   - { good: "Search permits", bad: "Search...", why: "Say what is being searched." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action, on-action]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

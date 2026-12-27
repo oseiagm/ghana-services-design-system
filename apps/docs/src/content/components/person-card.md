@@ -24,6 +24,7 @@ words:
   - { good: "Director, Permits", bad: "Dir. (PMT)", why: "Write the job in full, so people outside the office understand it." }
 tokens: [action, action-subtle, text-muted]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

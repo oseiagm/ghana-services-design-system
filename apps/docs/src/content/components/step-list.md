@@ -21,6 +21,7 @@ words:
   - { good: "Pay the fee", bad: "Payment", why: "Start with a verb." }
 tokens: [action, on-action, border-control]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

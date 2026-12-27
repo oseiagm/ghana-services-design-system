@@ -31,6 +31,7 @@ words:
   - { good: "How do you want to pay?", bad: "Payment method selection", why: "Ask a question people would ask." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

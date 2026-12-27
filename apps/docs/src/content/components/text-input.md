@@ -31,6 +31,7 @@ words:
   - { good: "Full name, as it appears on your Ghana Card", bad: "Name", why: "Say exactly what you need." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

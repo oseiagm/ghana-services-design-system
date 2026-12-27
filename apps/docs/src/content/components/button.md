@@ -35,6 +35,7 @@ words:
   - { good: "Send application", bad: "Submit", why: "Say what will happen." }
 tokens: [action, action-hover, on-action, action-subtle, danger, on-danger, focus, focus-band]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

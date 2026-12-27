@@ -23,6 +23,7 @@ words:
   - { good: "Permit fees change on 1 April", bad: "Press release: Re: Review of fees", why: "Put the news in the headline." }
 tokens: [border, text, text-muted, action]
 changes:
+  - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
 

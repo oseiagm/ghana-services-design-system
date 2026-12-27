@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { Search } from '@ghana-services/astro';
+import { url } from '../lib/url';
+const links = [['Components', '/components/'], ['Patterns', '/patterns/'], ['Foundations', '/foundations/'], ['Get started', '/get-started/']];
+---
+<Base title="Page not found" description="We could not find that page." hidden>
+  <div class="missing" data-pagefind-ignore="all">
+    <div class="text">
+      <h1>We could not find that page</h1>
+      <p class="lede">Check the address for mistakes. If you followed a link, the page may have moved.</p>
+      <div class="find"><Search id="missing-search" label="Search the design system" action={url('/search/')} /></div>
+      <h2>Or go to</h2>
+      <ul>{links.map(([label, path]) => <li><a href={url(path)}>{label}</a></li>)}<li><a href={url('/')}>Home page</a></li></ul>
+    </div>
+    <div class="image"><Photo name="kente-weaver" sizes="(max-width: 56rem) 100vw, 45vw" position="62% 50%" eager /></div>
+  </div>
+</Base>
+<style>
+  .missing { display: grid; grid-template-columns: 11fr 9fr; min-block-size: min(44rem, 85vh); margin-block-end: calc(-1 * var(--gs-space-9)); background: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .text { display: grid; align-content: center; gap: var(--gs-space-5); padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  h1 { font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; } h2 { font-size: var(--gs-text-lg); }
+  .find { padding: var(--gs-space-5); border-radius: var(--gs-radius-field); background: var(--gs-color-page); color: var(--gs-color-text); box-shadow: var(--gs-shadow-card); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-6); list-style: none; padding: 0; margin-block-start: calc(-1 * var(--gs-space-3)); } li a { display: inline-block; padding-block: 0.375rem; color: inherit; font-weight: 600; } li a:hover { color: var(--gs-color-block-gold); }
+  .image { position: relative; overflow: hidden; } .image :global(.photo) { position: absolute; inset: 0; }
+  @media (max-width: 56rem) { .missing { grid-template-columns: minmax(0, 1fr); } .text { padding: var(--gs-space-6) var(--gs-gutter) var(--gs-space-8); } .image { grid-row: 1; aspect-ratio: 16 / 9; } }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { Button } from '@ghana-services/astro';
 import CoatOfArms from './CoatOfArms.astro';
 import { componentGroups } from '../lib/components';
 import { site } from '../lib/site';
@@ -11,8 +12,13 @@ const columns = [
 ];
 ---
 <footer>
+  <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 0.0L61.2 34.5L97.6 34.5L68.2 55.9L79.4 90.5L50.0 69.1L20.6 90.5L31.8 55.9L2.4 34.5L38.8 34.5z" /></svg>
   <div class="wrap main">
-    <p class="name">Ghana Services <span>Design System</span></p>
+    <div class="lead">
+      <p class="name">Ghana Services <span>Design System</span></p>
+      <p class="about">Components, patterns and guidance for public services that are clear, consistent and easy to use.</p>
+      <Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button>
+    </div>
     {columns.map((c) => <nav aria-label={`${c.title}, footer`}><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}</ul></nav>)}
   </div>
   <div class="base">
@@ -27,19 +33,25 @@ const columns = [
   </div>
 </footer>
 <style>
-  footer { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
-  .main { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-7) var(--gs-space-6); padding-block: var(--gs-space-8); }
-  .name { font-size: var(--gs-text-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; } .name span { display: block; font-weight: 400; }
-  footer a { color: inherit; } footer a:hover { color: var(--gs-color-block-gold); }
-  h2 { font-size: var(--gs-text-lg); letter-spacing: -0.015em; }
-  ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-3); } li a { display: inline-block; padding-block: 0.4375rem; text-decoration: none; } li a:hover { text-decoration: underline; }
-  .base { background: rgb(0 0 0 / 0.28); font-size: var(--gs-text-sm); }
-  .base .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-6); }
-  .legal { display: grid; gap: var(--gs-space-2); max-inline-size: 46rem; } .legal p { text-wrap: pretty; }
-  .arms { flex: none; inline-size: 11rem; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
-  @media (max-width: 62rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .name { grid-column: 1 / -1; } }
+  footer { position: relative; overflow: hidden; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
+  /* The black star, faint and cropped, behind the name. */
+  .star { position: absolute; inset-block-start: -7rem; inset-inline-start: -9rem; inline-size: 46rem; max-inline-size: none; fill: rgb(0 0 0 / 0.2); rotate: -8deg; }
+  .main, .base { position: relative; }
+  .main { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-8) var(--gs-space-6); padding-block: clamp(4rem, 9vw, 8rem); }
+  .lead { display: grid; justify-items: start; align-content: start; gap: var(--gs-space-5); padding-inline-end: var(--gs-space-6); }
+  .name { font-size: var(--gs-text-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; } .name span { display: block; font-weight: 400; }
+  .about { max-inline-size: 34ch; font-size: var(--gs-text-lg); }
+  .lead :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-deep); --_hover: var(--gs-color-block-gold); margin-block-start: var(--gs-space-2); } .lead :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
+  .main nav a, .legal a { color: inherit; } .main nav a:hover, .legal a:hover { color: var(--gs-color-block-gold); }
+  h2 { font-size: var(--gs-text-lg); letter-spacing: -0.015em; padding-block-end: var(--gs-space-3); border-block-end: 2px solid var(--gs-color-block-gold); }
+  ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-4); } li a { display: inline-block; padding-block: 0.5rem; text-decoration: none; } li a:hover { text-decoration: underline; }
+  .base { background: rgb(0 0 0 / 0.32); font-size: var(--gs-text-sm); }
+  .base .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-7); }
+  .legal { display: grid; gap: var(--gs-space-3); max-inline-size: 42rem; } .legal p { text-wrap: pretty; }
+  .arms { flex: none; inline-size: 15rem; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
+  @media (max-width: 68rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-column: 1 / -1; } }
   @media (max-width: 40rem) {
-    .main { grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-5); padding-block: var(--gs-space-7); }
-    .base .wrap { flex-direction: column; align-items: flex-start; } .arms { inline-size: 9rem; }
+    .main { grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-5); } .star { inline-size: 30rem; }
+    .base .wrap { flex-direction: column; align-items: flex-start; } .arms { inline-size: 12rem; align-self: center; }
   }
 </style>

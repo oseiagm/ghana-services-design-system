@@ -6,7 +6,7 @@ import { globSync } from 'node:fs';
 const base = process.argv[2];
 const only = process.argv[3];
 const dist = new URL('../apps/docs/dist/', import.meta.url);
-const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort();
+const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort().concat('no-such-page/');
 const b = await chromium.launch();
 let failed = 0;
 for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only)) {
@@ -19,7 +19,7 @@ for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only
       p.on('pageerror', (e) => errors.push(e.message));
       const res = await p.goto(base + path);
       const problems = [...errors];
-      if (res.status() !== 200) problems.push(`status ${res.status()}`);
+      if (res.status() !== (path === 'no-such-page/' ? 404 : 200)) problems.push(`status ${res.status()}`);
       if (mode === 'narrow') {
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (over > 0) problems.push(`${over}px too wide`);

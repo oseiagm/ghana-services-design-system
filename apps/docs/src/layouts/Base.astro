@@ -1,12 +1,11 @@
 ---
 import '../styles/docs.css';
 import Header from '../components/Header.astro';
-import { Icon } from '@ghana-services/astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../lib/site';
 import { url } from '../lib/url';
-interface Props { title?: string; description?: string }
-const { title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; /** Keeps the page out of search engines. */ hidden?: boolean }
+const { title, hidden, description = site.description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +16,7 @@ const { title, description = site.description } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="icon" sizes="32x32" href={url('/favicon-32.png')} />
@@ -37,18 +37,27 @@ const { title, description = site.description } = Astro.props;
     <a class="skip" href="#main">Skip to main content</a>
     <Header />
     <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
-    <div class="dock"><a class="up" href="#top"><Icon name="arrow-right" label="Back to top" /></a></div>
+    <div class="dock"><a class="up" href="#top"><svg viewBox="0 0 24 24" role="img" aria-label="Back to top"><path d="M12 21.5V3M4.5 10.5 12 3l7.5 7.5" /></svg></a></div>
     <Footer />
-    <script>import '../lib/theme'; import { enhance } from '@ghana-services/core'; enhance();</script>
+    <script>import '../lib/theme'; import { enhance } from '@ghana-services/core'; enhance();
+      // Glide back to the top, unless the person asked for less motion.
+      document.querySelector('.up')!.addEventListener('click', () => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.style.scrollBehavior = 'smooth';
+        setTimeout(() => { document.documentElement.style.scrollBehavior = ''; }, 1200);
+      });
+    </script>
   </body>
 </html>
 <style>
   main { padding-block-end: var(--gs-space-9); }
   /* Floats at the bottom right, then rests above the footer so it never covers it. */
   .dock { position: sticky; z-index: 4; inset-block-end: 0; block-size: 0; }
-  .up { position: absolute; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 2px solid var(--gs-color-on-block); border-radius: 50%; background: var(--gs-color-block-green); color: var(--gs-color-on-block); box-shadow: var(--gs-shadow-card); transition: opacity var(--gs-duration-base) var(--gs-ease), visibility var(--gs-duration-base); }
-  .up:hover { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .up:focus-visible { border-radius: 50%; } .up :global(.gs-icon) { rotate: -90deg; }
-  :global(html[data-mode]:not(:has([data-stuck]))) .up { opacity: 0; visibility: hidden; }
+  .up { position: absolute; inset-block-end: 2rem; inset-inline-end: 2rem; display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: 50%; background: var(--gs-color-block-green); color: var(--gs-color-on-block); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45); transition: opacity var(--gs-duration-base) var(--gs-ease), scale var(--gs-duration-base) var(--gs-ease), visibility var(--gs-duration-base), background-color var(--gs-duration-fast); }
+  .up svg { inline-size: 1.75rem; block-size: 1.75rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .up:hover { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .up:focus-visible { border-radius: 50%; box-shadow: 0 0 0 3px var(--gs-color-focus); }
+  :global(html[data-mode]:not(:has([data-stuck]))) .up { opacity: 0; scale: 0.6; visibility: hidden; }
+  @media (max-width: 48rem) { .up { inset-block-end: 1rem; inset-inline-end: 1rem; inline-size: 3rem; block-size: 3rem; } .up svg { inline-size: 1.5rem; block-size: 1.5rem; } }
   @media print { .dock { display: none; } }
   main:focus { outline: none; box-shadow: none; }
   .skip { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 20; padding: 0.75rem 1.25rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }

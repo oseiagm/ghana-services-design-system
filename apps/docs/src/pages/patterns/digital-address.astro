@@ -1,0 +1,21 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/digital-address.astro';
+import source from '../../demos/patterns/digital-address.astro?raw';
+import Snippet from '../../components/Snippet.astro';
+import TryFormat from '../../components/TryFormat.astro';
+---
+<Guide section="patterns" toc={[['try','Try the check'],['unknown','When people do not know it'],['accept','What to accept']]}>
+  <Demo id="digital-address" title="Digital address" source={source}><Pattern /></Demo>
+  <h2 id="try">Try the check</h2>
+  <TryFormat kind="address" label="Digital address" hint="For example, GA-000-0000" />
+  <h2 id="unknown">When people do not know it</h2>
+  <p>Many people do not know their digital address, and finding it needs a smartphone. Never make it the only way through. Let them describe the place instead: the town, the street or area, and a landmark nearby.</p>
+  <h2 id="accept">What to accept</h2>
+  <p>Accept small letters, spaces and missing hyphens. The check looks only at the shape, not at whether the address exists.</p>
+  <Snippet lang="js" code={`import { parseDigitalAddress } from '@ghana-services/core/ghana';
+
+parseDigitalAddress('ga 000 0000');
+// { ok: true, value: 'GA-000-0000', ... }`} />
+</Guide>

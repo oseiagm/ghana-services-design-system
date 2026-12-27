@@ -1,0 +1,20 @@
+---
+import PermitStep from '../../../layouts/PermitStep.astro';
+import { Button, Notice, Radios, SummaryList, TextInput } from '@ghana-services/astro';
+import { url } from '../../../lib/url';
+---
+<PermitStep title="Pay for your permit" back={url('/examples/permit/check/')}>
+  <h1>Pay for your permit</h1>
+  <form class="gs-stack" action={url('/examples/permit/done/')} data-pay>
+    <SummaryList rows={[{ label: 'You are paying', value: 'Sample Permits Office' }, { label: 'For', value: 'Market stall permit, 1 year' }, { label: 'Amount', value: 'GH₵ 120.00' }]} />
+    <Radios id="network" legend="Which mobile money service do you use?" options={[{ value: 'mtn', label: 'MTN MoMo' }, { value: 'telecel', label: 'Telecel Cash' }, { value: 'at', label: 'AT Money' }]} />
+    <TextInput id="wallet" label="Mobile money number" type="tel" width="medium" value="024 000 0000" autocomplete="off" />
+    <Notice kind="warning" title="We will never ask for your PIN"><p>You enter it only on your own phone. In this example no request is sent and no money moves.</p></Notice>
+    <Button type="submit">Pay GH₵ 120.00</Button>
+  </form>
+</PermitStep>
+<script>
+  // Goes on without putting the answers in the address.
+  const form = document.querySelector<HTMLFormElement>('[data-pay]')!;
+  form.addEventListener('submit', (event) => { event.preventDefault(); location.href = form.action; });
+</script>

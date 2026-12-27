@@ -71,6 +71,15 @@ if (runs('parts')) {
   await m.goto(base + 'components/header/'); await m.locator('[data-preview-width]').first().click(); await m.waitForTimeout(700);
   const nav = m.locator('.gs-header__nav').first(); const folded = !(await nav.isVisible()); await m.locator('.gs-header__menu').first().click(); const shown = await nav.isVisible(); await m.keyboard.press('Escape');
   check('header menu', folded && shown && !(await nav.isVisible()));
+  // The whole example application: wrong answers first, then through to the end.
+  await m.setViewportSize({ width: 360, height: 800 }); await m.goto(base + 'examples/permit/'); await m.click('text=Start now');
+  await m.click('text=Continue');
+  check('form errors', await m.locator('.gs-error-summary li').count() === 3 && (await m.title()).startsWith('Error: ') && await m.evaluate(() => document.activeElement.className === 'gs-error-summary'));
+  const bad = (await new AxeBuilder({ page: m }).analyze()).violations.map((v) => v.id); check(`form errors axe ${bad}`, !bad.length);
+  await m.fill('#name', 'Kofi Example'); await m.fill('#phone', '+233 24 111 1111'); await m.fill('#address', 'ga 111 1111'); await m.selectOption('#market', 'Sample Market'); await m.click('text=Continue');
+  await m.waitForURL('**/check/'); const shownAnswers = await m.locator('.gs-summary-list').textContent();
+  check('form answers', ['Kofi Example', '024 111 1111', 'GA-111-1111'].every((t) => shownAnswers.includes(t)) && !m.url().includes('Kofi'));
+  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); await m.waitForURL('**/done/'); check('form done', (await m.textContent('main')).includes('024 111 1111'));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
   await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.gs-tabs__panel:visible').count() === 3);
   await plain.goto(base + 'components/header/'); check('header without JS', await plain.locator('.gs-header__nav').first().isVisible());

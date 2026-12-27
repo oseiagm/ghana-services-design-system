@@ -1,0 +1,28 @@
+---
+// A live field that runs one of the format checks from the core package.
+import { Button, TextInput } from '@ghana-services/astro';
+interface Props { kind: 'phone' | 'card' | 'address'; label: string; hint: string; type?: string }
+const { kind, label, hint, type } = Astro.props;
+---
+<form class="try" novalidate data-try={kind}>
+  <TextInput id={`try-${kind}`} label={label} hint={hint} type={type} autocomplete="off" spellcheck="false" code={kind !== 'phone'} />
+  <Button type="submit">Check it</Button>
+  <p class="result" role="status"></p>
+</form>
+<script>
+  import { parsePhone, parseGhanaCard, parseDigitalAddress } from '@ghana-services/core/ghana';
+  const checks = { phone: parsePhone, card: parseGhanaCard, address: parseDigitalAddress };
+  document.querySelectorAll<HTMLFormElement>('[data-try]').forEach((form) => {
+    const input = form.querySelector('input')!, out = form.querySelector<HTMLElement>('.result')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const r = checks[form.dataset.try as keyof typeof checks](input.value) as { ok: boolean; value: string; display: string; message: string };
+      out.textContent = !r.ok ? r.message : r.value === r.display ? `Saved as ${r.value}` : `Saved as ${r.value}, shown as ${r.display}`;
+      out.classList.toggle('gs-error', !r.ok);
+      if (r.ok) input.removeAttribute('aria-invalid'); else { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    });
+  });
+</script>
+<style>
+  .try { display: grid; justify-items: start; gap: var(--gs-space-4); padding: var(--gs-space-6); background: var(--gs-color-action-subtle); border-radius: var(--gs-radius-field); } .try :global(.gs-field) { inline-size: 100%; } .result { min-block-size: 1.5em; font-weight: 600; }
+</style>

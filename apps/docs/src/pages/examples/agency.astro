@@ -1,0 +1,30 @@
+---
+import Example from '../../layouts/Example.astro';
+import Photo from '../../components/Photo.astro';
+import { Button, Card, Notice, Search } from '@ghana-services/astro';
+import { url } from '../../lib/url';
+---
+<Example title="Sample Permits Office">
+  <section class="top"><div class="wrap">
+    <div><h1>Permits for traders and events</h1><p class="lede">Apply, pay and renew without visiting an office.</p><Button size="large" href={url('/examples/permit/')} iconEnd="arrow-right">Apply for a permit</Button></div>
+    <div class="photo"><Photo name="kente-weaver" sizes="(max-width: 56rem) 100vw, 40vw" position="65% 50%" eager /></div>
+  </div></section>
+  <div class="wrap body">
+    <Notice title="Offices close early on 5 March"><p>All offices close at 12 noon. You can still apply online.</p></Notice>
+    <section><h2>What people do most</h2>
+      <div class="gs-card-grid">
+        <Card title="Market stall permit" href={url('/examples/permit/')} level={3}><p>For a fixed stall in a public market.</p></Card>
+        <Card title="Permit figures" href={url('/examples/statistics/')} level={3}><p>How many permits we gave this year.</p></Card>
+        <Card title="Take part accessibly" href={url('/accessibility/')} level={3}><p>How we make our services work for everyone.</p></Card>
+      </div>
+    </section>
+    <section><h2>Looking for something else?</h2><Search id="agency-search" label="Search permits" action={url('/search/')} /></section>
+    <section><h2>Visit or call</h2><p>Open 8am to 4:30pm, Monday to Friday. Call 030 000 0000. Calls cost your normal rate.</p></section>
+  </div>
+</Example>
+<style>
+  .top { background: var(--gs-color-surface); } .top > div { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gs-space-7); align-items: center; padding-block: var(--gs-space-7); }
+  .top h1 { font-size: var(--gs-text-display); line-height: 1.05; } .top .lede { margin-block: var(--gs-space-4) var(--gs-space-6); } .photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--gs-radius-field); }
+  .body { display: grid; gap: var(--gs-space-8); padding-block-start: var(--gs-space-7); } .body h2 { margin-block-end: var(--gs-space-5); } .body :global(.gs-notice h2) { margin: 0; }
+  @media (max-width: 56rem) { .top > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

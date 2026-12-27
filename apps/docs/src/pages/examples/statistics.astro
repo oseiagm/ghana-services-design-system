@@ -1,0 +1,33 @@
+---
+import Example from '../../layouts/Example.astro';
+import { Breadcrumbs, Notice, Table } from '@ghana-services/astro';
+import { url } from '../../lib/url';
+const rows: [string, number, number][] = [['Market stall', 4210, 4880], ['Street vendor', 2950, 3120], ['Event', 640, 910]];
+const total = (i: 1 | 2) => rows.reduce((sum, r) => sum + r[i], 0);
+const n = (v: number) => v.toLocaleString('en-GB');
+const more = total(2) - total(1);
+---
+<Example title="Permits in 2026" current="Statistics">
+  <div class="headline"><div class="wrap">
+    <p>Permits given in 2026</p>
+    <h1>{n(total(2))} permits, {n(more)} more than last year</h1>
+    <p>Published 15 January 2027</p>
+  </div></div>
+  <div class="wrap body prose">
+    <Breadcrumbs items={[{ label: 'Home', href: url('/examples/agency/') }, { label: 'Permits in 2026' }]} />
+    <Notice kind="warning" title="These figures are made up"><p>They show how to lay out an announcement. Do not quote them.</p></Notice>
+    <h2>The main points</h2>
+    <ul>
+      <li>We gave {n(total(2))} permits in 2026, up from {n(total(1))} in 2025.</li>
+      <li>Market stall permits were the most common, with {n(rows[0][2])}.</li>
+      <li>Event permits grew fastest, from {n(rows[2][1])} to {n(rows[2][2])}.</li>
+    </ul>
+    <Table id="permits" caption="Permits given, by type" columns={[{ label: 'Permit' }, { label: '2025', number: true }, { label: '2026', number: true }, { label: 'Change', number: true }]} rows={[...rows, ['Total', total(1), total(2)] as [string, number, number]].map(([a, b, c]) => [a, n(b), n(c), `+${n(c - b)}`])} />
+    <h2>How we counted</h2>
+    <p>We count a permit on the day it is given, not the day someone applied. Renewals are included.</p>
+  </div>
+</Example>
+<style>
+  .headline { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); padding-block: var(--gs-space-8); font-weight: 600; } h1 { max-inline-size: 18ch; margin-block: var(--gs-space-3) var(--gs-space-5); font-size: var(--gs-text-display); line-height: 1.02; letter-spacing: -0.035em; }
+  .body { max-inline-size: none; padding-block-start: var(--gs-space-6); } .body > :global(:is(ul, .gs-notice, .gs-table-scroll)) { max-inline-size: 48rem; } .body > :global(.gs-table-scroll) { margin-block-start: var(--gs-space-6); }
+</style>

@@ -1,0 +1,24 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/ghana-card.astro';
+import source from '../../demos/patterns/ghana-card.astro?raw';
+import Snippet from '../../components/Snippet.astro';
+import TryFormat from '../../components/TryFormat.astro';
+---
+<Guide section="patterns" toc={[['ask','Before you ask'],['try','Try the check'],['accept','What to accept'],['care','Look after it']]}>
+  <Demo id="ghana-card" title="Ghana card" source={source}><Pattern /></Demo>
+  <h2 id="ask">Before you ask</h2>
+  <p>Ask only if you truly need the number, and say why. If you only need to know someone's age or name, ask for that.</p>
+  <h2 id="try">Try the check</h2>
+  <TryFormat kind="card" label="Ghana Card number" hint="Use a made-up number, such as GHA-000000000-0" />
+  <h2 id="accept">What to accept</h2>
+  <p>Accept small letters, spaces and missing hyphens, then tidy them. The check looks only at the shape of the number. It cannot tell you that the card is real or who owns it. Only the National Identification Authority can confirm that.</p>
+  <Snippet lang="js" code={`import { parseGhanaCard } from '@ghana-services/core/ghana';
+
+parseGhanaCard('gha 000000000 0');
+// { ok: true, value: 'GHA-000000000-0', ... }`} />
+  <p>Published sources disagree on how many digits the number has. We use nine and a final check digit. If yours differ, pass <code>{'{ digits: 10 }'}</code>. Cards for people who are not citizens can start with other letters, so set <code>prefixes</code> to match the ones you accept.</p>
+  <h2 id="care">Look after it</h2>
+  <p>This is personal data under the Data Protection Act, 2012 (Act 843). Do not put it in web addresses, emails or text messages. Show only the last few digits when people come back.</p>
+</Guide>

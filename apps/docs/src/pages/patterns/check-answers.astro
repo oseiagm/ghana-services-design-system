@@ -1,0 +1,20 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/check-answers.astro';
+import source from '../../demos/patterns/check-answers.astro?raw';
+---
+<Guide section="patterns" toc={[['why','Why it helps'],['how','How to do it'],['button','The last button']]}>
+  <Demo id="check-answers" title="Check answers" source={source}><Pattern /></Demo>
+  <h2 id="why">Why it helps</h2>
+  <p>People feel more sure when they can see everything before it goes. They also catch mistakes that would cost you both time later.</p>
+  <h2 id="how">How to do it</h2>
+  <ul>
+    <li>Show every answer, in the order you asked.</li>
+    <li>Use short labels instead of repeating the whole question.</li>
+    <li>Take people straight to the question when they choose "Change", with their answer filled in.</li>
+    <li>Bring them back to this page afterwards, not through every question again.</li>
+  </ul>
+  <h2 id="button">The last button</h2>
+  <p>Say exactly what it does: "Send application" or "Pay GH₵ 120.00". Do not use "Submit" or "Finish".</p>
+</Guide>

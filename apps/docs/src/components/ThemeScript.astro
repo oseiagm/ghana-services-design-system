@@ -1,0 +1,9 @@
+<script is:inline>
+  // Runs before paint so the saved theme never flashes.
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('gs-theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>

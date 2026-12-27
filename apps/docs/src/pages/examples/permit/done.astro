@@ -1,0 +1,20 @@
+---
+import PermitStep from '../../../layouts/PermitStep.astro';
+import { Button, Notice } from '@ghana-services/astro';
+import { url } from '../../../lib/url';
+---
+<PermitStep title="Application sent">
+  <div class="gs-stack">
+    <h1>Application sent</h1>
+    <Notice kind="success" title="We have your payment of GH₵ 120.00"><p>Your reference is <strong>SP-0000-0000</strong></p></Notice>
+    <h2>What happens next</h2>
+    <p>We will check your application within 15 working days and text the result to <span data-phone>024 000 0000</span>. You do not need to visit an office.</p>
+    <p>If you have not heard from us by then, call 030 000 0000 with your reference.</p>
+    <Button variant="secondary" href={url('/examples/')}>Back to the examples</Button>
+  </div>
+</PermitStep>
+<script>
+  import { load } from '../../../lib/permit';
+  const { phone } = load();
+  if (phone) document.querySelector('[data-phone]')!.textContent = phone;
+</script>

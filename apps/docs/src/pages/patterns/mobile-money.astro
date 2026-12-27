@@ -1,0 +1,29 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/mobile-money.astro';
+import source from '../../demos/patterns/mobile-money.astro?raw';
+import { url } from '../../lib/url';
+---
+<Guide section="patterns" toc={[['pin','Never ask for the PIN'],['steps','The steps'],['network','Ask for the service'],['wrong','When it goes wrong']]}>
+  <Demo id="mobile-money" title="Mobile money" source={source}><Pattern /></Demo>
+  <h2 id="pin">Never ask for the PIN</h2>
+  <p>People approve the payment on their own phone. A page that asks for a mobile money PIN looks exactly like a scam. Say clearly that you will never ask for it.</p>
+  <h2 id="steps">The steps</h2>
+  <ol>
+    <li>Show who they are paying, what for, and the full amount with any charges.</li>
+    <li>Ask for their mobile money service and number.</li>
+    <li>Send the request, then show a page that says "Check your phone". Tell them what the message will say.</li>
+    <li>Update the page by yourself when the payment goes through. Give them a button to check again too.</li>
+    <li>Show a <a href={url('/patterns/confirmation/')}>confirmation</a>, and send a receipt by text message.</li>
+  </ol>
+  <h2 id="network">Ask for the service</h2>
+  <p>Do not work it out from the number. People can move their number to another network. Check the current names of the services with your payment provider.</p>
+  <h2 id="wrong">When it goes wrong</h2>
+  <ul>
+    <li><strong>The request ran out of time.</strong> Say that no money was taken, if you are sure, and let them try again.</li>
+    <li><strong>You do not know yet.</strong> Say so. Ask them not to pay again, and tell them when you will know.</li>
+    <li><strong>They pressed the button twice.</strong> Make sure your server takes only one payment.</li>
+  </ul>
+  <p>Always offer another way to pay, such as a bank or an office.</p>
+</Guide>

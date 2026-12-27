@@ -1,0 +1,19 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/confirmation.astro';
+import source from '../../demos/patterns/confirmation.astro?raw';
+---
+<Guide section="patterns" toc={[['include','What to include'],['keep','Something to keep']]}>
+  <Demo id="confirmation" title="Confirmation" source={source}><Pattern /></Demo>
+  <h2 id="include">What to include</h2>
+  <ul>
+    <li>That it worked, in the first few words.</li>
+    <li>A reference number, only if people will need it.</li>
+    <li>What happens next, and by when.</li>
+    <li>What to do if they do not hear from you.</li>
+  </ul>
+  <h2 id="keep">Something to keep</h2>
+  <p>Send the reference by text message or email. Many people will not have a printer, and may be using a phone that is not theirs.</p>
+  <p>Do not end with adverts or a long survey. A single link for feedback is enough.</p>
+</Guide>

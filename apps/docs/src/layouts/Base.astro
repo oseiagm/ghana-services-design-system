@@ -1,6 +1,7 @@
 ---
 import '../styles/docs.css';
 import Header from '../components/Header.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../lib/site';
 import { url } from '../lib/url';
@@ -23,15 +24,7 @@ const { title, hidden, description = site.description } = Astro.props;
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#006b3f" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#00552f" media="(prefers-color-scheme: dark)" />
-    <script is:inline>
-      // Runs before paint so the saved theme never flashes.
-      (function () {
-        var root = document.documentElement, saved = null;
-        try { saved = localStorage.getItem('gs-theme'); } catch (e) {}
-        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-        root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      })();
-    </script>
+    <ThemeScript />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to main content</a>

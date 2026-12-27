@@ -1,0 +1,24 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Demo from '../../components/Demo.astro';
+import Pattern from '../../demos/patterns/phone-number.astro';
+import source from '../../demos/patterns/phone-number.astro?raw';
+import Snippet from '../../components/Snippet.astro';
+import TryFormat from '../../components/TryFormat.astro';
+---
+<Guide section="patterns" toc={[['try','Try the check'],['accept','What to accept'],['network','Do not guess the network'],['why','Say why you ask']]}>
+  <Demo id="phone-number" title="Phone number" source={source}><Pattern /></Demo>
+  <h2 id="try">Try the check</h2>
+  <TryFormat kind="phone" label="Phone number" hint="Write it any way you like" type="tel" />
+  <h2 id="accept">What to accept</h2>
+  <p>People write 024 000 0000, +233 24 000 0000, 00233240000000 and +233 (0)24 000 0000. Accept them all. Save one format, and show the one people know.</p>
+  <Snippet lang="js" code={`import { parsePhone } from '@ghana-services/core/ghana';
+
+parsePhone('+233 (0)24-000 0000');
+// { ok: true, value: '+233240000000', display: '024 000 0000' }`} />
+  <p>This check is for Ghanaian numbers. If people abroad use your service, let them enter other numbers too.</p>
+  <h2 id="network">Do not guess the network</h2>
+  <p>People can keep their number when they change network, so the first digits do not tell you which one they use. If you need to know, ask.</p>
+  <h2 id="why">Say why you ask</h2>
+  <p>Tell people what you will use it for. Many share a phone, so do not put private details in a text message.</p>
+</Guide>

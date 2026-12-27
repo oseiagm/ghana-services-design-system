@@ -27,7 +27,7 @@ words:
   - { good: "JPG, PNG or PDF, up to 5 MB", bad: "Upload a valid file", why: "Say the rules before people try." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, surface, action]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Think about data costs

@@ -1,0 +1,546 @@
+[
+  {
+    "id": "ahafo",
+    "region": "Ahafo",
+    "name": "Mim rocks",
+    "position": "50% 40%",
+    "text": "Rock hills about five kilometres west of the town of Mim. People climb them for the view over the forest.",
+    "more": "https://en.wikipedia.org/wiki/Mim_Bour",
+    "alt": "People gathered around a building on the hills near Mim, with another rocky hill behind",
+    "photo": {
+      "title": "Mim Bour female sumit",
+      "author": "Boadu Emma",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mim_Bour_female_sumit.jpg"
+    },
+    "regionId": "ahafo",
+    "about": "Mim rocks"
+  },
+  {
+    "id": "mim-lake",
+    "region": "Ahafo",
+    "name": "Mim Lake",
+    "position": "50% 50%",
+    "text": "A quiet lake at Mim, with trees and tall reeds around the water.",
+    "more": "https://en.wikipedia.org/wiki/Mim,_Ahafo",
+    "alt": "A still lake with trees and tall reeds around it",
+    "photo": {
+      "title": "Mim lake1",
+      "author": "Boadu Emma",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mim_lake1.jpg"
+    },
+    "regionId": "ahafo",
+    "about": "Mim"
+  },
+  {
+    "id": "ashanti",
+    "region": "Ashanti",
+    "name": "Asante stool",
+    "position": "50% 45%",
+    "text": "A stool with a curved seat, of the kind Asante carvers make from one piece of wood. This one is in the British Museum in London.",
+    "more": "https://en.wikipedia.org/wiki/Golden_Stool",
+    "alt": "A dark wooden stool with a curved seat and carved patterns",
+    "photo": {
+      "title": "Stool-Asante (British Museum)",
+      "author": "Ji-Elle",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stool-Asante_(British_Museum).jpg"
+    },
+    "regionId": "ashanti",
+    "about": "the Golden Stool"
+  },
+  {
+    "id": "lake-bosomtwe",
+    "region": "Ashanti",
+    "name": "Lake Bosomtwe",
+    "position": "50% 75%",
+    "text": "The only natural lake in Ghana. It fills a crater made by a meteorite.",
+    "more": "https://en.wikipedia.org/wiki/Lake_Bosumtwi",
+    "alt": "A wide, calm lake at dusk with hills on the far side",
+    "photo": {
+      "title": "Lake Bosumtwe 2 (118558151)",
+      "author": "Alexandre Ultré",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Bosumtwe_2_(118558151).jpeg"
+    },
+    "regionId": "ashanti",
+    "about": "Lake Bosomtwe"
+  },
+  {
+    "id": "bono",
+    "region": "Bono",
+    "name": "Bui Dam",
+    "position": "50% 60%",
+    "text": "A dam on the Black Volta, at the Bui Gorge. Its power station opened in 2013 and can make 400 megawatts of electricity.",
+    "more": "https://en.wikipedia.org/wiki/Bui_Dam",
+    "alt": "The concrete wall and water gates of Bui Dam",
+    "photo": {
+      "title": "Bui Dam Nov 2013",
+      "author": "Wtshymanski",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bui_Dam_Nov_2013.JPG"
+    },
+    "regionId": "bono",
+    "about": "Bui Dam"
+  },
+  {
+    "id": "bui-national-park",
+    "region": "Bono",
+    "name": "Bui National Park",
+    "position": "50% 40%",
+    "text": "A park along the Black Volta. This hill stands beside the lake that formed behind Bui Dam.",
+    "more": "https://en.wikipedia.org/wiki/Bui_National_Park",
+    "alt": "A steep hill behind a lake with bare trees standing in the water",
+    "photo": {
+      "title": "A mountain at the shore of Bui reservoir",
+      "author": "Knowledge and philosophy",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_mountain_at_the_shore_of_Bui_reservoir.jpg"
+    },
+    "regionId": "bono",
+    "about": "Bui National Park"
+  },
+  {
+    "id": "bono-east",
+    "region": "Bono East",
+    "name": "Kintampo waterfall",
+    "position": "60% 60%",
+    "text": "The Pumpum River drops over rocks near the town of Kintampo, on its way to the Black Volta.",
+    "more": "https://en.wikipedia.org/wiki/Kintampo_waterfalls",
+    "alt": "A waterfall running down rocks between green slopes",
+    "photo": {
+      "title": "A landscape view of the famous Kintampo waterfall in Ghana",
+      "author": "Treysam",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_landscape_view_of_the_famous_Kintampo_waterfall_in_Ghana.jpg"
+    },
+    "regionId": "bono-east",
+    "about": "Kintampo waterfall"
+  },
+  {
+    "id": "boabeng-fiema",
+    "region": "Bono East",
+    "name": "Boabeng-Fiema monkeys",
+    "position": "50% 45%",
+    "text": "A forest near Nkoranza where monkeys live close to two villages, Boabeng and Fiema. The people there protect them.",
+    "more": "https://en.wikipedia.org/wiki/Boabeng-Fiema_Monkey_Sanctuary",
+    "alt": "Three mona monkeys sitting on the forest floor",
+    "photo": {
+      "title": "Koczkodan liberyjski",
+      "author": "Nero2022",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Koczkodan_liberyjski.jpg"
+    },
+    "regionId": "bono-east",
+    "about": "Boabeng-Fiema monkeys"
+  },
+  {
+    "id": "central",
+    "region": "Central",
+    "name": "Kakum canopy walkway",
+    "position": "60% 50%",
+    "text": "Seven rope bridges hang between tall trees in Kakum National Park, about 40 metres above the ground. They opened in 1995.",
+    "more": "https://en.wikipedia.org/wiki/Kakum_National_Park",
+    "alt": "A rope bridge between trees, high in the forest",
+    "photo": {
+      "title": "Canopy walk of kakum national park (1)",
+      "author": "Jones Anlimah",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canopy_walk_of_kakum_national_park_(1).jpg"
+    },
+    "regionId": "central",
+    "about": "Kakum canopy walkway"
+  },
+  {
+    "id": "elmina-harbour",
+    "region": "Central",
+    "name": "Elmina harbour",
+    "position": "50% 60%",
+    "text": "Wooden fishing boats fill the harbour at Elmina, a fishing town on the coast west of Cape Coast.",
+    "more": "https://en.wikipedia.org/wiki/Elmina",
+    "alt": "Many wooden fishing boats with flags, in front of a town and a hill",
+    "photo": {
+      "title": "A normal day in at Elmina",
+      "author": "Isaac Ayensu",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_normal_day_in_at_Elmina.jpg"
+    },
+    "regionId": "central",
+    "about": "Elmina harbour"
+  },
+  {
+    "id": "eastern",
+    "region": "Eastern",
+    "name": "Adomi Bridge",
+    "position": "50% 45%",
+    "text": "A steel arch over the Volta at Atimpoku. It opened in January 1957, weeks before independence, and its main span is about 245 metres.",
+    "more": "https://en.wikipedia.org/wiki/Adomi_Bridge",
+    "alt": "The long steel arch of Adomi Bridge over the Volta",
+    "photo": {
+      "title": "Adomi Bridge at Atimpoku",
+      "author": "Danigarcia3k",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adomi_Bridge_at_Atimpoku.JPG"
+    },
+    "regionId": "eastern",
+    "about": "Adomi Bridge"
+  },
+  {
+    "id": "aburi-gardens",
+    "region": "Eastern",
+    "name": "Aburi Botanical Gardens",
+    "position": "50% 40%",
+    "text": "Gardens on the hills at Aburi, opened in 1890. This avenue of tall palms leads through them.",
+    "more": "https://en.wikipedia.org/wiki/Aburi_Botanical_Gardens",
+    "alt": "A path between two rows of very tall palm trees",
+    "photo": {
+      "title": "Aburi Botanical Gardens 12",
+      "author": "Nkansahrexford",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aburi_Botanical_Gardens_12.jpg"
+    },
+    "regionId": "eastern",
+    "about": "Aburi Botanical Gardens"
+  },
+  {
+    "id": "greater-accra",
+    "region": "Greater Accra",
+    "name": "Independence Square",
+    "position": "50% 40%",
+    "text": "The arch and stands at Independence Square in Accra, beside the sea. The parade for Independence Day, 6 March, has often been held here.",
+    "more": "https://en.wikipedia.org/wiki/Black_Star_Square",
+    "alt": "The tall arch and stands at Independence Square",
+    "photo": {
+      "title": "Independence Square - Accra, Ghana1",
+      "author": "George Appiah",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Independence_Square_-_Accra,_Ghana1.jpg"
+    },
+    "regionId": "greater-accra",
+    "about": "Independence Square"
+  },
+  {
+    "id": "national-theatre",
+    "region": "Greater Accra",
+    "name": "National Theatre",
+    "position": "50% 50%",
+    "text": "A theatre in Accra for drama, dance and music. It opened in 1992.",
+    "more": "https://en.wikipedia.org/wiki/National_Theatre_of_Ghana",
+    "alt": "A large white building shaped like the hull of a ship",
+    "photo": {
+      "title": "National Theatre of Ghana (46534792205)",
+      "author": "Francisco Anzola",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Ghana_(46534792205).jpg"
+    },
+    "regionId": "greater-accra",
+    "about": "National Theatre"
+  },
+  {
+    "id": "north-east",
+    "region": "North East",
+    "name": "Naa Jaringa wall",
+    "position": "50% 60%",
+    "text": "What is left of a wall built around Nalerigu by Naa Jaringa, a Mamprugu king, to protect the town. Sources disagree about when it was built.",
+    "more": "https://en.wikipedia.org/wiki/Nalerigu",
+    "alt": "The worn remains of a thick earth wall among trees",
+    "photo": {
+      "title": "Naa Garinga defence wall",
+      "author": "Salifu Memunatu",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Naa_Garinga_defence_wall.jpg"
+    },
+    "regionId": "north-east",
+    "about": "Nalerigu"
+  },
+  {
+    "id": "gambaga-escarpment",
+    "region": "North East",
+    "name": "Gambaga Escarpment",
+    "position": "50% 70%",
+    "text": "A long line of cliffs across the north of the region, seen here from the air with the White Volta below.",
+    "more": "https://commons.wikimedia.org/wiki/Category:Gambaga_Escarpment",
+    "alt": "Cliffs and dry land from the air, with a river curving past",
+    "photo": {
+      "title": "20171104RWH0430 White Volta Gambaga Scarp",
+      "author": "Rwhaun",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20171104RWH0430_White_Volta_Gambaga_Scarp.jpg"
+    },
+    "regionId": "north-east",
+    "about": "Gambaga Escarpment"
+  },
+  {
+    "id": "northern",
+    "region": "Northern",
+    "name": "Smock",
+    "position": "50% 60%",
+    "text": "Narrow strips of hand-woven cotton are sewn together to make a smock, also called fugu. People wear it across Ghana.",
+    "more": "https://en.wikipedia.org/wiki/Ghanaian_smock",
+    "alt": "Folded smocks and rolls of striped, hand-woven cloth",
+    "photo": {
+      "title": "Smock fabrics",
+      "author": "ALHASSAN MOHAMED NURIDEEN",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Smock_fabrics.jpg"
+    },
+    "regionId": "northern",
+    "about": "smocks"
+  },
+  {
+    "id": "yendi-road",
+    "region": "Northern",
+    "name": "Yendi road",
+    "position": "50% 60%",
+    "text": "Trees line the road from Yendi to Bimbilla. Yendi is the seat of the Yaa Naa, the king of Dagbon.",
+    "more": "https://en.wikipedia.org/wiki/Yendi",
+    "alt": "A straight, wet road between two rows of green trees",
+    "photo": {
+      "title": "Yendi Bimbila road 2",
+      "author": "Knowledge and philosophy",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yendi_Bimbila_road_2.jpg"
+    },
+    "regionId": "northern",
+    "about": "Yendi"
+  },
+  {
+    "id": "oti",
+    "region": "Oti",
+    "name": "Kyabobo hills",
+    "position": "50% 0%",
+    "text": "Hills in Kyabobo National Park, which covers about 360 square kilometres near Nkwanta, on the border with Togo.",
+    "more": "https://en.wikipedia.org/wiki/Kyabobo_National_Park",
+    "alt": "Forest in front of a long, high ridge",
+    "photo": {
+      "title": "Beautiful mountain in kyabobo",
+      "author": "Suglo20",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_mountain_in_kyabobo.jpg"
+    },
+    "regionId": "oti",
+    "about": "Kyabobo hills"
+  },
+  {
+    "id": "oti-river",
+    "region": "Oti",
+    "name": "Oti River",
+    "position": "50% 55%",
+    "text": "The river that gives the region its name. It rises in Benin and joins the Volta in Ghana.",
+    "more": "https://en.wikipedia.org/wiki/Oti_River",
+    "alt": "Three people in a small wooden boat on wide, pale water",
+    "photo": {
+      "title": "MEN on a boat",
+      "author": "Suglo20",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MEN_on_a_boat.jpg"
+    },
+    "regionId": "oti",
+    "about": "Oti River"
+  },
+  {
+    "id": "savannah",
+    "region": "Savannah",
+    "name": "Larabanga Mosque",
+    "position": "50% 40%",
+    "text": "An earth and timber mosque, thought to be the oldest in Ghana. The wooden posts strengthen the walls and give builders somewhere to stand.",
+    "more": "https://en.wikipedia.org/wiki/Larabanga_Mosque",
+    "alt": "The tall, pointed earth towers of Larabanga Mosque, with wooden posts",
+    "photo": {
+      "title": "Front View of the Larabanga Mosque in Savannah Region - Northern Ghana",
+      "author": "Sheihu Salawatia",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_View_of_the_Larabanga_Mosque_in_Savannah_Region_-_Northern_Ghana.jpg"
+    },
+    "regionId": "savannah",
+    "about": "Larabanga Mosque"
+  },
+  {
+    "id": "mole-national-park",
+    "region": "Savannah",
+    "name": "Mole National Park",
+    "position": "50% 35%",
+    "text": "The largest wildlife park in Ghana, known for its elephants.",
+    "more": "https://en.wikipedia.org/wiki/Mole_National_Park",
+    "alt": "An elephant walking beside a pool of water",
+    "photo": {
+      "title": "Elephant running out of the water",
+      "author": "Kradolferp",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephant_running_out_of_the_water.jpg"
+    },
+    "regionId": "savannah",
+    "about": "Mole National Park"
+  },
+  {
+    "id": "upper-east",
+    "region": "Upper East",
+    "name": "Bolgatanga baskets",
+    "position": "50% 70%",
+    "text": "Bolgatanga is known for baskets woven by hand from dyed grass. They are sold across Ghana and abroad.",
+    "more": "https://en.wikipedia.org/wiki/Bolgatanga",
+    "alt": "Two people weaving colourful baskets, with finished baskets around them",
+    "photo": {
+      "title": "Basket Weavers",
+      "author": "Vrinda Khushu",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Basket_Weavers.jpg"
+    },
+    "regionId": "upper-east",
+    "about": "Bolgatanga"
+  },
+  {
+    "id": "tongo-hills",
+    "region": "Upper East",
+    "name": "Tongo Hills",
+    "position": "50% 45%",
+    "text": "Hills of large, rounded granite rocks near Tongo. They hold shrines that are sacred to many people.",
+    "more": "https://en.wikipedia.org/wiki/Tongo_Hills",
+    "alt": "A hill of large, dark, rounded rocks",
+    "photo": {
+      "title": "Rocks in the Tongo Hills, Upper East Region, Ghana, 2011",
+      "author": "Abejaobrera",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rocks_in_the_Tongo_Hills,_Upper_East_Region,_Ghana,_2011.JPG"
+    },
+    "regionId": "upper-east",
+    "about": "Tongo Hills"
+  },
+  {
+    "id": "upper-west",
+    "region": "Upper West",
+    "name": "Wa Naa's Palace",
+    "position": "50% 42%",
+    "text": "The palace of the Wa Naa, the traditional leader of the Wala people. It is built of earth, with tall pointed buttresses.",
+    "more": "https://en.wikipedia.org/wiki/Wa_Naa%27s_Palace",
+    "alt": "A long white palace wall with rows of pointed buttresses",
+    "photo": {
+      "title": "The Palace of Wa Naa, Wa",
+      "author": "Agyapongmanu",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Palace_of_Wa_Naa,_Wa.jpg"
+    },
+    "regionId": "upper-west",
+    "about": "Wa Naa's Palace"
+  },
+  {
+    "id": "nakore-mosque",
+    "region": "Upper West",
+    "name": "Nakore Mosque",
+    "position": "50% 55%",
+    "text": "A small earth mosque in the village of Nakore, near Wa. People still worship there.",
+    "more": "https://en.wikipedia.org/wiki/Nakore_Mosque",
+    "alt": "A small white mosque with pointed buttresses and wooden posts",
+    "photo": {
+      "title": "Nakore Mosque 7",
+      "author": "Isaac Gyemfi",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nakore_Mosque_7.jpg"
+    },
+    "regionId": "upper-west",
+    "about": "Nakore Mosque"
+  },
+  {
+    "id": "volta",
+    "region": "Volta",
+    "name": "Wli waterfall",
+    "position": "50% 45%",
+    "text": "The highest waterfall in Ghana, at about 80 metres. The Agumatsa River makes it, near Hohoe.",
+    "more": "https://en.wikipedia.org/wiki/Wli_waterfalls",
+    "alt": "The Wli waterfall behind tall trees",
+    "photo": {
+      "title": "Am example of the rich timber around the falls",
+      "author": "Blaq dynamite",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Am_example_of_the_rich_timber_around_the_falls.jpg"
+    },
+    "regionId": "volta",
+    "about": "Wli waterfall"
+  },
+  {
+    "id": "keta-lagoon",
+    "region": "Volta",
+    "name": "Keta Lagoon",
+    "position": "50% 55%",
+    "text": "The largest lagoon in Ghana. A narrow strip of sand separates it from the sea.",
+    "more": "https://en.wikipedia.org/wiki/Keta_Lagoon",
+    "alt": "Thatched huts on a wooden platform over the water",
+    "photo": {
+      "title": "Keta Lagoon-5",
+      "author": "Owula kpakpo",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Keta_Lagoon-5.jpg"
+    },
+    "regionId": "volta",
+    "about": "Keta Lagoon"
+  },
+  {
+    "id": "western",
+    "region": "Western",
+    "name": "Nzulezu",
+    "position": "30% 60%",
+    "text": "A village built on stilts over Lake Tadane. Ghana put it forward to become a World Heritage Site in 2000.",
+    "more": "https://whc.unesco.org/en/tentativelists/1394",
+    "alt": "Wooden houses standing on stilts over a lake",
+    "photo": {
+      "title": "A far view of bamboo houses on water",
+      "author": "Kwameghana",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_far_view_of_bamboo_houses_on_water.jpg"
+    },
+    "regionId": "western",
+    "about": "Nzulezu"
+  },
+  {
+    "id": "ankasa",
+    "region": "Western",
+    "name": "Ankasa forest",
+    "position": "50% 80%",
+    "text": "Rainforest in the far south-west, near the border with Côte d’Ivoire.",
+    "more": "https://en.wikipedia.org/wiki/Ankasa_Conservation_Area",
+    "alt": "Thick green forest under dark clouds",
+    "photo": {
+      "title": "Ankasa Conservation 4",
+      "author": "SAgbley",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ankasa_Conservation_4.jpg"
+    },
+    "regionId": "western",
+    "about": "Ankasa forest"
+  },
+  {
+    "id": "western-north",
+    "region": "Western North",
+    "name": "Cocoa farm",
+    "position": "50% 50%",
+    "text": "Cocoa is one of the main crops here. The photographer does not say where this farm is, so it may be in another region.",
+    "more": "https://en.wikipedia.org/wiki/Western_North_Region",
+    "alt": "Cocoa trees growing close together",
+    "photo": {
+      "title": "Cocoa farm 01",
+      "author": "Agoetee 123",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cocoa_farm_01.jpg"
+    },
+    "regionId": "western-north",
+    "about": "the region"
+  },
+  {
+    "id": "bia-national-park",
+    "region": "Western North",
+    "name": "Bia National Park",
+    "position": "50% 75%",
+    "text": "A protected forest with some of the tallest trees left in West Africa. A rice farm lies at its edge.",
+    "more": "https://en.wikipedia.org/wiki/Bia_National_Park",
+    "alt": "Tall forest trees behind a bright green rice field",
+    "photo": {
+      "title": "Bia National Park, and a rice farm",
+      "author": "AmarAfshin",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bia_National_Park,_and_a_rice_farm.jpg"
+    },
+    "regionId": "western-north",
+    "about": "Bia National Park"
+  }
+]

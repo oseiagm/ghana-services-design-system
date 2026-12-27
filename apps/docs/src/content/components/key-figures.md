@@ -23,7 +23,7 @@ words:
   - { good: "9 days, the average wait", bad: "9.27 days mean TAT", why: "Round it, and use plain words." }
 tokens: [action, text, text-muted]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Give the number a meaning

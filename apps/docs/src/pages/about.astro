@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+import { componentGroups } from '../lib/components';
+import { site } from '../lib/site';
+import { url } from '../lib/url';
+const count = (await componentGroups()).reduce((n, g) => n + g.items.length, 0);
+---
+<Base title="About the project" description="What the Ghana Services Design System is, why it exists and what still needs to be done.">
+  <Opener title="About the project" lede="What this design system is, why it exists and what still needs to be done." />
+  <div class="wrap page"><div class="prose">
+    <h2>What it is</h2>
+    <p>The Ghana Services Design System is a set of shared rules and ready-made parts for building public services online. It has {count} components, patterns for common tasks such as asking for a Ghana Card number, and guidance on colour, type, writing and accessibility. It is free to use and its code is open.</p>
+    <h2>Why it exists</h2>
+    <p>People should not have to learn a new website each time they deal with a different office. When services share the same parts, people know what to expect and agencies do not pay for the same work twice.</p>
+    <h2>Who it is for</h2>
+    <ul>
+      <li>Ministries, departments, agencies and assemblies that run a website or an online service.</li>
+      <li>The designers, developers and writers who work for them.</li>
+      <li>Anyone who wants to learn how public services can be built.</li>
+    </ul>
+    <h2>What guides us</h2>
+    <ul>
+      <li><strong>Start with what people need.</strong> Ask only for what the service needs, in words people use.</li>
+      <li><strong>Work for everyone.</strong> That includes people with disabilities, older phones and slow connections.</li>
+      <li><strong>Belong to the whole country.</strong> <a href={url('/places/')}>All 16 regions</a> are pictured here, in equal measure.</li>
+      <li><strong>Be honest.</strong> We say what we have tested and what we have not.</li>
+      <li><strong>Keep it simple.</strong> The core is plain HTML and CSS, so it works with any website and will last.</li>
+    </ul>
+    <h2>Is it official?</h2>
+    <p>No. This is an independent proposal. It is not run or endorsed by the Government of Ghana. The National Information Technology Agency has a separate draft, the <a href="https://ghana-gds.github.io/ggds/">Ghana Government Design System</a>. We used some of its facts about Ghanaian formats, and we hope this work is useful to that effort.</p>
+    <h2>What still needs to be done</h2>
+    <p>This is version {site.version}, an early one. Before a real service relies on it, it needs:</p>
+    <ul>
+      <li>testing with disabled people and with screen readers</li>
+      <li>trying out by a real office</li>
+      <li>checking by speakers of Ghanaian languages, before we offer any translations</li>
+      <li>advice from people in each region on the pictures that represent them</li>
+    </ul>
+    <h2>Who we learned from</h2>
+    <p>Other countries have done this well, and share what they know. We studied the design systems of the <a href="https://design-system.service.gov.uk/">United Kingdom</a>, <a href="https://designers.italia.it/">Italy</a>, <a href="https://www.systeme-de-design.gouv.fr/">France</a>, the <a href="https://designsystem.digital.gov/">United States</a>, <a href="https://aksel.nav.no/">Norway</a> and <a href="https://www.design.gov.ng/">Nigeria</a>. The code and words here are our own.</p>
+    <h2>Start using it</h2>
+    <p><a href={url('/get-started/')}>Get started</a> with HTML, Astro or WordPress, or <a href={url('/components/')}>see the components</a>.</p>
+  </div></div>
+</Base>
+<style>.page { padding-block-start: var(--gs-space-8); } .prose > :first-child { margin-block-start: 0; }</style>

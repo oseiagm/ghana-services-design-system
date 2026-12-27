@@ -26,7 +26,7 @@ words:
   - { good: "Offices close early on 5 March", bad: "Important notice", why: "Put the news in the heading." }
 tokens: [info, info-subtle, success, success-subtle, warning, warning-subtle, danger, danger-subtle]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Use one at a time

@@ -24,7 +24,7 @@ words:
   - { good: "Where is my Ghana Card number?", bad: "More information", why: "Use the question people have." }
 tokens: [action, action-hover, border-control, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Write the link as a question

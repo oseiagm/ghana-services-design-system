@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+import { Picture } from 'astro:assets';
+import { regions } from '../lib/places';
+import { url } from '../lib/url';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/places/*.jpg', { eager: true });
+---
+<Base title="Places in our pictures" description="The story behind each photograph on this website, two for each of Ghana's 16 regions.">
+  <Opener title="Places in our pictures" lede="Most pages open with a real place, craft or animal from Ghana. There are two for each of the 16 regions." />
+  <div class="wrap page">
+    <div class="prose"><p>The regions are in alphabetical order, and pages share the pictures out evenly. Two pictures cannot stand for everyone in a region. These are a start, and people from each region should have the last word on what represents them.</p></div>
+    <nav aria-label="Regions"><ul>{regions.map((r) => <li><a href={`#region-${r.id}`}>{r.name}</a></li>)}</ul></nav>
+    {regions.map((r) => (
+      <section id={`region-${r.id}`} aria-labelledby={`name-${r.id}`}>
+        <h2 id={`name-${r.id}`}>{r.name} Region</h2>
+        <div class="pair">{r.places.map((p) => (
+          <article id={p.id}>
+            <Picture src={files[`../assets/places/${p.id}.jpg`].default} alt={p.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 36rem" quality={50} loading="lazy" style={`object-position:${p.position}`} />
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <p><a href={p.more}>Read more about {p.about}</a></p>
+            <p class="credit">Photo by {p.photo.author}, <a href={p.photo.source}>{p.photo.licence}<span class="gs-visually-hidden">, photo of {p.name}</span></a></p>
+          </article>
+        ))}</div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .page { padding-block-start: var(--gs-space-8); }
+  nav { margin-block-start: var(--gs-space-6); } nav ul { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-5); padding: 0; list-style: none; } nav a { display: inline-block; padding-block: 0.25rem; }
+  section { margin-block-start: var(--gs-space-8); padding-block-start: var(--gs-space-6); border-block-start: 1px solid var(--gs-color-border); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-7); margin-block-start: var(--gs-space-5); }
+  article { display: grid; align-content: start; gap: var(--gs-space-3); } article :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--gs-radius-field); }
+  h3 { margin-block-start: var(--gs-space-2); } .credit { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  section, article { scroll-margin-block-start: 6rem; }
+  @media (max-width: 48rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>

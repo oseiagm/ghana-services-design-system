@@ -25,7 +25,7 @@ words:
   - { good: "Date of birth must include a year", bad: "Error in date", why: "Say which part is missing." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Three boxes, in this order

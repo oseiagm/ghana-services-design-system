@@ -28,7 +28,7 @@ words:
   - { good: "A tall stone arch with a black star on top", bad: "Image of arch.jpg", why: "Describe what matters in the picture." }
 tokens: [text-muted, action, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Always add words

@@ -21,7 +21,7 @@ access:
     - "Take people to the page they came from, with their answers still there."
 tokens: [text, action, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Keep what people entered

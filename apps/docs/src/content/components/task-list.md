@@ -21,7 +21,7 @@ access:
     - "Use the same few status words everywhere."
 tokens: [success, info, danger, surface-strong, border, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Save as people go

@@ -2,19 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Opener from '../components/Opener.astro';
 import photos from '../lib/photos.json';
-const licences: Record<string, string> = { 'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/' };
+import places from '../lib/places.json';
+import { url } from '../lib/url';
+const licences: Record<string, string> = { 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/' };
 ---
-<Base title="Licences and credits" description="Who made the photographs used on this site, and where the facts come from.">
-  <Opener title="Licences and credits" lede="The licences for the code, photographs, typeface and national symbols, and where the facts come from." />
+<Base title="Licences and credits" description="Who made the photographs, typeface and symbols used on this site, and their licences.">
+  <Opener title="Licences and credits" lede="The licences for the code, photographs, typeface and national symbols." />
   <div class="wrap page"><div class="prose">
     <p>The code is under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The photographs, typeface and national symbols below have their own terms.</p>
     <h2>Photographs</h2>
-    <p>The photographs come from Wikimedia Commons and Flickr. We resized and cropped them, and used the Independence Arch in the image that shows when you share a link. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
+    <p>The photographs come from Wikimedia Commons. We resized and cropped them, and used the Independence Arch in the image that shows when you share a link. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
     <ul>{photos.map((p) => <li><a href={p.source}>{p.title}</a> by {p.author}, <a href={licences[p.licence]}>{p.licence}</a></li>)}</ul>
+    <p>These show the <a href={url('/places/')}>places in our pictures</a>. At the top of a page we also tint them green.</p>
+    <ul>{places.map(({ photo: p }) => <li><a href={p.source}>{p.title}</a> by {p.author}, <a href={licences[p.licence]}>{p.licence}</a></li>)}</ul>
     <h2>National symbols</h2>
     <p>The drawing of the coat of arms is by <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ghana.svg">Sodacan</a> and is in the public domain. The flag and coat of arms themselves are protected by the Flag and Arms Protection Act, 1959 (Act 61). They are not covered by the licence for this project, and using them here does not mean the government endorses it.</p>
-    <h2>Facts about Ghanaian formats</h2>
-    <p>Some formats and wording draw on the draft <a href="https://ghana-gds.github.io/ggds/">Ghana Government Design System</a>, maintained by the National Information Technology Agency and shared under Apache-2.0. This project is separate from it.</p>
     <h2>Typeface</h2>
     <p>Okoh is based on <a href="https://github.com/rsms/inter">Inter</a> by Rasmus Andersson and the Inter Project Authors, under the SIL Open Font License.</p>
   </div></div>

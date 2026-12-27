@@ -1,15 +1,21 @@
 ---
 // The solid green band that opens every inner page.
+import { Picture } from 'astro:assets';
+import { placeFor } from '../lib/places';
 import { url } from '../lib/url';
 interface Props { title: string; lede?: string; trail?: { label: string; path: string }[]; status?: string }
 const { title, lede, trail = [], status } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/places/*.jpg', { eager: true });
+const place = await placeFor(Astro.url.pathname);
 ---
-<div class="opener">
+<div class:list={['opener', place && 'has-place']}>
+  {place && <div class="place" aria-hidden="true"><Picture src={files[`../assets/places/${place.id}.jpg`].default} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 56rem) 100vw, 55vw" quality={45} loading="eager" style={`object-position:${place.position}`} /></div>}
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol><li><a href={url('/')}>Home</a></li>{trail.map((t) => <li><a href={url(t.path)}>{t.label}</a></li>)}<li aria-current="page">{title}</li></ol></nav>
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     {status && <p class="status">{status}</p>}
+    {place && <a class="caption" data-pagefind-ignore href={url(`/places/#${place.id}`)}><span class="gs-visually-hidden">About the picture: </span>{place.name}, {place.region} Region</a>}
   </div>
 </div>
 <style>
@@ -18,5 +24,12 @@ const { title, lede, trail = [], status } = Astro.props;
   a { color: inherit; font-weight: 600; } a:hover { color: inherit; } a:not(:hover) { text-decoration: none; }
   h1 { margin-block-start: var(--gs-space-7); font-size: var(--gs-text-display); line-height: 1.08; letter-spacing: -0.028em; } .lede { margin-block-start: var(--gs-space-4); }
   .status { display: inline-block; margin-block-start: var(--gs-space-5); padding: 0.25rem 0.875rem; border: 1px solid currentColor; border-radius: var(--gs-radius-field); font-size: var(--gs-text-sm); font-weight: 600; }
+  /* The photograph takes on the green and fades out before it reaches the words. */
+  .has-place { --edge: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); position: relative; isolation: isolate; overflow: hidden; } .has-place .lede { max-inline-size: 32rem; }
+  .place { position: absolute; z-index: -1; inset: 0; inset-inline-start: max(44%, calc(var(--edge) + 32rem)); background: var(--gs-color-block-green); opacity: 0.42; mask-image: linear-gradient(to right, transparent, #000 55%); }
+  .place :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: luminosity; }
+  .caption { position: absolute; inset-block-end: 0; inset-inline-end: var(--edge); padding: 0.375rem 0.875rem; background: var(--gs-color-block-green); font-size: var(--gs-text-sm); }
+  @media (max-width: 56rem) { .has-place { padding-block-end: 8.5rem !important; } .place { inset: auto 0 0; block-size: 12rem; mask-image: linear-gradient(to bottom, transparent 25%, #000 80%); } }
+  @media print { .place, .caption { display: none; } }
   @media (max-width: 48rem) { .opener { padding-block: var(--gs-space-5) var(--gs-space-7); } h1 { margin-block-start: var(--gs-space-6); } }
 </style>

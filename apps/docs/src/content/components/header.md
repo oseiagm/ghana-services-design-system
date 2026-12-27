@@ -27,8 +27,7 @@ access:
     - "Keep the links in the same order on every page."
 tokens: [block-green, block-deep, block-gold, block-red, on-block, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
-  - { date: 2026-12-27, text: "Added colour styles, a line under the name, quick links, search and menus that open." }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Your own mark

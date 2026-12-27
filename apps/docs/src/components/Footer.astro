@@ -4,11 +4,12 @@ import CoatOfArms from './CoatOfArms.astro';
 import { componentGroups } from '../lib/components';
 import { site } from '../lib/site';
 import { url } from '../lib/url';
-const components = (await componentGroups()).flatMap((g) => g.items).slice(0, 5);
+const all = (await componentGroups()).flatMap((g) => g.items);
+const components = ['Button', 'Text input', 'Notice', 'Table', 'Header'].map((name) => all.find((i) => i.label === name)!);
 const columns = [
-  { title: 'Use the system', links: [{ label: 'Get started', path: '/get-started/' }, { label: 'Foundations', path: '/foundations/' }, { label: 'Patterns', path: '/patterns/' }, { label: 'Example services', path: '/examples/' }] },
+  { title: 'Use the system', links: [{ label: 'Get started', path: '/get-started/' }, { label: 'WordPress theme', path: '/get-started/wordpress/' }, { label: 'Foundations', path: '/foundations/' }, { label: 'Patterns', path: '/patterns/' }, { label: 'Example services', path: '/examples/' }] },
   { title: 'Components', links: [...components, { label: 'All components', path: '/components/' }] },
-  { title: 'About this site', links: [{ label: 'Accessibility', path: '/accessibility/' }, { label: 'Search', path: '/search/' }, { label: 'Cookies', path: '/cookies/' }, { label: 'Our typeface', path: '/typeface/' }] },
+  { title: 'About', links: [{ label: 'About the project', path: '/about/' }, { label: 'Places in our pictures', path: '/places/' }, { label: 'Our typeface', path: '/typeface/' }, { label: 'Accessibility', path: '/accessibility/' }, { label: 'Cookies', path: '/cookies/' }, { label: 'Licences and credits', path: '/credits/' }] },
 ];
 ---
 <footer>
@@ -16,7 +17,7 @@ const columns = [
   <div class="wrap main">
     <div class="lead">
       <p class="name">Ghana Services <span>Design System</span></p>
-      <p class="about">Components, patterns and guidance for public services that are clear, consistent and easy to use.</p>
+      <p class="about">Shared rules and ready-made components for public services that are simple, accessible and easy to recognise.</p>
       <Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button>
     </div>
     {columns.map((c) => <nav aria-label={`${c.title}, footer`}><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}</ul></nav>)}
@@ -25,7 +26,7 @@ const columns = [
     <div class="wrap">
       <div class="legal">
         <p>This is an independent proposal. It is not run or endorsed by the Government of Ghana.</p>
-        <p class="small"><a href={url('/credits/')}>Licences and credits</a><span>Version {site.version}</span></p>
+        <p class="small"><span>Version {site.version}</span></p>
       </div>
       <div class="arms"><slot name="emblem"><CoatOfArms /></slot></div>
     </div>
@@ -38,7 +39,7 @@ const columns = [
   .main, .base { position: relative; }
   .main { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-8) var(--gs-space-6); padding-block: clamp(4rem, 9vw, 8rem); }
   .lead { display: grid; justify-items: start; align-content: start; gap: var(--gs-space-5); padding-inline-end: var(--gs-space-6); }
-  .name { font-size: var(--gs-text-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; } .name span { display: block; font-weight: 400; }
+  .name { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; } .name span { display: block; font-weight: 400; }
   .about { max-inline-size: 34ch; font-size: var(--gs-text-lg); }
   .lead :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-deep); --_hover: var(--gs-color-block-gold); margin-block-start: var(--gs-space-2); } .lead :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
   .main nav a, .legal a { color: inherit; } .main nav a:hover, .legal a:hover { color: var(--gs-color-block-gold); }

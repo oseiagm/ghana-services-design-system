@@ -26,7 +26,7 @@ words:
   - { good: "One email a month about fees and dates", bad: "Subscribe to our newsletter", why: "Say what people get, and how often." }
 tokens: [action-subtle, action, border-control, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Say what people will get

@@ -22,7 +22,7 @@ access:
     - "Set the language of the page itself."
 tokens: [action, text, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Names, not flags

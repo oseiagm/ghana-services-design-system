@@ -21,8 +21,7 @@ access:
     - "Always link to your accessibility page."
 tokens: [block-deep, block-gold, on-block, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
-  - { date: 2026-12-27, text: "Added the name and mark, contact details, social links and a row for legal links." }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## What to include

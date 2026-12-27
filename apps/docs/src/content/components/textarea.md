@@ -23,7 +23,7 @@ access:
     - "Let people type past the limit and tell them, so that pasted text is not lost."
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Character limits

@@ -21,7 +21,7 @@ access:
     - "Put the step in the page title too."
 tokens: [action, border-control, text, text-muted]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Where it goes

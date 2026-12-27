@@ -28,7 +28,7 @@ access:
     - "Do not put errors inside a hidden tab."
 tokens: [action, text, border, border-control, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Without JavaScript

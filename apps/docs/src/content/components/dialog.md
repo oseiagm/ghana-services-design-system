@@ -28,7 +28,7 @@ words:
   - { good: "Cancel your application?", bad: "Are you sure?", why: "Say what is about to happen." }
 tokens: [page, text, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Ask a clear question

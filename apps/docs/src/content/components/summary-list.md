@@ -24,7 +24,7 @@ access:
     - "Send people back to the check page after they change an answer."
 tokens: [text, border, action, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Change links

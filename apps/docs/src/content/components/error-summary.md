@@ -24,7 +24,7 @@ words:
   - { good: "Enter your phone number", bad: "Invalid input", why: "Say how to fix it, not that it is wrong." }
 tokens: [danger, danger-hover, page, text, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## How to show errors

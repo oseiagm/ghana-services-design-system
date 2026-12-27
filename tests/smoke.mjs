@@ -119,6 +119,13 @@ if (runs('parts')) {
   check('ministry header', one === 'false,true' && shut === 0 && level && says.join() === 'Menu,Close,true,Menu,false', { one, shut, level, says });
   await m.goto(base + 'components/button/'); const side = m.locator('.side summary'); const label = [(await side.innerText()).trim()]; await side.click(); label.push((await side.innerText()).replace(/\s+/g, ' ').trim()); check('side menu says close', label.join() === 'Components,Components Close', label); await m.setViewportSize({ width: 1366, height: 900 });
   }
+  // Every region gets its share of the page pictures, and each caption leads to its story.
+  {
+    const list = (await (await fetch(base + 'sitemap-0.xml')).text()).match(/<loc>[^<]+/g).map((l) => new URL(l.slice(5)).pathname.slice(1)); const used = {}; let lost = 0; const pics = new Set();
+    const stories = await (await fetch(base + 'places/')).text();
+    for (const path of list) { const id = (await (await fetch(base + path)).text()).match(/class="caption"[^>]*href="[^"]*#([\w-]+)"/)?.[1]; if (id) { pics.add(id); const region = stories.slice(0, stories.indexOf(`id="${id}"`)).match(/id="region-[\w-]+/g)?.at(-1); if (!region) lost++; used[region] = (used[region] ?? 0) + 1; } }
+    const n = Object.values(used); check('regions share the pictures', n.length === 16 && pics.size === 32 && Math.max(...n) - Math.min(...n) <= 1 && lost === 0, { used, lost, pics: pics.size });
+  }
   // Each demo opens alone in a new tab.
   await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
   check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();

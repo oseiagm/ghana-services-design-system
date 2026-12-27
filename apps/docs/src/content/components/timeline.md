@@ -22,7 +22,7 @@ words:
   - { good: "By 23 March 2027", bad: "In due course", why: "Give a date people can plan around." }
 tokens: [action, border-control, page, text-muted]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Tell people if they must act

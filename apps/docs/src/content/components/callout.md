@@ -25,7 +25,7 @@ words:
   - { good: "Bring someone with you", bad: "Tip", why: "Put the point in the title." }
 tokens: [surface, action]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Keep it short

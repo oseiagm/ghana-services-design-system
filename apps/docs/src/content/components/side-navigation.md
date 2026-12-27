@@ -23,7 +23,7 @@ access:
     - "Give it a name that is different from other menus on the page."
 tokens: [action, action-subtle, border, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Order

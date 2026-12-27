@@ -24,7 +24,7 @@ access:
     - "Put the page number in the page title."
 tokens: [action, on-action, action-subtle, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Use pages, not endless scrolling

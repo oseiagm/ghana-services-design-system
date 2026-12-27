@@ -24,7 +24,7 @@ access:
     - "Move focus sensibly if you change the view without loading a page."
 tokens: [action, on-action, action-subtle, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Always choose one first

@@ -23,7 +23,7 @@ words:
   - { good: "9am to 3pm", bad: "09:00 - 15:00hrs", why: "Most people read times this way." }
 tokens: [block-green, on-block, surface-strong, border]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Put the next one first

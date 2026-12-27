@@ -25,7 +25,7 @@ words:
   - { good: "We sent 6 numbers to 024 000 0000", bad: "Enter OTP", why: "Avoid short forms such as OTP." }
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Use one box

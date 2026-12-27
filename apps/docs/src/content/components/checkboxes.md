@@ -29,7 +29,7 @@ words:
   - { good: "Which documents do you have? Choose all that apply", bad: "Documents", why: "Say that people can choose more than one." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action, on-action]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Do not tick boxes in advance

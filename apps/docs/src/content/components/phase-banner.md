@@ -22,7 +22,7 @@ access:
     - "Say what the word, such as Trial, means for people."
 tokens: [info, info-subtle, border, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Ask for one thing

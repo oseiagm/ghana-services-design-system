@@ -24,7 +24,7 @@ access:
     - "Link to real headings."
 tokens: [action, focus, focus-band]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Match the headings

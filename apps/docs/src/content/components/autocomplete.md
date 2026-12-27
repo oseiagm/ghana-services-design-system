@@ -26,7 +26,7 @@ access:
     - "Check the answer on the server, because people can leave text that matches nothing."
 tokens: [text, text-muted, border-control, page, action, danger, focus, focus-band, action-subtle, on-action, border]
 changes:
-  - { date: 2026-12-27, text: First version. }
+  - { date: 2026-12-27, text: "First version." }
 ---
 
 ## Without JavaScript

@@ -1,0 +1,8 @@
+---
+import { Tabs } from '@ghana-services/astro';
+---
+<Tabs label="Ways to pay" tabs={[{ id: 'momo', label: 'Mobile money' }, { id: 'bank', label: 'Bank' }, { id: 'office', label: 'At an office' }]}>
+  <p slot="momo">Approve the payment on your phone. It takes about a minute.</p>
+  <p slot="bank">Take your invoice number to any branch.</p>
+  <p slot="office">Pay at the cash desk between 8am and 4pm, Monday to Friday.</p>
+</Tabs>

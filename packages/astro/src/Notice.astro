@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  kind?: 'info' | 'success' | 'warning' | 'danger'; title?: string; level?: 2 | 3 | 4;
+  /** Set only when the notice appears without a page load, so screen readers announce it. */
+  live?: boolean;
+}
+const { kind = 'info', title, level = 2, live } = Astro.props;
+const Heading = `h${level}` as 'h2';
+const icon = ({ info: 'info', success: 'check', warning: 'alert', danger: 'alert' } as const)[kind];
+---
+<div class:list={['gs-notice', kind !== 'info' && `gs-notice--${kind}`]} role={live ? (kind === 'danger' ? 'alert' : 'status') : undefined}>
+  <Icon name={icon} />
+  <div class="gs-notice__body">{title && <Heading>{title}</Heading>}<slot /></div>
+</div>

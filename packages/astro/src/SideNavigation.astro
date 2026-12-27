@@ -1,0 +1,8 @@
+---
+interface Item { label: string; href: string; current?: boolean }
+interface Props { label: string; items?: Item[]; groups?: { title: string; items: Item[] }[] }
+const { label, items, groups = [{ title: '', items: items ?? [] }] } = Astro.props;
+---
+<nav class="gs-side-nav" aria-label={label}>
+  {groups.map((g) => <>{g.title && <h2>{g.title}</h2>}<ul>{g.items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul></>)}
+</nav>

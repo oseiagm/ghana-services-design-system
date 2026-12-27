@@ -1,0 +1,7 @@
+---
+interface Props { items: { label: string; href?: string }[]; label?: string }
+const { items, label = 'Breadcrumb' } = Astro.props;
+---
+<nav class="gs-breadcrumbs" aria-label={label}>
+  <ol>{items.map((i) => (i.href ? <li><a href={i.href}>{i.label}</a></li> : <li aria-current="page">{i.label}</li>))}</ol>
+</nav>

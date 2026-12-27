@@ -1,0 +1,6 @@
+---
+import Tag from './Tag.astro';
+interface Props { phase?: string }
+const { phase = 'Trial' } = Astro.props;
+---
+<div class="gs-phase-banner"><Tag kind="info">{phase}</Tag><p><slot /></p></div>

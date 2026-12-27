@@ -1,4 +1,4 @@
-# GS Sans
+# Okoh
 
 The typeface of the Ghana Services Design System. It is a modified version of [Inter](https://github.com/rsms/inter) by Rasmus Andersson and the Inter Project Authors, under the SIL Open Font License 1.1 (see `OFL.txt`).
 

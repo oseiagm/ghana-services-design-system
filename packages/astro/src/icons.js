@@ -1,4 +1,4 @@
-// 24 by 24 grid, 2px square strokes, to match the squared shapes of GS Sans.
+// 24 by 24 grid, 2px square strokes, to match the squared shapes of Okoh.
 export const icons = {
   'arrow-left': 'M20 12H5M11 5l-7 7 7 7',
   'arrow-right': 'M4 12h15M13 5l7 7-7 7',

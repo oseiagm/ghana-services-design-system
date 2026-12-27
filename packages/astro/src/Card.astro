@@ -1,0 +1,9 @@
+---
+interface Props { title: string; href: string; level?: 2 | 3 | 4 }
+const { title, href, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2';
+---
+<article class="gs-card">
+  {Astro.slots.has('media') && <div class="gs-card__media"><slot name="media" /></div>}
+  <div class="gs-card__body"><Heading><a href={href}>{title}</a></Heading><slot /></div>
+</article>

@@ -1,12 +1,13 @@
 // Checks every built page with axe, in light and dark, and that nothing scrolls sideways at 320px.
-// node tests/smoke-pages.mjs <url> [light|dark|narrow]
+// node tests/smoke-pages.mjs <url> [light|dark|narrow] [1/2]
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { globSync } from 'node:fs';
 const base = process.argv[2];
 const only = process.argv[3];
+const [share, shares] = (process.argv[4] ?? '1/1').split('/').map(Number);
 const dist = new URL('../apps/docs/dist/', import.meta.url);
-const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort().concat('no-such-page/');
+const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort().concat('no-such-page/').filter((_, i) => i % shares === share - 1);
 const b = await chromium.launch();
 let failed = 0;
 for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only)) {

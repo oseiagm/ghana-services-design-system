@@ -36,7 +36,67 @@ export function errorSummary(summary) {
   });
 }
 
-const parts = [['[data-gs-count]', characterCount], ['.gs-error-summary', errorSummary]];
+/** Turns a list of links and sections into tabs. Without this, people see the links and every section. */
+export function tabs(box) {
+  const list = box.querySelector('.gs-tabs__list');
+  const links = [...list.querySelectorAll('a')];
+  const panels = links.map((a) => document.getElementById(a.hash.slice(1)));
+  if (panels.some((p) => !p)) return;
+  const show = (index, focus) => links.forEach((a, i) => {
+    const on = i === index;
+    a.setAttribute('aria-selected', String(on));
+    a.tabIndex = on ? 0 : -1;
+    panels[i].hidden = !on;
+    if (on && focus) a.focus();
+  });
+  list.setAttribute('role', 'tablist');
+  if (box.dataset.gsTabs) list.setAttribute('aria-label', box.dataset.gsTabs);
+  links.forEach((a, i) => {
+    a.parentElement.setAttribute('role', 'presentation');
+    a.id ||= `${panels[i].id}-tab`;
+    a.setAttribute('role', 'tab');
+    a.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', a.id);
+    panels[i].tabIndex = 0;
+    a.addEventListener('click', (event) => { event.preventDefault(); show(i); });
+    a.addEventListener('keydown', (event) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      show((to + links.length) % links.length, true);
+    });
+  });
+  const wanted = links.findIndex((a) => a.hash === location.hash);
+  show(Math.max(wanted, 0));
+  box.setAttribute('data-ready', '');
+}
+
+/** Folds the header links behind a button when space is tight. Without this, the links always show. */
+export function headerMenu(header) {
+  const button = header.querySelector('.gs-header__menu');
+  if (!button) return;
+  button.hidden = false;
+  header.setAttribute('data-gs-menu-ready', '');
+  const set = (open) => { button.setAttribute('aria-expanded', String(open)); header.toggleAttribute('data-closed', !open); };
+  set(false);
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', (event) => { if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && button.offsetParent) { set(false); button.focus(); } });
+}
+
+/** Opens and closes dialogs in browsers that do not yet support command and commandfor. */
+export function dialogButton(button) {
+  if ('commandForElement' in HTMLButtonElement.prototype) return;
+  button.addEventListener('click', () => {
+    const dialog = document.getElementById(button.getAttribute('commandfor'));
+    if (button.getAttribute('command') === 'show-modal') dialog?.showModal(); else dialog?.close(button.value);
+  });
+}
+
+const parts = [
+  ['[data-gs-count]', characterCount], ['.gs-error-summary', errorSummary], ['[data-gs-tabs]', tabs],
+  ['.gs-header', headerMenu], ['button[command][commandfor]', dialogButton],
+];
 
 /** Adds the extras to everything inside root. Safe to call again after adding content. */
 export function enhance(root = document) {

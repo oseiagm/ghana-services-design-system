@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+  /** Put the content for each tab in a slot named after its id. */
+  tabs: { id: string; label: string }[];
+}
+const { label, tabs } = Astro.props;
+const panels = await Promise.all(tabs.map(async (t) => ({ ...t, html: await Astro.slots.render(t.id) })));
+---
+<div class="gs-tabs" data-gs-tabs={label}>
+  <ul class="gs-tabs__list">{tabs.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+  {panels.map((p) => <div class="gs-tabs__panel" id={p.id}><Fragment set:html={p.html} /></div>)}
+</div>

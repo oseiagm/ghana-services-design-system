@@ -1,0 +1,7 @@
+---
+interface Props { rows: { label: string; value: string; change?: string; /** Finishes "Change…" for screen readers. */ changeLabel?: string }[] }
+const { rows } = Astro.props;
+---
+<dl class="gs-summary-list">
+  {rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd>{r.change && <dd><a href={r.change}>Change<span class="gs-visually-hidden"> {r.changeLabel ?? r.label.toLowerCase()}</span></a></dd>}</div>)}
+</dl>

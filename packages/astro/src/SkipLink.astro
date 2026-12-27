@@ -1,0 +1,5 @@
+---
+interface Props { href?: string }
+const { href = '#main' } = Astro.props;
+---
+<a class="gs-skip-link" href={href}><slot>Skip to main content</slot></a>

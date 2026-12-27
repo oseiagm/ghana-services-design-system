@@ -1,0 +1,25 @@
+.gs-breadcrumbs { font-size: var(--gs-text-sm); }
+.gs-breadcrumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; }
+.gs-breadcrumbs li + li::before { content: '\203A' / ''; margin-inline: 0.625rem; color: var(--gs-color-text-muted); }
+
+.gs-back-link { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); color: var(--gs-color-text); font-weight: 600; }
+.gs-back-link:hover { color: var(--gs-color-action); }
+
+.gs-side-nav h2 { font-size: var(--gs-text-md); letter-spacing: -0.01em; }
+.gs-side-nav ul { list-style: none; padding: 0; } .gs-side-nav h2 + ul { margin-block-start: var(--gs-space-2); } .gs-side-nav ul + h2 { margin-block-start: var(--gs-space-5); }
+.gs-side-nav a { display: block; padding: 0.625rem 1rem; border-inline-start: 4px solid var(--gs-color-border); text-decoration: none; }
+.gs-side-nav a:hover { border-color: var(--gs-color-action); text-decoration: underline; }
+.gs-side-nav a[aria-current] { border-color: var(--gs-color-action); background: var(--gs-color-action-subtle); font-weight: 700; }
+
+.gs-pagination ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-1); list-style: none; padding: 0; }
+.gs-pagination a, .gs-pagination li > span { display: inline-flex; align-items: center; justify-content: center; gap: var(--gs-space-2); min-inline-size: var(--gs-target); min-block-size: var(--gs-target); padding-inline: 0.75rem; border-radius: var(--gs-radius-field); font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; }
+.gs-pagination a:hover { background: var(--gs-color-action-subtle); text-decoration: underline; }
+.gs-pagination a[aria-current] { background: var(--gs-color-action); color: var(--gs-color-on-action); }
+
+.gs-tabs__list { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-2); list-style: none; padding: 0; margin-block-end: var(--gs-space-5); }
+.gs-tabs:not([data-ready]) .gs-tabs__list { display: grid; }
+.gs-tabs:not([data-ready]) .gs-tabs__panel + .gs-tabs__panel { margin-block-start: var(--gs-space-6); }
+.gs-tabs[data-ready] .gs-tabs__list { border-block-end: 1px solid var(--gs-color-border-control); }
+.gs-tabs[data-ready] .gs-tabs__list a { display: flex; align-items: center; min-block-size: 3rem; padding-inline: 1rem; margin-block-end: -1px; border-block-end: 4px solid transparent; font-weight: 600; text-decoration: none; }
+.gs-tabs[data-ready] .gs-tabs__list a:hover { border-color: var(--gs-color-border-control); }
+.gs-tabs[data-ready] .gs-tabs__list a[aria-selected="true"] { color: var(--gs-color-text); border-color: var(--gs-color-action); }

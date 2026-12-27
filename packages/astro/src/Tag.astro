@@ -1,0 +1,5 @@
+---
+interface Props { kind?: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }
+const { kind = 'neutral' } = Astro.props;
+---
+<strong class:list={['gs-tag', kind !== 'neutral' && `gs-tag--${kind}`]}><slot /></strong>

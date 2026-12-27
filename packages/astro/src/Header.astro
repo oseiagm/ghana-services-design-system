@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: string; href?: string; label?: string; links?: { label: string; href: string; current?: boolean }[] }
+const { name, href = '/', label = 'Main', links = [] } = Astro.props;
+---
+<header class="gs-header">
+  <div class="gs-header__top">
+    <a class="gs-header__brand" href={href}><slot name="logo" />{name}</a>
+    {links.length > 0 && <button class="gs-header__menu" type="button" hidden><Icon name="menu" />Menu</button>}
+  </div>
+  {links.length > 0 && <nav class="gs-header__nav" aria-label={label}><ul>{links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>}
+</header>

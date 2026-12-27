@@ -1,4 +1,4 @@
-"""Builds GS Sans from Inter (SIL Open Font License).
+"""Builds Okoh from Inter (SIL Open Font License).
 
 Changes: tone marks attach to every Ghanaian letter, the weight range is
 limited to 400-700, the character set is trimmed, and the font is renamed.
@@ -75,14 +75,14 @@ for record in list(names.names):
     if record.nameID == 7:
         names.removeNames(nameID=7)
     elif record.nameID not in (0, 8, 9, 11, 12, 13, 14) and "Inter" in text:
-        new = "GSSans" if record.nameID in (6, 25) else "GS Sans"
+        new = "Okoh" if record.nameID in (6, 25) else "Okoh"
         names.setName(text.replace("Inter", new), record.nameID, record.platformID, record.platEncID, record.langID)
 names.setName("A version of Inter adapted for Ghanaian languages.", 10, 3, 1, 0x409)
 
 (HERE / "dist").mkdir(exist_ok=True)
 font.flavor = "woff2"
-font.save(HERE / "dist" / "gs-sans.woff2")
-(HERE / "dist" / "gs-sans.css").write_text(
-    '@font-face {\n  font-family: "GS Sans";\n  src: url("./gs-sans.woff2") format("woff2");\n'
+font.save(HERE / "dist" / "okoh.woff2")
+(HERE / "dist" / "okoh.css").write_text(
+    '@font-face {\n  font-family: "Okoh";\n  src: url("./okoh.woff2") format("woff2");\n'
     "  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n", encoding="utf-8", newline="\n")
-print("gs-sans.woff2", (HERE / "dist" / "gs-sans.woff2").stat().st_size, "bytes")
+print("okoh.woff2", (HERE / "dist" / "okoh.woff2").stat().st_size, "bytes")

@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-// node tests/smoke.mjs <url> [forms|focus|header]. Without a part, everything runs.
+// node tests/smoke.mjs <url> [forms|focus|header|parts]. Without a part, everything runs.
 const base = process.argv[2];
 const part = process.argv[3];
 const runs = (name) => !part || part === name;
@@ -50,5 +50,29 @@ if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
   await m.click('[data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
   console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
+}
+// Components with optional JavaScript, with it and without it.
+if (runs('parts')) {
+  const check = (name, ok) => console.log('part', name, ok ? 'ok' : 'FAIL');
+  const c = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } }); const m = await c.newPage();
+  await m.goto(base + 'components/tabs/');
+  const chosen = () => m.locator('.gs-tabs [aria-selected="true"]').textContent();
+  await m.locator('.gs-tabs [role="tab"]').first().focus(); await m.keyboard.press('ArrowRight');
+  check('tabs arrow', await chosen() === 'Bank' && await m.locator('.gs-tabs__panel:visible').count() === 1);
+  await m.keyboard.press('End'); await m.keyboard.press('ArrowRight'); check('tabs wrap', await chosen() === 'Mobile money');
+  await m.goto(base + 'components/dialog/');
+  const opener = m.locator('[commandfor="cancel-dialog"]').first(); await opener.click();
+  const opened = await m.locator('#cancel-dialog').evaluate((d) => d.open && d.contains(document.activeElement));
+  await m.keyboard.press('Escape');
+  check('dialog', opened && !(await m.locator('#cancel-dialog').evaluate((d) => d.open)) && await opener.evaluate((e) => e === document.activeElement));
+  await m.goto(base + 'components/textarea/'); await m.fill('#reason', 'x'.repeat(203));
+  check('count', await m.locator('#reason ~ .gs-count').textContent() === 'You have 3 characters too many' && (await m.inputValue('#reason')).length === 203);
+  await m.goto(base + 'components/error-summary/'); await m.click('.gs-error-summary a >> nth=1'); check('error link', await m.evaluate(() => document.activeElement.id === 'mobile'));
+  await m.goto(base + 'components/header/'); await m.locator('[data-preview-width]').first().click(); await m.waitForTimeout(700);
+  const nav = m.locator('.gs-header__nav').first(); const folded = !(await nav.isVisible()); await m.locator('.gs-header__menu').first().click(); const shown = await nav.isVisible(); await m.keyboard.press('Escape');
+  check('header menu', folded && shown && !(await nav.isVisible()));
+  const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
+  await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.gs-tabs__panel:visible').count() === 3);
+  await plain.goto(base + 'components/header/'); check('header without JS', await plain.locator('.gs-header__nav').first().isVisible());
 }
 await b.close();

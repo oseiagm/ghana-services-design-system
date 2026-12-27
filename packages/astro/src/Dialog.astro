@@ -1,0 +1,7 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog class="gs-dialog" id={id} aria-labelledby={`${id}-title`}>
+  <div class="gs-dialog__body"><h2 id={`${id}-title`}>{title}</h2><slot /><div class="gs-button-group"><slot name="actions" /></div></div>
+</dialog>

@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string }
+---
+<a class="gs-back-link" href={Astro.props.href}><Icon name="arrow-left" /><slot>Back</slot></a>

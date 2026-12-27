@@ -1,0 +1,8 @@
+---
+interface Props { columns?: { title: string; links: { label: string; href: string }[] }[] }
+const { columns = [] } = Astro.props;
+---
+<footer class="gs-footer">
+  {columns.length > 0 && <div class="gs-footer__links">{columns.map((c) => <div><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>)}</div>}
+  <div class="gs-footer__base"><div><slot /></div><slot name="logo" /></div>
+</footer>

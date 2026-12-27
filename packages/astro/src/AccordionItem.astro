@@ -1,0 +1,5 @@
+---
+interface Props { title: string; open?: boolean; /** Give items the same name so only one can be open. */ name?: string }
+const { title, open, name } = Astro.props;
+---
+<details open={open} name={name}><summary>{title}</summary><div class="gs-accordion__body"><slot /></div></details>

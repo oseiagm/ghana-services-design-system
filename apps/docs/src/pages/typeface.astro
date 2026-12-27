@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
+---
+<Base title="Okoh" description="The typeface of the design system, named after Theodosia Okoh, who designed Ghana's flag.">
+  <Opener title="Okoh" lede="Our typeface is named after Theodosia Okoh, the artist and teacher who designed Ghana's flag." trail={[{ label: 'Foundations', path: '/foundations/' }]} />
+  <div class="wrap page">
+    <p class="specimen" aria-hidden="true">Red, gold, green and one black star</p>
+    <div class="cols">
+      <div class="prose">
+        <h2>The person behind the name</h2>
+        <p>Theodosia Salome Okoh was born in Wenchi in 1922. She was a teacher and an artist. When the Gold Coast was about to become Ghana, it needed a flag, and hers was chosen.</p>
+        <p>It was adopted on 6 March 1957, the day of independence: three plain bands of red, gold and green, with a black star in the middle. Anyone can recognise it from across a field. A child can draw it.</p>
+        <p>She also spent many years leading and building up hockey in Ghana. She died in 2015, aged 92.</p>
+        <h2>Why it suits a typeface</h2>
+        <p>Her flag has nothing in it that does not need to be there. That is what we want from the words on a public service: clear at any size, on any phone, for everyone.</p>
+        <h2>How it is made</h2>
+        <p>Okoh is based on <a href="https://github.com/rsms/inter">Inter</a> by Rasmus Andersson and the Inter Project Authors. We trimmed it to one small file, and adjusted it so that the letters and tone marks of Ghanaian languages sit properly. It is free to use under the SIL Open Font License.</p>
+        <p>The name is our tribute. Her family has not been asked to approve it and is not connected to this project.</p>
+        <h2>Read more</h2>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Theodosia_Okoh">Theodosia Okoh on Wikipedia</a></li>
+          <li><a href="https://www.ghanaweb.com/person/Mrs-Theodosia-Salome-Okoh-190">Theodosia Salome Okoh on GhanaWeb</a></li>
+        </ul>
+      </div>
+      <div class="set" role="img" aria-label="The letters, numbers and weights of Okoh">
+        <p class="big">Aa Ɛɛ Ɔɔ Ŋŋ</p>
+        <p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 GH₵</p>
+        <p style="font-weight:400">Regular 400</p><p style="font-weight:500">Medium 500</p><p style="font-weight:600">Semibold 600</p><p style="font-weight:700">Bold 700</p>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-block-start: var(--gs-space-8); }
+  .specimen { font-size: clamp(2.5rem, 1rem + 7vw, 7rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; margin-block-end: var(--gs-space-8); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--gs-space-7) var(--gs-space-8); align-items: start; }
+  .set { padding: var(--gs-space-6); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-size: var(--gs-text-xl); line-height: 1.6; }
+  .big { font-size: clamp(2.5rem, 1.5rem + 2.4vw, 3.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; } .abc { margin-block: var(--gs-space-5); line-height: 1.4; overflow-wrap: anywhere; }
+  @media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

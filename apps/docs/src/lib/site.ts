@@ -3,6 +3,7 @@ export const site = {
   short: 'Ghana Services',
   // The line at the very top of every page. It must stay true: only a site the government runs may call itself official.
   banner: "A design system for Ghana's public services",
+  bannerAction: 'How to spot an official website',
   version: '0.1.0',
   description: "An independent, open-source design system for Ghana's public services. Accessible components, patterns and guidance for services that work for everyone.",
 };

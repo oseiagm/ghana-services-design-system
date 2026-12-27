@@ -60,7 +60,7 @@ In Git Bash on Windows, first run `export MSYS2_ENV_CONV_EXCL=BASE_PATH`. Otherw
 
 ## Before you make it public
 
-- **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. To remove the coat of arms, empty `apps/docs/src/components/CoatOfArms.astro` and delete `apps/docs/public/coat-of-arms.svg`. The browser icon also uses the black star from the flag.
+- **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. The coat of arms is in the footer and the browser icon. To remove it, empty `apps/docs/src/components/CoatOfArms.astro`, delete `apps/docs/public/coat-of-arms.svg`, `favicon-32.png` and `apple-touch-icon.png` with their links in `Base.astro`, and copy `apps/docs/src/assets/icon-star.svg` over `apps/docs/public/favicon.svg`.
 - **The name Okoh.** Ask Theodosia Okoh's family.
 - **Languages.** Have speakers check the language names in the language switcher.
 - **Testing.** No disabled people have tested this yet, and nobody has checked it with a screen reader.

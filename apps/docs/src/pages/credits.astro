@@ -9,7 +9,7 @@ const licences: Record<string, string> = { 'CC BY 2.0': 'https://creativecommons
   <div class="wrap page"><div class="prose">
     <p>The code is under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The photographs, typeface and national symbols below have their own terms.</p>
     <h2>Photographs</h2>
-    <p>The photographs come from Wikimedia Commons. We resized and cropped them. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
+    <p>The photographs come from Wikimedia Commons. We resized and cropped them, and used the Independence Arch in the image that shows when you share a link. They keep their own licences, which are separate from the licence for the code. The people shown have no connection to this project.</p>
     <ul>{photos.map((p) => <li><a href={p.source}>{p.title}</a> by {p.author}, <a href={licences[p.licence]}>{p.licence}</a></li>)}</ul>
     <h2>National symbols</h2>
     <p>The drawing of the coat of arms is by <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ghana.svg">Sodacan</a> and is in the public domain. The flag and coat of arms themselves are protected by the Flag and Arms Protection Act, 1959 (Act 61). They are not covered by the licence for this project, and using them here does not mean the government endorses it.</p>

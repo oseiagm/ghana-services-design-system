@@ -48,12 +48,22 @@ if (runs('header')) for (const width of [1280, 360]) {
 // The drop-down menu: Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
 if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   const ctx = await b.newContext({ colorScheme, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const m = await ctx.newPage(); await m.goto(base);
-  const open = () => m.locator('[data-menu]').evaluate((e) => e.open);
-  await m.click('[data-menu] summary'); const opened = await open();
+  const open = () => m.locator('.wide [data-menu]').evaluate((e) => e.open);
+  await m.click('.wide [data-menu] summary'); const opened = await open();
   const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
   await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
-  await m.click('[data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
+  await m.click('.wide [data-menu] summary'); await m.mouse.click(640, 850); const away = !(await open());
   console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
+}
+// The line at the top opens to show how to spot an official website, and never claims to be one.
+if (runs('header')) for (const width of [1280, 320]) {
+  const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
+  const facts = m.locator('.facts'); const shut = !(await facts.isVisible());
+  await m.click('.about-site summary'); const opened = await facts.isVisible() && (await facts.textContent()).includes('not run or endorsed');
+  const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
+  const fits = await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.strip').getBoundingClientRect().height <= parseFloat(getComputedStyle(document.querySelector('.strip > div')).height) + 1 && document.querySelector('.about-site summary').getBoundingClientRect().bottom <= document.querySelector('.strip').getBoundingClientRect().bottom + 1);
+  await m.keyboard.press('Escape'); const closed = !(await facts.isVisible());
+  console.log('strip', width, shut && opened && closed && fits && !v.length ? 'ok' : `FAIL ${JSON.stringify({ shut, opened, closed, fits, v })}`);
 }
 // Components with optional JavaScript, with it and without it.
 if (runs('parts')) {
@@ -64,6 +74,12 @@ if (runs('parts')) {
   await m.locator('.gs-tabs [role="tab"]').first().focus(); await m.keyboard.press('ArrowRight');
   check('tabs arrow', await chosen() === 'Bank' && await m.locator('.gs-tabs__panel:visible').count() === 1);
   await m.keyboard.press('End'); await m.keyboard.press('ArrowRight'); check('tabs wrap', await chosen() === 'Mobile money');
+  await m.goto(base + 'components/button/');
+  const marked = () => m.evaluate(() => [...document.querySelectorAll('.toc [aria-current]')].map((a) => a.hash).join());
+  const all = await m.evaluate(() => [...document.querySelectorAll('.toc a')].map((a) => a.hash)); const followed = [await marked() === all[0]];
+  for (const hash of all) { await m.click(`.toc a[href="${hash}"]`); await m.waitForTimeout(250); followed.push(await marked() === hash); }
+  await m.evaluate(() => scrollTo(0, 0)); await m.waitForTimeout(250); followed.push(await marked() === all[0]);
+  check(`on this page ${followed.map(Number).join('')}`, followed.every(Boolean));
   await m.goto(base + 'components/dialog/');
   const opener = m.locator('[commandfor="cancel-dialog"]').first(); await opener.click();
   const opened = await m.locator('#cancel-dialog').evaluate((d) => d.open && d.contains(document.activeElement));

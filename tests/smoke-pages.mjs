@@ -12,7 +12,7 @@ const b = await chromium.launch();
 let failed = 0;
 for (const mode of ['light', 'dark', 'narrow'].filter((m) => !only || m === only)) {
   const queue = [...paths];
-  await Promise.all(Array.from({ length: 3 }, async () => {
+  await Promise.all(Array.from({ length: 2 }, async () => {
     for (let path; (path = queue.shift()) !== undefined;) {
       const ctx = await b.newContext({ colorScheme: mode === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce', viewport: { width: mode === 'narrow' ? 320 : 1280, height: 900 } });
       const p = await ctx.newPage();

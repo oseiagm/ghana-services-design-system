@@ -1,0 +1,15 @@
+{
+  "name": "@ghana-services/core",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": ["dist", "src"],
+  "exports": {
+    ".": "./src/js/index.js",
+    "./ghana": "./src/js/ghana.js",
+    "./index.css": "./src/css/index.css",
+    "./css/*": "./src/css/*",
+    "./gs.min.css": "./dist/gs.min.css",
+    "./gs.min.js": "./dist/gs.min.js"
+  }
+}

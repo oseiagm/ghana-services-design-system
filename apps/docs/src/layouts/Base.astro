@@ -1,0 +1,45 @@
+---
+import '../styles/docs.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+import { url } from '../lib/url';
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1a15" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before paint so the saved theme never flashes.
+      (function () {
+        var root = document.documentElement, saved = null;
+        try { saved = localStorage.getItem('gs-theme'); } catch (e) {}
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+        root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>import '../lib/theme';</script>
+  </body>
+</html>
+<style>
+  main:focus { outline: none; box-shadow: none; }
+  .skip { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 20; padding: 0.75rem 1.25rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }
+  .skip:focus { inset-block-start: 1rem; }
+</style>

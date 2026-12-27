@@ -1,0 +1,65 @@
+---
+import { Code } from 'astro:components';
+import { format } from 'prettier';
+interface Props { id: string; title: string; source: string }
+const { id, title, source } = Astro.props;
+const rendered = await Astro.slots.render('default');
+// The HTML tab is the demo's own output, so the code can never disagree with what you see.
+const html = (await format(rendered.replace(/<!--.*?-->/gs, '').replace(/ data-astro-[\w-]+(="[^"]*")?/g, ''), { parser: 'html', printWidth: 88, htmlWhitespaceSensitivity: 'css' })).trim();
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } as const;
+---
+<figure class="demo" data-demo aria-label={`${title} demo`}>
+  <div class="tools" hidden data-tools>
+    <button type="button" data-preview-theme aria-pressed="false">Dark preview</button>
+    <button type="button" data-preview-width aria-pressed="false">Phone width</button>
+  </div>
+  <div class="stage" data-stage><div class="frame" set:html={rendered} /></div>
+  {[['HTML', html, 'html'], ['Astro', source.trim(), 'astro']].map(([label, code, lang]) => (
+    <details name={`code-${id}`}>
+      <summary>{label}</summary>
+      <div class="code"><button type="button" class="copy" data-copy hidden>Copy {label}</button><Code code={code} lang={lang as 'html'} themes={themes} defaultColor={false} /></div>
+    </details>
+  ))}
+</figure>
+<style>
+  .demo { margin: 0; border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-panel); overflow: clip; background: var(--gs-color-page); }
+  .tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gs-space-1); padding: var(--gs-space-2); border-block-end: 1px solid var(--gs-color-border); }
+  .tools[hidden] { display: none; }
+  .tools button, .copy { min-block-size: 2.25rem; padding-inline: 0.875rem; border: 0; border-radius: var(--gs-radius-pill); background: transparent; color: var(--gs-color-action); font-size: var(--gs-text-sm); font-weight: 700; cursor: pointer; }
+  .tools button:hover, .copy:hover { background: var(--gs-color-action-subtle); }
+  .tools button[aria-pressed="true"] { background: var(--gs-color-action); color: var(--gs-color-on-action); }
+  .stage { background: var(--gs-color-page); color: var(--gs-color-text); padding: clamp(1.25rem, 4vw, 3rem); transition: background-color var(--gs-duration-base); }
+  .frame { max-inline-size: 100%; transition: max-inline-size var(--gs-duration-slow) var(--gs-ease); }
+  .stage[data-narrow] .frame { max-inline-size: 20rem; }
+  details { border-block-start: 1px solid var(--gs-color-border); }
+  summary { padding: 0.625rem 1.25rem; min-block-size: var(--gs-target); font-weight: 700; color: var(--gs-color-action); cursor: pointer; }
+  summary:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--gs-color-focus); }
+  .code { position: relative; background: var(--gs-color-surface); }
+  .copy { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; background: var(--gs-color-page); z-index: 1; }
+  .code :global(pre) { margin: 0; padding: 1.25rem; padding-block-start: 3.5rem; overflow-x: auto; background: transparent !important; line-height: 1.55; }
+  .code :global(pre), .code :global(pre span) { color: var(--shiki-light); }
+  :global(html[data-mode="dark"]) .code :global(pre), :global(html[data-mode="dark"]) .code :global(pre span) { color: var(--shiki-dark); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
+    const stage = demo.querySelector<HTMLElement>('[data-stage]')!;
+    const theme = demo.querySelector<HTMLButtonElement>('[data-preview-theme]')!;
+    const width = demo.querySelector<HTMLButtonElement>('[data-preview-width]')!;
+    demo.querySelector<HTMLElement>('[data-tools]')!.hidden = false;
+    theme.addEventListener('click', () => {
+      const on = theme.getAttribute('aria-pressed') !== 'true';
+      theme.setAttribute('aria-pressed', String(on));
+      if (on) stage.dataset.theme = 'dark'; else delete stage.dataset.theme;
+    });
+    width.addEventListener('click', () => width.setAttribute('aria-pressed', String(stage.toggleAttribute('data-narrow'))));
+    demo.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      const label = button.textContent!;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(button.parentElement!.querySelector('pre')!.innerText); button.textContent = 'Copied'; }
+        catch { button.textContent = 'Select the code to copy it'; }
+        setTimeout(() => { button.textContent = label; }, 2000);
+      });
+    });
+  });
+</script>

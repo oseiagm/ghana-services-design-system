@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { Button, TextInput } from '@ghana-services/astro';
+import { url } from '../lib/url';
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <i class="cream" aria-hidden="true"></i><i class="pale" aria-hidden="true"></i><i class="gold" aria-hidden="true"></i>
+    <div class="band">
+      <h1 id="hero-title">One clear way to build Ghana’s public services</h1>
+      <div class="go">
+        <p>Components, patterns and a typeface for services that work on any phone, for everyone.</p>
+        <div class="gs-button-group">
+          <Button variant="gold" size="large" href={url('/get-started/')}>Get started</Button>
+          <a class="more" href={url('/components/')}>See the components</a>
+        </div>
+      </div>
+    </div>
+    <form class="try" novalidate data-phone-demo>
+      <TextInput id="phone" label="Try it: enter a phone number" hint="Type it any way you like, such as 024 000 0000 or +233 24 000 0000" type="tel" autocomplete="off" />
+      <Button type="submit">Check number</Button>
+      <p class="result" role="status"></p>
+    </form>
+    <fieldset class="modes">
+      <legend>Choose how this site looks</legend>
+      {[['light', 'Light'], ['dark', 'Dark'], ['system', 'Match my device']].map(([value, label]) => (
+        <label><input type="radio" name="theme" value={value} data-theme-choice checked={value === 'system'} /><span>{label}</span></label>
+      ))}
+    </fieldset>
+    <p class="letters" role="img" aria-label="Letters from Ghanaian languages, and the cedi sign"><span aria-hidden="true">ɛ ɔ ŋ<br />ɖ ƒ ₵</span></p>
+  </section>
+
+  <section class="wrap inside">
+    <h2>Start from what is already solved</h2>
+    <ul>
+      <li><a href={url('/components/')}><strong>Components</strong><span>Buttons, form fields, notices and tables, each with a live demo and code to copy.</span></a></li>
+      <li><a href={url('/patterns/')}><strong>Patterns for Ghana</strong><span>Ask for a Ghana Card number, a digital address or a mobile money payment.</span></a></li>
+      <li><a href={url('/foundations/')}><strong>Foundations</strong><span>Colour in light and dark, spacing, icons and GS Sans, with every Ghanaian letter.</span></a></li>
+      <li><a href={url('/examples/')}><strong>Example services</strong><span>Whole pages you can click through, for an agency we made up.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap promise">
+    <h2>What you can count on</h2>
+    <dl>
+      <div><dt>It works without JavaScript</dt><dd>Forms, navigation and content are plain HTML and CSS. Scripts only add comfort.</dd></div>
+      <div><dt>It is light on data</dt><dd>The typeface is a single 28 KB file, and styles have a size limit checked on every build.</dd></div>
+      <div><dt>It is built to WCAG 2.2 AA</dt><dd>Colours are tested in both themes. Testing with disabled people in Ghana has not happened yet, and we say so.</dd></div>
+    </dl>
+  </section>
+</Base>
+
+<script>
+  import { parsePhone } from '@ghana-services/core/ghana';
+  const form = document.querySelector<HTMLFormElement>('[data-phone-demo]')!;
+  const input = form.querySelector('input')!;
+  const result = form.querySelector<HTMLElement>('.result')!;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const phone = parsePhone(input.value);
+    result.textContent = phone.ok ? `Saved as ${phone.value}, shown as ${phone.display}` : phone.message;
+    result.classList.toggle('gs-error', !phone.ok);
+    if (phone.ok) input.removeAttribute('aria-invalid');
+    else { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+  });
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: 3fr 3fr 6fr; grid-template-rows: clamp(4rem, 11vh, 8rem) auto auto; overflow: hidden; }
+  .cream { background: var(--gs-color-block-cream); } .pale, .modes { background: var(--gs-color-block-pale); } .gold { background: var(--gs-color-block-gold); }
+  .band { grid-column: 1 / -1; background: var(--gs-color-block-green); color: var(--gs-color-on-block); padding: clamp(2rem, 5vw, 4.5rem) max(var(--gs-gutter), (100% - var(--gs-page)) / 2); }
+  h1 { font-size: var(--gs-text-display); letter-spacing: -0.05em; line-height: 1.02; max-inline-size: 15ch; }
+  .go { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--gs-space-5) var(--gs-space-7); margin-block-start: var(--gs-space-6); }
+  .go p { font-size: var(--gs-text-lg); line-height: 1.5; max-inline-size: 40ch; }
+  .more { color: inherit; font-weight: 700; padding-block: 0.5rem; }
+
+  .try { grid-column: 1 / 3; display: grid; gap: var(--gs-space-4); justify-items: start; align-content: start; background: var(--gs-color-block-cream); padding: var(--gs-space-6) var(--gs-space-6) var(--gs-space-6) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  .try :global(.gs-field) { inline-size: 100%; }
+  .result { min-block-size: 1.6em; font-weight: 700; }
+  .modes { border: 0; margin: 0; min-inline-size: 0; }
+  .hero > .modes { grid-column: 3; grid-row: 3; padding: var(--gs-space-6); margin-inline-end: 42%; color: var(--gs-color-on-pale); }
+  .modes legend { float: inline-start; inline-size: 100%; font-weight: 700; margin-block-end: var(--gs-space-3); padding: 0; }
+  .modes label { clear: both; display: flex; align-items: center; gap: var(--gs-space-3); min-block-size: var(--gs-target); cursor: pointer; }
+  .modes input { inline-size: 1.375rem; block-size: 1.375rem; margin: 0; accent-color: var(--gs-color-action); flex: none; }
+  .modes input:focus-visible { border-radius: 50%; }
+  .letters { grid-column: 3; grid-row: 3; margin-inline-start: 58%; display: grid; place-items: center; background: var(--gs-color-block-red); color: var(--gs-color-on-block); font-size: clamp(2.5rem, 4.6vw, 4.5rem); font-weight: 700; line-height: 1.25; }
+
+  /* The weave: rows slide in from opposite sides, once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cream, .pale, .gold { animation: weft 700ms var(--gs-ease-enter) backwards; }
+    .pale { animation-delay: 60ms; } .gold { animation-delay: 120ms; }
+    .letters { animation: weft 700ms var(--gs-ease-enter) 200ms backwards; }
+    @keyframes weft { from { transform: translateX(100vw); } }
+  }
+
+  .inside, .promise { padding-block-start: var(--gs-space-9); }
+  .inside ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-6); border-block-start: 2px solid var(--gs-color-text); }
+  .inside a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gs-space-2) var(--gs-space-6); align-items: baseline; padding: var(--gs-space-5) var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); color: var(--gs-color-text); text-decoration: none; transition: background-color var(--gs-duration-base) var(--gs-ease), color var(--gs-duration-base) var(--gs-ease); }
+  .inside strong { font-size: var(--gs-text-xl); letter-spacing: -0.03em; color: var(--gs-color-action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .inside a:hover { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .inside a:hover strong { color: inherit; }
+  .promise dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6); margin-block-start: var(--gs-space-5); }
+  dt { font-weight: 700; font-size: var(--gs-text-lg); letter-spacing: -0.02em; } dd { margin: var(--gs-space-2) 0 0; color: var(--gs-color-text-muted); max-inline-size: 42ch; }
+
+  @media (max-width: 62rem) {
+    .hero { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 4rem; }
+    .try { grid-column: 1 / -1; padding: var(--gs-space-6) var(--gs-gutter); }
+    .hero > .modes { grid-column: 1 / 3; grid-row: 4; margin: 0; padding: var(--gs-space-5) var(--gs-gutter); }
+    .letters { grid-column: 3; grid-row: 4; margin: 0; }
+    .inside a { grid-template-columns: 1fr; padding-inline: 0; }
+  }
+</style>

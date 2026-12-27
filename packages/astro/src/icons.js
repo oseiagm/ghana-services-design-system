@@ -1,0 +1,20 @@
+// 24 by 24 grid, 2px square strokes, to match the squared shapes of GS Sans.
+export const icons = {
+  'arrow-left': 'M20 12H5M11 5l-7 7 7 7',
+  'arrow-right': 'M4 12h15M13 5l7 7-7 7',
+  'chevron-down': 'M5 9l7 7 7-7',
+  'chevron-right': 'M9 5l7 7-7 7',
+  check: 'M4 12.5l5.5 5.5L20 7',
+  close: 'M6 6l12 12M18 6L6 18',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  search: 'M16 16l5 5M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z',
+  info: 'M3 3h18v18H3zM12 11v6M12 7v.01',
+  alert: 'M12 3L2 21h20zM12 10v5M12 18v.01',
+  upload: 'M12 16V4M6 10l6-6 6 6M4 20h16',
+  download: 'M12 4v12M6 10l6 6 6-6M4 20h16',
+  plus: 'M12 5v14M5 12h14',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  external: 'M14 4h6v6M20 4l-9 9M10 5H4v15h15v-6',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19',
+  moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
+};

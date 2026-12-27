@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import SideNav from '../components/SideNav.astro';
+interface Props { title: string; description?: string; navLabel: string; groups: any[]; toc?: { id: string; label: string }[] }
+const { title, description, navLabel, groups, toc = [] } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class:list={['wrap', 'doc', toc.length && 'has-toc']}>
+    <SideNav label={navLabel} groups={groups} />
+    <article><slot /></article>
+    {toc.length > 0 && <nav class="toc" aria-label="On this page"><p>On this page</p><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
+  </div>
+</Base>
+<style>
+  .doc { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--gs-space-7); padding-block-start: var(--gs-space-6); align-items: start; }
+  .has-toc { grid-template-columns: 14rem minmax(0, 1fr) 11rem; }
+  .toc { position: sticky; inset-block-start: 6rem; font-size: var(--gs-text-sm); }
+  .toc p { font-weight: 700; } .toc ul { list-style: none; padding: 0; margin-block-start: var(--gs-space-2); }
+  .toc a { display: block; padding-block: 0.3rem; color: var(--gs-color-text-muted); text-decoration: none; } .toc a:hover { color: var(--gs-color-action); text-decoration: underline; }
+  @media (max-width: 78rem) { .has-toc { grid-template-columns: 14rem minmax(0, 1fr); } .toc { display: none; } }
+  @media (max-width: 62rem) { .doc, .has-toc { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-5); padding-block-start: var(--gs-space-3); } }
+</style>

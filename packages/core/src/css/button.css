@@ -1,0 +1,40 @@
+.gs-button {
+  --_bg: var(--gs-color-action);
+  --_fg: var(--gs-color-on-action);
+  --_hover: var(--gs-color-action-hover);
+  --_edge: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--gs-space-2);
+  min-block-size: var(--gs-target);
+  padding: 0.5rem 1.375rem;
+  border: 2px solid var(--_edge); border-radius: 1.625rem;
+  background: var(--_bg); color: var(--_fg);
+  font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--gs-duration-fast) var(--gs-ease), border-radius var(--gs-duration-base) var(--gs-ease);
+}
+.gs-button:hover { background: var(--_hover); }
+/* The corners square up under your finger: the pill becomes a woven block. */
+.gs-button:active { border-radius: 0.5rem; }
+.gs-button:focus-visible { border-radius: 1.625rem; }
+
+.gs-button--secondary { --_bg: transparent; --_fg: var(--gs-color-action); --_hover: var(--gs-color-action-subtle); --_edge: currentColor; }
+.gs-button--tonal { --_bg: var(--gs-color-action-subtle); --_fg: var(--gs-color-action); --_hover: var(--gs-color-surface-strong); }
+.gs-button--quiet { --_bg: transparent; --_fg: var(--gs-color-action); --_hover: var(--gs-color-action-subtle); padding-inline: 0.875rem; }
+.gs-button--danger { --_bg: var(--gs-color-danger); --_fg: var(--gs-color-on-danger); --_hover: var(--gs-color-danger-hover); }
+.gs-button--gold { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-block-cream); }
+.gs-button--gold:hover { --_fg: var(--gs-color-text); }
+
+.gs-button--large { min-block-size: 3.75rem; padding: 0.75rem 2rem; border-radius: 2rem; font-size: var(--gs-text-lg); }
+.gs-button--large:focus-visible { border-radius: 2rem; }
+.gs-button--full { display: flex; inline-size: 100%; }
+
+.gs-button[aria-disabled="true"], .gs-button:disabled {
+  --_bg: var(--gs-color-surface-strong); --_fg: var(--gs-color-text-muted); --_hover: var(--gs-color-surface-strong); --_edge: transparent;
+  cursor: not-allowed;
+}
+.gs-button__spinner { inline-size: 1.125em; block-size: 1.125em; border: 3px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: gs-spin 900ms linear infinite; }
+@keyframes gs-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .gs-button__spinner { animation-duration: 4s; } }
+
+.gs-button-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3) var(--gs-space-4); }
+@media (max-width: 30rem) { .gs-button-group > .gs-button { flex: 1 1 100%; } }

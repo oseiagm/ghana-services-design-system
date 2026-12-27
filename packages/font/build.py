@@ -1,7 +1,8 @@
 """Builds GS Sans from Monda (SIL Open Font License).
 
 Changes: tone marks attach to the open vowels and other Ghanaian letters,
-proportional figures are the default (tabular stay available as "tnum"),
+ƒ is redrawn as an Ewe letter (Monda draws it as the florin currency sign),
+loose punctuation is tightened, proportional figures are the default (tabular stay available as "tnum"),
 the character set is trimmed, and the font is renamed.
 
 Run: pip install fonttools brotli && python build.py
@@ -10,6 +11,8 @@ from pathlib import Path
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
+from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = Path(__file__).parent
@@ -47,6 +50,43 @@ def add_bases(subtable, y_for):
     subtable.BaseArray.BaseRecord = [records[g] for g in order]
     subtable.BaseArray.BaseCount = len(order)
 
+
+def draw_ewe_f():
+    """Join the stem of f to the hook of ŋ. The two share a stem width in both weights."""
+    outlines = []
+    for end in ends:
+        f, eng = end["glyf"]["f"], end["glyf"]["eng"]
+        f_points = list(zip(f.coordinates, f.flags))[:-2]  # drop the flat foot
+        eng_points = list(zip(eng.coordinates, eng.flags))
+        hook = eng_points[-5:] + eng_points[:6]
+        shift = f_points[-1][0][0] - hook[0][0][0]
+        points = f_points + [((x + shift, y), flag) for (x, y), flag in hook]
+        outlines.append(([(x + 60, y) for (x, y), _ in points], [flag & 1 for _, flag in points], end["hmtx"]["f"][0] + 60))
+    (light, flags, light_width), (bold, _, bold_width) = outlines
+    glyph = font["glyf"]["florin"]
+    glyph.coordinates = GlyphCoordinates(light)
+    glyph.flags = bytearray(flags)
+    glyph.endPtsOfContours = [len(light) - 1]
+    glyph.recalcBounds(font["glyf"])
+    font["hmtx"]["florin"] = (light_width, glyph.xMin)
+    deltas = [(bx - lx, by - ly) for (lx, ly), (bx, by) in zip(light, bold)]
+    deltas += [(0, 0), (bold_width - light_width, 0), (0, 0), (0, 0)]
+    font["gvar"].variations["florin"] = [TupleVariation({"wght": (0.0, 1.0, 1.0)}, deltas)]
+
+
+def tighten(char, trim):
+    """Take the same amount of space off both sides."""
+    name = cmap[ord(char)]
+    glyph = font["glyf"][name]
+    glyph.coordinates.translate((-trim, 0))
+    glyph.recalcBounds(font["glyf"])
+    font["hmtx"][name] = (font["hmtx"][name][0] - 2 * trim, glyph.xMin)
+
+
+draw_ewe_f()
+for char, trim in {"’": 150, "‘": 150, ".": 60, ",": 60}.items():
+    tighten(char, trim)
+del font["HVAR"]  # its widths are now stale; browsers read the same data from gvar
 
 for lookup in font["GPOS"].table.LookupList.Lookup:
     for subtable in lookup.SubTable:

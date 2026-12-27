@@ -1,0 +1,14 @@
+.gs-field { display: grid; gap: var(--gs-space-2); justify-items: start; }
+.gs-label { font-weight: 700; }
+.gs-hint { color: var(--gs-color-text-muted); max-inline-size: var(--gs-measure); }
+.gs-error { color: var(--gs-color-danger); font-weight: 700; max-inline-size: var(--gs-measure); }
+.gs-error::before { content: ""; display: inline-block; inline-size: 0.7em; block-size: 0.7em; margin-inline-end: 0.5em; background: currentColor; }
+.gs-input {
+  inline-size: 100%; max-inline-size: 28rem; min-block-size: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--gs-color-border-control); border-radius: var(--gs-radius-field);
+  background: var(--gs-color-page); color: var(--gs-color-text);
+}
+.gs-input:hover { border-color: var(--gs-color-action); }
+.gs-input:focus-visible { outline-offset: 1px; box-shadow: 0 0 0 1px var(--gs-color-focus), inset 0 0 0 2px var(--gs-color-focus); border-radius: var(--gs-radius-field); border-color: var(--gs-color-focus-band); }
+.gs-input[aria-invalid="true"] { border-color: var(--gs-color-danger); border-width: 3px; }

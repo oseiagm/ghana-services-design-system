@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import tokens from '@ghana-services/tokens/tokens.json';
+import Doc from '../../layouts/Doc.astro';
+import Demo from '../../components/Demo.astro';
+import { componentGroups } from '../../lib/components';
+
+export async function getStaticPaths() {
+  return (await getCollection('components')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const views = import.meta.glob<{ default: any }>('../../demos/**/*.astro', { eager: true });
+const sources = import.meta.glob<string>('../../demos/**/*.astro', { eager: true, query: '?raw', import: 'default' });
+const demos = data.demos.map((d) => {
+  const key = `../../demos/${entry.id}/${d.id}.astro`;
+  if (!views[key]) throw new Error(`Missing demo: ${key}`);
+  return { ...d, View: views[key].default, source: sources[key] };
+});
+const [main, ...variants] = demos;
+const roles = tokens.roles as Record<string, { use: string }>;
+const light = tokens.light as Record<string, string>;
+const dark = tokens.dark as Record<string, string>;
+const toc = [
+  { id: 'when-to-use', label: 'When to use it' },
+  ...(variants.length ? [{ id: 'variants', label: 'Variants' }] : []),
+  { id: 'guidance', label: 'Guidance' },
+  ...(data.keyboard.length ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
+  ...(data.tokens.length ? [{ id: 'tokens', label: 'Colours used' }] : []),
+  { id: 'changes', label: 'Changes' },
+];
+---
+<Doc title={data.title} description={data.summary} navLabel="Components" groups={await componentGroups()} toc={toc}>
+  <header class="head">
+    <h1>{data.title}</h1>
+    <p class="lede">{data.summary}</p>
+    <p class="status">{data.status}</p>
+  </header>
+  <Demo id={main.id} title={main.title} source={main.source}><main.View /></Demo>
+
+  <section id="when-to-use" class="when">
+    <div><h2>Use it when</h2><ul>{data.use.map((u) => <li>{u}</li>)}</ul></div>
+    <div><h2>Use something else when</h2><ul>{data.avoid.map((a) => <li>{a.when} <strong>{a.instead}</strong></li>)}</ul></div>
+  </section>
+
+  {variants.length > 0 && <section id="variants">
+    <h2>Variants</h2>
+    {variants.map((d) => <div class="variant"><h3>{d.title}</h3>{d.note && <p>{d.note}</p>}<Demo id={d.id} title={d.title} source={d.source}><d.View /></Demo></div>)}
+  </section>}
+
+  <section id="guidance"><div class="prose"><Content /></div></section>
+
+  {data.keyboard.length > 0 && <section id="keyboard"><h2>Keyboard</h2>
+    <dl class="keys">{data.keyboard.map((k) => <div><dt><kbd>{k.key}</kbd></dt><dd>{k.action}</dd></div>)}</dl></section>}
+
+  {data.tokens.length > 0 && <section id="tokens"><h2>Colours used</h2>
+    <ul class="tokens">{data.tokens.map((t) => <li><span class="swatches" aria-hidden="true"><i style={`background:${light[t]}`}></i><i style={`background:${dark[t]}`}></i></span><code>--gs-color-{t}</code><span>{roles[t].use}</span></li>)}</ul></section>}
+
+  <section id="changes"><h2>Changes</h2>
+    <dl class="keys">{data.changes.map((c) => <div><dt><time datetime={c.date.toISOString().slice(0, 10)}>{c.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dt><dd>{c.text}</dd></div>)}</dl></section>
+</Doc>
+<style>
+  .head { display: grid; gap: var(--gs-space-3); justify-items: start; margin-block-end: var(--gs-space-6); }
+  .status { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); padding: 0.125rem 0.625rem; font-size: var(--gs-text-sm); font-weight: 700; }
+  section { margin-block-start: var(--gs-space-8); }
+  section > h2 { margin-block-end: var(--gs-space-4); }
+  .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .when > div { padding: var(--gs-space-5); background: var(--gs-color-block-cream); } .when > div:first-child { background: var(--gs-color-action-subtle); }
+  .when h2 { font-size: var(--gs-text-lg); letter-spacing: -0.02em; } .when ul { padding-inline-start: 1.25rem; margin-block-start: var(--gs-space-3); } .when li + li { margin-block-start: var(--gs-space-2); }
+  .variant { margin-block-start: var(--gs-space-6); } .variant p { margin-block: var(--gs-space-2) 0; max-inline-size: var(--gs-measure); } .variant :global(.demo) { margin-block-start: var(--gs-space-4); }
+  .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } dd { margin: 0; }
+  kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.375rem; }
+  .tokens { list-style: none; padding: 0; } .tokens li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
+  .swatches { display: flex; border: 1px solid var(--gs-color-border-control); } .swatches i { inline-size: 1.75rem; block-size: 1.75rem; }
+</style>

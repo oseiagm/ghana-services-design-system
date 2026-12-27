@@ -1,0 +1,10 @@
+{
+  "name": "@ghana-services/astro",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": ["src"],
+  "exports": { ".": "./src/index.js", "./*": "./src/*" },
+  "peerDependencies": { "astro": ">=7" },
+  "dependencies": { "@ghana-services/core": "workspace:*" }
+}

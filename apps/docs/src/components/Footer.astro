@@ -1,0 +1,24 @@
+---
+import { nav, site } from '../lib/site';
+import { url } from '../lib/url';
+---
+<footer>
+  <div class="weave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap inner">
+    <div>
+      <p class="name">{site.name}</p>
+      <p>Version {site.version}. An independent, open-source proposal. It is not run or endorsed by the Government of Ghana.</p>
+    </div>
+    <nav aria-label="Footer"><ul>{nav.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul></nav>
+  </div>
+</footer>
+<style>
+  footer { margin-block-start: var(--gs-space-9); background: var(--gs-color-surface); }
+  .weave { display: grid; grid-template-columns: 2fr 1fr 5fr 1fr; block-size: 1rem; }
+  .weave i:nth-child(1) { background: var(--gs-color-block-green); } .weave i:nth-child(2) { background: var(--gs-color-block-pale); } .weave i:nth-child(3) { background: var(--gs-color-block-gold); } .weave i:nth-child(4) { background: var(--gs-color-block-red); }
+  .inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gs-space-6); padding-block: var(--gs-space-7); }
+  .name { font-weight: 700; font-size: var(--gs-text-lg); letter-spacing: -0.02em; margin-block-end: var(--gs-space-2); }
+  p { max-inline-size: 48ch; }
+  ul { list-style: none; padding: 0; columns: 2; } a { display: inline-block; padding-block: 0.375rem; }
+  @media (max-width: 48rem) { .inner { grid-template-columns: 1fr; } }
+</style>

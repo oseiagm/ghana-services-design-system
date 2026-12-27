@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import type { icons } from './icons.js';
+interface Props {
+  variant?: 'primary' | 'secondary' | 'tonal' | 'quiet' | 'danger' | 'gold';
+  size?: 'default' | 'large';
+  /** Makes it a link that looks like a button. Use only to go to another page. */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  icon?: keyof typeof icons;
+  iconEnd?: keyof typeof icons;
+  full?: boolean;
+  loading?: boolean;
+  disabled?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { variant = 'primary', size = 'default', href, type = 'button', icon, iconEnd, full, loading, disabled, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const inactive = loading || disabled;
+---
+<Tag class:list={['gs-button', variant !== 'primary' && `gs-button--${variant}`, size === 'large' && 'gs-button--large', full && 'gs-button--full', className]} href={href} type={href ? undefined : type} aria-disabled={inactive ? 'true' : undefined} {...rest}>{loading && <span class="gs-button__spinner" aria-hidden="true"></span>}{icon && <Icon name={icon} />}<slot />{iconEnd && <Icon name={iconEnd} />}</Tag>

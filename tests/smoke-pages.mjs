@@ -2,7 +2,7 @@
 // Legacy mode skips the extra page axe opens to join results from iframes. No page here has an iframe, and the check below fails if one appears.
 // The demos on their own are parts of a page, so they are checked against WCAG but not for having a main heading.
 // node tests/smoke-pages.mjs <url> [light|dark|narrow|alone] [1/2]
-import { chromium } from 'playwright';
+import { browser as engine } from './browser.mjs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { globSync } from 'node:fs';
 const base = process.argv[2];
@@ -10,7 +10,7 @@ const only = process.argv[3];
 const [share, shares] = (process.argv[4] ?? '1/1').split('/').map(Number);
 const dist = new URL('../apps/docs/dist/', import.meta.url);
 const paths = globSync('**/index.html', { cwd: dist }).map((p) => p.replaceAll('\\', '/').replace('index.html', '')).sort().filter((p) => p.startsWith('preview/') === (only === 'alone')).concat(only === 'alone' ? [] : 'no-such-page/').filter((_, i) => i % shares === share - 1);
-const b = await chromium.launch();
+const b = await engine.launch();
 let failed = 0;
 if (only === 'alone') {
   const queue = [...paths];

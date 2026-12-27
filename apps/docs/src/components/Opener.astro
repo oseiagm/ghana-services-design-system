@@ -29,7 +29,7 @@ const place = await placeFor(Astro.url.pathname);
   .place { position: absolute; z-index: -1; inset: 0; inset-inline-start: max(44%, calc(var(--edge) + 32rem)); background: var(--gs-color-block-green); opacity: 0.42; mask-image: linear-gradient(to right, transparent, #000 55%); }
   .place :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: luminosity; }
   .caption { position: absolute; inset-block-end: 0; inset-inline-end: var(--edge); padding: 0.375rem 0.875rem; background: var(--gs-color-block-green); font-size: var(--gs-text-sm); }
-  @media (max-width: 56rem) { .has-place { padding-block-end: 8.5rem !important; } .place { inset: auto 0 0; block-size: 12rem; mask-image: linear-gradient(to bottom, transparent 25%, #000 80%); } }
+  @media (max-width: 56rem) { .has-place { padding-block-end: min(58vw, 20rem) !important; } .place { inset: auto 0 0; block-size: min(62vw, 21.5rem); mask-image: linear-gradient(to bottom, transparent, #000 35%); } }
   @media print { .place, .caption { display: none; } }
   @media (max-width: 48rem) { .opener { padding-block: var(--gs-space-5) var(--gs-space-7); } h1 { margin-block-start: var(--gs-space-6); } }
 </style>

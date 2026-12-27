@@ -13,6 +13,7 @@ const columns = [
 ];
 ---
 <footer>
+  <div class="upper">
   <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 0.0L61.2 34.5L97.6 34.5L68.2 55.9L79.4 90.5L50.0 69.1L20.6 90.5L31.8 55.9L2.4 34.5L38.8 34.5z" /></svg>
   <div class="wrap main">
     <div class="lead">
@@ -21,6 +22,7 @@ const columns = [
       <Button size="large" href={url('/get-started/')} iconEnd="arrow-right">Get started</Button>
     </div>
     {columns.map((c) => <nav aria-label={`${c.title}, footer`}><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}</ul></nav>)}
+  </div>
   </div>
   <div class="base">
     <div class="wrap">
@@ -34,8 +36,8 @@ const columns = [
 </footer>
 <style>
   footer { position: relative; overflow: hidden; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
-  /* The black star, faint and cropped, behind the name. */
-  .star { position: absolute; inset-block-start: -7rem; inset-inline-start: -9rem; inline-size: 46rem; max-inline-size: none; fill: rgb(0 0 0 / 0.2); rotate: -8deg; }
+  /* The black star, faint, behind the name. Its lowest tip always ends above the darker section. */
+  .upper { position: relative; overflow: hidden; } .star { position: absolute; inset-block-end: -0.5rem; inset-inline-start: -9rem; inline-size: 46rem; max-inline-size: none; fill: rgb(0 0 0 / 0.2); rotate: -8deg; }
   .main, .base { position: relative; }
   .main { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--gs-space-8) var(--gs-space-6); padding-block: clamp(4rem, 9vw, 8rem); }
   .lead { display: grid; justify-items: start; align-content: start; gap: var(--gs-space-5); padding-inline-end: var(--gs-space-6); }
@@ -49,7 +51,7 @@ const columns = [
   .base .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-7); }
   .legal { display: grid; gap: var(--gs-space-3); max-inline-size: 42rem; } .legal p { text-wrap: pretty; } .small { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-5); }
   .arms { flex: none; inline-size: 15rem; } .arms :global(img) { display: block; inline-size: 100%; block-size: auto; }
-  @media (max-width: 68rem) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-column: 1 / -1; } }
+  @media (max-width: 68rem) { .star { inset-block: -7rem auto; inline-size: 36rem; } .main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-column: 1 / -1; } }
   @media (max-width: 40rem) {
     .main { grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-5); } .star { inline-size: 30rem; }
     .base .wrap { flex-direction: column; align-items: flex-start; } .arms { inline-size: 12rem; align-self: center; }

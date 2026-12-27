@@ -1,13 +1,13 @@
 // Checks the WordPress theme on a temporary site. Start one first: pnpm wordpress
 import { AxeBuilder } from '@axe-core/playwright';
-import { chromium } from 'playwright';
+import { browser as engine } from './browser.mjs';
 const base = process.argv[2]; const shots = process.argv[3];
 const titles = { '': 'Say what your office does for people', 'services/': 'Services', 'services/get-a-permit/': 'Get a permit', 'documents/': 'Documents', 'contact/': 'Contact', 'all-parts/': 'All parts', 'news/': 'News', 'sample-news-story-1/': 'Sample news story 1', '?s=sample': 'Search results for: “sample”', 'nothing-here/': 'Page not found', 'documents/?gov=1': 'Documents' };
 const pages = Object.keys(titles);
 // The site answers before it has finished setting up, so wait for its real home page.
 const ready = async () => { try { return (await (await fetch(base, { signal: AbortSignal.timeout(5000) })).text()).includes(titles['']); } catch { return false; } };
 for (let n = 0; !(await ready()); n++) { if (n === 30) { console.log('FAIL the test site did not get ready'); process.exit(1); } await new Promise((r) => setTimeout(r, 1500)); }
-const browser = await chromium.launch(); let bad = 0;
+const browser = await engine.launch(); let bad = 0;
 const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : more); };
 // Each page loads once, then is checked in light, dark and on a narrow phone.
 const inspect = async (list) => {
@@ -48,7 +48,7 @@ const broken = await w.evaluate(async () => {
   for (const [name, content] of [...mine, ...files]) walk(name, wp.blocks.parse(content));
   return { count: mine.length + files.length, out };
 });
-check(`editor accepts ${broken.count} patterns and templates`, broken.count >= 28 && !broken.out.length, broken.out.join(', '));
+check(`editor accepts ${broken.count} patterns and templates`, broken.count >= 31 && !broken.out.length, broken.out.join(', '));
 const s = await e.newPage(); await s.goto(`${base}wp-admin/themes.php?page=ghana-services-setup`, { timeout: 60000 });
 const before = await s.locator('.gs-check--fix').allTextContents();
 check('setup finds sample text and empty links', before.some((x) => x.includes('sample text')) && before.some((x) => x.includes('links that go nowhere')), before.join(' | '));
@@ -67,5 +67,25 @@ if (shots) {
   await w.keyboard.press('Escape'); await w.waitForTimeout(3000); await w.screenshot({ path: `${shots}/editor.png` });
 }
 };
-await Promise.all([inspect(pages.slice(0, 6)), inspect(pages.slice(6)), actions(), editor()]);
+// The ministry headers and footer, put in place the way the editor does it. Runs last, because it changes every page.
+const ministry = async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const w = await c.newPage();
+  await w.goto(`${base}wp-login.php`); if (await w.locator('#user_login').count()) { await w.fill('#user_login', 'admin'); await w.fill('#user_pass', 'password'); await Promise.all([w.waitForURL('**/wp-admin/**', { timeout: 60000 }), w.click('#wp-submit')]); }
+  await w.goto(`${base}wp-admin/post-new.php?post_type=page`, { timeout: 60000 }); await w.waitForFunction(() => window.wp?.apiFetch, null, { timeout: 60000 });
+  // A plain square stands in for the crest.
+  await w.evaluate(async () => { const k = Object.assign(document.createElement('canvas'), { width: 144, height: 144 }); const g = k.getContext('2d'); g.fillStyle = '#8a6d00'; g.arc(72, 72, 70, 0, 7); g.fill(); const body = new FormData(); body.append('file', await new Promise((r) => k.toBlob(r)), 'crest.png'); const m = await wp.apiFetch({ path: '/wp/v2/media', method: 'POST', body }); await wp.apiFetch({ path: '/wp/v2/settings', method: 'POST', data: { site_logo: m.id, title: 'Ministry of Examples' } }); });
+  for (const tone of ['white', 'gold']) {
+    await w.evaluate(async (tone) => { const all = await wp.apiFetch({ path: '/wp/v2/block-patterns/patterns' }); for (const [part, name] of [['header', `header-${tone}`], ['footer', 'footer-ministry']]) await wp.apiFetch({ path: `/wp/v2/template-parts/ghana-services//${part}`, method: 'POST', data: { content: all.find((x) => x.name === `ghana-services/${name}`).content } }); }, tone);
+    const v = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage(); await v.goto(base); await v.evaluate(() => document.fonts.ready);
+    for (const [colorScheme, width] of [['light', 1280], ['dark', 1280], ['light', 320]]) {
+      await v.setViewportSize({ width, height: 900 }); await v.emulateMedia({ colorScheme, reducedMotion: 'reduce' }); await v.waitForTimeout(150);
+      const { violations } = await new AxeBuilder({ page: v }).setLegacyMode().withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze(); const wide = await v.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+      check(`ministry ${tone} ${colorScheme} ${width}`, !violations.length && !wide && await v.locator('.gs-top--band .wp-block-site-logo img').isVisible() && await v.locator('.gs-bottom--ministry').isVisible(), `wide: ${wide}; ${violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.html.slice(0, 150)).join(' | ')}`).join('; ')}`);
+      if (shots) await v.screenshot({ path: `${shots}/ministry-${tone}-${colorScheme}-${width}.png`, fullPage: true });
+    }
+  }
+};
+const only = process.env.PART; // PART=main or PART=ministry runs half of the checks. The ministry half goes second.
+if (only !== 'ministry') await Promise.all([inspect(pages.slice(0, 6)), inspect(pages.slice(6)), actions(), editor()]);
+if (only !== 'main') await ministry();
 await browser.close(); process.exit(bad ? 1 : 0);

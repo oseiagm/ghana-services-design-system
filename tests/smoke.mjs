@@ -1,11 +1,11 @@
-import { chromium } from 'playwright';
+import { browser as engine, engine as engineName } from './browser.mjs';
 import { AxeBuilder } from '@axe-core/playwright';
 // node tests/smoke.mjs <url> [forms|focus|header|parts]. Without a part, everything runs.
 const base = process.argv[2];
 const part = process.argv[3];
 const check0 = (name, ok) => console.log(name, ok ? 'ok' : 'FAIL');
 const runs = (name) => !part || part === name;
-const b = await chromium.launch();
+const b = await engine.launch();
 if (runs('forms')) {
 const p = await (await b.newContext({ colorScheme: 'light' })).newPage(); await p.goto(base);
 await p.fill('#address', '12'); await p.click('text=Check address'); check0('home field explains an error', await p.getAttribute('#address', 'aria-invalid') === 'true' && (await p.textContent('.result')).length > 10);
@@ -89,7 +89,10 @@ if (runs('header')) for (const width of [1280, 800, 360, 320]) {
 if (runs('parts')) {
   const check = (name, ok) => console.log('part', name, ok ? 'ok' : 'FAIL');
   const c = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } }); const m = await c.newPage();
-  await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
+  // Only Chromium lets a test read the clipboard. In the others, note what the page successfully copies.
+  if (engineName === 'chromium') await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+  else await c.addInitScript(() => { const write = navigator.clipboard.writeText.bind(navigator.clipboard); let last = ''; navigator.clipboard.writeText = async (t) => { await write(t); last = t; }; navigator.clipboard.readText = async () => last; });
+  await m.goto(base + 'components/notice/'); const demo = m.locator('[data-demo]').first();
   const copied = []; for (const tab of ['HTML', 'Astro', 'WordPress']) { await demo.getByRole('tab', { name: tab }).click(); await demo.getByRole('button', { name: `Copy ${tab}` }).click(); await demo.getByRole('button', { name: 'Copied' }).waitFor(); copied.push(await m.evaluate(() => navigator.clipboard.readText())); }
   check('copy code', copied[0].startsWith('<div class="gs-notice"') && copied[1].startsWith('---') && copied[2].startsWith('<!-- wp:group'));
   // "On this page" follows the content and stops above previous and next, on long and short pages.
@@ -97,7 +100,6 @@ if (runs('parts')) {
   for (const path of ['components/button/', 'components/back-link/', 'patterns/mobile-money/', 'foundations/typography/']) { await m.goto(base + path); stops.push(await m.evaluate(async () => { const box = (x) => document.querySelector(x).getBoundingClientRect(); let worst = -1e9; for (let y = 0; y < document.body.scrollHeight; y += 150) { scrollTo(0, y); await new Promise(requestAnimationFrame); worst = Math.max(worst, box('.toc').bottom - box('.steps').top); } return Math.round(worst); })); }
   check('on this page stops above next', stops.every((x) => x <= 0), stops);
   // Every code block outside a demo has a language, a Copy button and room around the code.
-  await c.grantPermissions(['clipboard-read', 'clipboard-write']);
   const blocks = []; for (const path of ['components/cookie-banner/', 'components/person-card/', 'get-started/html/', 'patterns/digital-address/']) { await m.goto(base + path); const all = await m.evaluate(() => { const pre = [...document.querySelectorAll('.astro-code')].filter((x) => !x.closest('.demo')); return pre.length > 0 && pre.every((x) => x.parentElement.matches('.snippet') && parseFloat(getComputedStyle(x).paddingLeft) >= 16); }); await m.locator('.snippet > button').first().click(); await m.waitForTimeout(100); blocks.push(all && await m.locator('.snippet > button').first().textContent() === 'Copied' && await m.evaluate(async () => (await navigator.clipboard.readText()).replace(/\s+/g, '') === document.querySelector('.snippet pre').textContent.replace(/\s+/g, ''))); }
   check('code blocks can be copied', blocks.every(Boolean), blocks);
   // Links that stand alone are underlined on hover. Links in a sentence always are.
@@ -172,7 +174,7 @@ if (runs('parts')) {
   await m.locator('#region-list [role=option]', { hasText: 'Upper East' }).click(); check('autocomplete mouse', await m.inputValue('#region') === 'Upper East' && await sent() === 'Upper East');
   await m.fill('#region', 'nowhere'); await m.keyboard.press('Tab'); check('autocomplete no match sends nothing', await sent() === '');
   await m.goto(base + 'components/password-input/'); const rule = m.locator('#new-password-rule'); await m.fill('#new-password', 'short'); const early = await rule.getAttribute('data-met'); await m.fill('#new-password', 'three random words'); check('password length', early === null && await rule.getAttribute('data-met') === '');
-  await c.grantPermissions(['clipboard-read', 'clipboard-write']); await m.goto(base + 'components/share/'); await m.click('[data-gs-share] button'); await m.waitForTimeout(200);
+  await m.goto(base + 'components/share/'); await m.click('[data-gs-share] button'); await m.waitForTimeout(200);
   check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://example.com/market-permit/' && (await m.textContent('[data-gs-share] button')).includes('Link copied'));
   await m.goto(base + 'components/account-menu/'); await m.click('.gs-account summary'); const signOut = m.getByRole('button', { name: 'Sign out' }); const menuOpen = await signOut.isVisible();
   const menuAxe = (await new AxeBuilder({ page: m }).include('.stage').analyze()).violations.map((v) => v.id); await signOut.focus(); await m.keyboard.press('Escape');

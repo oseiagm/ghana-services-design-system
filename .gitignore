@@ -1,14 +1,50 @@
+# Installed packages
 node_modules/
+.pnpm-store/
+
+# Made by pnpm build
 dist/
 !packages/font/dist/
 .astro/
-test-results/
-playwright-report/
-.DS_Store
-*.log
 apps/docs/public/download/
-.cloudflare/
-# Made by scripts/wordpress.mjs
 packages/wordpress/theme/assets/gs.*.css
 packages/wordpress/theme/assets/gs.min.js
 packages/wordpress/theme/assets/okoh.woff2
+
+# Made by tests
+test-results/
+playwright-report/
+coverage/
+
+# Cloudflare
+.cloudflare/
+.wrangler/
+
+# Secrets and personal settings
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.local
+.claude/
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

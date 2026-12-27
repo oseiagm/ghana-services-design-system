@@ -82,12 +82,15 @@ export function headerMenu(header) {
   header.setAttribute('data-gs-menu-ready', '');
   const set = (open) => { button.setAttribute('aria-expanded', String(open)); header.toggleAttribute('data-closed', !open); };
   set(false);
-  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  // Safari does not focus a button when people click it, so do it here. Escape needs it.
+  button.addEventListener('click', () => { button.focus(); set(button.getAttribute('aria-expanded') !== 'true'); });
   header.addEventListener('keydown', (event) => { if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && button.offsetParent) { set(false); button.focus(); } });
 }
 
-/** Opens and closes dialogs in browsers that do not yet support command and commandfor. */
+/** Returns people to the button that opened a dialog, and opens dialogs in browsers without command and commandfor. */
 export function dialogButton(button) {
+  // Safari does not focus a clicked button, so without this it would not know where to return.
+  button.addEventListener('click', () => button.focus());
   if ('commandForElement' in HTMLButtonElement.prototype) return;
   button.addEventListener('click', () => {
     const dialog = document.getElementById(button.getAttribute('commandfor'));

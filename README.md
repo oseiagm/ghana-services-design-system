@@ -2,7 +2,9 @@
 
 Shared rules and ready-made components for public services in Ghana that are simple, accessible and easy to recognise.
 
-**This is an independent proposal. It is not run or endorsed by the Government of Ghana.**
+**[See the website](https://gsds.oseiagm.com)**
+
+This is an independent proposal. It is not run or endorsed by the Government of Ghana.
 
 ## What is inside
 
@@ -14,6 +16,10 @@ Shared rules and ready-made components for public services in Ghana that are sim
 | `packages/astro` | Astro components that write the same HTML |
 | `packages/wordpress` | A WordPress theme. `pnpm wordpress` starts a temporary site to try it, and `pnpm test:wordpress` checks it |
 | `apps/docs` | The website |
+
+## Use it
+
+The packages are not on npm yet. Download the CSS, JavaScript and font, or the WordPress theme, from [Get started](https://gsds.oseiagm.com/get-started/).
 
 ## Run it
 
@@ -37,6 +43,18 @@ pnpm test:browser                                   # in another
 
 The browser checks need Chromium: `pnpm exec playwright install chromium`. They run axe on every page in light and dark, check every page at 320 pixels wide, and go through the example application by keyboard and mouse.
 
+The same checks run in Firefox and in WebKit, the engine Safari uses:
+
+```sh
+pnpm exec playwright install firefox webkit
+pnpm test:other-browsers firefox
+pnpm test:other-browsers webkit
+```
+
+## Change the pictures
+
+After you add, rename or move a page, run `pnpm build && pnpm share && pnpm build` to remake the pictures that show when someone shares a link. After you change the coat of arms, run `pnpm icons`.
+
 ## Publish the website
 
 On Cloudflare:
@@ -59,14 +77,14 @@ SITE_URL=https://example.org BASE_PATH=/design pnpm build
 
 In Git Bash on Windows, first run `export MSYS2_ENV_CONV_EXCL=BASE_PATH`. Otherwise it turns `/design` into a Windows path.
 
-## Before you make it public
+## Before you use it for a real service
 
 - **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. The coat of arms is in the footer and the browser icon. To remove it, empty `apps/docs/src/components/CoatOfArms.astro`, delete `apps/docs/public/coat-of-arms.svg`, `favicon-32.png` and `apple-touch-icon.png` with their links in `Base.astro`, and copy `apps/docs/src/assets/icon-star.svg` over `apps/docs/public/favicon.svg`.
-- **The name Okoh.** Ask Theodosia Okoh's family.
+- **The name Okoh.** The typeface is named after Theodosia Okoh, who designed the flag. Ask Okoh's family before a public body uses it.
 - **Languages.** Have speakers check the language names in the language switcher.
 - **Testing.** No disabled people have tested this yet, and nobody has checked it with a screen reader.
-- **NITA.** Talk to the National Information Technology Agency, which has its own draft design system.
+- **NITA.** The National Information Technology Agency has its own draft design system. Check with it which one your agency should use.
 
 ## Licence
 
-Code is under the Apache License 2.0. The typeface, photographs and national symbols have their own terms. See `NOTICE`.
+Code is under the Apache License 2.0, except the WordPress theme, which is under the GPL. The typeface, photographs and national symbols have their own terms. See `NOTICE`.

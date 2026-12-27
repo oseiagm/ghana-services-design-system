@@ -44,6 +44,8 @@ It is a folder of static files, `apps/docs/dist`. Set the address when you build
 SITE_URL=https://example.org BASE_PATH=/design pnpm build
 ```
 
+In Git Bash on Windows, first run `export MSYS2_ENV_CONV_EXCL=BASE_PATH`. Otherwise it turns `/design` into a Windows path.
+
 ## Before you make it public
 
 - **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. To remove the coat of arms, empty `apps/docs/src/components/CoatOfArms.astro` and delete `apps/docs/public/coat-of-arms.svg`. The browser icon also uses the flag's design.

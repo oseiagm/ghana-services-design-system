@@ -13,6 +13,7 @@
     "build": "pnpm run tokens && node packages/core/build.mjs && node scripts/downloads.mjs && node scripts/wordpress.mjs && pnpm --filter ./apps/docs build",
     "dev": "pnpm --filter ./apps/docs dev",
     "tokens": "node packages/tokens/build.mjs",
+    "share": "node scripts/share-pictures.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:browser": "sh tests/run.sh http://localhost:4321/",
     "wordpress": "npx -y @wp-playground/cli@3.1.72 server --port=9440 --wp=7.2 --mount-dir ./packages/wordpress/theme /wordpress/wp-content/themes/ghana-services --blueprint=packages/wordpress/test-site.json",

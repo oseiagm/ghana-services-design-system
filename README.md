@@ -38,6 +38,18 @@ The browser checks need Chromium: `pnpm exec playwright install chromium`. They 
 
 ## Publish the website
 
+On Cloudflare:
+
+```sh
+pnpm exec cf auth login       # once
+pnpm deploy:site --dry-run    # does everything except upload
+pnpm deploy:site              # makes it public
+```
+
+The settings are in `cloudflare.config.ts`, and the security and caching rules are in `apps/docs/public/_headers`. If you add your own domain, change `SITE_URL` in `scripts/deploy.mjs`.
+
+### Anywhere else
+
 It is a folder of static files, `apps/docs/dist`. Set the address when you build:
 
 ```sh

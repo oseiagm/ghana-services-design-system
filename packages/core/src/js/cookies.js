@@ -1,4 +1,4 @@
-// Asks about extra cookies, and remembers the answer for a year.
+// Asks about extra cookies, and remembers the answer for six months.
 
 /** 'yes', 'no', or undefined when the person has not chosen yet. */
 export function cookieChoice(name = 'gs-cookies') {
@@ -9,7 +9,7 @@ export function cookieChoice(name = 'gs-cookies') {
 /** Saves the choice and tells the page, with a "gs:cookies" event on the document. */
 export function setCookieChoice(choice, name = 'gs-cookies') {
   const secure = location.protocol === 'https:' ? '; Secure' : '';
-  document.cookie = `${name}=${choice}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+  document.cookie = `${name}=${choice}; Max-Age=15552000; Path=/; SameSite=Lax${secure}`;
   document.dispatchEvent(new CustomEvent('gs:cookies', { detail: { choice } }));
 }
 

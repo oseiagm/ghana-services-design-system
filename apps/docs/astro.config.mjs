@@ -7,5 +7,6 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !/\/(examples|preview)\/.+/.test(page) })],
+  markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }, defaultColor: false } },
   devToolbar: { enabled: false },
 });

@@ -9,6 +9,7 @@ function sync() {
   const mode = root.dataset.theme ?? (system.matches ? 'dark' : 'light');
   root.dataset.mode = mode;
   document.querySelectorAll('[data-theme-label]').forEach((el) => { el.textContent = `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`; el.closest('button')!.title = el.textContent; });
+  document.querySelectorAll('[data-theme-word]').forEach((el) => { el.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode'; });
   document.querySelectorAll<HTMLInputElement>('[data-theme-choice]').forEach((el) => { el.checked = el.value === choice(); });
 }
 

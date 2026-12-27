@@ -47,7 +47,7 @@ function ghana_services_official_banner() {
 		return ghana_services_hint( __( 'The official website banner shows here once this website is on a .gov.gh address.', 'ghana-services' ) );
 	}
 	return sprintf(
-		'<section class="gs-official-banner" aria-label="%1$s"><details><summary><span>%2$s</span><span class="gs-official-banner__action">%3$s</span></summary><div class="gs-official-banner__help"><p><strong>%4$s</strong>%5$s</p><p><strong>%6$s</strong>%7$s</p></div></details></section>',
+		'<section class="gs-official-banner" aria-label="%1$s"><details><summary><svg class="gs-official-banner__flag" viewBox="0 0 90 60" width="30" height="20" aria-hidden="true"><path fill="#ce1126" d="M0 0h90v20H0z"/><path fill="#fcd116" d="M0 20h90v20H0z"/><path fill="#006b3f" d="M0 40h90v20H0z"/><path d="m45 20 2.48 7.64h8.03l-6.49 4.72L51.5 40 45 35.28 38.5 40l2.48-7.64-6.49-4.72h8.03z"/></svg><span>%2$s <span class="gs-official-banner__action">%3$s<svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></span></summary><div class="gs-official-banner__help"><p><strong>%4$s</strong>%5$s</p><p><strong>%6$s</strong>%7$s</p></div></details></section>',
 		esc_attr__( 'Official website', 'ghana-services' ),
 		esc_html__( 'An official website of the Government of Ghana', 'ghana-services' ),
 		esc_html__( 'How to check', 'ghana-services' ),

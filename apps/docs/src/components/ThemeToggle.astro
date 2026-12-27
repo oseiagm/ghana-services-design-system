@@ -1,14 +1,18 @@
 ---
 import { Icon } from '@ghana-services/astro';
+/** A copy for people using a pointer. The keyboard goes to the first one. */
+interface Props { spare?: boolean }
+const { spare } = Astro.props;
 ---
-<button class="theme-toggle" type="button" data-theme-toggle hidden>
+<button class="theme-toggle" type="button" data-theme-toggle tabindex={spare ? -1 : undefined} hidden>
   <Icon name="moon" class="to-dark" /><Icon name="sun" class="to-light" />
-  <span class="gs-visually-hidden" data-theme-label>Switch to dark mode</span>
+  <span class="gs-visually-hidden" data-theme-label>Switch to dark mode</span><span class="word" data-theme-word aria-hidden="true">Dark mode</span>
 </button>
 <style>
-  .theme-toggle { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color var(--gs-duration-fast); }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-block-size: 3rem; min-inline-size: var(--gs-target); padding: 0; border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; }
   .theme-toggle[hidden] { display: none; }
-  .theme-toggle:hover { background: var(--gs-color-block-gold); border-color: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
+  .theme-toggle:hover { color: var(--gs-color-block-gold); } .theme-toggle:hover .word { text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (max-width: 48rem) { .word { display: none; } }
   .theme-toggle :global(.to-light) { display: none; }
   :global(html[data-mode="dark"]) .theme-toggle :global(.to-light) { display: block; }
   :global(html[data-mode="dark"]) .theme-toggle :global(.to-dark) { display: none; }

@@ -22,6 +22,7 @@ access:
     - "The help opens with the keyboard and without JavaScript."
   you:
     - "Use it only on real government websites."
+    - "The flag is decoration. Keep the words, because they carry the meaning."
 tokens: [surface-strong, text, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: First version. }

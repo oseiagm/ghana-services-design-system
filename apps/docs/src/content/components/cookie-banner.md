@@ -33,7 +33,7 @@ The best cookie banner is none. If you do not need to track people, do not ask t
 
 ## Make it a fair choice
 
-Accept and reject look the same and take one press each. That press also closes the banner, and it does not come back for a year. Do not hide "reject" behind settings, and do not treat scrolling as a yes.
+Accept and reject look the same and take one press each. That press also closes the banner, and it does not come back for six months. Then ask again, because people change their minds. Do not hide "reject" behind settings, and do not treat scrolling as a yes.
 
 ## Wait for a yes
 

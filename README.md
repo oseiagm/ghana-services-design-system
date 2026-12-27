@@ -1,6 +1,6 @@
 # Ghana Services Design System
 
-Components, patterns and guidance for public services in Ghana that are clear, consistent and easy to use on any phone.
+Shared rules and ready-made components for public services in Ghana that are simple, accessible and easy to recognise.
 
 **This is an independent proposal. It is not run or endorsed by the Government of Ghana.**
 

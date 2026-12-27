@@ -3,12 +3,13 @@ import { AxeBuilder } from '@axe-core/playwright';
 // node tests/smoke.mjs <url> [forms|focus|header|parts]. Without a part, everything runs.
 const base = process.argv[2];
 const part = process.argv[3];
+const check0 = (name, ok) => console.log(name, ok ? 'ok' : 'FAIL');
 const runs = (name) => !part || part === name;
 const b = await chromium.launch();
 if (runs('forms')) {
 const p = await (await b.newContext({ colorScheme: 'light' })).newPage(); await p.goto(base);
-await p.fill('#phone', '+233 (0)24-000 0000'); await p.click('text=Check number'); console.log(await p.textContent('.result'));
-await p.fill('#phone', '12'); await p.click('text=Check number'); console.log(await p.textContent('.result'), await p.getAttribute('#phone', 'aria-invalid'));
+await p.fill('#address', '12'); await p.click('text=Check address'); check0('home field explains an error', await p.getAttribute('#address', 'aria-invalid') === 'true' && (await p.textContent('.result')).length > 10);
+await p.fill('#address', 'ga 1234567'); await p.click('text=Check address'); check0('home field accepts loose typing', await p.textContent('.result') === 'Saved as GA-123-4567' && await p.getAttribute('#address', 'aria-invalid') === null);
 await p.click('[data-theme-toggle]'); await p.waitForTimeout(700); console.log('mode', await p.getAttribute('html', 'data-theme')); await p.reload(); console.log('after reload', await p.getAttribute('html', 'data-theme'));
 }
 
@@ -95,11 +96,20 @@ if (runs('parts')) {
   const stops = []; await m.setViewportSize({ width: 1366, height: 900 });
   for (const path of ['components/button/', 'components/back-link/', 'patterns/mobile-money/', 'foundations/typography/']) { await m.goto(base + path); stops.push(await m.evaluate(async () => { const box = (x) => document.querySelector(x).getBoundingClientRect(); let worst = -1e9; for (let y = 0; y < document.body.scrollHeight; y += 150) { scrollTo(0, y); await new Promise(requestAnimationFrame); worst = Math.max(worst, box('.toc').bottom - box('.steps').top); } return Math.round(worst); })); }
   check('on this page stops above next', stops.every((x) => x <= 0), stops);
+  // Every code block outside a demo has a language, a Copy button and room around the code.
+  await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const blocks = []; for (const path of ['components/cookie-banner/', 'components/person-card/', 'get-started/html/', 'patterns/digital-address/']) { await m.goto(base + path); const all = await m.evaluate(() => { const pre = [...document.querySelectorAll('.astro-code')].filter((x) => !x.closest('.demo')); return pre.length > 0 && pre.every((x) => x.parentElement.matches('.snippet') && parseFloat(getComputedStyle(x).paddingLeft) >= 16); }); await m.locator('.snippet > button').first().click(); await m.waitForTimeout(100); blocks.push(all && await m.locator('.snippet > button').first().textContent() === 'Copied' && await m.evaluate(async () => (await navigator.clipboard.readText()).replace(/\s+/g, '') === document.querySelector('.snippet pre').textContent.replace(/\s+/g, ''))); }
+  check('code blocks can be copied', blocks.every(Boolean), blocks);
   // Links that stand alone are underlined on hover. Links in a sentence always are.
   const line = (at) => at.evaluate((e) => getComputedStyle(e).textDecorationLine);
   const lone = {}; for (const [path, at] of [['tile/main', '.gs-tile a'], ['card/main', '.gs-card h2 a'], ['breadcrumbs/main', '.gs-breadcrumbs a'], ['news-list/main', '.gs-news-list a']]) { await m.goto(`${base}preview/${path}/`); const a = m.locator(at).first(); const rest = await line(a); await a.hover(); lone[path] = `${rest} ${await line(a)}`; await m.mouse.move(0, 0); }
   await m.goto(base + 'preview/phase-banner/main/'); const inText = await line(m.locator('.gs-phase-banner a').first());
   check('underlines wait for hover, except in text', Object.values(lone).every((x) => x === 'none underline') && inText === 'underline', { ...lone, inText });
+  // The scroll header has the menu, the mode switch and search, and the switch works there.
+  await m.goto(base + 'components/button/'); await m.mouse.move(600, 500); await m.mouse.wheel(0, 1600); await m.waitForTimeout(400); await m.mouse.wheel(0, -200); await m.waitForTimeout(500);
+  const was = await m.getAttribute('html', 'data-mode'); await m.click('.mini-actions [data-theme-toggle]'); await m.waitForTimeout(300); const now = await m.getAttribute('html', 'data-mode');
+  const row = await m.evaluate(() => { const [mode, find] = ['.mini-actions [data-theme-toggle]', '.mini-find'].map((x) => document.querySelector(x).getBoundingClientRect()); return mode.right <= find.left && mode.top >= 0 && find.top >= 0; });
+  check('mode switch in the scroll header', was !== now && row, { was, now, row }); await m.click('.mini-actions [data-theme-toggle]');
   // Each demo opens alone in a new tab.
   await m.goto(base + 'components/tabs/'); const [tab] = await Promise.all([c.waitForEvent('page'), m.locator('.tools a').first().click()]); await tab.waitForSelector('.gs-tabs[data-ready]');
   check('demo opens alone', tab.url().endsWith('/preview/tabs/main/') && await tab.locator('header, footer').count() === 0 && await tab.locator('.gs-tabs').count() === 1); await tab.close();

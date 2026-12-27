@@ -1,0 +1,19 @@
+{
+  "name": "ghana-services-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An independent, open-source design system proposal for Ghana's public services.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "tokens": "node packages/tokens/build.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\""
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

@@ -4,14 +4,7 @@ import Snippet from '../../components/Snippet.astro';
 ---
 <Guide section="get-started" toc={[['add', 'Add the packages'], ['styles', 'Load the styles'], ['use', 'Use a component']]}>
   <h2 id="add">1. Add the packages</h2>
-  <p>The packages are not on npm yet. For now, copy the <code>packages</code> folder into a pnpm workspace beside your site, then add them:</p>
-  <Snippet lang="json" code={`"dependencies": {
-  "@gsds/astro": "workspace:*",
-  "@gsds/core": "workspace:*",
-  "@gsds/font": "workspace:*",
-  "@gsds/tokens": "workspace:*"
-}`} />
-  <p>Run <code>node packages/tokens/build.mjs</code> once to make the CSS variables.</p>
+  <Snippet lang="sh" code={`npm install @gsds/astro @gsds/core @gsds/font @gsds/tokens`} />
   <h2 id="styles">2. Load the styles</h2>
   <p>In the layout that every page uses:</p>
   <Snippet lang="astro" code={`---

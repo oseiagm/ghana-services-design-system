@@ -1,11 +1,11 @@
 #!/bin/sh
 # Runs every check against a running site, in parallel parts. sh tests/run.sh http://localhost:4321/
-# Add 1, 2 or 3 at the end to run only that wave.
+# Add 1, 2, 3 or 4 at the end to run only that wave.
 # Fails if any part fails, crashes or does not finish.
 cd "$(dirname "$0")/.." || exit 1
 out=$(mktemp -d)
 part() { name=$1; began=$(date +%s); shift; timeout 100 "$@" > "$out/$name" 2>&1; code=$?; echo "$name $(($(date +%s)-began))s" >> "$out/times"; [ $code -eq 0 ] || echo "FAIL $name stopped with code $code" >> "$out/$name"; echo done >> "$out/$name.end"; }
-# Three waves, so that many browsers at once do not starve each other.
+# Four waves, so that many browsers at once do not starve each other.
 want=0
 wave() { [ -z "$only" ] || [ "$only" = "$1" ]; }
 only=$2
@@ -18,7 +18,11 @@ part pages-alone-1 node tests/smoke-pages.mjs "$1" alone 1/2 &
 wait
 fi
 if wave 2; then want=$((want+4))
-for p in "light 1/2" "light 2/2" "dark 1/2" "dark 2/2"; do part "pages-$(echo "$p" | tr ' /' '--')" node tests/smoke-pages.mjs "$1" $p & done
+for p in "light 1/4" "light 2/4" "light 3/4" "light 4/4"; do part "pages-$(echo "$p" | tr ' /' '--')" node tests/smoke-pages.mjs "$1" $p & done
+wait
+fi
+if wave 4; then want=$((want+4))
+for p in "dark 1/4" "dark 2/4" "dark 3/4" "dark 4/4"; do part "pages-$(echo "$p" | tr ' /' '--')" node tests/smoke-pages.mjs "$1" $p & done
 wait
 fi
 if wave 3; then want=$((want+5))

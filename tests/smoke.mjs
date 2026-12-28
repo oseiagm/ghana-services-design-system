@@ -46,15 +46,17 @@ if (runs('header')) for (const width of [1280, 360]) {
   const ok = down.bar <= 0 && nudge.bar <= 0 && up.bar >= 62 && up.bar <= 68 && up.above >= 8 && up.below >= 8 && again.bar <= 0 && shown;
   console.log('sticky', width, ok ? 'ok' : 'FAIL', JSON.stringify({ down, nudge, up, again, shown }));
 }
-// The drop-down menu: Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
+// The drop-down menu: its arrow points up while it is open, Escape closes it and returns focus, clicking away closes it, and it passes axe when open.
 if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   const ctx = await b.newContext({ colorScheme, viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const m = await ctx.newPage(); await m.goto(base);
   const open = () => m.locator('.wide [data-gs-menu]').evaluate((e) => e.open);
-  await m.click('.wide [data-gs-menu] summary'); const opened = await open();
+  const arrow = () => m.locator('.wide [data-gs-menu] > summary').evaluate((e) => [...e.querySelectorAll('.gs-icon')].filter((i) => i.getBoundingClientRect().width).map((i) => getComputedStyle(i).rotate).join());
+  const arrows = [await arrow()]; await m.click('.wide [data-gs-menu] summary'); const opened = await open();
   const v = (await new AxeBuilder({ page: m }).include('header').analyze()).violations.map((x) => x.id);
+  arrows.push(await arrow()); const turns = arrows.join(' ') === 'none 180deg';
   await m.keyboard.press('Escape'); const escaped = !(await open()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY');
   await m.click('.wide [data-gs-menu] summary'); const inside = await m.evaluate(() => document.querySelector('.panel').getBoundingClientRect().bottom <= innerHeight); await m.mouse.click(640, 850); const away = inside && !(await open());
-  console.log('menu', colorScheme, opened && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, escaped, away, v })}`);
+  console.log('menu', colorScheme, opened && turns && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, arrows, escaped, away, v })}`);
 }
 // The phone menu: opens over the page, reaches every link by scrolling, closes by Escape, outside press and tabbing out.
 if (runs('header')) for (const [width, height, from] of [[360, 740, 0], [360, 740, 900], [320, 568, 900], [740, 360, 0]]) {

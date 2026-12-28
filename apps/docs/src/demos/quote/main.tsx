@@ -1,4 +1,4 @@
-import { Quote } from '@ghana-services/react';
+import { Quote } from '@gsds/react';
 
 export default function Example() {
   return (

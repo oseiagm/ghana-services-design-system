@@ -1,4 +1,4 @@
-import { Tabs } from '@ghana-services/react';
+import { Tabs } from '@gsds/react';
 
 export default function Example() {
   return (

@@ -48,7 +48,7 @@ const beside = place ? `${place.name}, ${place.region} Region` : 'the Independen
     <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
     <div class="dock"><a class="up" href="#top"><svg viewBox="0 0 24 24" role="img" aria-label="Back to top"><path d="M12 21.5V3M4.5 10.5 12 3l7.5 7.5" /></svg></a></div>
     <Footer />
-    <script>import '../lib/theme'; import { enhance } from '@ghana-services/core'; enhance();
+    <script>import '../lib/theme'; import { enhance } from '@gsds/core'; enhance();
       // Glide back to the top, unless the person asked for less motion.
       document.querySelector('.up')!.addEventListener('click', () => {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

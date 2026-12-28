@@ -1,4 +1,4 @@
-import { EmailSignup } from '@ghana-services/react';
+import { EmailSignup } from '@gsds/react';
 
 export default function Example() {
   return (

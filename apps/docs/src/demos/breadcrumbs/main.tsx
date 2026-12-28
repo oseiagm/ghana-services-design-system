@@ -1,4 +1,4 @@
-import { Breadcrumbs } from '@ghana-services/react';
+import { Breadcrumbs } from '@gsds/react';
 
 export default function Example() {
   return (

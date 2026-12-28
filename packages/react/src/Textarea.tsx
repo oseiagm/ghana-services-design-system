@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, type ComponentProps } from 'react';
-import { countText } from '@ghana-services/core/shared';
+import { countText } from '@gsds/core/shared';
 import { FieldText } from './FieldText.js';
 import { usePart, useReady, useReset } from './usePart.js';
 import { describe } from './util.js';

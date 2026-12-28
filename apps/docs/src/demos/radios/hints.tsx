@@ -1,4 +1,4 @@
-import { Radios } from '@ghana-services/react';
+import { Radios } from '@gsds/react';
 
 export default function Example() {
   return (

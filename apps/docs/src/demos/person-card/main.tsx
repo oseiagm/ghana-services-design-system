@@ -1,4 +1,4 @@
-import { PersonCard } from '@ghana-services/react';
+import { PersonCard } from '@gsds/react';
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { Tag } from '@ghana-services/react';
+import { Tag } from '@gsds/react';
 
 export default function Example() {
   return (

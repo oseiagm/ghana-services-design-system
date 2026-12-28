@@ -1,4 +1,4 @@
-import { Filters } from '@ghana-services/react';
+import { Filters } from '@gsds/react';
 
 export default function Example() {
   return (

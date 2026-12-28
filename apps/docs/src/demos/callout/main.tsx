@@ -1,4 +1,4 @@
-import { Callout } from '@ghana-services/react';
+import { Callout } from '@gsds/react';
 
 export default function Example() {
   return (

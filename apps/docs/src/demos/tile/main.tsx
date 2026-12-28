@@ -1,4 +1,4 @@
-import { Tile } from '@ghana-services/react';
+import { Tile } from '@gsds/react';
 
 export default function Example() {
   return (

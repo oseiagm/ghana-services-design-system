@@ -1,14 +1,14 @@
-# @ghana-services/react
+# @gsds/react
 
 React components for the Ghana Services Design System, for React 19 or later. They work with server rendering and Next.js.
 
 ```sh
-npm install @ghana-services/react @ghana-services/core
+npm install @gsds/react @gsds/core
 ```
 
 ```tsx
-import '@ghana-services/core/gs.min.css';
-import { Button, TextInput } from '@ghana-services/react';
+import '@gsds/core/gs.min.css';
+import { Button, TextInput } from '@gsds/react';
 
 <TextInput id="phone" label="Phone number" type="tel" autoComplete="tel" />
 <Button type="submit">Continue</Button>

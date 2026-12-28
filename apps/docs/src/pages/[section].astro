@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Opener from '../components/Opener.astro';
-import { Card } from '@ghana-services/astro';
+import { Card } from '@gsds/astro';
 import { sections } from '../lib/site';
 import { url } from '../lib/url';
 export function getStaticPaths() { return Object.entries(sections).map(([slug, section]) => ({ params: { section: slug }, props: { section } })); }

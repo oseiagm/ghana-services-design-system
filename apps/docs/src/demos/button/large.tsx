@@ -1,4 +1,4 @@
-import { Button } from '@ghana-services/react';
+import { Button } from '@gsds/react';
 
 export default function Example() {
   return <Button size="large" href="#start" iconEnd="arrow-right">Start now</Button>;

@@ -1,4 +1,4 @@
-import { Table } from '@ghana-services/react';
+import { Table } from '@gsds/react';
 
 export default function Example() {
   return (

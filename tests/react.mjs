@@ -71,7 +71,7 @@ if (runs('parts')) {
 
 if (runs('cases')) {
   const esbuild = createRequire(new URL('../packages/react/package.json', import.meta.url))('esbuild');
-  const { outputFiles } = await esbuild.build({ entryPoints: [fileURLToPath(new URL('react-cases.jsx', import.meta.url))], bundle: true, write: false, format: 'esm', jsx: 'automatic', jsxDev: true, define: { 'process.env.NODE_ENV': '"development"' }, nodePaths: [fileURLToPath(new URL('../packages/react/node_modules', import.meta.url))], alias: { '@ghana-services/react': fileURLToPath(new URL('../packages/react/dist/index.js', import.meta.url)) } });
+  const { outputFiles } = await esbuild.build({ entryPoints: [fileURLToPath(new URL('react-cases.jsx', import.meta.url))], bundle: true, write: false, format: 'esm', jsx: 'automatic', jsxDev: true, define: { 'process.env.NODE_ENV': '"development"' }, nodePaths: [fileURLToPath(new URL('../packages/react/node_modules', import.meta.url))], alias: { '@gsds/react': fileURLToPath(new URL('../packages/react/dist/index.js', import.meta.url)) } });
   const m = await open();
   await m.route('**/react-cases/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>Cases</title><link rel="stylesheet" href="/download/gs.min.css"><body><div id="root"></div><script type="module">${outputFiles[0].text.replaceAll('</script', '<\\/script')}</script></body></html>` }));
   await m.goto(new URL('react-cases/', base).href); await m.waitForSelector('#parts');

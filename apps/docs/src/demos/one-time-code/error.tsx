@@ -1,4 +1,4 @@
-import { OneTimeCode } from '@ghana-services/react';
+import { OneTimeCode } from '@gsds/react';
 
 export default function Example() {
   return (

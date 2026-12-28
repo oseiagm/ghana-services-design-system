@@ -1,4 +1,4 @@
-import { DateInput } from '@ghana-services/react';
+import { DateInput } from '@gsds/react';
 
 export default function Example() {
   return (

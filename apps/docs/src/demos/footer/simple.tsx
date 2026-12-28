@@ -1,4 +1,4 @@
-import { Footer } from '@ghana-services/react';
+import { Footer } from '@gsds/react';
 
 export default function Example() {
   return (

@@ -1,6 +1,6 @@
 ---
 import ThemeScript from '../components/ThemeScript.astro';
-import { CookieBanner, Footer, Header, SkipLink } from '@ghana-services/astro';
+import { CookieBanner, Footer, Header, SkipLink } from '@gsds/astro';
 import '../styles/docs.css';
 import { url } from '../lib/url';
 interface Props { title: string; plain?: boolean; current?: string; askCookies?: boolean }
@@ -39,7 +39,7 @@ const links = plain ? [] : [
       { title: 'Services', links: [{ label: 'Market stall permit', href: url('/examples/permit/') }] },
       { title: 'About us', links: [{ label: 'Statistics', href: url('/examples/statistics/') }, { label: 'Accessibility', href: url('/accessibility/') }, { label: 'Cookies', href: url('/examples/cookies/') }] },
     ]}>An example from the Ghana Services Design System</Footer>
-    <script>import { enhance } from '@ghana-services/core'; enhance();</script>
+    <script>import { enhance } from '@gsds/core'; enhance();</script>
   </body>
 </html>
 <style>

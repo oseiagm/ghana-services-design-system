@@ -1,4 +1,4 @@
-import { LanguageSwitcher } from '@ghana-services/react';
+import { LanguageSwitcher } from '@gsds/react';
 
 export default function Example() {
   return (

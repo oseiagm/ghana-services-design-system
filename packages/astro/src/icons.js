@@ -1,1 +1,1 @@
-export { icons } from '@ghana-services/core/icons';
+export { icons } from '@gsds/core/icons';

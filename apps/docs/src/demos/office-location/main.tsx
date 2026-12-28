@@ -1,4 +1,4 @@
-import { OfficeLocation } from '@ghana-services/react';
+import { OfficeLocation } from '@gsds/react';
 
 export default function Example() {
   return (

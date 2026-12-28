@@ -1,4 +1,4 @@
-import { ContactDetails } from '@ghana-services/react';
+import { ContactDetails } from '@gsds/react';
 
 export default function Example() {
   return (

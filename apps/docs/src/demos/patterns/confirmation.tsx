@@ -1,4 +1,4 @@
-import { Button, Notice } from '@ghana-services/react';
+import { Button, Notice } from '@gsds/react';
 
 export default function Example() {
   return (

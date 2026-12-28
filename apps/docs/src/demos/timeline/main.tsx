@@ -1,4 +1,4 @@
-import { Timeline } from '@ghana-services/react';
+import { Timeline } from '@gsds/react';
 
 export default function Example() {
   return (

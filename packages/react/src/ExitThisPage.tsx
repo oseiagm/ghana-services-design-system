@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { leave, onThreeShifts } from '@ghana-services/core/shared';
+import { leave, onThreeShifts } from '@gsds/core/shared';
 import { Button } from './Button.js';
 import { usePart } from './usePart.js';
 export interface ExitThisPageProps {

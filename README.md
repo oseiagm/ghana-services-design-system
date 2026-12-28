@@ -58,7 +58,7 @@ After you add, rename or move a page, run `pnpm build && pnpm share && pnpm buil
 
 ## Publish the packages
 
-`pnpm release:check` builds, tests and packs all five packages, and publishes nothing. To put them on npm, run `npm login`, then `pnpm release`. The `ghana-services` organisation must exist on npm first.
+`pnpm release:check` builds, tests and packs all five packages, and publishes nothing. To put them on npm, run `npm login`, then `pnpm release`. The packages belong to the `gsds` organisation there.
 
 ## Publish the website
 

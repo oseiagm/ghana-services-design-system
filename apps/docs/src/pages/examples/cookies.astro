@@ -1,6 +1,6 @@
 ---
 import Example from '../../layouts/Example.astro';
-import { Breadcrumbs, Button, Notice, Radios, Table } from '@ghana-services/astro';
+import { Breadcrumbs, Button, Notice, Radios, Table } from '@gsds/astro';
 import { url } from '../../lib/url';
 ---
 <Example title="Cookies" askCookies={false}>
@@ -22,7 +22,7 @@ import { url } from '../../lib/url';
 </Example>
 <style>.body { padding-block-start: var(--gs-space-6); } [data-saved]:focus { outline: none; box-shadow: none; } form { margin-block-start: var(--gs-space-5); }</style>
 <script>
-  import { cookieChoice, setCookieChoice } from '@ghana-services/core';
+  import { cookieChoice, setCookieChoice } from '@gsds/core';
   const NAME = 'gs-example-cookies';
   const form = document.querySelector<HTMLFormElement>('[data-cookie-form]')!;
   const saved = document.querySelector<HTMLElement>('[data-saved]')!;

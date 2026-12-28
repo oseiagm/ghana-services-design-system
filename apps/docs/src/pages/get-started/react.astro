@@ -7,8 +7,8 @@ import { url } from '../../lib/url';
   <h2 id="add">1. Add the packages</h2>
   <p>You need React 19 or later. The packages are not on npm yet. For now, copy the <code>packages</code> folder into a pnpm workspace beside your app, then add them:</p>
   <Snippet lang="json" code={`"dependencies": {
-  "@ghana-services/core": "workspace:*",
-  "@ghana-services/react": "workspace:*"
+  "@gsds/core": "workspace:*",
+  "@gsds/react": "workspace:*"
 }`} />
   <p>Then install them, and build them once:</p>
   <Snippet lang="sh" code={`pnpm install
@@ -17,9 +17,9 @@ node packages/core/build.mjs
 node packages/react/build.mjs`} />
   <h2 id="styles">2. Load the styles</h2>
   <p>In the file that starts your app. This one file has the colours, the font and every component:</p>
-  <Snippet lang="tsx" code={`import '@ghana-services/core/gs.min.css';`} />
+  <Snippet lang="tsx" code={`import '@gsds/core/gs.min.css';`} />
   <h2 id="use">3. Use a component</h2>
-  <Snippet lang="tsx" code={`import { Button, TextInput } from '@ghana-services/react';
+  <Snippet lang="tsx" code={`import { Button, TextInput } from '@gsds/react';
 
 export function Contact() {
   return (
@@ -33,8 +33,8 @@ export function Contact() {
   <h2 id="form">4. Build a form</h2>
   <p>Fields work like normal React fields. Use <code>value</code> with <code>onChange</code> to hold the answer yourself, or <code>defaultValue</code> to leave it to the browser. When something is wrong, give the field an <code>error</code> and show an error summary:</p>
   <Snippet lang="tsx" code={`import { useState, type FormEvent } from 'react';
-import { Button, ErrorSummary, TextInput } from '@ghana-services/react';
-import { parsePhone } from '@ghana-services/core/ghana';
+import { Button, ErrorSummary, TextInput } from '@gsds/react';
+import { parsePhone } from '@gsds/core/ghana';
 
 export function PhoneForm({ onDone }: { onDone: (phone: string) => void }) {
   const [phone, setPhone] = useState('');

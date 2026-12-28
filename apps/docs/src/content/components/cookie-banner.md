@@ -40,7 +40,7 @@ Accept and reject look the same and take one press each. That press also closes 
 Set no extra cookies until someone accepts. The banner only records the answer. Your code must act on it:
 
 ```js
-import { cookieChoice } from '@ghana-services/core';
+import { cookieChoice } from '@gsds/core';
 
 if (cookieChoice() === 'yes') startCounting();
 document.addEventListener('gs:cookies', (event) => {

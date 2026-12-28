@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { matches, matchesText, plain } from '@ghana-services/core/shared';
+import { matches, matchesText, plain } from '@gsds/core/shared';
 import { FieldText } from './FieldText.js';
 import type { SelectProps } from './Select.js';
 import { usePart, useReady, useReset } from './usePart.js';

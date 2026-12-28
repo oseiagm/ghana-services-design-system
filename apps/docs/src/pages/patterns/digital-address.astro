@@ -14,7 +14,7 @@ import TryFormat from '../../components/TryFormat.astro';
   <p>Many people do not know their digital address, and finding it needs a smartphone. Never make it the only way through. Let them describe the place instead: the town, the street or area, and a landmark nearby.</p>
   <h2 id="accept">What to accept</h2>
   <p>Accept small letters, spaces and missing hyphens. The check looks only at the shape, not at whether the address exists.</p>
-  <Snippet lang="js" code={`import { parseDigitalAddress } from '@ghana-services/core/ghana';
+  <Snippet lang="js" code={`import { parseDigitalAddress } from '@gsds/core/ghana';
 
 parseDigitalAddress('ga 000 0000');
 // { ok: true, value: 'GA-000-0000', ... }`} />

@@ -1,4 +1,4 @@
-import { KeyFigures } from '@ghana-services/react';
+import { KeyFigures } from '@gsds/react';
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { Search } from '@ghana-services/react';
+import { Search } from '@gsds/react';
 
 export default function Example() {
   return (

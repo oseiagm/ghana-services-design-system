@@ -1,4 +1,4 @@
-import { SummaryList } from '@ghana-services/react';
+import { SummaryList } from '@gsds/react';
 
 export default function Example() {
   return (

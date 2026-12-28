@@ -1,4 +1,4 @@
-import { ViewSwitcher } from '@ghana-services/react';
+import { ViewSwitcher } from '@gsds/react';
 
 export default function Example() {
   return (

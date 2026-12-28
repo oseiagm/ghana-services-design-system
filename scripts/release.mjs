@@ -15,7 +15,7 @@ try {
   const { version } = JSON.parse(readFileSync('packages/core/package.json', 'utf8'));
   for (const name of packages) {
     run(`pnpm pack --pack-destination "${out}"`, { cwd: `packages/${name}`, stdio: 'ignore' });
-    const file = readdirSync(out).find((f) => f.startsWith(`ghana-services-${name}-`));
+    const file = readdirSync(out).find((f) => f.startsWith(`gsds-${name}-`));
     // Run inside the folder, as tar reads C: in a Windows path as another computer.
     const tar = (...rest) => execFileSync('tar', [...rest], { cwd: out, encoding: 'utf8' });
     const files = tar('-tzf', file).trim().split(/\r?\n/).map((f) => f.replace('package/', ''));

@@ -1,6 +1,6 @@
-@import "@ghana-services/tokens/tokens.css";
-@import "@ghana-services/font/okoh.css";
-@import "@ghana-services/core/index.css";
+@import "@gsds/tokens/tokens.css";
+@import "@gsds/font/okoh.css";
+@import "@gsds/core/index.css";
 
 html { scroll-padding-block-start: 5.5rem; }
 .wrap { inline-size: min(100% - 2 * var(--gs-gutter), var(--gs-page)); margin-inline: auto; }

@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem } from '@ghana-services/react';
+import { Accordion, AccordionItem } from '@gsds/react';
 
 export default function Example() {
   return (

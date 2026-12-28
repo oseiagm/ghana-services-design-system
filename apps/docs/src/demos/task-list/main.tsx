@@ -1,4 +1,4 @@
-import { TaskList } from '@ghana-services/react';
+import { TaskList } from '@gsds/react';
 
 export default function Example() {
   return (

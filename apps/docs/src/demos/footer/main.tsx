@@ -12,7 +12,6 @@ export default function Example() {
         { title: 'Resources', links: [{ label: 'Documents', href: '#documents' }, { label: 'News', href: '#news' }, { label: 'Right to information', href: '#rti' }] },
       ]}
       legal={[{ label: 'Accessibility', href: '#accessibility' }, { label: 'Privacy', href: '#privacy' }, { label: 'Cookies', href: '#cookies' }]}>
-      <p>Run by the Ministry of Examples</p>
     </Footer>
   );
 }

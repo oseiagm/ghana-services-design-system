@@ -27,7 +27,7 @@ changes:
 
 ## What to include
 
-Always link to contact details, an accessibility page and a privacy page. Say who runs the website. A ministry can add its mark, opening hours and social accounts. Put your mark in the `mark` slot.
+Always link to contact details, an accessibility page and a privacy page. Say who runs the website once: set `name` to show it at the top, or write it in the last line if you have no name there. A ministry can add its mark, opening hours and social accounts. Put your mark in the `mark` slot.
 
 The national flag and coat of arms are protected by the Flag and Arms Protection Act, 1959 (Act 61). Get permission before you use them.
 

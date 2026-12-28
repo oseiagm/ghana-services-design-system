@@ -31,7 +31,7 @@ const links = plain ? [] : [
   </head>
   <body>
     <SkipLink />
-    {askCookies && <CookieBanner service="Sample Permits Office" href={url('/examples/cookies/')} name="gs-example-cookies"><p>In this example nobody is counted. We only remember your answer, to show how the banner works.</p></CookieBanner>}
+    {askCookies && <CookieBanner service="Sample Permits Office" href={url('/examples/cookies/')} name="gs-example-cookies"><p>This is only an example. Your answer changes nothing. We remember it, to show how the banner works.</p></CookieBanner>}
     <aside class="note" aria-label="About this example"><p><strong>Example only.</strong> The Sample Permits Office does not exist. <a href={url('/examples/')}>Back to the design system</a></p></aside>
     <Header name="Sample Permits Office" href={url('/examples/agency/')} links={links} />
     <main id="main" tabindex="-1" data-pagefind-ignore="all"><slot /></main>

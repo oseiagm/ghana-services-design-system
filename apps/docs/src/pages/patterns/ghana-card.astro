@@ -18,7 +18,11 @@ import TryFormat from '../../components/TryFormat.astro';
 
 parseGhanaCard('gha 000000000 0');
 // { ok: true, value: 'GHA-000000000-0', ... }`} />
-  <p>Published sources disagree on how many digits the number has. We use nine and a final check digit. If yours differ, pass <code>{'{ digits: 10 }'}</code>. Cards for people who are not citizens can start with other letters, so set <code>prefixes</code> to match the ones you accept.</p>
+  <p>The first three letters are a country code. Cards for citizens start with GHA. Cards for people who are not citizens start with other letters, so do not tell people that their number must start with GHA. The check accepts any three letters.</p>
+  <p>If your service is only for citizens, accept only GHA:</p>
+  <Snippet lang="js" code={`parseGhanaCard('NGA-000000000-0', { prefixes: ['GHA'] });
+// { ok: false, message: 'Ghana Card number must start with GHA' }`} />
+  <p>Published sources disagree on how many digits the number has. We use nine, then a last character that can be a number or a letter. If yours differ, pass <code>{'{ digits: 10 }'}</code>.</p>
   <h2 id="care">Look after it</h2>
   <p>This is personal data under the Data Protection Act, 2012 (Act 843). Do not put it in web addresses, emails or text messages. Show only the last few digits when people come back.</p>
 </Guide>

@@ -4,8 +4,8 @@ import Opener from '../components/Opener.astro';
 import { Table } from '@ghana-services/astro';
 import { url } from '../lib/url';
 ---
-<Base title="Cookies" description="This site does not track you. See the few things it keeps on your device.">
-  <Opener title="Cookies" lede="This site does not track you, so it has no cookie banner." />
+<Base title="Cookies" description="This site counts visits without cookies. See the few things it keeps on your device.">
+  <Opener title="Cookies" lede="This site counts visits without cookies, so it has no cookie banner." />
   <div class="wrap page"><div class="prose">
     <h2>What we keep on your device</h2>
     <p>Nothing in this first list is sent to us, and none of it is used to follow you.</p>
@@ -15,6 +15,9 @@ import { url } from '../lib/url';
       ['gs-example-cookies', 'Remembers your answer to the example cookie banner', '6 months'],
     ]} />
     <p>Only the last one is a cookie. The others use your browser's own storage.</p>
+    <h2>How we count visits</h2>
+    <p>We use Cloudflare Web Analytics to see which pages people open and how fast they load. It keeps nothing on your device. We use the totals to improve the site, not to follow you.</p>
+    <p>It gets the address of the page, the page you came from, your country, and your type of browser and device.</p>
     <h2>What Cloudflare adds</h2>
     <p>Cloudflare delivers this site to you. It also checks that visitors are people and not harmful software, and it keeps two cookies to do that. We do not use them.</p>
     <Table id="cloudflare" caption="Cookies from Cloudflare" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[

@@ -12,6 +12,7 @@ const policy = headers['content-security-policy'] ?? '';
 const check = (name, ok, more) => console.log('security', name, ok ? 'ok' : `FAIL ${JSON.stringify(more ?? '')}`);
 check('theme script is allowed', policy.includes(hash), hash);
 check('no other inline script is allowed', !/script-src[^;]*'unsafe-(inline|eval)'/.test(policy) && (policy.match(/'sha256-/g) ?? []).length === 1);
+check('the only outside script counts visits', (policy.match(/https?:\/\/[^\s;]+/g) ?? []).every((x) => x.startsWith('https://static.cloudflareinsights.com/beacon.min.js')), policy);
 // Not in the test: preview runs on http, and this would send it to https.
 delete headers['strict-transport-security'];
 const b = await engine.launch(); const c = await b.newContext(); c.setDefaultTimeout(10000);

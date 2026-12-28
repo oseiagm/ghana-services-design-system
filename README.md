@@ -20,7 +20,7 @@ This is an independent proposal. It is not run or endorsed by the Government of 
 
 ## Use it
 
-The packages are not on npm yet. Download the CSS, JavaScript and font, or the WordPress theme, from [Get started](https://gsds.oseiagm.com/get-started/).
+For React, run `npm install @gsds/react @gsds/core`. For Astro, run `npm install @gsds/astro @gsds/core @gsds/font @gsds/tokens`. You can also download the CSS, JavaScript and font, or the WordPress theme, from [Get started](https://gsds.oseiagm.com/get-started/).
 
 ## Run it
 

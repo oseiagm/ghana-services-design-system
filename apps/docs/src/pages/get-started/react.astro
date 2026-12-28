@@ -5,16 +5,8 @@ import { url } from '../../lib/url';
 ---
 <Guide section="get-started" toc={[['add', 'Add the packages'], ['styles', 'Load the styles'], ['use', 'Use a component'], ['form', 'Build a form'], ['next', 'Next.js'], ['links', 'Links and routers'], ['differences', 'Good to know']]}>
   <h2 id="add">1. Add the packages</h2>
-  <p>You need React 19 or later. The packages are not on npm yet. For now, copy the <code>packages</code> folder into a pnpm workspace beside your app, then add them:</p>
-  <Snippet lang="json" code={`"dependencies": {
-  "@gsds/core": "workspace:*",
-  "@gsds/react": "workspace:*"
-}`} />
-  <p>Then install them, and build them once:</p>
-  <Snippet lang="sh" code={`pnpm install
-node packages/tokens/build.mjs
-node packages/core/build.mjs
-node packages/react/build.mjs`} />
+  <p>You need React 19 or later. Then run:</p>
+  <Snippet lang="sh" code={`npm install @gsds/react @gsds/core`} />
   <h2 id="styles">2. Load the styles</h2>
   <p>In the file that starts your app. This one file has the colours, the font and every component:</p>
   <Snippet lang="tsx" code={`import '@gsds/core/gs.min.css';`} />

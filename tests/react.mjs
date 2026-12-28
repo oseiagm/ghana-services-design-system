@@ -96,6 +96,7 @@ if (runs('cases')) {
   await m.fill('#town', 'wa'); await m.keyboard.press('Tab'); await m.fill('#note', 'abc'); await m.fill('#secret', 'abcd'); await m.click('#form >> text=Show'); await m.click('#form >> text=Send'); await m.waitForFunction(() => document.getElementById('sent').textContent.includes('town')); await m.waitForTimeout(200);
   const sent = await m.textContent('#sent'); const after = [await m.inputValue('#town'), await m.inputValue('#town-select'), await m.textContent('#note-count'), await m.getAttribute('#secret', 'type'), await m.getAttribute('#secret-rule', 'data-met')];
   check('form action sends and resets', sent === '[["town","Wa"],["note","abc"],["secret","abcd"]]' && after.join() === 'Ho,Ho,You have 5 characters left,password,', { sent, after });
+  await m.waitForTimeout(900); // The number of choices is read out a moment after typing. Let that finish first.
   const before = await m.locator('#parts').innerHTML(); await m.evaluate(() => window.enhanceAll()); check('enhance() leaves React alone', await m.locator('#parts').innerHTML() === before);
   await m.click('#remove'); for (let i = 0; i < 3; i++) await m.keyboard.press('Shift'); await m.mouse.wheel(0, 200); await m.click('#again'); await m.waitForTimeout(300);
   check('removed parts stop listening', m.url().includes('react-cases') && await m.locator('#parts').count() === 0);

@@ -29,20 +29,22 @@ export function parsePhone(input) {
 }
 
 /**
- * Ghana Card personal ID number. Sources disagree on the length, so it can be changed.
+ * Ghana Card personal ID number, such as GHA-000000000-0. The first three letters are a country code:
+ * GHA for citizens, another code for everyone else. The last character can be a number or a letter.
+ * Any three letters are accepted unless you pass prefixes. Use ['GHA'] to accept citizens only.
+ * Sources disagree on the length, so it can be changed.
  * @param {unknown} input
  * @param {{ digits?: number, prefixes?: string[] }} [options]
  * @returns {Checked}
  */
-export function parseGhanaCard(input, { digits = 9, prefixes = ['GHA'] } = {}) {
+export function parseGhanaCard(input, { digits = 9, prefixes } = {}) {
   const raw = strip(input).toUpperCase();
-  const example = `${prefixes[0]}-${'0'.repeat(digits)}-0`;
   if (!raw) return fail('Enter your Ghana Card number');
-  const prefix = prefixes.find((p) => raw.startsWith(p));
-  if (!prefix) return fail(`Ghana Card number must start with ${prefixes.join(' or ')}`);
+  const prefix = prefixes ? prefixes.find((p) => raw.startsWith(p)) : raw.match(/^[A-Z]{3}/)?.[0];
+  if (!prefix) return fail(`Ghana Card number must start with ${prefixes ? prefixes.join(' or ') : '3 letters, such as GHA'}`);
   const rest = raw.slice(prefix.length);
-  if (!/^\d*$/.test(rest)) return fail(`Ghana Card number must only include ${prefix}, numbers and hyphens`);
-  if (rest.length !== digits + 1) return fail(`Ghana Card number must have ${digits + 1} numbers after ${prefix}, such as ${example}`);
+  if (!/^\d*[A-Z]?$/.test(rest)) return fail(`Ghana Card number must only have numbers after ${prefix}, except the last character, which can be a letter`);
+  if (rest.length !== digits + 1) return fail(`Ghana Card number must have ${digits + 1} characters after ${prefix}, such as ${prefix}-${'0'.repeat(digits)}-0`);
   return ok(`${prefix}-${rest.slice(0, digits)}-${rest.slice(digits)}`);
 }
 

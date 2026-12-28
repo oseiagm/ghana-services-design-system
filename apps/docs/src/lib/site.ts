@@ -1,6 +1,6 @@
 export const site = {
   name: 'Ghana Services Design System',
-  version: '0.1.0',
+  version: '0.2.0',
   description: "An independent, open-source design system for Ghana's public services. Shared rules and ready-made components for services that are simple, accessible and easy to recognise.",
 };
 export const nav = [

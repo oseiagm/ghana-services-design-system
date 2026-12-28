@@ -48,8 +48,8 @@ import { url } from '../../lib/url';
   <Snippet lang="php" code={`<?php
 add_action( 'wp_enqueue_scripts', function () {
     $base = get_stylesheet_directory_uri() . '/assets/gs';
-    wp_enqueue_style( 'gs', "$base/gs.min.css", [], '0.1.0' );
-    wp_enqueue_script_module( 'gs', "$base/gs.min.js", [], '0.1.0' );
+    wp_enqueue_style( 'gs', "$base/gs.min.css", [], '0.2.0' );
+    wp_enqueue_script_module( 'gs', "$base/gs.min.js", [], '0.2.0' );
 } );`} />
   <p>Then add a Custom HTML block and paste the HTML from any <a href={url('/components/')}>component</a>. Your theme's own styles win over ours, so remove the ones that clash.</p>
 </Guide>

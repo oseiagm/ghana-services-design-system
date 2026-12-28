@@ -1,6 +1,6 @@
 {
   "name": "@gsds/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Colours, sizes and type for the Ghana Services Design System, as CSS variables and JSON. An independent proposal, not endorsed by the Government of Ghana.",
   "keywords": [
     "ghana",

@@ -1,7 +1,7 @@
 // The permit application in React. Nothing is sent anywhere. The answers stay in this browser tab.
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
-import { BackLink, Breadcrumbs, Button, ErrorSummary, Notice, Radios, Select, StepIndicator, SummaryList, TextInput, Timeline } from '@ghana-services/react';
-import { parseDigitalAddress, parsePhone } from '@ghana-services/core/ghana';
+import { BackLink, Breadcrumbs, Button, ErrorSummary, Notice, Radios, Select, StepIndicator, SummaryList, TextInput, Timeline } from '@gsds/react';
+import { parseDigitalAddress, parsePhone } from '@gsds/core/ghana';
 import { load, sample, save } from '../lib/permit';
 import { url } from '../lib/url';
 

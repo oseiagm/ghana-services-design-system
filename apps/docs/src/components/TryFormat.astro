@@ -1,6 +1,6 @@
 ---
 // A live field that runs one of the format checks from the core package.
-import { Button, TextInput } from '@ghana-services/astro';
+import { Button, TextInput } from '@gsds/astro';
 interface Props { kind: 'phone' | 'card' | 'address'; label: string; hint: string; type?: string }
 const { kind, label, hint, type } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { kind, label, hint, type } = Astro.props;
   <p class="result" role="status"></p>
 </form>
 <script>
-  import { parsePhone, parseGhanaCard, parseDigitalAddress } from '@ghana-services/core/ghana';
+  import { parsePhone, parseGhanaCard, parseDigitalAddress } from '@gsds/core/ghana';
   const checks = { phone: parsePhone, card: parseGhanaCard, address: parseDigitalAddress };
   document.querySelectorAll<HTMLFormElement>('[data-try]').forEach((form) => {
     const input = form.querySelector('input')!, out = form.querySelector<HTMLElement>('.result')!;

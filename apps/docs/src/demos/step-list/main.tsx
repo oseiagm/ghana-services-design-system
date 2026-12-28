@@ -1,4 +1,4 @@
-import { StepList } from '@ghana-services/react';
+import { StepList } from '@gsds/react';
 
 export default function Example() {
   return (

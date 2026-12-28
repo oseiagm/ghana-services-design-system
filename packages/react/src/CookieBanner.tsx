@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
-import { cookieChoice, setCookieChoice } from '@ghana-services/core/cookies';
+import { cookieChoice, setCookieChoice } from '@gsds/core/cookies';
 import { Button } from './Button.js';
 import { usePart } from './usePart.js';
 export interface CookieBannerProps {

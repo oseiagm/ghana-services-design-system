@@ -1,4 +1,4 @@
-import { NewsList } from '@ghana-services/react';
+import { NewsList } from '@gsds/react';
 
 export default function Example() {
   return (

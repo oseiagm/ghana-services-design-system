@@ -14,7 +14,7 @@ import TryFormat from '../../components/TryFormat.astro';
   <TryFormat kind="card" label="Ghana Card number" hint="Use a made-up number, such as GHA-000000000-0" />
   <h2 id="accept">What to accept</h2>
   <p>Accept small letters, spaces and missing hyphens, then tidy them. The check looks only at the shape of the number. It cannot tell you that the card is real or who owns it. Only the National Identification Authority can confirm that.</p>
-  <Snippet lang="js" code={`import { parseGhanaCard } from '@ghana-services/core/ghana';
+  <Snippet lang="js" code={`import { parseGhanaCard } from '@gsds/core/ghana';
 
 parseGhanaCard('gha 000000000 0');
 // { ok: true, value: 'GHA-000000000-0', ... }`} />

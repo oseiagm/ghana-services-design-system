@@ -1,4 +1,4 @@
-import { OfficialBanner } from '@ghana-services/react';
+import { OfficialBanner } from '@gsds/react';
 
 export default function Example() {
   return <OfficialBanner />;

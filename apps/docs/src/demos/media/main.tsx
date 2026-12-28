@@ -1,4 +1,4 @@
-import { Media } from '@ghana-services/react';
+import { Media } from '@gsds/react';
 import arch from '../../assets/photos/independence-arch.jpg';
 
 export default function Example() {

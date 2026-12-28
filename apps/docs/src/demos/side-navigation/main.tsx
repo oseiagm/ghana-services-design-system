@@ -1,4 +1,4 @@
-import { SideNavigation } from '@ghana-services/react';
+import { SideNavigation } from '@gsds/react';
 
 export default function Example() {
   return (

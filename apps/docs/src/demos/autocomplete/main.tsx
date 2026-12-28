@@ -1,4 +1,4 @@
-import { Autocomplete } from '@ghana-services/react';
+import { Autocomplete } from '@gsds/react';
 
 export default function Example() {
   return (

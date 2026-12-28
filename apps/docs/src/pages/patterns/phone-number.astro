@@ -12,7 +12,7 @@ import TryFormat from '../../components/TryFormat.astro';
   <TryFormat kind="phone" label="Phone number" hint="Write it any way you like" type="tel" />
   <h2 id="accept">What to accept</h2>
   <p>People write 024 000 0000, +233 24 000 0000, 00233240000000 and +233 (0)24 000 0000. Accept them all. Save one format, and show the one people know.</p>
-  <Snippet lang="js" code={`import { parsePhone } from '@ghana-services/core/ghana';
+  <Snippet lang="js" code={`import { parsePhone } from '@gsds/core/ghana';
 
 parsePhone('+233 (0)24-000 0000');
 // { ok: true, value: '+233240000000', display: '024 000 0000' }`} />

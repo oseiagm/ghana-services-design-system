@@ -1,4 +1,4 @@
-import { SkipLink } from '@ghana-services/react';
+import { SkipLink } from '@gsds/react';
 
 export default function Example() {
   return (

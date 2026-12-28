@@ -27,19 +27,19 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
-      '@ghana-services/astro':
+      '@gsds/astro':
         specifier: workspace:*
         version: link:../../packages/astro
-      '@ghana-services/core':
+      '@gsds/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@ghana-services/font':
+      '@gsds/font':
         specifier: workspace:*
         version: link:../../packages/font
-      '@ghana-services/react':
+      '@gsds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@ghana-services/tokens':
+      '@gsds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       astro:
@@ -70,7 +70,7 @@ importers:
 
   packages/astro:
     dependencies:
-      '@ghana-services/core':
+      '@gsds/core':
         specifier: workspace:*
         version: link:../core
       astro:
@@ -90,7 +90,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@ghana-services/core':
+      '@gsds/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

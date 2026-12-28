@@ -1,6 +1,6 @@
 ---
 import Example from '../../layouts/Example.astro';
-import { Breadcrumbs, KeyFigures, Notice, Table } from '@ghana-services/astro';
+import { Breadcrumbs, KeyFigures, Notice, Table } from '@gsds/astro';
 import { url } from '../../lib/url';
 const rows: [string, number, number][] = [['Market stall', 4210, 4880], ['Street vendor', 2950, 3120], ['Event', 640, 910]];
 const total = (i: 1 | 2) => rows.reduce((sum, r) => sum + r[i], 0);

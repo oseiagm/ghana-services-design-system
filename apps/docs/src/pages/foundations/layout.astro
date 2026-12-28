@@ -1,7 +1,7 @@
 ---
 import Guide from '../../layouts/Guide.astro';
 import Snippet from '../../components/Snippet.astro';
-import tokens from '@ghana-services/tokens/tokens.json';
+import tokens from '@gsds/tokens/tokens.json';
 const spaces = Object.entries(tokens.size).filter(([k]) => k.startsWith('space-'));
 ---
 <Guide section="foundations" toc={[['spacing', 'Spacing'], ['page', 'Page width'], ['grids', 'Grids'], ['screens', 'Small screens first']]}>

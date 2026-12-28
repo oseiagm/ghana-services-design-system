@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import { Button, TextInput } from '@ghana-services/astro';
+import { Button, TextInput } from '@gsds/astro';
 import { url } from '../lib/url';
 ---
 <Base>
@@ -84,7 +84,7 @@ import { url } from '../lib/url';
 </Base>
 
 <script>
-  import { parseDigitalAddress } from '@ghana-services/core/ghana';
+  import { parseDigitalAddress } from '@gsds/core/ghana';
   const form = document.querySelector<HTMLFormElement>('[data-address-demo]')!;
   const input = form.querySelector('input')!;
   const result = form.querySelector<HTMLElement>('.result')!;

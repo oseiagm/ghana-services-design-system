@@ -1,4 +1,4 @@
-import { Button, Notice, Radios, SummaryList, TextInput } from '@ghana-services/react';
+import { Button, Notice, Radios, SummaryList, TextInput } from '@gsds/react';
 
 export default function Example() {
   return (

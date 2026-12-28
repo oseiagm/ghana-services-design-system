@@ -1,4 +1,4 @@
-import { EventList } from '@ghana-services/react';
+import { EventList } from '@gsds/react';
 
 export default function Example() {
   return (

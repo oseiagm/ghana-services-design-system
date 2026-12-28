@@ -1,8 +1,8 @@
 // A small page for tests/react.mjs. It does the things only React pages do: hold answers, draw again, and take parts away.
 import { StrictMode, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import * as gs from '@ghana-services/react';
-import { enhance } from '@ghana-services/core';
+import * as gs from '@gsds/react';
+import { enhance } from '@gsds/core';
 const { Autocomplete, Button, Checkboxes, CookieBanner, DateInput, Dialog, ErrorSummary, ExitThisPage, Filters, Header, OnThisPage, PasswordInput, Radios, Search, Select, Tabs, Textarea, TextInput } = gs;
 function Page() {
   const [n, setN] = useState(0);

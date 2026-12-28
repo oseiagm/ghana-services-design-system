@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { onMove, sectionInView } from '@ghana-services/core/shared';
+import { onMove, sectionInView } from '@gsds/core/shared';
 import { usePart } from './usePart.js';
 export interface OnThisPageProps { title?: string; links: { id: string; label: string }[] }
 /** Links to each section, and marks the one people are reading. */

@@ -1,4 +1,4 @@
-import { PasswordInput } from '@ghana-services/react';
+import { PasswordInput } from '@gsds/react';
 
 export default function Example() {
   return (

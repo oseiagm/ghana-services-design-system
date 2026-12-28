@@ -1,4 +1,4 @@
-import { Checkboxes } from '@ghana-services/react';
+import { Checkboxes } from '@gsds/react';
 
 export default function Example() {
   return (

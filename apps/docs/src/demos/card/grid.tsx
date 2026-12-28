@@ -1,4 +1,4 @@
-import { Card } from '@ghana-services/react';
+import { Card } from '@gsds/react';
 
 export default function Example() {
   return (

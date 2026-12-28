@@ -1,4 +1,4 @@
-import { icons } from '@ghana-services/core/icons';
+import { icons } from '@gsds/core/icons';
 import { cx } from './util.js';
 export type IconName = keyof typeof icons;
 export interface IconProps { name: IconName; label?: string; className?: string }

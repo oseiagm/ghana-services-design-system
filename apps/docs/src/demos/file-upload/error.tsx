@@ -1,4 +1,4 @@
-import { FileUpload } from '@ghana-services/react';
+import { FileUpload } from '@gsds/react';
 
 export default function Example() {
   return (

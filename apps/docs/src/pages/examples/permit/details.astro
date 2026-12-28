@@ -1,6 +1,6 @@
 ---
 import PermitStep from '../../../layouts/PermitStep.astro';
-import { Button, Select, StepIndicator, TextInput } from '@ghana-services/astro';
+import { Button, Select, StepIndicator, TextInput } from '@gsds/astro';
 import { url } from '../../../lib/url';
 ---
 <PermitStep title="Your details" back={url('/examples/permit/')}>
@@ -19,7 +19,7 @@ import { url } from '../../../lib/url';
 </PermitStep>
 <style>.intro { margin-block-end: var(--gs-space-5); }</style>
 <script>
-  import { parseDigitalAddress, parsePhone, enhance } from '@ghana-services/core';
+  import { parseDigitalAddress, parsePhone, enhance } from '@gsds/core';
   import { load, save } from '../../../lib/permit';
   const form = document.querySelector<HTMLFormElement>('[data-details]')!;
   // Until this script runs, the browser's own required check stops an empty form.

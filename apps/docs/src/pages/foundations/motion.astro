@@ -1,7 +1,7 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import tokens from '@ghana-services/tokens/tokens.json';
-import { Table } from '@ghana-services/astro';
+import tokens from '@gsds/tokens/tokens.json';
+import { Table } from '@gsds/astro';
 const uses: Record<string, string> = { 'duration-fast': 'Hover and press', 'duration-base': 'Something small opens or moves', 'duration-slow': 'The whole page changes, such as light to dark' };
 const rows = Object.entries(tokens.motion).filter(([k]) => uses[k]).map(([k, v]) => [`--gs-${k}`, uses[k], v]);
 ---

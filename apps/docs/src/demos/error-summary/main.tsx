@@ -1,4 +1,4 @@
-import { ErrorSummary, TextInput } from '@ghana-services/react';
+import { ErrorSummary, TextInput } from '@gsds/react';
 
 export default function Example() {
   return (

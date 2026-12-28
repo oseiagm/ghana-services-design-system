@@ -1,4 +1,4 @@
-import { Button, Checkboxes, SummaryList } from '@ghana-services/react';
+import { Button, Checkboxes, SummaryList } from '@gsds/react';
 
 export default function Example() {
   return (

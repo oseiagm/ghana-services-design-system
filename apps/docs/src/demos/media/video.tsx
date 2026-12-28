@@ -1,4 +1,4 @@
-import { Media } from '@ghana-services/react';
+import { Media } from '@gsds/react';
 
 export default function Example() {
   return (

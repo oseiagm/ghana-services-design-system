@@ -1,4 +1,4 @@
-import { OnThisPage } from '@ghana-services/react';
+import { OnThisPage } from '@gsds/react';
 
 export default function Example() {
   return (

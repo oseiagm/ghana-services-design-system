@@ -1,5 +1,5 @@
 {
-  "name": "@ghana-services/react",
+  "name": "@gsds/react",
   "version": "0.1.0",
   "description": "React components for the Ghana Services Design System. An independent proposal, not endorsed by the Government of Ghana.",
   "keywords": [
@@ -38,7 +38,7 @@
     "react-dom": ">=19"
   },
   "dependencies": {
-    "@ghana-services/core": "workspace:*"
+    "@gsds/core": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

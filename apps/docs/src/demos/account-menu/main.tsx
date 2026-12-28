@@ -1,4 +1,4 @@
-import { AccountMenu } from '@ghana-services/react';
+import { AccountMenu } from '@gsds/react';
 
 export default function Example() {
   return (

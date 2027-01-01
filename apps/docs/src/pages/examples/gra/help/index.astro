@@ -1,0 +1,8 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, help } from '../../../../lib/gra';
+---
+<Gra title="Help" lede="Know your rights, stay safe, and get a mistake put right.">
+  <NavigationList items={help.map((i) => ({ title: i.label, href: at(i.path), text: i.text }))} />
+</Gra>

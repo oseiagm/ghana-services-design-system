@@ -1,0 +1,6 @@
+---
+import Gra from '../../../layouts/Gra.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/gra';
+---
+<Gra title="Search" feedback={false}><SearchResults index={index} at={at} name="GRA" tryWords={'"rent" or "refund"'} /></Gra>

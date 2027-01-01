@@ -1,0 +1,8 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, taxes } from '../../../../lib/gra';
+---
+<Gra title="Taxes" lede="Find the taxes that apply to you. Most people pay only one or two.">
+  <NavigationList items={taxes.map((i) => ({ title: i.label, href: at(i.path), text: i.text }))} />
+</Gra>

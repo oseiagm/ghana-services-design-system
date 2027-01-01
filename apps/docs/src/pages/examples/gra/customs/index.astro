@@ -1,0 +1,10 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import Photo from '../../../../components/gra/Photo.astro';
+import { Media, NavigationList } from '@gsds/astro';
+import { at, customs } from '../../../../lib/gra';
+---
+<Gra title="Customs" lede="For travellers, people who get parcels, and anyone who brings goods into Ghana.">
+  <NavigationList items={customs.map((i) => ({ title: i.label, href: at(i.path), text: i.text }))} />
+  <Media caption="Customs officers check containers at a port." credit="Picture: GRA"><Photo name="port" sizes="32rem" /></Media>
+</Gra>

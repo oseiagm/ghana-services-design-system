@@ -1,0 +1,29 @@
+---
+import Gra from '../../../layouts/Gra.astro';
+import { Notice } from '@gsds/astro';
+import { contact, offices, tel } from '../../../lib/gra';
+const areas = [...new Set(offices.map((o) => o.area))].sort((a, b) => a.localeCompare(b));
+const id = (a: string) => a.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Gra title="Find an office" lede={`${offices.length} Taxpayer Service Centres across Ghana. They are open ${contact.hours}, except on public holidays.`}>
+  <div class="gs-field" data-find hidden><label class="gs-label" for="town">Town or place</label><input class="gs-input" id="town" type="search" autocomplete="off" /></div>
+  <p role="status" data-count class="count"></p>
+  <ul class="jump" data-jump>{areas.map((a) => <li><a href={`#${id(a)}`}>{a}</a></li>)}</ul>
+  {areas.map((a) => <section id={id(a)} data-area={a}><h2>{a}</h2><ul class="places">{offices.filter((o) => o.area === a).map((o) => <li data-office={`${o.name} ${o.where} ${a}`.toLowerCase()}><h3>{o.name}</h3><p>{o.where}</p></li>)}</ul></section>)}
+  <Notice title="Before you go"><p>Call <a href={tel(contact.phone)}>{contact.phone}</a> for free to check that your office can help. This list comes from gra.gov.gh, and an office may have moved.</p></Notice>
+</Gra>
+<style>
+  ul.jump.jump { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); padding: 0; list-style: none; max-inline-size: none; } .jump[hidden] { display: none !important; } .jump li { margin: 0; } .jump a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); } .count { font-weight: 600; } .count:empty { display: none; }
+  section { margin-block-start: var(--gs-space-7); scroll-margin-block-start: var(--gs-space-5); } section > h2 { margin: 0; } [hidden] { display: none !important; }
+  ul.places.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 var(--gs-space-7); margin-block-start: var(--gs-space-3); padding: 0; list-style: none; max-inline-size: none; } .places li { margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .places h3 { margin: 0; font-size: var(--gs-text-lg); } .places p { margin: 0; color: var(--gs-color-text-muted); }
+</style>
+<script>
+  // Without scripts, every office shows, with links to each area.
+  const box = document.querySelector<HTMLElement>('[data-find]')!, input = box.querySelector('input')!, rows = [...document.querySelectorAll<HTMLElement>('[data-office]')], count = document.querySelector('[data-count]')!;
+  box.hidden = false;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase(); rows.forEach((r) => { r.hidden = !r.dataset.office!.includes(q); });
+    document.querySelectorAll<HTMLElement>('[data-area]').forEach((s) => { s.hidden = !s.querySelector('[data-office]:not([hidden])'); });
+    document.querySelector<HTMLElement>('[data-jump]')!.hidden = !!q; const n = rows.filter((r) => !r.hidden).length; count.textContent = q ? (n ? `${n} ${n === 1 ? 'office' : 'offices'}` : 'No office matches. Try a larger town nearby.') : '';
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import { Notice, SideNavigation, Table } from '@gsds/astro';
+import { at, bandRows, bands, beside, cedis, taxOn } from '../../../../lib/gra';
+const pay = 3000;
+const parts = bands.reduce<{ left: number; rows: [string, string, string][] }>(({ left, rows }, b) => { const part = Math.min(left, b.size); return { left: left - part, rows: part > 0 ? [...rows, [cedis(part), b.rate ? `${b.rate}%` : 'No tax', cedis(part * b.rate / 100, true)]] : rows }; }, { left: pay, rows: [] }).rows;
+---
+<Gra title="Tax on your salary" lede="Your employer takes income tax from your pay each month and sends it to GRA. This is called Pay As You Earn, or PAYE." trail={[{ label: 'Taxes', path: 'taxes/' }]} toc={[{ id: 'work-out', label: 'Work out your tax' }, { id: 'rates', label: 'Rates' }, { id: 'before', label: 'What comes off first' }, { id: 'extra', label: 'Bonus and overtime' }, { id: 'employers', label: 'If you employ people' }]}>
+  <h2 id="work-out">Work out your tax</h2>
+  <form class="sum" data-sum hidden>
+    <div class="gs-field"><label class="gs-label" for="pay">Your pay in a month, in cedis</label><p class="gs-hint" id="pay-hint">After SSNIT and reliefs are taken off. Nothing you type leaves your phone or computer.</p><input class="gs-input" id="pay" inputmode="decimal" autocomplete="off" aria-describedby="pay-hint" value={pay} /></div>
+    <p class="answer" role="status"><span>Tax each month</span><strong data-tax>{cedis(taxOn(pay), true)}</strong><span data-left>You keep {cedis(pay - taxOn(pay), true)}</span></p>
+  </form>
+  <p>This is how it works for someone whose taxable pay is {cedis(pay)} a month.</p>
+  <Table id="example" caption={`Tax on ${cedis(pay)}`} columns={[{ label: 'This part' }, { label: 'Rate', number: true }, { label: 'Tax', number: true }]} rows={[...parts, [cedis(pay), 'In all', cedis(taxOn(pay), true)]]} />
+  <h2 id="rates">Rates</h2>
+  <Table id="bands" caption="Monthly rates from 1 September 2026" columns={[{ label: 'Taxable pay in a month' }, { label: 'Rate on this part', number: true }]} rows={bandRows} />
+  <p>These rates are for people who live in Ghana. People who do not live in Ghana generally pay 25% on all of it.</p>
+  <h2 id="before">What comes off first</h2>
+  <p>You do not pay tax on these parts of your salary:</p>
+  <ul><li>SSNIT, which is 5.5% of your basic salary</li><li>a provident fund, up to 16.5% of your basic salary</li><li>the interest on a loan for your own home, for one house</li><li>gifts to an approved good cause</li></ul>
+  <p>You may also be able to claim <a href={at('taxes/reliefs/')}>a relief</a>. Allowances, such as for transport or rent, are added to your salary and taxed.</p>
+  <h2 id="extra">Bonus and overtime</h2>
+  <p>A bonus is taxed at 5%, up to 15% of your basic salary for the year. Anything above that is taxed like the rest of your pay.</p>
+  <p>Junior staff who earn up to GH₵ 18,000 a year pay 5% on overtime, up to half of their basic salary for the month. Above that, they pay 10%.</p>
+  <h2 id="employers">If you employ people</h2>
+  <ul><li>Take the tax from each person's pay, and send it with the return by the 15th of the next month.</li><li>Take 5% from what you pay casual workers.</li><li>Send the yearly PAYE return by 30 April.</li></ul>
+  <Notice kind="warning" title="Send what you take"><p>It is an offence to take tax from someone's pay and not send it to GRA.</p></Notice>
+  <p><a href={at('forms/')}>Forms for employers</a></p>
+  <SideNavigation slot="side" label="In this section" groups={beside('taxes', Astro.url.pathname)} />
+</Gra>
+<style>
+  .sum:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-5) var(--gs-space-7); align-items: end; padding: var(--gs-space-5); background: var(--gs-color-surface); } .sum > * { margin: 0; } .answer { display: grid; gap: var(--gs-space-1); } .answer strong { font-size: var(--gs-text-3xl); line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  @media (max-width: 40rem) { .sum:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  import { cedis, taxOn } from '../../../../lib/gra-tax';
+  // Works on the page only. Without scripts the example table below says the same.
+  const form = document.querySelector<HTMLFormElement>('[data-sum]')!, input = form.querySelector('input')!;
+  const show = () => { const n = Number(input.value.replace(/[^\d.]/g, '')), ok = Number.isFinite(n) && n >= 0, tax = ok ? taxOn(n) : 0; form.querySelector('[data-tax]')!.textContent = ok ? cedis(tax, true) : 'Type a number'; form.querySelector('[data-left]')!.textContent = ok ? `You keep ${cedis(n - tax, true)}` : ''; };
+  form.hidden = false; input.addEventListener('input', show); form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+</script>

@@ -1,0 +1,17 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import { Notice, SideNavigation, Table } from '@gsds/astro';
+import { at, beside } from '../../../../lib/gra';
+---
+<Gra title="Dates to remember" lede="File and pay on or before these days." trail={[{ label: 'File and pay', path: 'file/' }]}>
+  <h2>Every month</h2>
+  <Table id="month" caption="For businesses and employers" columns={[{ label: 'By' }, { label: 'What' }, { label: 'For' }]} rows={[['15th', 'PAYE', 'Pay in the month before'], ['15th', 'Withholding tax', 'Payments in the month before'], ['21st', 'Excise duty', 'The month before'], ['Last working day', 'VAT, NHIL and GETFund Levy', 'The month before']]} />
+  <h2>Every three months</h2>
+  <Table id="quarter" caption="Four times a year" columns={[{ label: 'By' }, { label: 'What' }, { label: 'Who' }]} rows={[['15 January, April, July and October', 'Vehicle income tax', 'Owners of commercial vehicles'], ['15 January, April, July and October', 'Tax stamp', 'Small traders who use one'], ['31 March, 30 June, 30 September and 31 December', 'A quarter of the estimated tax', 'Companies']]} />
+  <h2>Every year</h2>
+  <Table id="year" caption="For the year before" columns={[{ label: 'By' }, { label: 'What' }, { label: 'Who' }]} rows={[['31 March', 'Estimate of the tax for this year', 'Companies'], ['30 April', 'Income tax return', 'Everyone with income'], ['30 April', 'Yearly PAYE return', 'Employers']]} />
+  <h2>When something happens</h2>
+  <ul><li>You get rent: pay within 30 days.</li><li>You get a taxable gift: send the form within 21 days.</li><li>You disagree with a decision: <a href={at('help/object/')}>object within 30 days</a>.</li></ul>
+  <Notice title="Get reminders"><p>The GRA portal sends reminders before a return is due. <a href={at('file/account/')}>Set up your account</a>.</p></Notice>
+  <SideNavigation slot="side" label="In this section" groups={beside('file', Astro.url.pathname)} />
+</Gra>

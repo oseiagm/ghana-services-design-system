@@ -1,0 +1,10 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, at, centrePages, help, menuOf, sections } from '../../lib/nia';
+interface Props { section: keyof typeof sections | 'about' | 'help' | 'centres' }
+const { section } = Astro.props;
+const other = { about: { title: 'About', items: about }, help: { title: 'Help', items: help }, centres: { title: 'Offices', items: centrePages } };
+const menu = section in other ? other[section as keyof typeof other] : { title: sections[section as keyof typeof sections].title, items: menuOf(section as keyof typeof sections) };
+---
+<SideNavigation label="In this section" groups={[{ title: menu.title, items: menu.items.map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) })) }]} />

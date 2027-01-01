@@ -1,0 +1,19 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Button, Media } from '@gsds/astro';
+import { at, contact, letter, tel } from '../../../../lib/gdcl';
+const mail = letter('Shared space', ['Kind of space (desk, suite or virtual office)', 'How many people', 'When you want to start', 'What your business does']);
+---
+<Gdcl title="Shared space" lede="For start-ups and small companies that do not need an office of their own." trail={[{ label: 'Rent space', path: 'space/' }]}>
+  <h2>What you can rent</h2>
+  <ul><li><strong>A shared desk</strong>, in a room with other businesses</li><li><strong>An office suite</strong>, for a small team</li><li><strong>A virtual office</strong>, if you do not need a desk here</li></ul>
+  <h2>More than a desk</h2>
+  <p>We run training on how to build a business, and we help you turn an idea into one. <a href={at('programmes/start-ups/')}>See the help for start-ups</a>.</p>
+  <Media caption="The Ghana Tech Lab, at the Centre"><Shot name="design" /></Media>
+  <h2>Ask for a space</h2>
+  <p>We do not publish prices, or which spaces are free. Tell us how many people you are, and when you want to start.</p>
+  <p class="site-go"><Button href={mail} icon="mail">Email us about a space</Button><a href={tel(contact.phone)}>{contact.phone}</a></p>
+  <Side section="space" slot="side" />
+</Gdcl>

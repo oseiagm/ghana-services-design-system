@@ -1,0 +1,21 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import Calls from '../_Calls.astro';
+import { Notice } from '@gsds/astro';
+import { at, bodies, tel } from '../../../../lib/interior';
+const nadmo = bodies.find((b) => b.id === 'nadmo')!;
+---
+<Interior title="Emergency numbers" lede="You can call these numbers at any time, day or night.">
+  <div class="panel"><Calls /></div>
+  <h2>When you call</h2>
+  <ol><li>Say what has happened.</li><li>Say where you are. Give a street, a landmark or your digital address.</li><li>Say if anyone is hurt, trapped or in danger.</li><li>Stay on the line until you are told to hang up.</li></ol>
+  <Notice title="If 191 does not connect"><p>Call <a href="tel:18555">18555</a> for the police, or <a href="tel:112">112</a> for any emergency.</p></Notice>
+  <h2>Floods and disasters</h2>
+  <p>The National Disaster Management Organisation (NADMO) also answers on {nadmo.phones.map((p, i) => <>{i > 0 && ' and '}<a href={tel(p)}>{p.replaceAll(' ', '\u00a0')}</a></>)}, and on WhatsApp at <a href="https://wa.me/233204833556">+233&nbsp;204&nbsp;833&nbsp;556</a>.</p>
+  <p>Read <a href={at('safety/floods/')}>what to do in a flood</a>.</p>
+  <h2>When it is not an emergency</h2>
+  <p>Call the office you need. All of them are on <a href={at('about/agencies/')}>the agencies page</a>.</p>
+  <More section="safety" slot="side" />
+</Interior>
+<style>.panel { padding: var(--gs-space-4) var(--gs-space-6); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .panel :global(a) { color: inherit; } @media (max-width: 30rem) { .panel { padding-inline: var(--gs-space-4); } }</style>

@@ -1,0 +1,26 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Pic from '../../../../components/nca/Pic.astro';
+import { Details, FileDownload } from '@gsds/astro';
+import { at, doc } from '../../../../lib/nca';
+const divisions: [string, string][] = [['Consumer Affairs', 'Deals with complaints and teaches people about their rights.'], ['Regulatory Administration', 'Handles licences and the companies that hold them.'], ['Engineering', 'Plans and watches over the radio frequencies, and tests networks and equipment.'], ['Regional Operations', 'Runs the offices across the country.'], ['Cybersecurity', 'Helps to protect communications networks. It runs NCA-CERT, the emergency team for the sector.'], ['Research, Innovation, Policy and Strategy', 'Collects the figures and studies new technology.'], ['Legal', 'Advises on the law and on disputes.'], ['Corporate Affairs', 'Keeps the public and the media informed.']];
+---
+<Nca title="What we do" lede="NCA licenses and regulates phone, internet, radio and TV services in Ghana." toc={[{ id: 'work', label: 'Our work' }, { id: 'history', label: 'Our history' }, { id: 'divisions', label: 'Divisions' }, { id: 'plans', label: 'Plans and promises' }]}>
+  <figure><Pic name="site-visit" sizes="(max-width: 62rem) 100vw, 44rem" eager /></figure>
+  <h2 id="work">Our work</h2>
+  <ul><li>We give licences to companies, and check that they keep to them.</li><li>We share out radio frequencies, and find people who use them without permission.</li><li>We look after phone numbers and short codes.</li><li>We test the quality of phone networks.</li><li>We approve phones and other equipment.</li><li>We help customers who cannot settle a problem with their provider.</li><li>We make sure that companies compete fairly.</li></ul>
+  <h2 id="history">Our history</h2>
+  <p>Parliament set up NCA in December 1996. A new law, the National Communications Authority Act, 2008 (Act 769), replaced the first one. We work under the Ministry of Communication, Digital Technology and Innovations.</p>
+  <p>In 1996 Ghana had about 14,200 mobile lines. In July 2026 it had 43.1 million. <a href={at('figures/')}>See the figures</a>.</p>
+  <h2 id="divisions">Divisions</h2>
+  <ul class="site-rows">{divisions.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  <p>Other divisions look after administration, finance, human resources, information technology, internal audit and procurement. <a href={at('about/leadership/')}>See who leads them</a>.</p>
+  <Details summary="What NCA-CERT does"><p>NCA-CERT opened in October 2018. It helps phone, internet and broadcasting companies to prevent attacks on their computers and to deal with them when they happen.</p></Details>
+  <h2 id="plans">Plans and promises</h2>
+  <p>Our values are teamwork, trust, accountability, innovation, consistency and transparency.</p>
+  <FileDownload title="Service charter, 2024" href={doc('2024/08/NCA-SERVICE-CHARTER-22-08-24-new.pdf')} type="PDF" size="7.8 MB" />
+  <FileDownload title="Strategic plan, 2024 to 2028" href={doc('2024/01/5-year-Strategic-Plan-2024-2028-Abridged.pdf')} type="PDF" size="3.0 MB" />
+  <More section="about" slot="side" />
+</Nca>
+<style>figure { margin: 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; } figure + h2 { margin-block-start: var(--gs-space-7); }</style>

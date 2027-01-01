@@ -1,0 +1,17 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import { Filters } from '@gsds/astro';
+import { at, contact, places, say } from '../../../../lib/gifec';
+const regions = [...new Set(places.map((p) => p.region))].sort();
+---
+<Gifec title="Places visited in 2026" lede="Communities where GIFEC or the Minister checked a phone site, or tested the signal." trail={[{ label: 'Phone signal', path: 'network/' }]}>
+  <div data-filter hidden><Filters id="region" legend="Region" options={regions.map((r) => ({ value: r, label: r }))} /></div>
+  <p role="status" class="count" data-count>{places.length} places</p>
+  <div class="gs-table-scroll" role="region" aria-labelledby="visits" tabindex="0"><table class="gs-table"><caption id="visits">Visits, newest first</caption>
+    <thead><tr><th scope="col">Community</th><th scope="col">Region</th><th scope="col">What was there</th><th scope="col">Date</th></tr></thead>
+    <tbody>{places.map((p) => <tr data-kind={p.region}><th scope="row">{p.name}{p.area && <small>{p.area}</small>}</th><td>{p.region}</td><td>{p.what}</td><td><time datetime={p.date}>{say(p.date)}</time></td></tr>)}</tbody></table></div>
+  <p>A visit does not mean that the site works today. To ask about one, call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>.</p>
+  <p>Your community is not here? <a href={at('network/')}>Tell GIFEC about it</a>.</p>
+</Gifec>
+<style>:global(.prose.text) { max-inline-size: none; } .count { font-weight: 600; } small { display: block; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); font-weight: 400; } tr[hidden] { display: none; } @media (min-width: 48rem) { td:last-child { white-space: nowrap; } }</style>
+<script>import { filterList } from '../../../../lib/filter-list'; filterList('places', 'place');</script>

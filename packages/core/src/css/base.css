@@ -21,7 +21,7 @@ code, pre { font-family: var(--gs-font-code); font-size: 0.9em; }
 a { color: var(--gs-color-action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: 2px; }
 /* Links that stand alone are clear from their place and shape, so the underline waits for the pointer. */
-:is(:is(.gs-card, .gs-tile, .gs-person, .gs-news-list, .gs-events) :is(h2, h3, h4) a, .gs-task-list a, .gs-breadcrumbs a, .gs-back-link, .gs-footer__links a, .gs-footer__social a, .gs-footer__legal a, .gs-languages a, .gs-account li a):not(:hover) { text-decoration: none; }
+:is(:is(.gs-card, .gs-tile, .gs-person, .gs-news-list, .gs-events) :is(h2, h3, h4) a, .gs-nav-list a, .gs-task-list a, .gs-breadcrumbs a, .gs-back-link, .gs-footer__links a, .gs-footer__social a, .gs-footer__legal a, .gs-languages a, .gs-account li a):not(:hover) { text-decoration: none; }
 
 /* One focus style everywhere: a gold ring beside a dark band, so one of the two always shows. */
 :focus-visible {
@@ -38,4 +38,14 @@ a:hover { color: var(--gs-color-action-hover); text-decoration-thickness: 2px; }
 /* Even space between the parts of a form or page. */
 .gs-stack { display: grid; gap: var(--gs-space-6); justify-items: start; } .gs-stack > * { max-inline-size: 100%; } .gs-stack > :is(.gs-summary-list, .gs-notice, .gs-field, .gs-error-summary, .gs-task-list) { inline-size: 100%; }
 .gs-stack > :is(h2, h3) + p, .gs-stack > p + p { margin-block-start: calc(-1 * var(--gs-space-4)); }
-[hidden] { display: none !important; }
+/* A small script in the head can ask for the cookie banner before the page is drawn, so the page does not jump. */
+[hidden] { display: none !important; } [data-gs-ask] .gs-cookie-banner[hidden] { display: grid !important; }
+
+/* Languages that read from right to left, such as Arabic. Phone numbers, emails and code keep their own order. */
+[dir="rtl"] .gs-icon--turns { scale: -1 1; }
+[dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"], code) { direction: ltr; unicode-bidi: isolate; }
+/* Joined letters must not be pulled apart or pushed together, and tall marks need room. */
+:is(:lang(ar), :lang(fa), :lang(ur), :lang(zh)) { letter-spacing: 0 !important; } :is(h1, h2, h3, h4):is(:lang(ar), :lang(fa), :lang(ur)) { line-height: 1.4; }
+/* A digital address, such as GA-057-0036, stays on one line. So does a phone number, where there is room. */
+@media (min-width: 30rem) { a[href^="tel:"] { white-space: nowrap; } }
+:is(.gs-contact, .gs-footer) bdi { white-space: nowrap; }

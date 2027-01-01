@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Opener from '../../components/Opener.astro';
+import { sections } from '../../lib/site';
+import { url } from '../../lib/url';
+const { title, lede, items } = sections.examples;
+// Grouped by what people come to do, so an agency can find one like its own.
+const groups = [
+  { title: 'Apply, register or renew', keys: ['nia', 'dvla', 'registrar', 'foreign-affairs'] },
+  { title: 'Stay well, stay safe or plan a trip', keys: ['health', 'interior', 'gmet', 'tourism'] },
+  { title: 'Report a problem or complain', keys: ['csa', 'pcsrc', 'nca', 'data-protection'] },
+  { title: 'Get online, learn or find a place to work', keys: ['gifec', 'aiti-kace', 'gdcl', 'gdnr'] },
+  { title: 'Follow money, laws, standards and facts', keys: ['finance', 'parliament', 'statistics-service', 'nita'] },
+];
+// Pictures of each home page in light and dark, made by scripts/example-pictures.mjs.
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/examples/*.webp', { eager: true });
+const site = (key: string) => {
+  const item = items.find((i) => i.path === `/examples/${key}/`); if (!item) throw new Error(`${key} is not in lib/site.ts`);
+  return { ...item, pictures: ['light', 'dark'].flatMap((mode) => { const src = files[`../../assets/examples/${key}-${mode}.webp`]?.default; return src ? [{ mode, src }] : []; }) };
+};
+---
+<Base title={title} description={lede}>
+  <Opener title={title} lede={lede} />
+  <div class="wrap page">
+    {groups.map((g) => <section><h2>{g.title}</h2><ul>{g.keys.map(site).map((s) => <li>
+      <div class="picture">{s.pictures.map((p) => <Picture src={p.src} alt="" class={p.mode} formats={['avif']} fallbackFormat="webp" widths={[360, 640, 960, 1280]} sizes="(max-width: 48rem) 100vw, 36rem" quality={70} loading="lazy" />)}</div>
+      <div class="body"><h3><a href={url(s.path)}>{s.label}</a></h3><p>{s.text}</p></div>
+    </li>)}</ul></section>)}
+  </div>
+</Base>
+<style>
+  /* The same cards as the Components page. */
+  .page { padding-block-start: var(--gs-space-8); } section + section { margin-block-start: var(--gs-space-8); }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-5); }
+  li { position: relative; background: var(--gs-color-page); border: 1px solid var(--gs-color-border); border-radius: var(--gs-radius-field); box-shadow: var(--gs-shadow-card); overflow: hidden; }
+  .picture { aspect-ratio: 16 / 9; overflow: hidden; border-block-end: 1px solid var(--gs-color-border); background: var(--gs-color-action-subtle); }
+  .picture :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
+  /* The pictures follow the page between light and dark. */
+  :global(html:not([data-mode="dark"])) .picture :global(picture:has(> .dark)), :global(html[data-mode="dark"]) .picture :global(picture:has(> .light)) { display: none; }
+  .body { padding: var(--gs-space-5); } h3 { font-size: var(--gs-text-xl); } p { margin-block-start: var(--gs-space-2); } a:not(:hover) { text-decoration: none; } a::after { content: ""; position: absolute; inset: 0; }
+</style>

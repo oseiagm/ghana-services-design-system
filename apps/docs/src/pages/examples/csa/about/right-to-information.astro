@@ -1,0 +1,15 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { ContactDetails, SideNavigation, StepList, SummaryList } from '@gsds/astro';
+import { about, at, contact } from '../../../../lib/csa';
+---
+<Csa title="Right to information" lede="You can ask the Authority for information it holds. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <SummaryList rows={[{ label: 'Who can ask', value: 'Anyone' }, { label: 'Reply', value: 'Within 14 days' }]} />
+  <h2>How to ask</h2>
+  <StepList><li><h3>Write down what you want</h3><p>Describe the information, and the dates it covers.</p></li><li><h3>Say how you want it</h3><p>For example, a copy, an email, or a visit to read it.</p></li><li><h3>Send it to the Authority</h3><p>Give your name and a way to reach you.</p></li></StepList>
+  <p>Some information cannot be shared, for example if it would harm the security of the country. The Authority must tell you why.</p>
+  <h2>Look here first</h2>
+  <p>The answer may be in <a href={at('about/documents/')}>our reports and documents</a>.</p>
+  <ContactDetails title="Where to send it" level={2} email={contact.email} phone={contact.phones[0]} address={contact.address} digitalAddress={contact.digital} />
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/right-to-information/' }))} />
+</Csa>

@@ -1,0 +1,25 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Button, Notice, StepList, SummaryList } from '@gsds/astro';
+import { at } from '../../../lib/gdnr';
+---
+<Gdnr title="Get a .gh name" lede="You buy it from a registrar, a company that registers names for other people. We do not sell names.">
+  <SummaryList rows={[{ label: 'Who sells them', value: 'Registrars' }, { label: 'How long you can have it', value: '1 to 10 years at a time. Then you renew' }, { label: 'What it costs', value: 'We have not published prices. Ask the registrar before you pay' }]} />
+  <p class="site-go"><Button size="large" href={at('check/')}>Check a name</Button><a href={at('registrars/')}>Go to the registrars</a></p>
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Choose a name and an ending</h3><p>A company can use .com.gh, and a person .idi.gh. <a href={at('endings/')}>See who can use each ending</a>.</p></li>
+    <li><h3>See if it is free</h3><p><a href={at('check/')}>Check the name</a>, then look it up in the registry's search.</p></li>
+    <li><h3>Get your papers ready</h3><p>See the list below.</p></li>
+    <li><h3>Ask the registrar for the price</h3><p>Ask what it costs to renew too, and for how many years you pay.</p></li>
+    <li><h3>Register the name</h3><p>The registrar sends your details to the registry.</p></li>
+    <li><h3>Keep your contact details up to date</h3><p>Then your registrar can reach you when it is time to renew.</p></li>
+  </StepList>
+  <h2>What you need</h2>
+  <ul><li>Your company's registration papers, or national identification for a name that ends in .idi.gh</li><li>A contact person who lives in Ghana</li><li>For a company or organisation: proof that it is registered in Ghana</li></ul>
+  <Notice title="The name must not belong to someone else" level={2}><p>You are responsible for this. Look for companies and trade marks with the same name before you pay.</p></Notice>
+  <h2>After you register</h2>
+  <p>A name alone is not a website. You also need hosting, which is space for your website and email. Ask the registrar if it sells this too. The registry asks people to start using a name within 6 months.</p>
+  <Side section="get" slot="side" />
+</Gdnr>

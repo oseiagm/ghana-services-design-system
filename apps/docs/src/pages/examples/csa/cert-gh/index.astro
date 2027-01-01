@@ -1,0 +1,21 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Table } from '@gsds/astro';
+import { at, report, tel } from '../../../../lib/csa';
+---
+<Csa title="CERT-GH and sector teams" lede="CERT-GH is Ghana's national computer emergency response team. It works day and night." toc={[{ id: 'does', label: 'What it does' }, { id: 'sectors', label: 'Sector teams' }, { id: 'numbers', label: 'In numbers' }, { id: 'partners', label: 'Work with other countries' }]}>
+  <h2 id="does">What it does</h2>
+  <ul><li>Takes reports of attacks from people and organisations</li><li>Helps to stop them and repair the damage</li><li>Warns the public about new threats</li><li>Has false websites and accounts taken down</li><li>Looks after the sector teams</li></ul>
+  <p>The team began in August 2014, to protect government networks. Today it is part of the Authority.</p>
+  <p>Call or text <a href={tel(report.short)}>{report.short}</a>, or <a href={at('report/')}>report in another way</a>.</p>
+  <h2 id="sectors">Sector teams</h2>
+  <Table id="teams" caption="Teams that work for one sector" columns={[{ label: 'Sector' }, { label: 'Team' }]} rows={[['Banks and finance', 'Bank of Ghana Security Operations Centre'], ['Telecoms', 'National Communications Authority CERT'], ['Government', 'National Information Technology Agency Security Operations Centre']]} />
+  <p>They collect reports from their sector, lead the response, and report to the Authority each month. More teams are being set up.</p>
+  <h2 id="numbers">In numbers</h2>
+  <Table id="reports" caption="Reports to CERT-GH" columns={[{ label: 'What' }, { label: 'When' }, { label: 'Number', number: true }]} rows={[['Calls, messages and emails', '2024', '15,146'], ['Those that were real incidents', '2024', '2,751'], ['Incidents', 'January to July 2026', '3,876']]} />
+  <p>In 2026, almost half of the incidents (47%) were online fraud. In 2024, people who reported had lost GH₵ 23.3 million in all.</p>
+  <p>By August 2026 the team had taken down more than 120 false websites and links, and 482 accounts that pretended to be someone else.</p>
+  <h2 id="partners">Work with other countries</h2>
+  <p>CERT-GH belongs to FIRST, the worldwide forum of response teams, and to AfricaCERT. It is the contact in Ghana for teams in other countries.</p>
+  <p>Security teams can find its profile and its PGP keys on <a href="https://www.csa.gov.gh/cert-gh">csa.gov.gh</a>.</p>
+</Csa>

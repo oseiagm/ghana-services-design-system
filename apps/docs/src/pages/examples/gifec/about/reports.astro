@@ -1,0 +1,16 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { FileDownload } from '@gsds/astro';
+import { at, moc } from '../../../../lib/gifec';
+---
+<Gifec title="Reports" lede="GIFEC has not put its yearly reports or accounts online. Here is what you can read, and how to ask for the rest." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>To download</h2>
+  <FileDownload title="Girls in ICT in the Savannah Region, 2023" href={moc('documents/4/SNAP-SHOT-REPORT-GIRLSINICT-GHANA.pdf')} type="PDF" size="5.6 MB" pages={2} />
+  <FileDownload title="Internet for 270 places, with the list of 170 ICT centres, 2026" href={moc('documents/36/Revised-Final-Bidding-Document-for-Lastmile-1.pdf')} type="PDF" size="2.3 MB" pages={199} />
+  <p>Both come from the Ministry of Communication, Digital Technology and Innovations.</p>
+  <h2>Not online</h2>
+  <ul><li><strong>Yearly reports.</strong> The law says that the Minister must give them to Parliament.</li><li><strong>Accounts.</strong> The Auditor-General checks them each year.</li><li><strong>A study of GIFEC's results.</strong> GIFEC discussed it at a workshop in March 2026.</li></ul>
+  <p>You have the right to ask for them. <a href={at('about/right-to-information/')}>See how to ask for information</a>.</p>
+  <More section="about" slot="side" />
+</Gifec>

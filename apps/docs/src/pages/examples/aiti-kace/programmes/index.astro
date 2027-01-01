@@ -1,0 +1,19 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Button } from '@gsds/astro';
+import { at, coders, programmes } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="Funded programmes" lede="Partners pay for this training. Each programme has its own rules on who can join." trail={[{ label: 'Courses', path: 'courses/' }]}>
+  <h2>One Million Coders</h2>
+  <p>A national programme that teaches coding and digital skills. We help to run it. The programme's website says who can join, and where and when.</p>
+  <p class="site-go"><Button href={coders} iconEnd="external">Register on onemillioncoders.gov.gh</Button></p>
+  <h2>More programmes</h2>
+  <ul class="site-rows">{programmes.map((p) => <li><h3><a href={at(p.path)}>{p.label}</a></h3><p>{p.text}</p></li>)}</ul>
+  <p>We have not published closing dates for these two. Call to check that they still have places.</p>
+  <Photo name="women-data" ratio="16 / 9" position="50% 30%" />
+  <h2>Programmes that have ended</h2>
+  <ul class="site-rows"><li><h3>re/Start</h3><p>Cloud and cyber security training, with Amazon Web Services (AWS), the Smart Africa Digital Academy and the World Bank. It began in November 2023 and was planned for eight months. In February 2024, 317 people finished the cyber security course in Accra, Kumasi, Sunyani and Bolgatanga.</p></li><li><h3>Women in data analytics</h3><p>Training for women, with Glovo, in November 2023.</p></li></ul>
+  <Side section="learn" slot="side" />
+</AitiKace>

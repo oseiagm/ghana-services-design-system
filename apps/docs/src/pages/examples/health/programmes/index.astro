@@ -1,0 +1,15 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { at, programmes } from '../../../../lib/health';
+---
+<Health title="Programmes" lede="Three ways that people in Ghana get care without money standing in the way.">
+  <ul class="site-rows">{programmes.map((p) => <li><h2><a href={at(p.path)}>{p.label}</a></h2><p>{p.text}</p></li>)}</ul>
+  <h2>How they fit together</h2>
+  <p>Each one pays for a different kind of care.</p>
+  <ol>
+    <li><strong>Free primary health care</strong> pays for everyday care at clinics near home.</li>
+    <li><strong>Health insurance</strong> pays for care in hospitals, and for most medicines. <a href={at('care/insurance/')}>Join or renew</a>.</li>
+    <li><strong>MahamaCares</strong> helps with specialist treatment that insurance does not fully cover.</li>
+  </ol>
+  <p>Children also get <a href={at('care/vaccines/')}>vaccines</a> at public clinics, from birth to 9 years.</p>
+</Health>

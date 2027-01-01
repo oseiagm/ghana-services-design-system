@@ -1,19 +1,23 @@
 ---
+const english = { phone: 'Phone', email: 'Email', visit: 'Visit', digitalAddress: 'Digital address:' };
 interface Props {
+  /** The built-in words, for a page in another language. Give only the ones to change. */
+  words?: Partial<typeof english>;
   title: string; level?: 2 | 3 | 4;
   phone?: string; hours?: string; email?: string; address?: string;
   /** GhanaPostGPS address. */
   digitalAddress?: string;
 }
-const { title, level = 2, phone, hours, email, address, digitalAddress } = Astro.props;
+const { title, level = 2, phone, hours, email, address, digitalAddress, words } = Astro.props;
+const say = { ...english, ...words };
 const H = `h${level}` as 'h2';
 ---
 <div class="gs-contact">
   <H>{title}</H>
   <dl>
-    {phone && <div><dt>Phone</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>{hours && <span>{hours}</span>}</dd></div>}
-    {email && <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
-    {address && <div><dt>Visit</dt><dd>{address}{digitalAddress && <span>Digital address: {digitalAddress}</span>}</dd></div>}
+    {phone && <div><dt>{say.phone}</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>{hours && <span>{hours}</span>}</dd></div>}
+    {email && <div><dt>{say.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+    {address && <div><dt>{say.visit}</dt><dd>{address}{digitalAddress && <span>{say.digitalAddress} <bdi>{digitalAddress}</bdi></span>}</dd></div>}
   </dl>
   <slot />
 </div>

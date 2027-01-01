@@ -1,0 +1,8 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/statistics';
+---
+<Statistics title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>StatsBank and the microdata catalogue are separate websites. They may not work as well with a screen reader or a keyboard. Ask us if you need the figures in another format.</p></Accessibility>
+</Statistics>

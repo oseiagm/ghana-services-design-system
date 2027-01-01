@@ -1,0 +1,16 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { ContactDetails, StepList, SummaryList } from '@gsds/astro';
+import { at, registrars } from '../../../lib/gdnr';
+const nita = registrars[1]!;
+---
+<Gdnr title="Names for government" lede="Names that end in .gov.gh are only for government institutions. NITA registers them." trail={[{ label: 'Get a name', path: 'get/' }]}>
+  <SummaryList rows={[{ label: 'Who can have one', value: 'Ministries, departments, agencies and assemblies' }, { label: 'Who to ask', value: 'The National Information Technology Agency (NITA)' }]} />
+  <h2>What to do</h2>
+  <StepList><li><h3>Write a letter to NITA</h3><p>Use your institution's letterhead. Say which name you want.</p></li><li><h3>Wait for the checks</h3><p>NITA makes sure that the request is real, then approves it.</p></li><li><h3>Use the name for email too</h3><p>In 2022 the Minister told institutions to use .gov.gh email for all official work, not a personal account.</p></li></StepList>
+  <ContactDetails title="Contact NITA" phone={nita.phone} email={nita.email} />
+  <h2>When a .gov.gh name runs out</h2>
+  <p>The <a href={at('expiry/')}>days to renew</a> for other names do not apply to .gov.gh and .mil.gh. Ask NITA what applies to yours.</p>
+  <Side section="get" slot="side" />
+</Gdnr>

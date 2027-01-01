@@ -2,9 +2,9 @@ import { Header } from '@gsds/react';
 
 export default function Example() {
   return (
-    <Header name="Sample Permits Office" label="Simple header example" href="#home" links={[
-      { label: 'Apply', href: '#apply', current: true },
-      { label: 'Renew', href: '#renew' },
+    <Header name="Driver and Vehicle Licensing Authority" label="Simple header example" href="#home" links={[
+      { label: 'Drivers', href: '#drivers', current: true },
+      { label: 'Vehicles', href: '#vehicles' },
       { label: 'Fees', href: '#fees' },
       { label: 'Contact', href: '#contact' },
     ]} />

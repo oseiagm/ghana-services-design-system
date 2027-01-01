@@ -8,6 +8,8 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !/\/(examples|preview)\/.+/.test(page) })],
+  // More effort takes many times longer for photos of the same size, and Cloudflare stops a build after 20 minutes.
+  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { avif: { effort: 1 }, webp: { effort: 2 } } } },
   markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }, defaultColor: false } },
   // Scripts stay in their own files, so public/_headers can stop any script that is not ours.
   // The React components say which files need a browser. That is for Next.js, so nothing is lost here.

@@ -1,0 +1,8 @@
+---
+import Nia from '../../../layouts/Nia.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/nia';
+---
+<Nia title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The portal where you apply is a separate website, and so are the PDF files. They may not work as well with a screen reader or a keyboard. Call us if you need help with them.</p></Accessibility>
+</Nia>

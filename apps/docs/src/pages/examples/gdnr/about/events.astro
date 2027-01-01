@@ -1,0 +1,12 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { at, contact, events, say } from '../../../../lib/gdnr';
+---
+<Gdnr title="Events" lede="Forums and training for people who build, run and study the internet." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Coming up</h2>
+  <p>We have not announced a new event yet. Look at <a href={at('news/')}>our news</a>, or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask.</p>
+  <h2>Past events</h2>
+  <ul class="site-rows">{events.map((e) => <li><h3>{e.title}</h3><p><time datetime={e.date}>{say(e.date)}</time>, {e.place}</p><p>{e.text}</p></li>)}</ul>
+  <Side section="about" slot="side" />
+</Gdnr>

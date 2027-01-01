@@ -1,0 +1,17 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import SeasonYear from '../../../../components/gmet/SeasonYear.astro';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, html } = inLanguage(lang);
+const s = t.seasons;
+---
+<Gmet lang={lang} title={s.title} lede={s.lede}>
+  <p>{s.usual}</p>
+  <SeasonYear words={{ months: t.months, year: t.year }} />
+  <p>{s.stop}</p>
+  <p set:html={html(s.farm)} />
+  <p set:html={html(s.weeks)} />
+</Gmet>

@@ -1,0 +1,8 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/aiti-kace';
+---
+<AitiKace title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>Our printed training schedule is a picture, which a screen reader cannot read. The dates and fees on this website are text. Tell us if you have a disability, so that we can plan for you before a course starts.</p></Accessibility>
+</AitiKace>

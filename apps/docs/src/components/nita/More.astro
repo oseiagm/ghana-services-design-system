@@ -1,0 +1,12 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, at, help, services, shared, standards, type Entry } from '../../lib/nita';
+interface Props { section: 'services' | 'standards' | 'help' | 'about' }
+const list = (items: Entry[]) => items.map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) }));
+// Only documents of the same kind, so the menu stays short.
+const kind = standards.find((d) => Astro.url.pathname === at(`standards/${d.slug}/`))?.kind ?? 'act';
+const plural = { act: 'Acts', standard: 'Standards', framework: 'Frameworks', policy: 'Policies' };
+const groups = { services: [{ title: 'Certification', items: list(services) }, { title: 'For government', items: list(shared) }], standards: [{ title: plural[kind], items: list(standards.filter((d) => d.kind === kind).map((d) => ({ label: d.title, path: `standards/${d.slug}/`, text: '' }))) }, { title: 'All documents', items: list([{ label: 'Standards and law', path: 'standards/', text: '' }]) }], help: [{ title: 'Help', items: list(help) }], about: [{ title: 'About NITA', items: list(about) }] }[Astro.props.section];
+---
+<SideNavigation label="In this section" groups={groups} />

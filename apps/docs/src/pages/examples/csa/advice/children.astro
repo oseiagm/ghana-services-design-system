@@ -1,0 +1,31 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Pic from '../../../../components/csa/Pic.astro';
+import { Callout, KeyPoints, Media, SideNavigation, StepList, Tabs } from '@gsds/astro';
+import { advice, at, report, tel } from '../../../../lib/csa';
+---
+<Csa title="Keep children safe online" lede="What can go wrong, what to say, and what to do if it happens." trail={[{ label: 'Advice', path: 'advice/' }]} toc={[{ id: 'happened', label: 'If something has happened' }, { id: 'do', label: 'Advice for you' }, { id: 'risks', label: 'Four kinds of risk' }, { id: 'groomer', label: 'Adults who pretend' }, { id: 'challenge', label: 'School competition' }]}>
+  <h2 id="happened">If something has happened</h2>
+  <StepList>
+    <li><h3>Stay calm, and do not blame the child</h3><p>They may feel ashamed or betrayed. Thank them for telling you.</p></li>
+    <li><h3>Do not share the picture or message</h3><p>Ask others not to share it either. Having or sharing an indecent picture of a child is a serious crime.</p></li>
+    <li><h3>Block the person, and report the account</h3><p>Use the report button in the app. First write down the name and the web address.</p></li>
+    <li><h3>Call {report.short}</h3><p>Call or text <a href={tel(report.short)}>{report.short}</a>, day and night. If a child is in danger now, call <a href="tel:112">112</a>.</p></li>
+  </StepList>
+  <h2 id="do">Advice for you</h2>
+  <Tabs label="Advice for you" tabs={[{ id: 'parents', label: 'Parents and teachers' }, { id: 'young', label: 'Young people' }]}>
+    <div slot="parents"><ul><li>Spend time together away from screens. Children who feel close to you tell you more.</li><li>Say that they can come to you with any problem.</li><li>Find out which apps they use, and the age limits. Explain why the limits are there.</li><li>Use parental controls to block what is not right for their age, and to set screen time.</li><li>Learn how the apps work, so you can guide them.</li></ul></div>
+    <div slot="young"><ul><li>Share little about yourself. Keep your address, school and family details private.</li><li>Do not meet someone you only know online. If you must, take a parent.</li><li>Be careful who you accept as a friend.</li><li>Check that something is true before you share it.</li><li>Tell an adult you trust when something feels wrong.</li></ul><p>If someone bullies you, do not reply and do not pass it on. Take a break from the phone, block the person, and tell someone.</p></div>
+  </Tabs>
+  <Media><Pic name="children-talk" sizes="(max-width: 48rem) 100vw, 44rem" /></Media>
+  <h2 id="risks">Four kinds of risk</h2>
+  <KeyPoints><li><h3>Content</h3><p>Things that are not right for children to see, or to copy.</p></li><li><h3>Conduct</h3><p>How children behave, such as sending private pictures.</p></li><li><h3>Contact</h3><p>Strangers, bullies, and adults who want to harm them.</p></li><li><h3>Commercial</h3><p>Criminals in games and apps who want money or details.</p></li></KeyPoints>
+  <h2 id="groomer">Adults who pretend</h2>
+  <p>Some adults pretend to be a child or a teenager. They make friends with a child, win their trust, then ask for private pictures. They use the pictures to threaten the child and ask for more. This is called grooming.</p>
+  <p>The Authority says that four in ten children talk to strangers online or accept them as friends.</p>
+  <Callout><p>Grooming a child is a crime. A person can go to prison for 5 to 15 years. <a href={at('law/#crimes')}>What the law says</a></p></Callout>
+  <h2 id="challenge">School competition</h2>
+  <p>The National Cybersecurity Challenge is a quiz for senior high schools in all 16 regions. It has been held each year since 2022. St. Peter's Senior High School won in 2024 and in 2025.</p>
+  <SideNavigation slot="side" label="Advice" items={advice.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'advice/children/' }))} />
+</Csa>
+<style> dt { font-weight: 700; } dd { margin: 0; }</style>

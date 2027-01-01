@@ -1,0 +1,23 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import Amounts from '../_Amounts.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { Callout } from '@gsds/astro';
+import { at, cedis, income } from '../../../../lib/finance';
+---
+<Finance title="Where the money comes from" lede="Most of it is tax. Government borrows to cover the rest." trail={[{ label: 'The 2027 budget', path: 'budget/' }]}>
+  <p>Government plans to collect GH₵ 323.4 billion in 2027. It plans to spend GH₵ 389.2 billion. The gap is GH₵ 65.8 billion.</p>
+  <BarChart title="Income in 2027" note="In billions of cedis" level={2} bars={income.map((i) => ({ label: i.label, value: i.value }))} />
+  <Amounts rows={income.map((i) => ({ label: i.label, value: cedis(i.value), text: i.text }))} />
+  <h2>What changes for taxpayers</h2>
+  <p>There are no new taxes in the 2027 budget. These things will change:</p>
+  <ul><li><strong>Solar power costs less.</strong> Solar panels and batteries will be free of import duty and VAT.</li><li><strong>Businesses that run more shifts get time to pay.</strong> They can pay import duty, levies and VAT on machinery and inputs one year later. They must sign an agreement to create jobs and run three shifts a day.</li><li><strong>They can also claim the cost of equipment sooner,</strong> over two years.</li><li><strong>Older tax laws will be updated,</strong> including the Income Tax Act and the Revenue Administration Act.</li></ul>
+  <Callout title="Taxes that have ended since 2025"><ul><li>The E-Levy</li><li>The COVID-19 Levy</li><li>The Emissions Levy</li><li>Withholding tax on betting and lottery winnings</li><li>VAT on motor vehicle insurance</li></ul></Callout>
+  <h2>How the gap is paid for</h2>
+  <p>Government will borrow GH₵ 84.9 billion in Ghana, by selling bonds and Treasury bills. It will use GH₵ 17.7 billion to pay back more than it borrows abroad.</p>
+  <p>Read more about <a href={at('economy/debt/')}>public debt</a>.</p>
+  <h2>Questions about your own tax</h2>
+  <p>The Ghana Revenue Authority collects tax and answers questions about it. Go to <a href="https://gra.gov.gh/">gra.gov.gh</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>

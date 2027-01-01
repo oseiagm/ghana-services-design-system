@@ -1,0 +1,27 @@
+---
+import { ContactDetails, FileDownload, StepList } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, contact, emails, files } from '../../../../lib/nia';
+const form = files[0].items[4], manual = files[1].items[2];
+---
+<Nia title="Right to information" lede="Anyone may ask for documents that the Authority holds." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'ask', label: 'How to ask' }, { id: 'answer', label: 'When you get an answer' }, { id: 'cost', label: 'What it costs' }, { id: 'not', label: 'What you cannot get' }, { id: 'contact', label: 'Contact' }]}>
+  <p>This right comes from the Constitution and the Right to Information Act, 2019 (Act 989). It is not for questions about your own card. For those, <a href={at('contact/')}>contact us</a>.</p>
+  <h2 id="ask">How to ask</h2>
+  <StepList><li><h3>Fill in the form</h3><p>You can also write a letter. Say what you want to know, and how you want to get it.</p></li><li><h3>Add your name, address and signature</h3><p>Show a passport, Ghana Card, voter card or driver's licence.</p></li><li><h3>Send it</h3><p>Email it to <a href={`mailto:${emails.rti}`}>{emails.rti}</a>, or take it to the head office.</p></li></StepList>
+  <p>If you cannot write, tell the information officer what you need. The officer writes it down and reads it to you, with a witness.</p>
+  <FileDownload title={form.title} href={form.href} type="PDF" size={form.size} />
+  <h2 id="answer">When you get an answer</h2>
+  <p>Within 14 days. If there is a lot to look up, it can take up to 7 days more, and we tell you why.</p>
+  <h2 id="cost">What it costs</h2>
+  <p>Often nothing. You may pay for a translation, for a written version of a recording, or to have a file changed into another form. It is free if the information is about you, if it is in the public interest, or if you are poor or have a disability.</p>
+  <h2 id="not">What you cannot get</h2>
+  <p>The law protects some information, such as the personal details of other people, trade secrets, and matters of Cabinet, security and the police. If only a part is protected, you get the rest.</p>
+  <h2>Correct your own record</h2>
+  <p>You can ask for a correction in writing if a record about you is wrong or out of date. Add a statutory declaration. For a mistake on your card, <a href={at('change/details/')}>go to an office</a>.</p>
+  <h2 id="contact">Contact</h2>
+  <ContactDetails title="Information officer" phone={contact.phone} email={emails.rti} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digitalAddress} />
+  <FileDownload title={manual.title} href={manual.href} type="PDF" size={manual.size} />
+  <Side section="about" slot="side" />
+</Nia>
+<style>:global(.gs-contact) { margin-block-end: var(--gs-space-5); }</style>

@@ -1,0 +1,24 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import Reach from '../../../components/nca/Reach.astro';
+import { OfficeLocation } from '@gsds/astro';
+import { at, contact, free, tel } from '../../../lib/nca';
+---
+<Nca title="Contact NCA" lede="For a problem with a provider, a licence or anything else." toc={[{ id: 'complain', label: 'Complaints' }, { id: 'other', label: 'Everything else' }, { id: 'visit', label: 'Visit' }, { id: 'damage', label: 'Damaged cables and masts' }]}>
+  <h2 id="complain">Complaints</h2>
+  <p>Complain to your provider first. <a href={at('complaints/')}>See how</a>.</p>
+  <Reach />
+  <h2 id="other">Everything else</h2>
+  <ul class="site-rows">
+    <li><h3>Call the head office</h3><p class="ways">{[contact.phone, ...contact.other].map((p) => <a href={tel(p)}>{p}</a>)}</p></li>
+    <li><h3>Email</h3><p class="ways"><a href={`mailto:${contact.email}`}>{contact.email}</a></p></li>
+    <li><h3>Write</h3><p>Director General, National Communications Authority, {contact.post}</p></li>
+  </ul>
+  <p>You can also use the email address to tell us about a problem with this website.</p>
+  <h2 id="visit">Visit</h2>
+  <OfficeLocation name="Head office" address={contact.place} digitalAddress={contact.digital} />
+  <p>We have <a href={at('offices/')}>offices in ten more places</a>. Call before you travel, to check that the office is open.</p>
+  <h2 id="damage">Damaged cables and masts</h2>
+  <p>If you see someone cut a cable, or steal batteries or cables from a mast, call us free on <a href={tel(free)}>{free}</a>. Tell us before you dig near a cable.</p>
+</Nca>
+<style>.ways { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .ways a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; }</style>

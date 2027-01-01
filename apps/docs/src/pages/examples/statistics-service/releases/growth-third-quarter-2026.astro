@@ -1,0 +1,23 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { KeyFigures, Share, Table } from '@gsds/astro';
+import { at, growth, pct } from '../../../../lib/statistics';
+const num = (label: string) => ({ label, number: true });
+const now = growth.at(-1)!;
+---
+<Statistics title="The economy grew by 6.9%" lede="Economic growth, July to September 2026. Published on 9 December 2026." trail={[{ label: 'Releases', path: 'releases/' }]}
+  toc={[{ id: 'points', label: 'The main points' }, { id: 'parts', label: 'What grew' }, { id: 'quarters', label: 'The past two years' }, { id: 'how', label: 'How we measure growth' }]}>
+  <h2 id="points">The main points</h2>
+  <KeyFigures figures={[{ value: pct(now[1]), label: 'whole economy', note: 'Up from 6.0% in the quarter before' }, { value: pct(now[4]), label: 'services', note: 'The fastest of the three parts' }, { value: pct(now[5]), label: 'without oil and gas' }]} />
+  <p>The country produced 6.9% more than in the same three months of 2025. Growth for the whole of 2025 was 6.0%.</p>
+  <h2 id="parts">What grew</h2>
+  <BarChart title="Growth in each part of the economy" note="July to September 2026, against the same months of 2025" show={pct} bars={[{ label: 'Services', value: now[4] }, { label: 'Industry', value: now[3] }, { label: 'Farming, forestry and fishing', value: now[2] }, { label: 'Whole economy', value: now[1], mark: true }]} />
+  <h2 id="quarters">The past two years</h2>
+  <Table id="growth" caption="Growth over 12 months, by quarter" columns={[{ label: 'Quarter' }, num('Whole economy'), num('Farming'), num('Industry'), num('Services'), num('Without oil and gas')]} rows={growth.map(([q, ...v]) => [q, ...v.map(pct)])} />
+  <h2 id="how">How we measure growth</h2>
+  <p>We add up the value of everything produced in Ghana, and take out the effect of rising prices. This is called gross domestic product, or GDP.</p>
+  <p>The newest figures are provisional. We may change them when more information comes in. Figures from 2024 on can still change too.</p>
+  <p>The next figures come out on 10 March 2027. See <a href={at('calendar/')}>the release calendar</a>.</p>
+  <Share url={new URL(at('releases/growth-third-quarter-2026/'), Astro.site).href} title="The economy grew by 6.9%" />
+</Statistics>

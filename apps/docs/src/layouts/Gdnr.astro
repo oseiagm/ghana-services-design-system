@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/gdnr';
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'>;
+---
+<Agency agency={agency} {...Astro.props}><slot /><slot name="side" slot="side" /></Agency>
+<style is:global>
+  /* The mark is four wide letters, so it is lower than a round crest. */
+  .gs-header__logo.gs-header__logo img { block-size: auto; inline-size: 7rem; } .gs-footer .seal.seal { block-size: auto; inline-size: 8rem; }
+  @media (max-width: 40rem) { .gs-header__logo.gs-header__logo img { inline-size: 4.5rem; } .gs-footer .seal.seal { inline-size: 6rem; } }
+  @media (max-width: 22.5rem) { .gs-header__logo.gs-header__logo img { inline-size: 3.25rem; } .gs-header__brand.gs-header__brand { font-size: var(--gs-text-md); } .gs-header__brand.gs-header__brand small { display: none; } }
+</style>

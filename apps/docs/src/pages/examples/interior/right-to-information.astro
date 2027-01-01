@@ -1,0 +1,20 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import { Button, ContactDetails, StepList, SummaryList } from '@gsds/astro';
+import { contact } from '../../../lib/interior';
+---
+<Interior title="Right to information" lede="You can ask the Ministry for information it holds. The law that gives you this right is the Right to Information Act, 2019 (Act 989)." toc={[{ id: 'ask', label: 'How to ask' }, { id: 'cost', label: 'What it costs' }, { id: 'refused', label: 'If the answer is no' }, { id: 'contact', label: 'Where to send it' }]}>
+  <SummaryList rows={[{ label: 'Who can ask', value: 'Anyone' }, { label: 'Reply', value: 'Within 14 days' }, { label: 'Cost', value: 'Free in most cases' }]} />
+  <h2 id="ask">How to ask</h2>
+  <StepList><li><h3>Say what you want</h3><p>Describe the information, and the dates it covers. Use one form for each request.</p></li><li><h3>Say how you want it</h3><p>For example, a copy, an email, or a visit to read it.</p></li><li><h3>Add your details</h3><p>Give your name, a way to reach you, and proof of who you are. Then sign it.</p></li><li><h3>Send it to the Ministry</h3><p>You get an answer within 14 days. The Ministry can take up to 14 more days once, and must tell you if it does.</p></li></StepList>
+  <p class="site-go"><Button size="large" href="https://mint.gov.gh/open-government/right-to-information" iconEnd="external">Ask online</Button></p>
+  <p>The paper form is in the Right to Information Manual. Ask for a copy, or look in <a href="https://mint.gov.gh/documents">the Ministry's documents</a>.</p>
+  <h2 id="cost">What it costs</h2>
+  <p>You may have to pay if you want the information:</p>
+  <ul><li>in another language</li><li>written out from a recording</li><li>changed into another format.</li></ul>
+  <p>You do not pay for information about yourself, or for information that is in the public interest. You also do not pay if you are poor or have a disability.</p>
+  <h2 id="refused">If the answer is no</h2>
+  <p>The Ministry must say which part of the law lets it refuse. You can then ask for a review of the decision.</p>
+  <h2 id="contact">Where to send it</h2>
+  <ContactDetails title="Right to information officer" level={3} phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digital} />
+</Interior>

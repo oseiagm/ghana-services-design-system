@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import { KeyPoints, Notice } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import cards from '../../../../assets/nia/cards.webp';
+import { at, uses } from '../../../../lib/nia';
+---
+<Nia title="What you need your card for" lede="The law says that you must use the Ghana Card when you have to prove who you are." toc={[{ id: 'uses', label: 'When you need it' }, { id: 'travel', label: 'Travel' }, { id: 'real', label: 'How to know a real card' }, { id: 'refused', label: 'If your card is refused' }]}>
+  <h2 id="uses">When you need it</h2>
+  <KeyPoints>{uses.map((u) => <li><h3>{u.title}</h3><ul>{u.list.map((l) => <li>{l}</li>)}</ul></li>)}</KeyPoints>
+  <p>You are not breaking the law if you have no card, but you cannot do these things without one.</p>
+  <h2 id="travel">Travel</h2>
+  <p>Ghanaians who live abroad can travel to Ghana with a Ghana Card, without a visa. The card works like an electronic passport where no stamp is needed. For other journeys, take your passport.</p>
+  <h2 id="real">How to know a real card</h2>
+  <Picture src={cards} alt="A hand with the front and back of a sample Ghana Card" formats={['avif']} fallbackFormat="webp" widths={[340, 680]} sizes="(max-width: 40rem) 100vw, 26rem" quality={80} />
+  <p>A real card has marks that are hard to copy. Some you can see or feel:</p>
+  <ul><li>a metal chip on the front</li><li>an aluminium watermark</li><li>raised marks that you can feel, also for people who cannot see well</li><li>the ECOWAS logo and the electronic passport symbol</li><li>lines of letters and numbers on the back, for machines</li><li>printing that shows only under ultraviolet light</li></ul>
+  <p>The best check is always a fingerprint or a face. A non-citizen card says Non-Citizen Identity Card in red.</p>
+  <Notice title="If your card is refused" level={2}><p id="refused">An organisation may not refuse the Ghana Card as proof of who you are. <a href={at('help/complaints/')}>Report it to NIA</a>.</p></Notice>
+  <Side section="card" slot="side" />
+</Nia>
+<style> picture { display: block; margin-block-start: var(--gs-space-4); max-inline-size: 26rem; } picture :global(img), img { display: block; inline-size: 100%; block-size: auto; }</style>

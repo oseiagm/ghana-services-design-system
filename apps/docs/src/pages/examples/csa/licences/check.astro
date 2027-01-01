@@ -1,0 +1,36 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Button, SideNavigation, StepList, TextInput } from '@gsds/astro';
+import list from '../../../../assets/csa/providers.json';
+import { at, contact, licences, register, say } from '../../../../lib/csa';
+---
+<Csa title="Check a company" lede="See if a cybersecurity company has a licence before you work with it." trail={[{ label: 'Who needs a licence', path: 'licences/' }]} toc={[{ id: 'list', label: 'Licensed companies' }, { id: 'today', label: 'Check today' }, { id: 'report', label: 'Get a written report' }]}>
+  <h2 id="list">Licensed companies</h2>
+  <p>These {list.names.length} companies had a licence on {say(list.date)}. The list changes when licences start or end, so also check the number on the certificate.</p>
+  <div data-find hidden><TextInput id="company" label="Type the name of a company" autocomplete="off" /></div>
+  <p role="status" class="count" data-count>{list.names.length} companies</p>
+  <ul class="names">{list.names.map((n) => <li>{n}</li>)}</ul>
+  <p data-none hidden>This name is not on the list. Ask the Authority before you pay or sign.</p>
+  <h2 id="today">Check today</h2>
+  <p>The public register also shows the tier of each company, and the professionals who have accreditation. You can type in a certificate number there.</p>
+  <p class="site-go"><Button size="large" href={register} iconEnd="external">Open the public register</Button><a href={`mailto:${contact.compliance}`}>{contact.compliance}</a></p>
+  <h2 id="report">Get a written report</h2>
+  <p>You can pay for an official report about one or more certificates.</p>
+  <StepList><li><h3>Send a request</h3><p>Fill in the form on the register. Add a letter and the certificate numbers.</p></li><li><h3>Pay the invoice</h3><p>It comes by email. Pay only on <a href="https://www.ghana.gov.gh/">Ghana.gov</a>.</p></li><li><h3>Get the report</h3><p>Follow your request with the tracking number. The report comes by email.</p></li></StepList>
+  <SideNavigation slot="side" label="Licences" items={licences.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'licences/check/' }))} />
+</Csa>
+<style>.count { font-weight: 600; } .names.names.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 0 var(--gs-space-6); margin-inline: 0; padding: 0; list-style: none; } .names li { margin: 0; padding-block: var(--gs-space-3); } .names li[hidden] { display: none; }</style>
+<script>
+  // Shows the companies whose name has every word that was typed. Without scripts the whole list shows.
+  const box = document.querySelector<HTMLElement>('[data-find]')!;
+  const input = box.querySelector('input')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.names li')];
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    rows.forEach((r) => { r.hidden = !words.every((w) => r.textContent!.toLowerCase().includes(w)); });
+    const n = rows.filter((r) => !r.hidden).length;
+    document.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? 'company' : 'companies'}`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+  });
+  box.hidden = false;
+</script>

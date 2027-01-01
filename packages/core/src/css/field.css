@@ -25,7 +25,7 @@ textarea.gs-input { max-inline-size: 40rem; min-block-size: 8rem; resize: vertic
 .gs-count[data-over] { color: var(--gs-color-danger); font-weight: 600; }
 
 .gs-affix { display: flex; inline-size: 100%; max-inline-size: 14rem; }
-.gs-affix > span { display: grid; place-items: center; padding-inline: 0.875rem; background: var(--gs-color-surface-strong); border: 2px solid var(--gs-color-border-control); border-inline-end: 0; border-radius: var(--gs-radius-field) 0 0 var(--gs-radius-field); }
+.gs-affix > span { display: grid; place-items: center; padding-inline: 0.875rem; background: var(--gs-color-surface-strong); border: 2px solid var(--gs-color-border-control); border-inline-end: 0; border-start-start-radius: var(--gs-radius-field); border-end-start-radius: var(--gs-radius-field); }
 .gs-affix > .gs-input { border-start-start-radius: 0; border-end-start-radius: 0; }
 
 .gs-select { position: relative; inline-size: 100%; max-inline-size: 28rem; }

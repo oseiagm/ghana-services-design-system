@@ -17,6 +17,7 @@ export function setCookieChoice(choice, name = 'gs-cookies') {
 export function cookieBanner(banner) {
   const name = banner.dataset.gsCookies;
   const preview = banner.closest('[data-gs-preview]');
+  delete document.documentElement.dataset.gsAsk;
   if (!preview && cookieChoice(name)) return;
   // Screen readers hear the answer. Everyone else sees the banner close.
   const spoken = document.createElement('p');

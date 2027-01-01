@@ -1,0 +1,17 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Callout, StepList } from '@gsds/astro';
+import { at, lookup } from '../../../lib/gdnr';
+---
+<Gdnr title="Disputes" lede="What to do when someone registers a .gh name that uses your name or your trade mark." trail={[{ label: 'Keep a name', path: 'expiry/' }]}>
+  <h2>What to do</h2>
+  <StepList><li><h3>Keep proof</h3><p>Take pictures of the website or the emails, and write down the dates. Find the papers for your trade mark or name.</p></li><li><h3>Find the registrar</h3><p><a href={lookup}>Look up the name</a>. The record shows who registered it.</p></li><li><h3>Tell the registrar</h3><p>Explain the problem, and send your proof.</p></li><li><h3>Get legal advice</h3><p>A lawyer can tell you if the dispute policy or the court is better for you.</p></li></StepList>
+  <h2>Two ways to settle it</h2>
+  <div class="two"><Callout title="The dispute policy" level={3}><p>An independent provider decides, without a court. It follows the same rules as .com names, called the UDRP. The law of Ghana applies.</p></Callout><Callout title="The court" level={3}><p>Either side can go to court at any time, even after the dispute policy has started.</p></Callout></div>
+  <p>The policy covers a dispute between the owner of a name and another person. It does not cover a dispute with your registrar. <a href={at('law/rules/')}>Read the dispute policy</a>.</p>
+  <h2>What could change</h2>
+  <p>A <a href={at('law/bill/')}>draft Bill</a> would set up a committee that decides within 30 days. It is not law yet.</p>
+  <Side section="keep" slot="side" />
+</Gdnr>
+<style>.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-5); } .two > :global(*) { align-content: start; margin: 0; }</style>

@@ -1,0 +1,30 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import { Accordion, AccordionItem, Button, ContactDetails, Notice, SideNavigation, StepList, SummaryList, Tabs } from '@gsds/astro';
+import { visaHelp, visaPortal } from '../../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, at, say, html, hours, details, visitPages } = inLanguage[lang], e = t.evisa;
+---
+<ForeignAffairs lang={lang} title={s.evisa} lede={say(e.lede)} trail={[{ label: s.visit, path: 'visit/' }]}
+  toc={[{ id: 'papers', label: say(e.papers) }, { id: 'steps', label: say(e.steps) }, { id: 'after', label: say(e.after) }, { id: 'help', label: say(e.help) }]}>
+  <SummaryList rows={e.facts.map((f) => ({ label: say(f.label), value: say(f.value) }))} />
+  <p class="site-go"><Button size="large" href={visaPortal} iconEnd="external">{s.evisa}</Button></p>
+  <p>{say(e.when)}</p>
+  <h2 id="papers">{say(e.papers)}</h2>
+  <ul>{e.bring.map((b) => <li>{say(b)}</li>)}</ul>
+  <Tabs label={say(e.more)} tabs={[{ id: 'holiday', label: say(e.holiday) }, { id: 'business', label: say(e.business) }]}>
+    <div slot="holiday"><ul>{e.holidayBring.map((b) => <li>{say(b)}</li>)}</ul></div>
+    <div slot="business"><ul>{e.businessBring.map((b) => <li>{say(b)}</li>)}</ul></div>
+  </Tabs>
+  <p>{say(e.host)}</p>
+  <h2 id="steps">{say(e.steps)}</h2>
+  <StepList>{e.how.map((h) => <li><h3>{say(h.title)}</h3><p set:html={html(h.text)} /></li>)}</StepList>
+  <h2 id="after">{say(e.after)}</h2>
+  <Accordion>{e.questions.map((q) => <AccordionItem title={say(q.title)}><p>{say(q.text)}</p></AccordionItem>)}</Accordion>
+  <Notice title={say(t.entry.title)} level={2}><p>{say(t.entry.text)}</p></Notice>
+  <div id="help"><ContactDetails title={say(e.helpTitle)} phone={visaHelp.phone} hours={hours(visaHelp.hours)} email={visaHelp.email} words={details} /></div>
+  <SideNavigation slot="side" label={s.section} groups={[{ title: s.visit, items: visitPages.map((p) => ({ label: p.label, href: at(p.path), current: Astro.url.pathname === at(p.path) })) }]} />
+</ForeignAffairs>
+<style>#help { margin-block-start: var(--gs-space-7); }</style>

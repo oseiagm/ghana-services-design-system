@@ -1,0 +1,12 @@
+{
+  "owner": "Ghana Domain Name Registry",
+  "site": "https://gdnr.org.gh/",
+  "read": "2027-01-01",
+  "note": "The mark and the photos belong to the Registry. Permission is not confirmed. The white background of the mark is taken out. mark-on-dark.png is the same mark with white in place of the blue, which is hard to read on dark green.",
+  "files": {
+    "mark.png": "https://gdnr.org.gh/agencies/gdnr/icons/icon-512.png",
+    "mark-on-dark.png": "https://gdnr.org.gh/agencies/gdnr/icons/icon-512.png",
+    "boardroom.webp": "https://gdnr.org.gh/agencies/gdnr/images/sections/about-960.webp",
+    "meeting.webp": "https://gdnr.org.gh/agencies/gdnr/images/sections/services-960.webp"
+  }
+}

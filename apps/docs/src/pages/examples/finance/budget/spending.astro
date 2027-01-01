@@ -1,0 +1,18 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import Amounts from '../_Amounts.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { at, cedis, kinds, sectors } from '../../../../lib/finance';
+const bySize = [...sectors].sort((a, b) => b.value - a.value);
+---
+<Finance title="Where the money goes" lede="Government plans to spend GH₵ 389.2 billion in 2027. Find the part that matters to you." trail={[{ label: 'The 2027 budget', path: 'budget/' }]} toc={[{ id: 'kinds', label: 'What it is spent on' }, ...bySize.map((s) => ({ id: s.id, label: s.title })), { id: 'others', label: 'Courts, Parliament and others' }]}>
+  <h2 id="kinds">What it is spent on</h2>
+  <BarChart title="Spending in 2027" note="In billions of cedis" bars={kinds.map((k) => ({ label: k.label, value: k.value }))} />
+  <Amounts rows={kinds.map((k) => ({ label: k.label, value: cedis(k.value), text: k.text }))} />
+  <p>The sections below show the same money in another way: by what it is for. They list the main items, so they do not add up to the full amount for each area.</p>
+  {bySize.map((s) => <><h2 id={s.id}>{s.title}: {cedis(s.value)}</h2><p>{s.text}</p><Amounts rows={s.items.map(([label, value]) => ({ label, value: cedis(value) }))} />{s.also && <p>{s.also}</p>}</>)}
+  <h2 id="others">Courts, Parliament and others</h2>
+  <Amounts rows={[['Parliament', 2.3], ['Ministry of Foreign Affairs', 1.9], ['Judicial Service', 1.43], ['Ministry of Lands and Natural Resources', 1.4], ['Ministry of Environment, Science and Technology', 1.3], ['Audit Service', 1.3], ['Electoral Commission', 1.2], ['Ministry of Communication, Digital Technology and Innovations', 0.291], ['Ministry of Trade, Agribusiness and Industry', 0.188], ['Ministry of Tourism, Culture and Creative Arts', 0.186], ['Office of the Special Prosecutor', 0.166], ['Ministry of Labour, Jobs and Employment', 0.156], ['Commission on Human Rights and Administrative Justice', 0.123], ['Legal Aid Commission', 0.0603], ['Right to Information Commission', 0.024]].map(([label, value]) => ({ label: label as string, value: value === 0.0603 ? 'GH₵ 60.3 million' : cedis(value as number) }))} />
+  <p>GH₵ 900 million of the Electoral Commission's money is for the district level elections and a referendum on the constitution.</p>
+  <p>Next, see <a href={at('budget/income/')}>where the money comes from</a>, or read about <a href={at('budget/new-economy/')}>the New Economy</a>, which gets GH₵ 30 billion in 2027.</p>
+</Finance>

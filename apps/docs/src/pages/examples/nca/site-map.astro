@@ -1,0 +1,6 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, maps } from '../../../lib/nca';
+---
+<Nca title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></Nca>

@@ -1,0 +1,13 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import { at, contact } from '../../../lib/aiti-kace';
+---
+<AitiKace title="Privacy" lede="What this website collects, and why.">
+  <h2>What we collect</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies. The words you search for, and the courses you look for, are used only to show results.</p>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>When you join a course</h2>
+  <p>You give your details to our staff, not to this website. One Million Coders has a website of its own, with its own rules on privacy.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) lets you ask what an organisation holds about you, and ask it to correct mistakes. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</AitiKace>

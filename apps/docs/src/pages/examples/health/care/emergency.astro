@@ -1,0 +1,22 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, SideNavigation } from '@gsds/astro';
+import { ambulance, at, beside, tel } from '../../../../lib/health';
+---
+<Health title="Call an ambulance" lede="Call 112. It is free from any network, day and night, everywhere in Ghana." trail={[{ label: 'Get care', path: 'care/' }]}>
+  <p class="site-go"><Button size="large" href="tel:112">Call 112 now</Button></p>
+  <h2>When to call</h2>
+  <p>Call when someone's life may be in danger. For example:</p>
+  <ul><li>severe illness or injury</li><li>the person is unconscious</li><li>difficulty breathing</li><li>chest pain</li><li>a possible stroke</li><li>severe bleeding</li><li>a road accident</li><li>an emergency in pregnancy or childbirth.</li></ul>
+  <h2>What to say</h2>
+  <ul><li>Your name and phone number.</li><li>Exactly where you are, and a landmark nearby.</li><li>What happened.</li><li>How many people need help, and how they are.</li></ul>
+  <h2>While you wait</h2>
+  <ul><li>Stay calm, and make sure the place is safe.</li><li>Do what the person on the phone tells you.</li><li>Keep the patient comfortable.</li><li>Do not move someone who is badly hurt, unless you have to.</li><li>Send someone to guide the ambulance to you.</li></ul>
+  <h2>Does it cost anything?</h2>
+  <p>The Government of Ghana generally pays for emergency ambulances. Some special services, and some that are not emergencies, may have a fee.</p>
+  <p>One relative can usually travel in the ambulance, if there is space and it is safe.</p>
+  <h2>Other questions</h2>
+  <p>To ask about an ambulance for an event, or for a trip that is not an emergency, contact the National Ambulance Service. Call {ambulance.phones.map((p, i) => <>{i > 0 && ' or '}<a href={tel(p)}>{p}</a></>)}, Monday to Friday, 8am to 5pm, or email <a href={`mailto:${ambulance.email}`}>{ambulance.email}</a>.</p>
+  <p>Not happy with how you were treated? <a href={at('complaint/')}>Make a complaint</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

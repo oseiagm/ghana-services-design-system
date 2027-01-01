@@ -1,0 +1,34 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Filters, Search } from '@gsds/astro';
+import { at, count, members, parties, profile } from '../../../../lib/parliament';
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+---
+<Parliament title="Find your MP" lede="All 276 Members of the Ninth Parliament, in the order of their constituencies.">
+  <div class="tools"><Search id="who" label="Constituency or name" action={at('members/')} />
+  <div data-filter hidden><Filters id="party" legend="Show only" options={Object.keys(parties).map((p) => ({ value: p, label: `${parties[p]} (${count(p)})` }))} /></div></div>
+  <p role="status" class="count" data-count>{members.length} Members</p>
+  <ul class="list" data-members>{members.map((m) => <li data-party={m.party} data-words={plain(` ${m.seat} ${m.name}`)}><h2>{m.seat}</h2><p><a href={profile(m)}>{m.name}</a></p><p>{parties[m.party]}</p></li>)}</ul>
+  <div data-none hidden><p>Check the spelling, or type only a part of the name. You can also <a href={at('contact/')}>ask Parliament</a> who your MP is.</p></div>
+  <h2>Write to your MP</h2>
+  <p>Open a Member's name to see their email address, phone number and committees. You can also write to them at Parliament House, Accra.</p>
+</Parliament>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .tools { display: grid; gap: var(--gs-space-5); } .tools > :global(:first-child) { max-inline-size: 46rem; } .count { font-weight: 600; } :global(.prose.text) > .list.list { padding: 0; } .list { list-style: none; }
+  .list li { display: grid; grid-template-columns: 4fr 5fr 4fr; align-items: baseline; gap: 0 var(--gs-space-5); margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .list li:last-child { border-block-end: 0; } .list h2 { font-size: inherit; line-height: inherit; } .list li[hidden] { display: none; } .list a { display: inline-block; padding-block: var(--gs-space-1); } @media (max-width: 40rem) { .list li { grid-template-columns: minmax(0, 1fr); } .list h2 { font-size: var(--gs-text-lg); } .list p:last-child { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } }
+</style>
+<script>
+  // Every Member is in the list already. This keeps the ones that match as you type.
+  const box = document.querySelector<HTMLInputElement>('#who')!, filter = document.querySelector<HTMLElement>('[data-filter]')!, list = document.querySelector<HTMLElement>('[data-members]')!;
+  const rows = [...list.children] as HTMLElement[], ticks = [...filter.querySelectorAll('input')];
+  const run = () => {
+    const words = box.value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean), chosen = ticks.filter((t) => t.checked).map((t) => t.value);
+    rows.forEach((r) => { r.hidden = !words.every((w) => r.dataset.words!.includes(` ${w}`)) || (chosen.length > 0 && !chosen.includes(r.dataset.party!)); });
+    const n = rows.filter((r) => !r.hidden).length;
+    document.querySelector('[data-count]')!.textContent = n ? `${n} ${n === 1 ? 'Member' : 'Members'}` : 'No Members found';
+    list.hidden = !n; document.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+  };
+  box.value = new URLSearchParams(location.search).get('q') ?? '';
+  box.addEventListener('input', run); filter.addEventListener('change', run); box.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); list.scrollIntoView({ block: 'nearest' }); });
+  filter.hidden = false; run();
+</script>

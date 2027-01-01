@@ -1,0 +1,17 @@
+---
+import Csa from '../../../layouts/Csa.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/csa';
+---
+<Csa title="Privacy" lede="What this website collects, and why." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'reports', label: 'When you report' }, { id: 'children', label: 'Children' }, { id: 'rights', label: 'Your rights' }]}>
+  <h2 id="collect">What we collect</h2>
+  <p>You do not need an account to read this website, and you do not have to tell us who you are.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>We only count visits if you say yes to extra cookies. See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="reports">When you report</h2>
+  <p>If you call, write or use the form on csa.gov.gh, the Authority may keep your name, phone number, email, and what you send. It uses this to reply to you and to deal with your report.</p>
+  <h2 id="children">Children</h2>
+  <p>The Authority does not knowingly collect details about children under 13 on its website. If you think your child has sent some, email us and we will remove them.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>The Authority follows the Data Protection Act, 2012 (Act 843). You can ask to see or correct what it holds about you. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Csa>

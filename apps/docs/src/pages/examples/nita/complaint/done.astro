@@ -1,0 +1,10 @@
+---
+import Step from '../../../../components/nita/Step.astro';
+import { Button, Notice } from '@gsds/astro';
+import { at, contact } from '../../../../lib/nita';
+---
+<Step title="Thank you">
+  <Notice title="This form is a demonstration"><p>Your answers were not sent, and have been deleted. To complain to NITA, <a href="https://nita.gov.gh/complaints/">use this form</a>, or call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>.</p></Notice>
+  <Button variant="secondary" href={at()}>Back to the home page</Button>
+</Step>
+<script>import { forget } from '../../../../lib/complaint'; forget();</script>

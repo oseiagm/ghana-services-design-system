@@ -1,0 +1,16 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { Button, ContactDetails, NavigationList, Notice } from '@gsds/astro';
+import { at, contact, menuOf, tel } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Help abroad" lede="For Ghanaians who live, work or travel outside Ghana.">
+  <Notice title="Are you in danger now?" kind="danger" level={2}><p>Call the police or ambulance of the country you are in. Then call <a href={at('missions/')}>the nearest Ghanaian mission</a>, or the Ministry in Accra on <a href={tel(contact.phone)}>{contact.phone}</a>.</p></Notice>
+  <h2>What has happened?</h2>
+  <NavigationList items={[{ title: 'You lost your passport', text: 'Get a new one, or a paper to travel home with.', href: at('passports/lost-passport/') }, { title: 'You have to go home at once', text: 'A travel certificate is good for one journey to Ghana.', href: at('documents/travel-certificate/') }, ...menuOf('abroad').map((m) => ({ title: m.label, text: m.text, href: at(m.path) }))]} />
+  <h2>Before you leave Ghana</h2>
+  <ul><li>Write down the phone number of <a href={at('missions/')}>the nearest embassy</a>.</li><li>Check if you need a visa. You can enter <a href={at('passports/visa-free/')}>41 countries without one</a>.</li><li>Leave a copy of your passport with someone you trust.</li></ul>
+  <h2>Live abroad?</h2>
+  <p>You can renew your passport at a Ghanaian mission. Many missions can also tell you how to get a Ghana Card. The <a href="https://diasporaaffairs.gov.gh/">Diaspora Affairs Office</a> is for Ghanaians who want to invest, work or take part in life at home.</p>
+  <p class="site-go"><Button href={at('missions/')}>Find an embassy</Button></p>
+  <ContactDetails title="Consular and Humanitarian Affairs Bureau" phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+</ForeignAffairs>

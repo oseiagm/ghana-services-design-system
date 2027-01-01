@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/gifec';
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'>;
+---
+<Agency agency={agency} {...Astro.props}><slot /><slot name="side" slot="side" /></Agency>
+<style is:global>
+  /* The logo is wide, so it is lower than a round crest. */
+  .gs-header__logo img { block-size: 3.25rem; inline-size: auto; } .gs-footer .seal.seal { block-size: 4rem; inline-size: auto; }
+  /* Phones: the logo says the name already, and there is no room to say it twice. Screen readers still read it. */
+  @media (max-width: 40rem) { .gs-header__logo img { block-size: 3rem; } .gs-header__brand > :not(.gs-header__logo) { position: absolute; inline-size: 1px; block-size: 1px; min-block-size: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .gs-footer__brand { flex-direction: column; align-items: flex-start; } .gs-footer__rule { display: none; } }
+</style>

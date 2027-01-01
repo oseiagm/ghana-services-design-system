@@ -1,7 +1,10 @@
 ---
 import Icon from './Icon.astro';
 interface Link { label: string; href: string; current?: boolean }
+const english = { quick: 'Quick links', menu: 'Menu', close: 'Close', search: 'Search', searchLabel: 'Search this website', overview: '{name} overview' };
 interface Props {
+  /** The built-in words, for a page in another language. Give only the ones to change. */
+  words?: Partial<typeof english>;
   name: string;
   /** Shown under the name, such as "Republic of Ghana" or the ministry an agency belongs to. */
   parent?: string;
@@ -10,28 +13,29 @@ interface Props {
   tone?: 'green' | 'white' | 'gold';
   label?: string;
   /** The main menu. Give a link its own `links` to make it open. */
-  links?: (Link & { links?: Link[] })[];
+  links?: (Link & { links?: Link[]; /** Marks the section when the page is in it but not in the menu. */ within?: boolean })[];
   /** A few small links above the name, such as contact or careers. */
   quick?: Link[];
   /** Where the search form goes. `name` is the word it sends, and starts as "q". */
   search?: { action: string; name?: string; label?: string };
 }
-const { name, parent, href = '/', tone = 'green', label = 'Main', links = [], quick = [], search } = Astro.props;
+const { name, parent, href = '/', tone = 'green', label = 'Main', links = [], quick = [], search, words } = Astro.props;
+const say = { ...english, ...words };
 const folds = links.length > 0 || search;
-const inside = (l: Props['links'] extends (infer T)[] | undefined ? T : never) => l.current || l.links?.some((x) => x.current);
+const inside = (l: Props['links'] extends (infer T)[] | undefined ? T : never) => l.current || l.within || l.links?.some((x) => x.current);
 ---
 <header class={tone === 'green' ? 'gs-header' : `gs-header gs-header--${tone}`}>
-  {quick.length > 0 && <nav class="gs-header__quick" aria-label="Quick links"><ul>{quick.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>}
+  {quick.length > 0 && <nav class="gs-header__quick" aria-label={say.quick}><ul>{quick.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}{Astro.slots.has('quick-action') && <li><slot name="quick-action" /></li>}</ul></nav>}
   <div class="gs-header__top">
     <a class="gs-header__brand" href={href}>
       {Astro.slots.has('logo') && <><span class="gs-header__logo"><slot name="logo" /></span><span class="gs-header__rule" aria-hidden="true"></span></>}
       <span>{name}{parent && <small> {parent}</small>}</span>
     </a>
-    {folds && <button class="gs-header__menu" type="button" hidden><span><Icon name="menu" />Menu</span><span><Icon name="close" />Close</span></button>}
-    {search && <form class="gs-header__search" role="search" action={search.action}><input type="search" name={search.name ?? 'q'} aria-label={search.label ?? 'Search this website'} placeholder="Search" /><button type="submit"><Icon name="search" label="Search" /></button></form>}
+    {folds && <button class="gs-header__menu" type="button" hidden><span><Icon name="menu" />{say.menu}</span><span><Icon name="close" />{say.close}</span></button>}
+    {search && <form class="gs-header__search" role="search" action={search.action}><input type="search" name={search.name ?? 'q'} aria-label={search.label ?? say.searchLabel} placeholder={say.search} /><button type="submit"><Icon name="search" label={say.search} /></button></form>}
     <slot name="action" />
   </div>
   {links.length > 0 && <nav class="gs-header__nav" aria-label={label}><ul>{links.map((l) => <li>{l.links
-    ? <details data-gs-menu><summary aria-current={inside(l) ? 'true' : undefined}>{l.label}<Icon name="chevron-down" /></summary><ul>{[{ label: `${l.label} overview`, href: l.href, current: l.current }, ...l.links].map((x) => <li><a href={x.href} aria-current={x.current ? 'page' : undefined}>{x.label}</a></li>)}</ul></details>
-    : <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>}</li>)}</ul></nav>}
+    ? <details data-gs-menu><summary aria-current={inside(l) ? 'true' : undefined}>{l.label}<Icon name="chevron-down" /></summary><ul>{[{ label: say.overview.replace('{name}', l.label), href: l.href, current: l.current }, ...l.links].map((x) => <li><a href={x.href} aria-current={x.current ? 'page' : undefined}>{x.label}</a></li>)}</ul></details>
+    : <a href={l.href} aria-current={l.current ? 'page' : l.within ? 'true' : undefined}>{l.label}</a>}</li>)}</ul></nav>}
 </header>

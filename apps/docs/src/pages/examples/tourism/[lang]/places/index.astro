@@ -1,0 +1,6 @@
+---
+import Places from '../../../../../components/tourism/Places.astro';
+import { langPaths, type Tongue } from '../../../../../lib/tourism-words';
+export const getStaticPaths = langPaths;
+---
+<Places lang={Astro.params.lang as Tongue} />

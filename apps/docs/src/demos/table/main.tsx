@@ -2,10 +2,10 @@ import { Table } from '@gsds/react';
 
 export default function Example() {
   return (
-    <Table id="fees" caption="Permit fees" columns={[{ label: 'Permit' }, { label: 'Lasts' }, { label: 'Fee (GH₵)', number: true }]} rows={[
-      ['Market stall', '1 year', '120.00'],
-      ['Street vendor', '6 months', '45.50'],
-      ['Event', '7 days', '1,050.00'],
+    <Table id="fees" caption="Roadworthy certificate fees" columns={[{ label: 'Vehicle' }, { label: 'Use' }, { label: 'Fee (GH₵)', number: true }]} rows={[
+      ['Up to 2000cc', 'Private', '140.00'],
+      ['Up to 2000cc', 'Commercial', '83.00'],
+      ['Bus or coach', 'Private', '171.00'],
     ]} />
   );
 }

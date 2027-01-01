@@ -1,0 +1,6 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/registrar';
+---
+<Registrar title="Search" feedback={false}><SearchResults index={index} at={at} name="ORC" tryWords={'"renew" or "director"'} /></Registrar>

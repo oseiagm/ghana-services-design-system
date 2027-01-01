@@ -1,0 +1,8 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { NewsList } from '@gsds/astro';
+import { at, news } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="News" lede="News and travel advice from the Ministry and its missions.">
+  <NewsList level={2} items={news.map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, kind: n.kind, text: n.text }))} />
+</ForeignAffairs>

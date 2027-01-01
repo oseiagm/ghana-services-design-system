@@ -1,0 +1,48 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import NameBox from '../../../components/gdnr/NameBox.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Button, Notice, StepList } from '@gsds/astro';
+import { at, endings, lookup } from '../../../lib/gdnr';
+---
+<Gdnr title="Check a name" lede="First the rules, then the registry's own search." trail={[{ label: 'Get a name', path: 'get/' }]} feedback={false}>
+  <NameBox />
+  <section class="answer" data-answer tabindex="-1" hidden>
+    <h2 class="full"><span data-full></span></h2>
+    <div data-good hidden><Notice kind="success" title="This name follows the spelling rules" level={3}><p>We do not know if it is free. Only the registry's search can tell you.</p></Notice></div>
+    <div data-bad hidden><Notice kind="warning" title="You cannot register this name" level={3}><ul data-why></ul></Notice></div>
+    <p data-closed hidden></p>
+    <p class="site-go" data-go hidden><Button href={lookup} size="large" iconEnd="external">Search the registry</Button><Button variant="secondary" size="large" data-copy>Copy the name</Button></p>
+    <p class="gs-visually-hidden" role="status" data-said></p>
+  </section>
+  <h2>How to see if it is free</h2>
+  <StepList><li><h3>Check the rules</h3><p>Use letters, numbers and hyphens, and three characters or more. See <a href={at('rules/')}>all the rules</a>.</p></li><li><h3>Open the registry's search</h3><p>It is on <a href={lookup}>nic.gh</a>, the website of the .gh registry.</p></li><li><h3>Type the whole name</h3><p>Include the ending, such as example.com.gh.</p></li><li><h3>Read the answer</h3><p>If someone has the name, you see the registrar and the dates. If not, go to <a href={at('registrars/')}>a registrar</a>.</p></li></StepList>
+  <div data-endings={JSON.stringify(Object.fromEntries(endings.map((e) => [e.id, [e.name, e.closed ? e.text : '']])))} hidden></div>
+  <Side section="get" slot="side" />
+</Gdnr>
+<style>.answer { display: grid; gap: var(--gs-space-4); margin-block-start: var(--gs-space-7); padding: var(--gs-space-5) var(--gs-space-6); background: var(--gs-color-surface); } .answer:focus { outline: none; box-shadow: none; } .answer[hidden], .answer [hidden] { display: none; } .full { margin: 0; font-size: var(--gs-text-3xl); line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; } .answer > * { margin: 0; } .answer ul { margin: 0; }</style>
+<script>
+  // Checks the rules in the browser. It never says that a name is free: only the registry knows.
+  const asked = new URLSearchParams(location.search), box = document.querySelector<HTMLElement>('[data-answer]')!;
+  const all = JSON.parse(document.querySelector<HTMLElement>('[data-endings]')!.dataset.endings!) as Record<string, [string, string]>;
+  const ending = asked.get('ending') ?? '', found = all[ending], typed = (asked.get('name') ?? '').trim().toLowerCase();
+  const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+  if (found) document.querySelector<HTMLSelectElement>('#ending')!.value = ending;
+  if (typed && found) {
+    // People often type the ending, or www, as well.
+    let name = typed.replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/.*$/, ''); const tail = Object.values(all).map(([n]) => n).sort((a, b) => b.length - a.length).find((n) => name.endsWith(n)); if (tail) name = name.slice(0, -tail.length);
+    document.querySelector<HTMLInputElement>('#name')!.value = name;
+    const why: string[] = [];
+    if (/[^a-z0-9-]/.test(name)) why.push('Use only the letters a to z, numbers and hyphens. Leave out spaces, dots and accents.');
+    if (name.length < 3) why.push('Use three characters or more. Shorter names are only sold by auction.');
+    if (/^-|-$/.test(name)) why.push('Do not start or end with a hyphen.');
+    if (/^\d+$/.test(name)) why.push('Use at least one letter. A name cannot be only numbers.');
+    if (name.startsWith('xn--')) why.push('Do not start with "xn--".');
+    if (ending !== 'gh' && Object.keys(all).includes(name)) why.push('Choose another word. This one is an ending already.');
+    const full = name + found[0]; part('full').textContent = full;
+    part(why.length ? 'bad' : 'good').hidden = false; part('why').replaceChildren(...why.map((w) => { const li = document.createElement('li'); li.textContent = w; return li; }));
+    if (!why.length) { part('go').hidden = false; if (found[1]) { part('closed').textContent = `${found[1]} You have to show that you belong.`; part('closed').hidden = false; } }
+    part('copy').addEventListener('click', async () => { let said = 'Copied'; try { await navigator.clipboard.writeText(full); } catch { said = 'Could not copy'; } part('copy').textContent = said; part('said').textContent = said; });
+    box.hidden = false; box.focus({ preventScroll: true });
+  }
+</script>

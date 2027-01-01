@@ -1,0 +1,30 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import LineChart from '../../../../components/site/LineChart.astro';
+import { Details, KeyFigures, Share, Table } from '@gsds/astro';
+import { at, contact, inflation, pct, regions, spending } from '../../../../lib/statistics';
+const num = (label: string) => ({ label, number: true });
+---
+<Statistics title="Prices rose by 5.4% in the year to November" lede="Inflation, November 2026. Published on 2 December 2026." trail={[{ label: 'Releases', path: 'releases/' }]}
+  toc={[{ id: 'points', label: 'The main points' }, { id: 'year', label: 'The past 12 months' }, { id: 'things', label: 'What costs more' }, { id: 'regions', label: 'Region by region' }, { id: 'made', label: 'Made here or brought in' }, { id: 'how', label: 'How we measure prices' }]}>
+  <h2 id="points">The main points</h2>
+  <KeyFigures figures={[{ value: '5.4%', label: 'all prices', note: 'Down from 5.5% in October' }, { value: '2.6%', label: 'food', note: 'Down from 2.8% in October' }, { value: '7.8%', label: 'everything else', note: 'Down from 7.9% in October' }]} />
+  <p>Something that cost GH₵ 100.00 in November 2025 cost about GH₵ 105.40 a year later. From October to November alone, prices rose by 0.8%.</p>
+  <h2 id="year">The past 12 months</h2>
+  <LineChart title="Inflation, November 2025 to November 2026" note="Change in prices since the same month a year before" top={8} step={2} unit="%" points={inflation.map(([label, value]) => ({ label, value }))} summary="Inflation fell from 6.3% in November 2025 to 3.2% in March 2026. It then rose to 5.5% in October and was 5.4% in November. The table has every month." />
+  <Details summary="See these numbers in a table"><Table id="months" caption="Change in prices over 12 months" columns={[{ label: 'Month' }, num('All prices'), num('Food'), num('Everything else')]} rows={inflation.map(([m, ...v]) => [m, ...v.map(pct)])} /></Details>
+  <h2 id="things">What costs more</h2>
+  <p>Transport went up the most. Restaurants and hotels came second.</p>
+  <BarChart title="Change in prices, by what people buy" note="November 2025 to November 2026" show={pct} bars={[...spending].sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }))} />
+  <h2 id="regions">Region by region</h2>
+  <p>Prices rose the most in Ashanti, by 10.0%. In Western, they fell by 1.4%. Three regions are above the national figure.</p>
+  <BarChart title="Change in prices, by region" note="November 2025 to November 2026. The dark bar is the whole country." show={pct} bars={[...regions, ['Ghana', 5.4] as [string, number]].sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value, mark: label === 'Ghana' }))} />
+  <h2 id="made">Made here or brought in</h2>
+  <Table id="kinds" caption="Change in prices over 12 months" columns={[{ label: 'Type' }, num('October 2026'), num('November 2026')]} rows={[['Made in Ghana', '6.9%', '6.3%'], ['Brought in from abroad', '2.4%', '3.4%'], ['Goods', '3.8%', '3.6%'], ['Services', '11.5%', '11.6%']]} />
+  <h2 id="how">How we measure prices</h2>
+  <p>Every month we collect the prices of 307 items. They come from about 8,337 shops and stalls in 57 markets, across all 16 regions. Items that people spend more on count for more.</p>
+  <p>We compare prices with 2021, and the weight of each item comes from what households spent in 2017. We round each figure at the end, so small differences can look 0.1 off.</p>
+  <p>Questions about these figures? Email <a href={`mailto:${contact.prices}`}>{contact.prices}</a>. You can <a href={at('use-our-data/')}>reuse them for free</a>.</p>
+  <Share url={new URL(at('releases/inflation-november-2026/'), Astro.site).href} title="Prices rose by 5.4% in the year to November" />
+</Statistics>

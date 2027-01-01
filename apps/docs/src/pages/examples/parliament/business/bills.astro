@@ -1,0 +1,17 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Filters, SideNavigation } from '@gsds/astro';
+import { at, beside, bills, business, day, file, size, subjects } from '../../../../lib/parliament';
+---
+<Parliament title="Bills" lede="A bill is a law that has been proposed. Parliament has been given these since March 2025." trail={[{ label: 'Business', path: 'business/' }]}>
+  <p>The newest are first. Each one opens as a PDF. A bill in this list may have been passed, changed or taken back since. <a href={at('business/how-a-law-is-made/')}>See how a bill becomes law</a>.</p>
+  <div data-filter hidden><Filters id="about" legend="Show only" options={subjects.map((s) => ({ value: s, label: s }))} /></div>
+  <p role="status" class="count" data-count>{bills.length} bills</p>
+  <ul class="site-rows">{bills.map((b) => <li data-kind={b.about}><h2><a href={file(b.file)}>{b.title}</a></h2><p>Presented on {day(b.laid)} by {/^Minister/.test(b.by) ? `the ${b.by}` : b.by}</p><p class="small">{b.about}. PDF, {size(b.kb)}</p></li>)}</ul>
+  <SideNavigation slot="side" label="In this section" items={beside(business, Astro.url.pathname)} />
+</Parliament>
+<style>.count { font-weight: 600; } .small { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } li[hidden] { display: none !important; }</style>
+<script>
+  import { filterList } from '../../../../lib/filter-list';
+  filterList('bills', 'bill');
+</script>

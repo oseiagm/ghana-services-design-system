@@ -1,0 +1,45 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Accordion, AccordionItem, Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, nhis, tel } from '../../../../lib/health';
+---
+<Health title="Health insurance" lede="The National Health Insurance Scheme (NHIS) pays for most common care, in clinics and hospitals across Ghana." trail={[{ label: 'Get care', path: 'care/' }]} toc={[{ id: 'join', label: 'Join' }, { id: 'pay', label: 'What you pay' }, { id: 'renew', label: 'Renew' }, { id: 'check', label: 'Check your card' }, { id: 'questions', label: 'Common questions' }, { id: 'help', label: 'Get help' }]}>
+  <p>Anyone who lives in Ghana can join. The National Health Insurance Authority runs the scheme. Membership lasts for one year, then you renew it.</p>
+  <h2 id="join">Join</h2>
+  <StepList>
+    <li><h3>Go to a district office, or use the app</h3><p>Visit the NHIS office in your district with your Ghana Card. Or install the MyNHIS app from Google Play or the App Store.</p></li>
+    <li><h3>Give your details</h3><p>Your name, date of birth, marital status, phone number, address and Ghana Card. Children aged 15 and under can join without a Ghana Card.</p></li>
+    <li><h3>Show proof, if you join for free</h3><p>For example, a current antenatal card if you are pregnant, or your SSNIT number.</p></li>
+    <li><h3>Get your card</h3><p>At an office, they take your photo and biometric details, and give you the card straight away.</p></li>
+  </StepList>
+  <h2 id="pay">What you pay</h2>
+  <p>NHIS does not publish its fees online. Before you pay, ask at your district office, or call <a href={tel(nhis.phone)}>{nhis.phone}</a>.</p>
+  <p>Some people do not pay the yearly premium. They may still pay a small fee for the card.</p>
+  <ul><li>children under 18</li><li>pregnant women</li><li>people over 70</li><li>people who pay SSNIT, and SSNIT pensioners</li><li>people who are officially listed as indigent (too poor to pay)</li><li>some people with disabilities</li><li>people with a mental disorder.</li></ul>
+  <Callout title="New members wait for one month"><p>After that, the scheme pays for your care. There is no wait for pregnant women, people over 70 and children under 5.</p></Callout>
+  <h2 id="renew">Renew</h2>
+  <StepList>
+    <li><h3>Dial *929#</h3><p>It works on every network.</p></li>
+    <li><h3>Choose option 2</h3><p>Then choose "NHIS Card".</p></li>
+    <li><h3>Enter your membership number</h3><p>It is the 8-digit number on the front of your card.</p></li>
+    <li><h3>Follow the steps to pay</h3><p>You can use your card straight away.</p></li>
+  </StepList>
+  <p>If your card expired more than 90 days ago, you wait for one month again.</p>
+  <p><strong>If you are pregnant, renew at an office.</strong> Bring proof, such as a scan. You then pay nothing and do not wait.</p>
+  <h2 id="check">Check your card</h2>
+  <p>Dial *929#, choose option 1, then "NHIS Card", and enter your membership number. You will see if your card is active.</p>
+  <h2 id="questions">Common questions</h2>
+  <Accordion>
+    <AccordionItem title="Does my newborn baby need a card?"><p>Not at first. Your baby can use the mother's card until 3 months old. Register the baby by then.</p></AccordionItem>
+    <AccordionItem title="I lost my card"><p>Go to the nearest NHIS office with your Ghana Card. You fill in a form, and may pay a small fee.</p></AccordionItem>
+    <AccordionItem title="My card has a mistake on it"><p>Go to the nearest NHIS office with the right details or your Ghana Card. If the date of birth is wrong, bring your birth certificate, an affidavit, your Ghana Card and your NHIS card.</p></AccordionItem>
+    <AccordionItem title="Can I link it to my Ghana Card?"><p>Yes. Dial *929# and choose option 4. You can then use your Ghana Card for care, and to renew.</p></AccordionItem>
+    <AccordionItem title="I moved to another district"><p>Your card still works there.</p></AccordionItem>
+    <AccordionItem title="Can I use it at night and at weekends?"><p>Yes, if the clinic or hospital is open. Call the NHIS if they turn you away.</p></AccordionItem>
+    <AccordionItem title="I live outside Ghana"><p>You cannot join. The scheme is for people who live in Ghana.</p></AccordionItem>
+  </Accordion>
+  <h2 id="help">Get help</h2>
+  <p>Call the NHIS on <a href={tel(nhis.phone)}>{nhis.phone}</a> or <a href={tel(nhis.line)}>{nhis.line}</a>. On MTN or Telecel, you can also call <a href={tel(nhis.short)}>{nhis.short}</a>.</p>
+  <ul><li><a href={at('care/insurance-covers/')}>What the insurance covers</a></li><li><a href={nhis.providers}>Clinics and hospitals that take NHIS</a></li></ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

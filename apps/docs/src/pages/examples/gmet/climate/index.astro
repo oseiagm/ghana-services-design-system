@@ -1,0 +1,20 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, facts, towns, zones } from '../../../../lib/gmet';
+const bars = towns.map((t) => ({ label: t.name, value: facts(t).rain })).sort((a, b) => b.value - a.value);
+---
+<Gmet title="Climate of Ghana" lede="Ghana is hot all year. How much rain falls, and when, depends on where you live." toc={[{ id: 'zones', label: 'Four zones' }, { id: 'rain', label: 'Rain in 16 towns' }, { id: 'change', label: 'How it is changing' }]}>
+  <h2 id="zones">Four zones</h2>
+  <NavigationList items={zones.map((z) => ({ title: z.name, text: `${z.text} ${z.places}.`, href: at(`climate/${z.id}/`) }))} />
+  <h2 id="rain">Rain in 16 towns</h2>
+  <p>{bars[0]!.label} gets the most rain of these towns, and {bars.at(-1)!.label} gets the least. They are both on the coast.</p>
+  <BarChart title="Rain in a usual year" note="Millimetres, 1981 to 2010" bars={bars} show={(v) => v.toLocaleString('en-GB')} />
+  <p>We supply these figures to the World Meteorological Organization. You can see more towns on its <a href="https://worldweather.wmo.int/en/country.html?countryCode=GHA">World Weather website</a>.</p>
+  <h2 id="change">How it is changing</h2>
+  <p>Between 1991 and 2020 the average temperature in Ghana was 27.8°C. March was the hottest month and August the coolest. About 1,221 mm of rain fell in a year.</p>
+  <p><a href={at('climate/change/')}>See what may change by 2100</a></p>
+  <Aside slot="side" section="climate" />
+</Gmet>

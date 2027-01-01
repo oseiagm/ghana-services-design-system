@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, StepList } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Your parcel is damaged" lede="Take photos before you move anything, and tell the courier the same day." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <StepList>
+    <li><h2>Look before you sign</h2><p>If the box is torn, wet or crushed, write that on the delivery note. Ask the rider to sign it too.</p></li>
+    <li><h2>Take photos</h2><p>Show the box from every side, the label, the packing and the damage.</p></li>
+    <li><h2>Keep everything</h2><p>Do not throw away the box or the item. The courier may want to see them.</p></li>
+    <li><h2>Tell the courier</h2><p>Send the photos and say what you want, such as a repair or your money back. Ask for its compensation policy.</p></li>
+    <li><h2>Complain to us</h2><p>Do this if the courier refuses, or does not answer.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={at('parcels/complain/')} iconEnd="arrow-right">Complain to us</Button></p>
+  <h2>Did you buy it from a shop?</h2>
+  <p>Tell the shop too. It may have paid the courier, so it may have to claim for you.</p>
+  <h2>Next time you send something</h2>
+  <p>See <a href={at('sending/')}>how to choose a courier and pack a parcel</a>.</p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h2 { font-size: var(--gs-text-lg); }</style>

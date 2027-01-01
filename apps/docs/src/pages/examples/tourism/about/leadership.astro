@@ -1,0 +1,16 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { PersonCard } from '@gsds/astro';
+import { at, board, leaders } from '../../../../lib/tourism';
+---
+<Tourism title="Who leads the Authority" lede="The Chief Executive runs the Authority. The board guides it." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Management</h2>
+  <ul class="people">{leaders.map((p) => <li><PersonCard name={p.name} role={p.role} level={3} /></li>)}</ul>
+  <p>Maame Efua Houadjeto has been Chief Executive Officer since 3 February 2025. <a href={at('news/new-chief-executive/')}>Read more</a>.</p>
+  <h2>Governing board</h2>
+  <p>The Minister of Tourism, Culture and Creative Arts, Abla Dzifa Gomashie, swore in the board in August 2025.</p>
+  <ul>{board.map((b) => <li>{b}</li>)}</ul>
+  <Side section="about" slot="side" />
+</Tourism>
+<style>ul.people.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: var(--gs-space-5); margin: var(--gs-space-4) 0 0; padding: 0; list-style: none; } .people.people > li { margin: 0; }</style>

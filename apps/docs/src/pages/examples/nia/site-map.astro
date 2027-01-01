@@ -1,0 +1,9 @@
+---
+import Nia from '../../../layouts/Nia.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, centrePages, help, legal, menuOf, news, sections } from '../../../lib/nia';
+const keys = Object.keys(sections) as (keyof typeof sections)[];
+---
+<Nia title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[...keys.map((k) => ({ title: sections[k].title, path: `${k}/`, links: menuOf(k) })), { title: 'Fees and offices', links: [{ label: 'Fees', path: 'fees/' }, ...centrePages] }, { title: 'Help', links: help }, { title: 'About', links: about }, { title: 'News', path: 'news/', links: news.map((n) => ({ label: n.title, path: `news/${n.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</Nia>

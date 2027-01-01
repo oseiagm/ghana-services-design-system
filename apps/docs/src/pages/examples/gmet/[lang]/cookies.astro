@@ -1,0 +1,10 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import CookieChoice from '../../../../components/site/CookieChoice.astro';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t } = inLanguage(lang);
+---
+<Gmet lang={lang} title={t.nav.cookies} lede={t.cookies} askCookies={false} feedback={false}><CookieChoice lang={lang} name="gs-gmet-cookies" /></Gmet>

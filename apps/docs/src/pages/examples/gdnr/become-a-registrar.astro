@@ -1,0 +1,18 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import { Button, ContactDetails, Details, StepList } from '@gsds/astro';
+import { at, contact, interested } from '../../../lib/gdnr';
+---
+<Gdnr title="Become a registrar" lede="Registrars sell .gh names and look after their customers. We are the only body that can accredit them.">
+  <h2>Tell us you are interested</h2>
+  <StepList><li><h3>Write a letter of intent</h3><p>Say that your business wants to become a .gh registrar.</p></li><li><h3>Email it to us</h3><p>Send it to <a href={`mailto:${contact.email}`}>{contact.email}</a>, with the name of your organisation and its website.</p></li><li><h3>Come to a meeting</h3><p>We meet businesses that want to become registrars. The first meeting was online, on 15 April 2024.</p></li><li><h3>Get a provisional accreditation</h3><p>We plan to give this first, with training on what to do.</p></li></StepList>
+  <p class="site-go"><Button href={`mailto:${contact.email}`}>Email your letter</Button></p>
+  <h2>What we have not decided yet</h2>
+  <p>We have not published the fees, the full conditions, or how long a decision takes. Ask us before you spend money on this.</p>
+  <h2>Who has asked</h2>
+  <p>{interested.length} businesses have told us they are interested. They are not accredited, and we do not recommend them.</p>
+  <Details summary="See the businesses"><ul>{interested.map((i) => <li>{i}</li>)}</ul></Details>
+  <h2>What the draft Bill says</h2>
+  <p>Every registrar would need a licence from us, with a decision within 60 days. We would publish the list, and could take a licence away for misconduct. <a href={at('law/bill/')}>Read about the draft Bill</a>.</p>
+  <ContactDetails title="Ask us" phone={contact.phone} hours={contact.hours} email={contact.email} />
+</Gdnr>

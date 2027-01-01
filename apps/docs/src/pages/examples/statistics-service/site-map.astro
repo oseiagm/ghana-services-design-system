@@ -1,0 +1,8 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, data, legal, releases, surveys } from '../../../lib/statistics';
+---
+<Statistics title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[{ title: 'Statistics', links: data }, { title: 'Releases', path: 'releases/', links: releases.map((r) => ({ label: r.title, path: `releases/${r.slug}/` })) }, { title: 'Surveys', links: surveys }, { title: 'About', links: [...about, { label: 'News', path: 'news/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</Statistics>

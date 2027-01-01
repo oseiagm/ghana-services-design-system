@@ -1,0 +1,18 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import More from '../../../components/gifec/More.astro';
+import { FileDownload, Tag } from '@gsds/astro';
+import { at, moc } from '../../../lib/gifec';
+---
+<Gifec title="Tenders" lede="GIFEC has no open tenders on 1 January 2027.">
+  <h2>Where new tenders appear</h2>
+  <p>Public tenders are on the <a href="https://ppa.gov.gh/">Public Procurement Authority's website</a>. Large projects are also on <a href={moc('news-notices/?kind=notice')}>the ministry's website</a>.</p>
+  <h2>Closed</h2>
+  <ul class="site-rows"><li><p><Tag>Closed 16 July 2026</Tag></p><h3><a href={moc('news-notices/last-mile-connectivity-to-selected-unserved-and-underserved-areas-and-rural-community-info-2026-06/')}>Internet for 270 places, and equipment for 170 ICT centres</a></h3><p>The ministry asked for offers, with money from the World Bank. The places include GIFEC's community ICT centres. The winner has not been published.</p></li></ul>
+  <FileDownload title="The full tender document" href={moc('documents/36/Revised-Final-Bidding-Document-for-Lastmile-1.pdf')} type="PDF" size="2.3 MB" pages={199} />
+  <h2>How GIFEC chooses companies</h2>
+  <p>The law asks for an open tender for public phone projects, internet access points and training contracts. <a href={at('about/fund/#out')}>See how money is given out</a>.</p>
+  <h2>If someone asks you for money</h2>
+  <p>Do not pay a person who promises you a contract. Call GIFEC to check, and report it to the police.</p>
+  <More section="contact" slot="side" />
+</Gifec>

@@ -1,0 +1,28 @@
+---
+// Every page of a small website in one list. The script keeps the ones that match.
+import { Search } from '@gsds/astro';
+interface Props { index: { label: string; path: string; text: string; kind: string; more?: string }[]; at: (path?: string) => string; /** Words to try, such as "certificate" or "payment". */ tryWords: string; name: string }
+const { index, at, tryWords, name } = Astro.props;
+---
+<Search id="find" label="What are you looking for?" action={at('search/')} />
+<p role="status" class="count" data-count>Everything on this website</p>
+<ul class="site-rows" data-results>{index.map((i) => <li data-words={`${i.label} ${i.text} ${i.more ?? ''}`.toLowerCase()} data-title={i.label.toLowerCase()}><h2><a href={at(i.path)}>{i.label}</a></h2><p>{i.text}</p><p class="kind">{i.kind}</p></li>)}</ul>
+<div data-none hidden><p>Check the spelling, or try a simpler word such as {tryWords}. You can also <a href={at('contact/')}>contact {name}</a>.</p></div>
+<style>.count { font-weight: 600; } .kind { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } li[hidden] { display: none !important; }</style>
+<script>
+  // Every page is in the list already. This keeps the ones that match, best first. Without it the list works as a site map.
+  const query = (new URLSearchParams(location.search).get('q') ?? '').trim();
+  const list = document.querySelector<HTMLElement>('[data-results]')!;
+  const words = query.toLowerCase().split(/\s+/).filter((w) => w.length > 1).map((w) => w.replace(/(ies|es|s|ing|ed)$/, '') || w);
+  if (query) {
+    document.querySelector<HTMLInputElement>('#find')!.value = query;
+    const rows = [...list.children] as HTMLElement[];
+    const score = (r: HTMLElement) => words.length && words.every((w) => r.dataset.words!.includes(w)) ? 1 + words.filter((w) => r.dataset.title!.includes(w)).length : 0;
+    const found = rows.map((r) => ({ r, s: score(r) })).sort((a, b) => b.s - a.s);
+    found.forEach(({ r, s }) => { r.hidden = !s; list.append(r); });
+    const n = found.filter((f) => f.s).length;
+    document.querySelector('[data-count]')!.textContent = n ? `${n} ${n === 1 ? 'result' : 'results'} for "${query}"` : `Nothing found for "${query}"`;
+    document.title = `${query}: ${document.title}`;
+    list.hidden = !n; document.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+  }
+</script>

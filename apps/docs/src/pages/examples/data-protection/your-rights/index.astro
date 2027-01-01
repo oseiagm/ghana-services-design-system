@@ -1,0 +1,21 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Accordion, AccordionItem } from '@gsds/astro';
+import { at, rights } from '../../../../lib/data-protection';
+---
+<DataProtection title="Your rights over your data" lede="Your name, phone number, pictures, health records and location are all personal data. The law gives you a say in how others use them." toc={[{ id: 'do', label: 'What you can do' }, { id: 'told', label: 'What you must be told' }, { id: 'more', label: 'Other things the law protects' }]}>
+  <h2 id="do">What you can do</h2>
+  <ul class="site-rows">{rights.map((r) => <li><h3><a href={at(`your-rights/${r.slug}/`)}>{r.label}</a></h3><p>{r.text}</p></li>)}</ul>
+  <p>If an organisation does not respect your rights, you can <a href={at('complain/')}>complain</a>.</p>
+  <h2 id="told">What you must be told</h2>
+  <p>Before an organisation collects your data, it must tell you:</p>
+  <ul><li>what it will collect, and why</li><li>who it is, and its address</li><li>if you have to give the data, and what happens if you do not</li><li>who will get the data</li><li>that you can see your data and ask for it to be corrected</li></ul>
+  <h2 id="more">Other things the law protects</h2>
+  <Accordion>
+    <AccordionItem title="Your health records"><p>Nobody can make you hand over records about your physical or mental health, or records that a health worker made while caring for you.</p></AccordionItem>
+    <AccordionItem title="Records asked for as a condition"><p>A business must not refuse to serve you because you will not hand over a certain record. It can only do this if a law allows it, or if it is in the public interest.</p></AccordionItem>
+    <AccordionItem title="Very personal facts"><p>There are stricter rules for data about your health, race, ethnic origin, religion, politics, trade union, sexual life and any crimes. An organisation needs your permission, or a strong legal reason.</p></AccordionItem>
+    <AccordionItem title="Selling your data"><p>It is a crime to sell your personal data or to offer it for sale. <a href={at('law/penalties/')}>See the penalties</a>.</p></AccordionItem>
+    <AccordionItem title="Money for harm"><p>If an organisation breaks the law and you suffer harm or distress, you have a right to compensation from it. It can defend itself by showing that it took reasonable care.</p></AccordionItem>
+  </Accordion>
+</DataProtection>

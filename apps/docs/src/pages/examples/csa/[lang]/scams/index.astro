@@ -1,0 +1,18 @@
+---
+import Csa from '../../../../../layouts/Csa.astro';
+import { Callout } from '@gsds/astro';
+import { type Local } from '../../../../../lib/csa';
+import { inLanguage, paths, scamLinks } from '../../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, html } = inLanguage(lang);
+const s = t.scams;
+---
+<Csa lang={lang} title={s.title} lede={s.lede}>
+  <ul class="site-rows">{scamLinks(lang).map((l) => <li><h2><a href={at(l.path)}>{l.label}</a></h2><p>{l.text}</p></li>)}</ul>
+  <h2>{s.signs}</h2>
+  <ul>{s.signsList.map((l) => <li>{l}</li>)}</ul>
+  <Callout title={s.unsure}><p set:html={html(s.unsureText)} /></Callout>
+  <h2>{s.alerts}</h2>
+  <p set:html={html(s.alertsText)} />
+</Csa>

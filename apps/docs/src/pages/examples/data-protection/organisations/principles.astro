@@ -1,0 +1,26 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Callout, SideNavigation } from '@gsds/astro';
+import { at, organisations } from '../../../../lib/data-protection';
+const list = [
+  ['Be responsible', 'Accountability', 'Be able to show, with records, that you follow the law.'],
+  ['Have a lawful reason', 'Lawfulness of processing', 'Get permission first, unless the law gives you another reason. Collect data from the person, not from others, when you can. Take only what you need.'],
+  ['Say what it is for', 'Specification of purpose', 'Have a clear and lawful purpose, and tell people what it is. When you no longer need the data, delete it so that nobody can put it back together.'],
+  ['Keep to that purpose', 'Compatibility of further processing', 'Do not use the data for something new, unless the person agrees or the law allows it.'],
+  ['Keep it right', 'Quality of information', 'Make sure the data is complete, correct and up to date.'],
+  ['Be open', 'Openness', 'Register with us. Before you collect data, tell people who you are, what you collect, and why.'],
+  ['Keep it safe', 'Data security safeguards', 'Protect data from loss, damage and people who should not see it. Make sure that companies who work for you do the same.'],
+  ['Let people take part', 'Data subject participation', 'Let people see their data and correct it.'],
+];
+---
+<DataProtection title="The eight principles" lede="Everyone who uses personal data must follow these. They are in section 17 of the Act." trail={[{ label: 'Organisations', path: 'organisations/' }]}>
+  <ol class="list">{list.map(([plain, legal, text]) => <li><h2>{plain}</h2><p class="legal">{legal}</p><p>{text}</p></li>)}</ol>
+  <Callout title="When you can use data without permission"><ul><li>You need it for a contract with the person.</li><li>A law allows or requires it.</li><li>It protects the person's own interests.</li><li>You need it to carry out a duty that the law gives you.</li><li>You, or someone you give it to, have another good reason that the law accepts.</li></ul></Callout>
+  <h2>How long to keep data</h2>
+  <p>Keep it only for as long as you need it for its purpose. You can keep it longer if a law or a contract says so, or if the person agrees.</p>
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/principles/' }))} />
+</DataProtection>
+<style>
+  .list.list.list { counter-reset: p; padding: 0; list-style: none; } .list.list li { position: relative; margin: 0; padding: var(--gs-space-4) 0 var(--gs-space-4) var(--gs-space-8); border-block-end: 1px solid var(--gs-color-border); counter-increment: p; } .list.list li:last-child { border-block-end: 0; } .list li:first-child { padding-block-start: 0; } .list li::before { content: counter(p); position: absolute; inset-inline-start: 0; color: var(--gs-color-action); font-size: var(--gs-text-2xl); font-weight: 700; line-height: 1.1; }
+  .list h2 { font-size: var(--gs-text-xl); line-height: 1.25; } .legal { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .list li > p:last-child { margin-block-start: var(--gs-space-2); }
+</style>

@@ -1,0 +1,25 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import { ContactDetails } from '@gsds/astro';
+import { contact, tel } from '../../../../lib/gmet';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, words, html } = inLanguage(lang);
+const c = t.contact, f = words.footer!;
+---
+<Gmet lang={lang} title={c.title} lede={c.lede}>
+  <ContactDetails title={c.office} phone={contact.phone} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} words={{ phone: f.phone.replace(/\s*:$/, ''), email: f.email.replace(/\s*:$/, ''), visit: c.address, digitalAddress: f.digitalAddress }} />
+  <p>{c.before}</p>
+  <p set:html={html(c.whatsapp)} />
+  <h2>{c.team}</h2>
+  <ul class="site-rows">
+    <li><h3>{c.forecasts}</h3><p><a href={tel(contact.forecasts)}>{contact.forecasts}</a></p></li>
+    <li><h3>{c.data}</h3><p><a href={`mailto:${contact.data}`}>{contact.data}</a></p></li>
+    <li><h3>{c.sea}</h3><p><a href={`mailto:${contact.marine}`}>{contact.marine}</a></p></li>
+    <li><h3>{c.press}</h3><p><a href={`mailto:${contact.press}`}>{contact.press}</a></p></li>
+  </ul>
+  <h2>{c.danger}</h2>
+  <p set:html={html(c.dangerText)} />
+</Gmet>

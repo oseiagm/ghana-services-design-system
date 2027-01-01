@@ -1,0 +1,17 @@
+---
+import Health from '../../../layouts/Health.astro';
+import Home from '../../../components/health/Home.astro';
+import credits from '../../../assets/health/credits.json';
+import { at, contact } from '../../../lib/health';
+const t = {
+  alt: credits.pictures.nurses.alt,
+  h1: 'Good care starts close to home', lede: 'Your nearest clinic can check your health and treat common illness. In a growing number of districts, it is free.', go: 'Where to go for care',
+  urgent: { ask: "Is someone's life in danger?", call: 'Call [112](tel:112). It is free, day and night, from any network.', more: 'What to say when you call' },
+  need: { title: 'I want to', items: [['Find a clinic or hospital', 'care/'], ['Join or renew health insurance', 'care/insurance/'], ['Get my child vaccinated', 'care/vaccines/'], ['Get help with the cost of cancer treatment', 'programmes/mahamacares/'], ['Train as a nurse or midwife', 'careers/training/']] },
+  ladder: { title: 'Start near home, and move up only if you need to', text: 'The first three places treat everyday illness, and send you to a hospital if you need one. In an emergency, you can go straight to a hospital.', free: 'Free in districts that have joined', pay: 'Bring your insurance card', actions: [['How free care works', 'programmes/free-primary-health-care/'], ['Get an insurance card', 'care/insurance/']] },
+  contact: 'Visit or call the ministry',
+};
+---
+<Health title="Ministry of Health" kind="home">
+  <Home at={at} t={t} card={{ phone: contact.phone, hours: contact.hours, email: contact.email, address: contact.address, digitalAddress: contact.digital }} />
+</Health>

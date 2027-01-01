@@ -1,0 +1,23 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Details, KeyFigures, StepList } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+---
+<Nca title="Change network, keep your number" lede="You can move to another mobile network without losing your number. This is called porting." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'before', label: 'Before you go' }, { id: 'how', label: 'How to do it' }, { id: 'after', label: 'After you move' }, { id: 'questions', label: 'Questions' }]}>
+  <KeyFigures figures={[{ value: 'Free', label: 'for everyone' }, { value: '24 hours', label: 'at most. It often takes minutes' }, { value: '30 days', label: 'before you can move again' }]} />
+  <h2 id="before">Before you go</h2>
+  <ul><li>Use up your airtime and bundles. You lose what is left.</li><li>Take out your mobile money, or ask your old network how to get it back.</li><li>Save your contacts on your phone, not on the SIM.</li><li>Check that your phone is not locked to your old network.</li><li>Pay any bill you owe. You still have to pay it after you move.</li></ul>
+  <h2 id="how">How to do it</h2>
+  <StepList><li><h3>Go to the new network</h3><p>Visit one of its shops or agents. Bring your Ghana Card. You cannot do this online.</p></li><li><h3>Fill in the form</h3><p>They check who you are and give you a new SIM.</p></li><li><h3>Send a free text from your old SIM</h3><p>They tell you what to send. This shows that the number is yours.</p></li><li><h3>Wait for the message</h3><p>Your old SIM works until the move is done. Then put in the new one.</p></li></StepList>
+  <h2 id="after">After you move</h2>
+  <p>Your new network now looks after your number. Call it if calls do not reach you, or if you lose your SIM.</p>
+  <p>Your old network must not try to win you back while the move is going on. If it does, <a href={at('complaints/')}>tell NCA</a>.</p>
+  <h2 id="questions">Questions</h2>
+  <Details summary="Can I move a fixed line?"><p>No. Only mobile numbers can move.</p></Details>
+  <Details summary="Can I move a prepaid number?"><p>Yes. Prepaid and postpaid numbers can both move. The number must be active.</p></Details>
+  <Details summary="Can I cancel?"><p>No, not after the move has started.</p></Details>
+  <Details summary="Can I move a number that belongs to my organisation?"><p>Yes. Bring a letter that says you can act for it.</p></Details>
+  <Details summary="How do I know that someone I call has moved?"><p>You hear a beep before the phone rings.</p></Details>
+  <More section="phone" slot="side" />
+</Nca>

@@ -1,0 +1,23 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Levels from '../../../../components/gmet/Levels.astro';
+import { Button } from '@gsds/astro';
+import { emergency, live, tel } from '../../../../lib/gmet';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths, safe } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, html } = inLanguage(lang);
+const w = t.warnings;
+---
+<Gmet lang={lang} title={w.title} lede={w.lede}>
+  <p>{w.always}</p>
+  <p class="site-go"><Button href={live.alerts}>{w.live}</Button></p>
+  <h2 id="colours">{w.colours}</h2>
+  <Levels words={w.levels} />
+  <h2 id="help">{w.call}</h2>
+  <p set:html={html(w.callText)} />
+  <ul class="site-rows">{[w.nadmo, w.nadmo2].map((name, i) => <li><h3>{name}</h3><p><a href={tel(emergency[i + 1]!.number)}>{emergency[i + 1]!.number}</a></p></li>)}</ul>
+  <h2>{w.ready}</h2>
+  <ul>{safe(lang).map((s) => <li><a href={at(s.path)}>{s.label}</a></li>)}</ul>
+</Gmet>

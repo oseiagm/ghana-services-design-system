@@ -1,0 +1,15 @@
+---
+import { NavigationList, Table } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, ghana, menuOf, placeColumns, sections } from '../../../../lib/nia';
+---
+<Nia title="Replace, renew or change a card" lede={sections.change.text}>
+  <NavigationList items={menuOf('change').slice(1).map((i) => ({ title: i.label, href: at(i.path), text: i.text }))} />
+  <h2>What it costs</h2>
+  <Table id="fees" caption="Fees in Ghana, by kind of office" columns={placeColumns} rows={ghana.slice(2)} />
+  <p>Abroad, the fees are different. See <a href={at('fees/')}>all fees</a>.</p>
+  <h2>Why it matters</h2>
+  <p>The law asks you to tell NIA about a change within 30 days. If you do not, without a good reason, you can get a fine or a prison sentence.</p>
+  <Side section="change" slot="side" />
+</Nia>

@@ -1,0 +1,18 @@
+{
+  "note": "Pictures from mofep.gov.gh, belonging to the Ministry of Finance. They are here only to show the example. They are not covered by this repository's licence. Ask the ministry before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "budget-cover": { "alt": "Cover of the 2027 Budget Statement and Economic Policy of the Government of Ghana, with a tractor in a green field.", "from": "https://mofep.gov.gh/sites/default/files/budget-statements/2027-Budget-Statement-and-Economic-Policy_.pdf (cover)" },
+    "new-economy-cover": { "alt": "Cover of The New Economy, 2027 to 2030, with the Black Star Gate and a large black star.", "from": "https://mofep.gov.gh/sites/default/files/budget-statements/New-Economy-Document.pdf (cover)" },
+    "financial-health": { "alt": "A speaker at a lectern in front of a full room, at the start of work on the financial inclusion strategy.", "from": "https://mofep.gov.gh/sites/default/files/inline-images/_OF_7946.jpg" },
+    "assemblies": { "alt": "Officials from the ministry, the assemblies and partners stand together for a group picture.", "from": "https://mofep.gov.gh/sites/default/files/inline-images/_OF_7306.jpg" },
+    "ceremony": { "alt": "Staff and leaders of the ministry stand with their heads bowed at the start of the awards ceremony.", "from": "https://mofep.gov.gh/sites/default/files/inline-images/6d919efd-7c05-4b75-8f90-b1e454dc9f91.jpeg" },
+    "award": { "alt": "The Deputy Minister shakes hands with a member of staff who holds a certificate.", "from": "https://mofep.gov.gh/sites/default/files/inline-images/cfb3936a-2ce1-47fe-bba7-3ad2070ac9d8.jpeg" },
+    "training": { "alt": "A trainer speaks to a room of public officers, who sit at long desks with laptops.", "from": "https://mofep.gov.gh/sites/default/files/inline-images/image%20%281%29.png" },
+    "people/forson": { "alt": "", "from": "https://mofep.gov.gh/sites/default/files/team/1_Ato.jpg.jpeg" },
+    "people/ampem": { "alt": "", "from": "https://mofep.gov.gh/sites/default/files/team/Hon%20thomas-2.png" },
+    "people/nomo": { "alt": "", "from": "https://mofep.gov.gh/sites/default/files/team/patrick_nomo_0.jpg" },
+    "people/collison": { "alt": "", "from": "https://mofep.gov.gh/sites/default/files/team/david_klotey_collison.jpg" },
+    "people/arkhurst": { "alt": "", "from": "https://mofep.gov.gh/sites/default/files/team/Sam%20Ark.png" }
+  }
+}

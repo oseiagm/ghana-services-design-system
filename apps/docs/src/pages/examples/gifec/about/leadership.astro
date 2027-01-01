@@ -1,0 +1,11 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { at, people } from '../../../../lib/gifec';
+---
+<Gifec title="Leadership" lede="The people who run GIFEC from day to day." trail={[{ label: 'About', path: 'about/' }]}>
+  <ul class="site-rows people">{people.map((p) => <li><h2>{p.name}</h2><p class="role">{p.role}</p>{p.about?.map((a) => <p>{a}</p>)}</li>)}</ul>
+  <p>The <a href={at('about/board/')}>Board of Trustees</a> decides how the fund is used.</p>
+  <More section="about" slot="side" />
+</Gifec>
+<style>.people h2 { margin: 0; font-size: var(--gs-text-xl); } .people p { margin: 0; } .role { font-weight: 600; } .role + p { margin-block-start: var(--gs-space-2); }</style>

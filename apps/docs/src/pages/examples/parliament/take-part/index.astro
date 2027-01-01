@@ -1,0 +1,15 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { NavigationList, SideNavigation } from '@gsds/astro';
+import { at, beside, live, part } from '../../../../lib/parliament';
+---
+<Parliament title="Take part" lede="Parliament works for everyone in Ghana. You do not have to wait for an election to have your say.">
+  <NavigationList items={[{ title: 'Talk to your MP', text: 'Find out who speaks for your constituency, and write to them.', href: at('members/') }, ...part.slice(1).map((p) => ({ title: p.label, text: p.text, href: at(p.path) })), { title: 'Watch a debate', text: 'Come to the public gallery, or watch online.', href: at('visit/watch/') }]} />
+  <h2>Which one do I need?</h2>
+  <ul><li>You want help with a problem in your area: talk to your MP.</li><li>You want Parliament to look into something: send a petition.</li><li>You want to change a bill before it becomes law: write to the committee.</li></ul>
+  <h2>For schools and young people</h2>
+  <p>Parliament &amp; You comes out every Wednesday in the Junior Graphic newspaper. You can also play <a href="https://www.parliament.gh/quiz">Gavel Master</a>, a quiz about how Parliament works, or <a href={at('visit/')}>bring your class to visit</a>.</p>
+  <h2>Keep up with the House</h2>
+  <p>Follow the <a href={live.whatsapp}>WhatsApp channel</a>, or read <a href={at('news/')}>the latest news</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(part, Astro.url.pathname)} />
+</Parliament>

@@ -1,0 +1,18 @@
+---
+// The words of a page, from tourism-words.ts: headings, paragraphs, lists and notices.
+import { Button, Notice } from '@gsds/astro';
+import { place } from '../../lib/tourism';
+import { atIn, fill, placeIn, say, wordsIn, type Block, type Tongue } from '../../lib/tourism-words';
+interface Props { blocks: Block[]; lang: Tongue; /** Gives the first heading an address of its own. */ first?: string }
+const { blocks, lang, first } = Astro.props;
+const t = wordsIn(lang), at = atIn(lang), beds = Object.keys(t.beds).map((id) => placeIn(lang, place(id)));
+---
+{blocks.map((b, i) => <>
+  <h2 id={i === 0 ? first : undefined}>{b.h}</h2>
+  {b.p?.map((x) => <p set:html={say(lang, x)} />)}
+  {b.ul && <ul>{b.ul.map((x) => <li>{x}</li>)}</ul>}
+  {b.info && <Notice title={b.info[0]} level={3}><p>{b.info[1]}</p></Notice>}
+  {b.danger && <Notice kind="danger" title={b.danger[0]} level={3}><p>{b.danger[1]}</p></Notice>}
+  {b.go && <p class="site-go"><Button href={at(b.go[1])}>{fill(b.go[0])}</Button></p>}
+  {b.beds && <ul class="site-rows">{beds.map((p) => <li><h3><a href={at(`places/${p.id}/`)}>{p.name}</a></h3><p>{t.beds[p.id]}</p></li>)}</ul>}
+</>)}

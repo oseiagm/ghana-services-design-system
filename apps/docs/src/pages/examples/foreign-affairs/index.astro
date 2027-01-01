@@ -1,0 +1,17 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import Home from '../../../components/foreign-affairs/Home.astro';
+import { at, countries, news } from '../../../lib/foreign-affairs';
+const to = (label: string, path: string) => ({ label, href: at(path) });
+const [advice] = news.filter((n) => n.kind === 'Travel advice');
+---
+<ForeignAffairs title="Passports, visas and help abroad" kind="home">
+  <Home ask="Where are you?" intro="We issue passports, welcome visitors, and look after Ghanaians all over the world." places={[
+    { title: 'In Ghana', links: [to('Get or renew a passport', 'passports/'), to('Find a passport centre', 'passports/centres/'), to('Legalise a document', 'documents/legalise/')] },
+    { title: 'Outside Ghana', links: [to('Find an embassy', 'missions/'), to('Travel home in an emergency', 'documents/travel-certificate/'), to('Get help abroad', 'abroad/')] },
+    { title: 'Coming to Ghana', links: [to('See if you need a visa', 'visit/'), to('Apply for an eVisa', 'visit/evisa/'), to('Visas to study or work', 'visit/other-visas/')] },
+  ]} advice={{ label: 'Travel advice', title: advice.title, href: at(`news/${advice.slug}/`), text: advice.text, more: to('What to check before you take any job abroad', 'abroad/work/') }}
+  embassy={{ alt: 'Soldiers raise a large flag of Ghana on a green lawn in Berlin', title: 'Ghana is closer than you think', text: `Our embassies, high commissions and consulates are in ${countries.length} countries. They renew passports, give visas and help in an emergency.`, action: at('missions/'), label: 'Which country are you in?', countries, button: 'Find the embassy' }}
+  big={{ number: '41', title: 'countries you can enter without a visa', text: 'From Barbados to Zimbabwe, a Ghanaian passport is enough. Most let you stay for 90 days.', link: to('See the countries', 'passports/visa-free/') }}
+  news={{ title: 'What we are working on', all: to('All news', 'news/'), items: news.filter((n) => n !== advice).slice(0, 4).map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, kind: n.kind, text: n.text })) }} />
+</ForeignAffairs>

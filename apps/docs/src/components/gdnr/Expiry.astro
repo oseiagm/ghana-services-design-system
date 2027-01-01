@@ -1,0 +1,12 @@
+---
+// What happens after a name expires, one box for each stage.
+import { stages } from '../../lib/gdnr';
+---
+<ol class="expiry">{stages.map((s, i) => <li data-stage={i}><p class="days">Day <span>{s.from} to {s.to}</span></p><div class="what"><strong>{s.title}</strong><p>{s.text}</p></div></li>)}</ol>
+<style>
+  .expiry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } li { display: grid; grid-template-rows: auto 1fr; min-inline-size: 0; }
+  .days { padding: var(--gs-space-4); font-weight: 700; font-size: var(--gs-text-lg); line-height: 1.2; } .days span { white-space: nowrap; } .what { display: grid; align-content: start; gap: var(--gs-space-2); padding: var(--gs-space-4) var(--gs-space-4) 0 0; } strong { font-size: var(--gs-text-lg); line-height: 1.25; } .what p { max-inline-size: 26ch; }
+  [data-stage="0"] .days { background: var(--gs-color-block-green); color: var(--gs-color-on-block); } [data-stage="1"] .days { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } [data-stage="2"] .days { background: var(--gs-color-block-red); color: var(--gs-color-on-block); } [data-stage="3"] .days { background: var(--gs-color-text); color: var(--gs-color-page); }
+  @media (max-width: 62rem) { .expiry { grid-template-columns: minmax(0, 1fr); } li { grid-template: auto / 9rem minmax(0, 1fr); } .what { padding: var(--gs-space-4); } .what p { max-inline-size: none; } li + li .what { border-block-start: 1px solid var(--gs-color-border); } }
+  @media (max-width: 30rem) { li { grid-template-columns: 7rem minmax(0, 1fr); } .days { padding-inline: var(--gs-space-3); } }
+</style>

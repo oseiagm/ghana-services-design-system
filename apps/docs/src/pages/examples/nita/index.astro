@@ -1,0 +1,85 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import Picture from '../../../components/nita/Picture.astro';
+import { Button, ContactDetails, Icon, NewsList, StepList, Tile } from '@gsds/astro';
+import { at, contact, portal, standards, stories } from '../../../lib/nita';
+const [lead, ...rest] = stories.filter((s) => s.kind === 'News');
+const news = [rest[0], ...stories.filter((s) => s.kind === 'Notice').slice(0, 2), rest[1]];
+// From the list of most-used services on NITA's own home page. Checking a certificate is beside it already.
+const popular = [['Certify as an IT professional', 'services/it-professionals/'], ['Register an IT company', 'services/it-companies/'], ['Find a government standard', 'standards/'], ['Report a cyber incident', 'help/report-an-incident/'], ['Use the government cloud', 'services/#government']];
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Nita title="National Information Technology Agency" kind="home">
+  <section class="hero">
+    <div class="words">
+      <h1>Setting the rules for technology in Ghana</h1>
+      <p class="lede">NITA certifies IT workers and companies, sets the standards for government systems, and runs the technology that government shares.</p>
+      <p class="site-go"><Button size="large" href={at('services/what-you-need/')} iconEnd="arrow-right">Get certified</Button><a href={at('services/check-a-certificate/')}>Check a certificate</a></p>
+    </div>
+    <div class="beside">
+      <div class="image"><Picture name="govcert" eager sizes="(max-width: 56rem) 100vw, 50vw" position="0% 50%" /></div>
+      <nav class="popular" aria-labelledby="popular"><h2 id="popular">Most used</h2><ul>{popular.map(([label, path]) => <li><Icon name="chevron-right" /><a href={at(path)}>{label}</a></li>)}</ul></nav>
+    </div>
+  </section>
+
+  <section class="wrap part">
+    <h2>What brings you here?</h2>
+    <ul class="gs-tiles">
+      <li><Tile icon="user" title="I work in IT" href={at('services/it-professionals/')}><p>Get a certificate that shows your skills.</p></Tile></li>
+      <li><Tile icon="work" title="I run an IT company" href={at('services/it-companies/')}><p>Register to supply government.</p></Tile></li>
+      <li><Tile icon="grid" title="I run a data centre" href={at('services/data-centres/')}><p>Register before you build and open.</p></Tile></li>
+      <li><Tile icon="home" title="I work in government" href={at('services/#government')}><p>Use shared cloud and hosting.</p></Tile></li>
+    </ul>
+  </section>
+
+  <section class="tint"><div class="wrap two">
+    <div class="intro"><h2>How certification works</h2><p>You apply on NITA's regulatory portal. Get your documents ready first, so you can finish in one go.</p><p class="site-go"><Button href={at('services/what-you-need/')}>See what you need</Button></p></div>
+    <StepList>
+      <li><h3>Get your documents ready</h3><p>The list depends on whether you are a person, a company or a data centre.</p></li>
+      <li><h3>Apply online</h3><p>Create an account on the <a href={portal.main}>regulatory portal</a>, fill in the form and upload your documents.</p></li>
+      <li><h3>Pay your invoice</h3><p>Pay through Ghana.Gov by <a href={at('help/paying/')}>card, mobile money, USSD or at a bank</a>.</p></li>
+      <li><h3>Get your certificate</h3><p>NITA contacts you and issues it. Anyone can then check that it is real.</p></li>
+    </StepList>
+  </div></section>
+
+  <section class="alarm">
+    <div class="image"><Picture name="govcert-desk" sizes="(max-width: 56rem) 100vw, 50vw" position="60% 50%" /></div>
+    <div class="words">
+      <h2>Is a government system under attack?</h2>
+      <p>GovCERT, the Government Computer Emergency Response Team, helps ministries, departments and agencies. Disconnect the system, but do not switch it off.</p>
+      <p class="site-go"><Button size="large" href={at('help/report-an-incident/')} iconEnd="arrow-right">What to do now</Button></p>
+    </div>
+  </section>
+
+  <section class="wrap two part">
+    <div class="intro"><h2>Standards for government systems</h2><p>Ministries, departments, agencies and assemblies use these to build systems that are safe and work together.</p><p><a href={at('standards/')}>See all standards, Acts and policies</a></p></div>
+    <ul class="site-rows">{standards.filter((s) => s.kind === 'standard').map((s) => <li><h3><a href={at(`standards/${s.slug}/`)}>{s.title}</a></h3><p>{s.text}</p></li>)}</ul>
+  </section>
+
+  <section class="tint"><div class="wrap">
+    <div class="top"><h2>Latest from NITA</h2><a href={at('news/')}>All news, notices and events</a></div>
+    <div class="news">
+      <article><div class="lead"><Picture name={lead.picture!} alt="" sizes="(max-width: 56rem) 100vw, 40rem" /></div><h3><a href={at(`news/${lead.slug}/`)}>{lead.title}</a></h3><p class="when"><time datetime={lead.date}>{day(lead.date)}</time></p><p>{lead.text}</p></article>
+      <NewsList items={news.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind }))} />
+    </div>
+  </div></section>
+
+  <section class="wrap two part last">
+    <div class="intro"><h2>Talk to NITA</h2><p>Call or email during office hours, or visit the head office in Ridge, Accra.</p><p>Not happy with a service? <a href={at('complaint/')}>Make a complaint</a>. It is free, and you do not have to give your name.</p></div>
+    <ContactDetails title="Head office" level={3} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digital} />
+  </section>
+</Nita>
+<style>
+  .hero, .alarm { display: grid; grid-template-columns: 1fr 1fr; color: var(--gs-color-on-block); } .hero { min-block-size: min(38rem, 78vh); background: var(--gs-color-block-green); } .alarm { background: var(--gs-color-block-deep); }
+  .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-5); padding-block: clamp(2.5rem, 6vw, 5.5rem); } .hero .words { padding-inline: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) clamp(1.5rem, 5vw, 5rem); } .alarm .words { padding-inline: clamp(1.5rem, 5vw, 5rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .words :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-green); --_hover: var(--gs-color-block-gold); } .words :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); } .hero .site-go > a:last-child { color: inherit; font-weight: 600; }
+  .image { position: relative; min-block-size: 16rem; overflow: hidden; } .image :global(.nita-picture) { position: absolute; inset: 0; }
+  .beside { position: relative; display: grid; } .popular { position: absolute; inset-block-end: var(--gs-space-6); inset-inline-start: var(--gs-space-6); inline-size: min(21rem, 100% - 2 * var(--gs-space-6)); padding: var(--gs-space-5); background: var(--gs-color-page); color: var(--gs-color-text); } .popular h2 { font-size: var(--gs-text-xl); } .popular ul { margin-block-start: var(--gs-space-2); padding: 0; list-style: none; }
+  .popular li { display: flex; align-items: center; gap: var(--gs-space-2); } .popular li :global(.gs-icon) { flex: none; inline-size: 1rem; block-size: 1rem; color: var(--gs-color-action); } .popular a { display: flex; align-items: center; min-block-size: var(--gs-target); } .popular a:not(:hover) { text-decoration: none; }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); } .part > .gs-tiles { margin-block-start: var(--gs-space-6); }
+  .two { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .intro { display: grid; gap: var(--gs-space-4); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-3) var(--gs-space-6); } .news { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: start; margin-block-start: var(--gs-space-6); }
+  .lead { aspect-ratio: 3 / 2; overflow: hidden; } article { display: grid; gap: var(--gs-space-3); } article h3 { font-size: var(--gs-text-2xl); line-height: 1.15; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (max-width: 56rem) { .popular { position: static; inline-size: auto; padding: var(--gs-space-6) var(--gs-gutter); background: var(--gs-color-surface); } .hero, .alarm, .two, .news { grid-template-columns: minmax(0, 1fr); } .hero { min-block-size: 0; } .image { min-block-size: 0; aspect-ratio: 16 / 10; } .hero .words, .alarm .words { padding-inline: var(--gs-gutter); } .part, .tint { padding-block: var(--gs-space-8); } .news { gap: var(--gs-space-6); } }
+</style>

@@ -1,0 +1,19 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { SideNavigation, Tabs } from '@gsds/astro';
+import { beside, business, file, papers, size } from '../../../../lib/parliament';
+const tidy = (s: string) => s.replace(/^(Order Paper|Votes and Proceedings|Business Statement)( Add)?( \d)?\s*(for|-)?\s*(the )?/, (_, _a, add, n) => add ? `Addendum${n ?? ''}, ` : '').replace(/^Hansard /, '').replace(/(\d+)(st|nd|rd|th)(?! Week)/g, '$1').replace(/,? (20\d\d)/g, ' $1').replace(/day, /g, 'day ').replace(/^(\d+\w+) Week ?\(/, '$1 week (').replace(/Dec\.? /, 'December ').replace('December ember', 'December').replace(/ - /g, ' to ');
+const kinds = [{ id: 'order', label: 'Order Papers', key: 'OP', text: 'The agenda for a sitting. An addendum adds something to it.' }, { id: 'votes', label: 'Votes', key: 'VP', text: 'Votes and Proceedings are the short record of a sitting. They say who was there and what was decided.' }, { id: 'hansard', label: 'Hansard', key: 'HS', text: 'The Official Report. It has every word that was said in the House.' }, { id: 'business', label: 'Business Statements', key: 'BS', text: 'What the House planned to do each week.' }] as const;
+---
+<Parliament title="Order Papers, votes and Hansard" lede="The agenda and the record of each sitting. The newest are first." trail={[{ label: 'Business', path: 'business/' }]}>
+  <Tabs label="Kinds of paper" tabs={kinds.map((k) => ({ id: k.id, label: k.label }))}>
+    {kinds.slice(0, 1).map((k) => <Fragment slot="order"><p>{k.text}</p><ul class="site-rows">{papers[k.key].map((p) => <li><a href={file(p.file)}>{tidy(p.t)}</a><span>PDF, {size(p.kb)}</span></li>)}</ul></Fragment>)}
+    {kinds.slice(1, 2).map((k) => <Fragment slot="votes"><p>{k.text}</p><ul class="site-rows">{papers[k.key].map((p) => <li><a href={file(p.file)}>{tidy(p.t)}</a><span>PDF, {size(p.kb)}</span></li>)}</ul></Fragment>)}
+    {kinds.slice(2, 3).map((k) => <Fragment slot="hansard"><p>{k.text}</p><ul class="site-rows">{papers[k.key].map((p) => <li><a href={file(p.file)}>{tidy(p.t)}</a><span>PDF, {size(p.kb)}</span></li>)}</ul></Fragment>)}
+    {kinds.slice(3).map((k) => <Fragment slot="business"><p>{k.text}</p><ul class="site-rows">{papers[k.key].map((p) => <li><a href={file(p.file)}>{tidy(p.t)}</a><span>PDF, {size(p.kb)}</span></li>)}</ul></Fragment>)}
+  </Tabs>
+  <h2>Older papers</h2>
+  <p>Parliament keeps earlier <a href="https://www.parliament.gh/docs?type=OP">Order Papers</a>, <a href="https://www.parliament.gh/docs?type=VP">Votes and Proceedings</a> and <a href="https://www.parliament.gh/docs?type=HS">Hansard</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(business, Astro.url.pathname)} />
+</Parliament>
+<style>.site-rows { margin-block-start: var(--gs-space-4); } .site-rows > li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--gs-space-1) var(--gs-space-5); padding-block: var(--gs-space-3); } .site-rows a { font-weight: 600; } .site-rows span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

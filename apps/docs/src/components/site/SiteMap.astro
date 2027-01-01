@@ -1,0 +1,6 @@
+---
+interface Props { groups: { title: string; path?: string; links: { label: string; path: string }[] }[]; at: (path?: string) => string }
+const { groups, at } = Astro.props;
+---
+<div class="map">{groups.map((g) => <section><h2>{g.path ? <a href={at(g.path)}>{g.title}</a> : g.title}</h2><ul>{g.links.map((l) => <li><a href={at(l.path)}>{l.label}</a></li>)}</ul></section>)}</div>
+<style>:global(.prose.text) { max-inline-size: none; } .map { columns: 3 17rem; column-gap: var(--gs-space-8); } section { break-inside: avoid; margin-block-end: var(--gs-space-7); } h2 { font-size: var(--gs-text-xl); } ul { margin-block-start: var(--gs-space-2); padding: 0; list-style: none; } li a { display: inline-block; padding-block: 0.375rem; } a:not(:hover) { text-decoration: none; }</style>

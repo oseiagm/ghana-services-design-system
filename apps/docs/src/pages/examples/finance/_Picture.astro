@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../../assets/finance/credits.json';
+interface Props { name: keyof typeof credits.pictures; sizes: string; eager?: boolean; position?: string; alt?: string }
+const { name, sizes, eager, position = 'center', alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../assets/finance/**/*.webp', { eager: true });
+const file = files[`../../../assets/finance/${name}.webp`].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[...new Set([320, 480, 800, 1200].filter((w) => w < file.width).concat(file.width))]} sizes={sizes} quality={72}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'fin-picture' }} style={`object-position:${position}`} />
+<style is:global>.fin-picture { display: block; block-size: 100%; } .fin-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

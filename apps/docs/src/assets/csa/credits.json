@@ -1,0 +1,30 @@
+{
+  "note": "Pictures from csa.gov.gh, belonging to the Cyber Security Authority. They are here only to show the example. They are not covered by this repository's licence. Ask the Authority before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": {
+      "alt": "",
+      "from": "https://www.csa.gov.gh/images/CSA_LOGO_blue.png",
+      "changed": "Cut to a circle and made smaller."
+    },
+    "school-talk": {
+      "alt": "An officer of the Cyber Security Authority speaks to students through a microphone.",
+      "from": "https://www.csa.gov.gh/images/news/VRA5.jpg"
+    },
+    "children-talk": {
+      "alt": "An officer of the Authority speaks at a lectern during a session for children at Parliament.",
+      "from": "https://www.csa.gov.gh/images/news/strangers4.jpeg"
+    },
+    "director-general": {
+      "alt": "Divine Selase Agbeti speaks into a microphone at a lectern.",
+      "from": "https://www.csa.gov.gh/images/news/HO5.jpg"
+    },
+    "opening": {
+      "alt": "Officials stand in a row on a stage at the opening of National Cyber Security Awareness Month 2026.",
+      "from": "https://www.csa.gov.gh/images/news/NATIONALCYBER5.jpg"
+    }
+  },
+  "lists": {
+    "providers.json": "https://www.csa.gov.gh/csp-in-good-standing-as-at-21-10-2026.php"
+  }
+}

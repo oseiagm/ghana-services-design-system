@@ -1,0 +1,27 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import { Button, ContactDetails, NavigationList, Notice } from '@gsds/astro';
+import { contact } from '../../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, at, say, html, hours, own, details } = inLanguage[lang], a = t.abroad, english = say(a.english);
+---
+<ForeignAffairs lang={lang} title={s.abroad} lede={say(a.lede)}>
+  <Notice title={say(a.danger)} kind="danger" level={2}><p set:html={html(a.dangerText)} /></Notice>
+  <h2>{say(a.happened)}</h2>
+  <NavigationList items={[
+    { title: say(a.home), text: say(a.homeText), href: at('documents/travel-certificate/') },
+    { title: say(a.lost), text: english, href: at('../passports/lost-passport/') },
+    { title: say(a.death), text: english, href: at('../abroad/death/') },
+    { title: say(a.work), text: english, href: at('../abroad/work/') },
+    { title: say(a.police), text: english, href: at('../abroad/police-clearance/') },
+    { title: say(a.citizen), text: english, href: at('../abroad/citizenship/') },
+  ]} />
+  <h2>{say(a.before)}</h2>
+  <ul>{a.beforeList.map((b) => <li set:html={html(b)} />)}</ul>
+  <h2>{say(a.live)}</h2>
+  <p>{say(a.liveText)}</p>
+  <p class="site-go"><Button href={at('missions/')}>{s.find}</Button></p>
+  <ContactDetails title={say(a.bureau)} phone={contact.phone} hours={hours(contact.hours)} email={contact.email} address={own(contact.address)} digitalAddress={contact.digitalAddress} words={details} />
+</ForeignAffairs>

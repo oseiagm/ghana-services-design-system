@@ -1,0 +1,28 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, Details, StepList } from '@gsds/astro';
+import { at, complaint, contact, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Complain to us" lede="Write to our Executive Secretary about a licensed courier or Ghana Post. We look into it within 30 days." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <h2>Before you write</h2>
+  <p>Tell the courier what is wrong, and give it a chance to fix it. Keep its answer.</p>
+  <h2>What to put in your complaint</h2>
+  <ul><li>The name of the courier</li><li>The tracking or receipt number</li><li>What was in the parcel, and what it was worth</li><li>The dates, and what went wrong</li><li>What the courier said</li><li>What you want to happen</li><li>Your name and phone number</li></ul>
+  <p>Add photos, and a copy of your receipt.</p>
+  <h2>Send it</h2>
+  <p class="site-go"><Button href={complaint} icon="mail">Write an email</Button><a href={tel(contact.hotline)}>{contact.hotline}</a></p>
+  <p>The email has these questions in it already. You send it from your own address, to <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <Details summary="Send a letter, or come to us"><p>Write to the Executive Secretary, Postal and Courier Services Regulatory Commission, {contact.post}. Or bring your letter to {contact.address}.</p><p>If you cannot write, call <a href={tel(contact.hotline)}>{contact.hotline}</a> and ask for help.</p></Details>
+  <h2>What happens next</h2>
+  <StepList>
+    <li><h3>A committee looks into it</h3><p>This is the job of our consumer complaints committee. It takes up to 30 days.</p></li>
+    <li><h3>We tell you what we found</h3><p>You and the courier both get our findings, and what we think should be done.</p></li>
+    <li><h3>We check that it is done</h3><p>We follow up with the courier.</p></li>
+  </StepList>
+  <p>If you have heard nothing after 30 days, call us.</p>
+  <h2>If you were charged unfairly</h2>
+  <p>We can also <a href={at('law/unfair/')}>settle a dispute about charges</a>.</p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

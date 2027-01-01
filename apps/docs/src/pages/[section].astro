@@ -4,7 +4,7 @@ import Opener from '../components/Opener.astro';
 import { Card } from '@gsds/astro';
 import { sections } from '../lib/site';
 import { url } from '../lib/url';
-export function getStaticPaths() { return Object.entries(sections).map(([slug, section]) => ({ params: { section: slug }, props: { section } })); }
+export function getStaticPaths() { return Object.entries(sections).filter(([slug]) => slug !== 'examples').map(([slug, section]) => ({ params: { section: slug }, props: { section } })); }
 const { section } = Astro.props;
 ---
 <Base title={section.title} description={section.lede}>

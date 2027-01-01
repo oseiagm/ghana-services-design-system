@@ -1,0 +1,17 @@
+---
+import Health from '../../../layouts/Health.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/health';
+---
+<Health title="Privacy" lede="You can use this website without telling us who you are." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'health', label: 'Your health' }, { id: 'others', label: 'Other websites' }, { id: 'rights', label: 'Your rights' }]}>
+  <h2 id="collect">What we collect</h2>
+  <p>You do not need an account. We do not use advertising cookies, and we do not follow you to other websites.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="health">Your health</h2>
+  <p>This website never asks about your health. Please do not send medical records or ID numbers by email. If you need care, talk to a health worker.</p>
+  <h2 id="others">Other websites</h2>
+  <p>You renew insurance, apply to train, apply for a job and make a health declaration on other official websites. Each one has its own privacy notice.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) protects information about you. To ask what the ministry holds about you, email <a href={`mailto:${contact.email}?subject=Privacy`}>{contact.email}</a>. If you are not happy with the answer, you can complain to the Data Protection Commission.</p>
+</Health>

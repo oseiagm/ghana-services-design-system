@@ -1,6 +1,6 @@
 import { browser as engine, engine as engineName } from './browser.mjs';
 import { AxeBuilder } from '@axe-core/playwright';
-// node tests/smoke.mjs <url> [forms|focus|header|parts]. Without a part, everything runs.
+// node tests/smoke.mjs <url> [forms|focus|header|menu|parts]. Without a part, everything runs.
 const base = process.argv[2];
 const part = process.argv[3];
 const check0 = (name, ok) => console.log(name, ok ? 'ok' : 'FAIL');
@@ -35,6 +35,21 @@ if (runs('focus')) for (const colorScheme of ['light', 'dark']) for (const [path
 }
 // The menu bar leaves when scrolling down and returns when scrolling up, with room around its search button.
 // It stays for the keyboard, and tabbing back to the top row brings that into view.
+// The cookie banner is there too, so the page does not jump.
+// The mode button is there, in its place and with the right words, before any of the page's own scripts arrive. A press changes the page at once.
+if (runs('header')) await Promise.all(['', 'examples/dvla/'].flatMap((path) => ['light', 'dark'].map(async (colorScheme) => {
+  const m = await (await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme })).newPage();
+  let open; const gate = new Promise((done) => { open = done; });
+  await m.route('**/*', async (route) => { if (route.request().resourceType() === 'script') await gate; await route.continue().catch(() => {}); });
+  // Not fonts.ready: Firefox and Safari hold that back until the scripts arrive, and this check holds the scripts.
+  const look = () => m.evaluate(() => { const e = document.querySelector('[data-theme-toggle]'), r = e.getBoundingClientRect(); return { left: Math.round(r.left), wide: r.width > 0, says: e.innerText.replace(/\s+/g, ' ').trim(), asks: Math.round(document.querySelector('.gs-cookie-banner')?.offsetHeight ?? -1) }; });
+  await m.goto(base + path, { waitUntil: 'commit' }); await m.waitForSelector('footer', { state: 'attached' }); await m.waitForFunction(() => getComputedStyle(document.body).margin === '0px'); await m.evaluate(() => Promise.all([...document.fonts].filter((f) => f.status === 'loading').map((f) => f.loaded))); await m.waitForTimeout(300);
+  const early = await look(); open(); await m.waitForLoadState('load'); await m.waitForTimeout(300); const late = await look();
+  const fast = await m.evaluate(() => { const was = getComputedStyle(document.body).backgroundColor; document.querySelector('[data-theme-toggle]').click(); return getComputedStyle(document.body).backgroundColor !== was; });
+  const word = colorScheme === 'dark' ? 'Light mode' : 'Dark mode';
+  check0(`mode button before scripts, ${path || 'home'} ${colorScheme}`, early.wide && early.says.includes(word) && early.says === late.says && Math.abs(early.left - late.left) <= 4 && early.asks === late.asks && early.asks !== 0 && fast || console.log(early, late, fast));
+})));
+
 if (runs('header')) for (const width of [1280, 360]) {
   const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })).newPage(); await m.goto(base);
   const bar = () => m.evaluate(() => { const s = document.querySelector('[data-site]'), h = s.getBoundingClientRect(), f = s.querySelector('.mini-find').getBoundingClientRect(), row = [...s.querySelectorAll('.wide, .narrow')].find((e) => e.offsetParent).getBoundingClientRect(); return { bar: Math.round(h.bottom), above: Math.round(f.top - Math.max(row.top, 0)), below: Math.round(h.bottom - f.bottom) }; });
@@ -59,7 +74,7 @@ if (runs('header')) for (const colorScheme of ['light', 'dark']) {
   console.log('menu', colorScheme, opened && turns && escaped && away && !v.length ? 'ok' : `FAIL ${JSON.stringify({ opened, arrows, escaped, away, v })}`);
 }
 // The phone menu: opens over the page, reaches every link by scrolling, closes by Escape, outside press and tabbing out.
-if (runs('header')) for (const [width, height, from] of [[360, 740, 0], [360, 740, 900], [320, 568, 900], [740, 360, 0]]) {
+if (runs('menu')) for (const [width, height, from] of [[360, 740, 0], [360, 740, 900], [320, 568, 900], [740, 360, 0]]) {
   const m = await (await b.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce', colorScheme: from ? 'dark' : 'light' })).newPage(); await m.goto(base + 'components/tag/');
   if (from) { await m.mouse.move(100, 300); await m.mouse.wheel(0, from); await m.waitForTimeout(400); await m.mouse.wheel(0, -60); await m.waitForTimeout(400); }
   const toggle = m.locator('.narrow > summary'), menu = m.locator('.narrow > nav'); const open = () => menu.isVisible();
@@ -80,7 +95,7 @@ if (runs('header')) for (const [width, height, from] of [[360, 740, 0], [360, 74
   console.log('phone menu', `${width}x${height} from ${from}`, ok ? 'ok' : 'FAIL', JSON.stringify(r));
 }
 // The name, mode switch and search share one row without touching, and the switch says what it does.
-if (runs('header')) for (const width of [1280, 800, 360, 320]) {
+if (runs('menu')) for (const width of [1280, 800, 360, 320]) {
   const m = await (await b.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', colorScheme: 'light' })).newPage(); await m.goto(base);
   const button = m.getByRole('button', { name: 'Switch to dark mode' }); const named = await button.count() === 1;
   const r = await m.evaluate(() => { const box = (x) => document.querySelector(x).getBoundingClientRect(); const [name, mode, find] = ['.brand', '[data-theme-toggle]', '.find'].map(box); return { apart: name.right < mode.left && mode.right < find.right - 40 && mode.right <= box('.disc').left, big: mode.width >= 44 && mode.height >= 44, wide: document.documentElement.scrollWidth <= innerWidth, honest: !/official/i.test(document.querySelector('[data-site]').firstElementChild.textContent) }; });
@@ -183,7 +198,7 @@ if (runs('parts')) {
   await m.fill('#region', 'nowhere'); await m.keyboard.press('Tab'); check('autocomplete no match sends nothing', await sent() === '');
   await m.goto(base + 'components/password-input/'); const rule = m.locator('#new-password-rule'); await m.fill('#new-password', 'short'); const early = await rule.getAttribute('data-met'); await m.fill('#new-password', 'three random words'); check('password length', early === null && await rule.getAttribute('data-met') === '');
   await m.goto(base + 'components/share/'); await m.click('[data-gs-share] button'); await m.waitForTimeout(200);
-  check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://example.com/market-permit/' && (await m.textContent('[data-gs-share] button')).includes('Link copied'));
+  check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://statsghana.gov.gh/' && (await m.textContent('[data-gs-share] button')).includes('Link copied'));
   await m.goto(base + 'components/account-menu/'); await m.click('.gs-account summary'); const signOut = m.getByRole('button', { name: 'Sign out' }); const menuOpen = await signOut.isVisible();
   const menuAxe = (await new AxeBuilder({ page: m }).include('.stage').analyze()).violations.map((v) => v.id); await signOut.focus(); await m.keyboard.press('Escape');
   check(`account menu ${menuAxe}`, menuOpen && !menuAxe.length && !(await signOut.isVisible()) && await m.evaluate(() => document.activeElement.tagName === 'SUMMARY'));
@@ -196,29 +211,30 @@ if (runs('parts')) {
   await m.goto(base + 'components/header/'); await m.locator('[data-preview-width]').first().click(); await m.waitForTimeout(700);
   const nav = m.locator('.gs-header__nav').first(); const folded = !(await nav.isVisible()); await m.locator('.gs-header__menu').first().click(); const shown = await nav.isVisible(); await m.keyboard.press('Escape');
   check('header menu', folded && shown && !(await nav.isVisible()));
-  // The whole example application: wrong answers first, then through to the end.
-  await m.setViewportSize({ width: 360, height: 800 }); await m.goto(base + 'examples/permit/'); await m.click('text=Start now'); await m.waitForFunction(() => document.querySelector('[data-details]')?.noValidate);
-  await m.click('text=Continue');
-  check('form errors', await m.locator('.gs-error-summary li').count() === 3 && (await m.title()).startsWith('Error: ') && await m.evaluate(() => document.activeElement.className === 'gs-error-summary'));
+  // A whole form on an example website: wrong answers first, then through to the end.
+  await m.setViewportSize({ width: 360, height: 800 }); await m.goto(base + 'examples/nita/complaint/'); await m.click('main >> text=Start now'); await m.waitForFunction(() => document.querySelector('[data-form]')?.noValidate);
+  await m.click('text=Continue'); const empty = await m.locator('.gs-error-summary li').count();
+  await m.fill('#what', 'The portal did not accept my invoice number.'); await m.click('text=Continue'); await m.waitForURL('**/your-details/'); await m.waitForFunction(() => document.querySelector('[data-form]')?.noValidate);
+  await m.locator('label', { hasText: 'Phone me' }).click(); await m.fill('#phone', '123'); await m.click('text=Continue');
+  check('form errors', empty === 1 && await m.locator('.gs-error-summary li').count() === 1 && (await m.title()).startsWith('Error: ') && await m.evaluate(() => document.activeElement.className.includes('gs-error-summary')));
   const bad = (await new AxeBuilder({ page: m }).analyze()).violations.map((v) => v.id); check(`form errors axe ${bad}`, !bad.length);
-  await m.fill('#name', 'Kofi Example'); await m.fill('#phone', '+233 24 111 1111'); await m.fill('#address', 'ga 111 1111'); await m.selectOption('#market', 'Sample Market'); await m.click('text=Continue');
-  await m.waitForURL('**/check/'); const shownAnswers = await m.locator('.gs-summary-list').textContent();
-  check('form answers', ['Kofi Example', '024 111 1111', 'GA-111-1111'].every((t) => shownAnswers.includes(t)) && !m.url().includes('Kofi'));
-  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); await m.waitForURL(/\/done\//); check('form done', (await m.textContent('main')).includes('024 111 1111'));
+  await m.fill('#phone', '+233 24 111 1111'); await m.fill('#name', 'Kofi Mensah'); await m.click('text=Continue');
+  await m.waitForURL('**/check/'); await m.waitForFunction(() => document.querySelector('.gs-summary-list').textContent.includes('Kofi')); const shownAnswers = await m.locator('.gs-summary-list').textContent();
+  check('form answers', ['Kofi Mensah', '024 111 1111', 'my invoice number'].every((t) => shownAnswers.includes(t)) && !m.url().includes('Kofi'));
+  await m.click('main >> text=Finish'); await m.waitForURL('**/done/'); await m.waitForTimeout(200); check('form done', await m.evaluate(() => sessionStorage.length === 0));
   // Cookies: asks once, remembers, and can be changed.
-  await m.goto(base + 'examples/agency/'); const cookies = m.locator('.gs-cookie-banner');
-  const asked = await cookies.isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-example-cookies');
+  await m.goto(base + 'examples/nita/'); const cookies = m.locator('.gs-cookie-banner');
+  const asked = await cookies.isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-nita-cookies');
   await m.click('text=Reject extra cookies'); const told = !(await cookies.isVisible()) && await m.evaluate(() => document.activeElement.tagName === 'MAIN' && document.querySelector('.gs-cookie-banner + [role=status]').textContent === 'You rejected extra cookies.');
   await m.reload(); await m.waitForTimeout(400);
-  check('cookies asked once', asked && told && !(await cookies.isVisible()) && (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'no'));
-  await m.goto(base + 'examples/cookies/'); await m.waitForFunction(() => document.querySelector('[data-cookie-form] input:checked')); await m.locator('[data-cookie-form] input[value=yes]').check(); await m.click('text=Save my choice');
-  check('cookies changed', (await c.cookies()).some((k) => k.name === 'gs-example-cookies' && k.value === 'yes') && await m.locator('[data-saved]').isVisible());
+  check('cookies asked once', asked && told && !(await cookies.isVisible()) && (await c.cookies()).some((k) => k.name === 'gs-nita-cookies' && k.value === 'no'));
+  await m.goto(base + 'examples/nita/cookies/'); await m.waitForFunction(() => document.querySelector('[data-cookie-form] input:checked')); await m.locator('[data-cookie-form] input[value=yes]').check(); await m.click('text=Save my choice');
+  check('cookies changed', (await c.cookies()).some((k) => k.name === 'gs-nita-cookies' && k.value === 'yes') && await m.locator('[data-saved]').isVisible());
   await m.goto(base + 'components/cookie-banner/'); await m.click('.stage >> text=Accept extra cookies'); const gone = !(await m.locator('.stage .gs-cookie-banner').isVisible()); await m.click('text=Show the banner again'); check('cookies preview saves nothing', gone && await m.locator('.stage .gs-cookie-banner').isVisible() && !(await c.cookies()).some((k) => k.name === 'gs-cookies'));
-  const slow = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await slow.goto(base + 'examples/permit/details/'); await slow.click('text=Continue'); await slow.waitForTimeout(300);
-  check('form without JS stops when empty', slow.url().endsWith('/details/'));
-  await slow.fill('#name', 'Kofi Example'); await slow.fill('#phone', '0241111111'); await slow.selectOption('#market', 'Sample Market'); await slow.click('text=Continue'); await slow.waitForURL(/\/check\//); const first = slow.url();
-  await slow.goto(base + 'examples/permit/pay/'); await slow.click('button:has-text("Pay GH")'); await slow.waitForURL(/\/done\//);
-  check('form without JS keeps answers out of the address', !/Kofi|024/.test(first + slow.url()));
+  const slow = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await slow.goto(base + 'examples/nita/complaint/what-happened/'); await slow.click('text=Continue'); await slow.waitForTimeout(300);
+  check('form without JS stops when empty', slow.url().endsWith('/what-happened/'));
+  await slow.fill('#what', 'Kofi 024'); await slow.click('text=Continue'); await slow.waitForURL(/\/your-details\//);
+  check('form without JS keeps answers out of the address', !/Kofi|024/.test(slow.url()));
   const plain = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } })).newPage();
   await plain.goto(base + 'components/tabs/'); check('tabs without JS', await plain.locator('.stage .gs-tabs__panel:visible').count() === 3);
   await plain.goto(base + 'components/autocomplete/'); check('autocomplete without JS', await plain.locator('select#region').isVisible());

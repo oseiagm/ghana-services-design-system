@@ -1,5 +1,5 @@
 import { FileDownload } from '@gsds/react';
 
 export default function Example() {
-  return <FileDownload title="Market stall rules 2027" href="#file" type="PDF" size="240 KB" pages={4} />;
+  return <FileDownload title="2025 Citizens' Budget" href="#file" type="PDF" size="2.6 MB" pages={24} />;
 }

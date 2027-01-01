@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import office from '../../../../assets/gmet/head-office.webp';
+import credits from '../../../../assets/gmet/credits.json';
+import { NavigationList } from '@gsds/astro';
+import { about, at } from '../../../../lib/gmet';
+---
+<Gmet title="About us" lede="We watch the weather and climate of Ghana, and tell people what is coming.">
+  <figure><Picture src={office} alt={credits.pictures['head-office'].alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 46rem" quality={74} loading="eager" /></figure>
+  <h2>What we do</h2>
+  <ul><li>We make forecasts for the public, farmers, the sea and aircraft.</li><li>We warn people about dangerous weather.</li><li>We run Ghana’s weather stations.</li><li>We keep the country’s weather records, and give data to those who ask.</li><li>We advise the Government on weather and climate.</li></ul>
+  <h2>Our purpose</h2>
+  <p>Our mission is to provide efficient weather and climate services for social and economic development in Ghana. We want to be the best weather service in the region.</p>
+  <p>Our quality management has met the international standard ISO 9001:2015 since March 2025.</p>
+  <h2>Who we report to</h2>
+  <p>We are a government agency. We report to the Minister for Communication, Digital Technology and Innovations.</p>
+  <h2>More about us</h2>
+  <NavigationList items={about.slice(1).map((a) => ({ title: a.label, text: a.text, href: at(a.path) }))} />
+  <Aside slot="side" section="about" />
+</Gmet>
+<style>figure { margin: 0 0 var(--gs-space-6); } figure :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; }</style>

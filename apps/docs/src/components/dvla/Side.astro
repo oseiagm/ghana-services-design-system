@@ -1,0 +1,11 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, at, find, groups, of } from '../../lib/dvla';
+interface Props { section: 'drivers' | 'vehicles' | 'find' | 'about' }
+const { section } = Astro.props;
+const list = (items: { label: string; path: string }[]) => items.map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) }));
+const menu = section === 'find' ? { title: 'Find', items: list(find) } : section === 'about' ? { title: 'About', items: list(about) }
+  : { title: groups[section].title, items: list([...(section === 'drivers' ? [{ label: 'Your first licence', path: 'drivers/first-licence/' }] : []), ...of(section).map((s) => ({ label: s.title, path: `${section}/${s.slug}/` }))]) };
+---
+<SideNavigation label="In this section" groups={[menu]} />

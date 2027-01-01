@@ -1,0 +1,8 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/gdcl';
+---
+<Gdcl title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The buttons that start an email need an email app on your phone or computer. If you do not have one, call us. Some links lead to other websites, which may not work as well with a screen reader or a keyboard.</p></Accessibility>
+</Gdcl>

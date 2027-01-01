@@ -1,0 +1,48 @@
+---
+import Csa from '../../../layouts/Csa.astro';
+import Hero from '../../../components/csa/Hero.astro';
+import Happened from '../../../components/csa/Happened.astro';
+import Talk from '../../../components/csa/Talk.astro';
+import { Button, NewsList } from '@gsds/astro';
+import { alertLink, alerts, at, report, say, stories } from '../../../lib/csa';
+const happened = [
+  ['Someone took money from my mobile money or bank', 'scams/mobile-money/#now'], ['I paid for something and it never came', 'scams/online-shopping/#now'],
+  ['Someone says they will share my private pictures', 'scams/blackmail/#now'], ['Someone is using my WhatsApp', 'scams/whatsapp/#now'],
+  ['I opened a link, or gave my password', 'scams/fake-messages/#now'], ['I paid into an investment', 'scams/investment/#now'],
+  ['It happened to a child', 'advice/children/#happened'], ['My organisation was attacked', 'report/organisations/'],
+];
+const [lead, ...more] = alerts;
+---
+<Csa title="Cyber Security Authority" kind="home">
+  <Hero title="Scammed, hacked or threatened online?" say="Call or text, day and night" form="Report online" first={{ title: 'Do this first', list: [['Stop replying.', 'Do not send more money.'], ['Call your bank or mobile money network', 'if money has gone, or if you gave a PIN or code.'], ['Keep the messages.', 'Take pictures of names, numbers and payments.'], [`Tell us on ${report.short}.`, '']] }} />
+  <Happened title="What happened?" all="See all scams" href={at('scams/')} items={happened.map(([label, path]) => ({ label: label!, href: at(path) }))} />
+
+  <section class="tint"><div class="wrap part alerts">
+    <article><p class="when">Latest alert, <time datetime={lead!.date}>{say(lead!.date)}</time></p><h2><a href={at(`scams/${lead!.guide}/`)}>{lead!.title}</a></h2><p class="lede">From January to October 2026, people reported 676 shopping scams and lost more than GH₵ 1.7 million. {lead!.text}</p><p class="site-go"><Button href={at(`scams/${lead!.guide}/`)}>How to shop safely</Button></p></article>
+    <div><ul class="site-rows">{more.slice(0, 4).map((a) => <li><h3><a href={a.guide ? at(`scams/${a.guide}/`) : alertLink(a.n)}>{a.title}</a></h3><p>{a.text}</p></li>)}</ul><p class="all"><a href={at('alerts/')}>All alerts</a></p></div>
+  </div></section>
+
+  <Talk title="Talk about it at home, before it happens" text="Many children who are bullied or threatened online do not tell anyone, because they are afraid. Let them know that they can always come to you." button="Keep children safe online" href={at('advice/children/')} />
+
+  <section class="wrap part org">
+    <div><h2>For organisations</h2><p>The Authority also makes sure that the people who protect computers in Ghana are trained, checked and licensed.</p></div>
+    <ul class="site-rows">
+      <li><h3><a href={at('licences/check/')}>Check a cybersecurity company</a></h3><p>Do this before you sign a contract. It is against the law to work without a licence.</p></li>
+      <li><h3><a href={at('licences/')}>Get a licence or accreditation</a></h3><p>For companies, professionals, forensic labs and operations centres.</p></li>
+      <li><h3><a href={at('report/organisations/')}>Report an attack within 24 hours</a></h3><p>The law asks every organisation to do this.</p></li>
+      <li><h3><a href={at('critical-systems/')}>Protect a critical system</a></h3><p>Rules for banks, hospitals, power, water and nine other sectors.</p></li>
+    </ul>
+  </section>
+
+  <section class="tint"><div class="wrap part org">
+    <div><h2>News</h2><p><a href={at('news/')}>All news</a></p></div>
+    <NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  </div></section>
+</Csa>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .part { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); }
+  .alerts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-6) var(--gs-space-9); } article { display: grid; align-content: start; gap: var(--gs-space-4); } article h2 { font-size: var(--gs-text-3xl); } .when { color: var(--gs-color-text-muted); } .site-rows { margin: 0; } .all { margin-block-start: var(--gs-space-4); }
+  .org { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gs-space-6) var(--gs-space-8); } .org > div:first-child { display: grid; align-content: start; gap: var(--gs-space-4); }
+  @media (max-width: 56rem) { .alerts, .org { grid-template-columns: minmax(0, 1fr); } .part { padding-block: var(--gs-space-8); } }
+</style>

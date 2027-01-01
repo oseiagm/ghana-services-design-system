@@ -1,0 +1,10 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Button } from '@gsds/astro';
+import { type Local } from '../../../../lib/csa';
+import { inLanguage, paths } from '../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, words } = inLanguage(lang);
+---
+<Csa lang={lang} title={words.thanks.title} lede={words.thanks.text} feedback={false}><p class="site-go"><Button href={at()}>{t.back}</Button></p></Csa>

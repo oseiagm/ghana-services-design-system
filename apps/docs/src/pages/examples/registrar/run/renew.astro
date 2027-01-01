@@ -1,0 +1,29 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Notice, StepList, SummaryList } from '@gsds/astro';
+import { at, online, paper } from '../../../../lib/registrar';
+---
+<Registrar title="Renew a business name or partnership" lede="You renew once a year. It takes a few minutes on any mobile phone." trail={[{ label: 'Run a business', path: 'run/' }]}>
+  <Notice kind="warning" title="Renew by 17 January 2027"><p>Business names that are still not renewed on that day will be removed from the register. Pay for any years you missed as well.</p></Notice>
+  <SummaryList rows={[{ label: 'Business name', value: 'GH₵ 70.00 for each year' }, { label: 'Partnership', value: 'GH₵ 100.00 for each year' }]} />
+  <h2 id="phone">Renew by phone</h2>
+  <p>You do not need the internet or an app. Have your registration number ready. It looks like BN223292011 or PN005402019.</p>
+  <StepList>
+    <li><h3>Dial *222#</h3><p>Choose option 4, ORC.</p></li>
+    <li><h3>Enter your registration number</h3><p>Use BN for a business name and PN for a partnership.</p></li>
+    <li><h3>Choose option 1, File Annual Renewal</h3><p>Option 2 shows what you filed before.</p></li>
+    <li><h3>Check what you owe</h3><p>You see the amount, and get a text message with a transaction ID.</p></li>
+    <li><h3>Pay</h3><p>Use the transaction ID to pay by phone, or pay on <a href={online.pay}>Ghana.gov</a>.</p></li>
+  </StepList>
+  <p class="site-go"><a class="dial" href="tel:*222%23">Dial *222# now</a></p>
+  <h2>Renew at an office</h2>
+  <p>Fill in the renewal form, hand it in at the renewals counter and pay at the bank inside the office. You can use <a href={at('offices/')}>any office</a>.</p>
+  <Papers papers={['SoleProp-Renewal.pdf', 'Partnership-Renewal.pdf'].map(paper)} />
+  <h2>If you do not renew</h2>
+  <p>Your registration lapses and the Registrar can remove the name. You are then no longer registered, and trading under that name can break the law.</p>
+  <p>Not trading any more? <a href={at('close/#name')}>Close your business name</a> instead.</p>
+  <More section="run" slot="side" />
+</Registrar>
+<style>.dial { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; }</style>

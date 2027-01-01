@@ -1,0 +1,26 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { FileDownload, Notice, SideNavigation, StepList } from '@gsds/astro';
+import { at, docs, lines, organisations, tel } from '../../../../lib/data-protection';
+const line = lines[2]!;
+---
+<DataProtection title="Report a data breach" lede="A breach is when personal data is lost, damaged, or seen or taken by someone who should not have it." trail={[{ label: 'Organisations', path: 'organisations/' }]} toc={[{ id: 'do', label: 'What to do' }, { id: 'say', label: 'What to tell us' }, { id: 'people', label: 'What to tell the people affected' }]}>
+  <Notice kind="warning" title="Report it within 72 hours, if you can"><p>The law says to report as soon as is reasonably possible. Do not wait until you know everything.</p></Notice>
+  <h2 id="do">What to do</h2>
+  <StepList>
+    <li><h3>Stop it getting worse</h3><p>Close the gap, change passwords and get the data back if you can. Keep the evidence.</p></li>
+    <li><h3>Report it to us</h3><p>Fill in the form and email it to <a href={`mailto:${line.email}`}>{line.email}</a>. You can send more details later.</p><FileDownload title={docs.breach.title} href={docs.breach.href} type="PDF" size={docs.breach.size} pages={docs.breach.pages} /></li>
+    <li><h3>Tell the people affected</h3><p>You must tell them too. Wait only if we or the security agencies say that it would harm an investigation.</p></li>
+    <li><h3>Put your system right</h3><p>Make it safe again, and write down what you will change.</p></li>
+  </StepList>
+  <p>Do you need help? Call <a href={tel(line.phone)}>{line.phone}</a>.</p>
+  <h2 id="say">What to tell us</h2>
+  <ul><li>What happened, and when and how you found out</li><li>What kind of data it was, and if any of it is about children or health</li><li>How many people are affected, and if they know</li><li>How you protected the data before</li><li>What you have done since, and what you will do next</li></ul>
+  <h2 id="people">What to tell the people affected</h2>
+  <p>Say enough for them to protect themselves, such as by changing a password. If you know who took the data, say so.</p>
+  <p>You can use registered post, email, a clear message on your website, or the media.</p>
+  <h2>If your own data was in a breach</h2>
+  <p>This page is for organisations. If you are worried about your own data, see <a href={at('complain/')}>how to complain</a>.</p>
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/breach/' }))} />
+</DataProtection>
+<style>a[href^="mailto:"] { overflow-wrap: anywhere; }</style>

@@ -23,6 +23,7 @@ access:
     - "Use the page's real title and address."
 tokens: [action, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "You can now change the words on its buttons with words, for a page in another language." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

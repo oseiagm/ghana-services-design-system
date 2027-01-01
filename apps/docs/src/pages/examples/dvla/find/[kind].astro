@@ -1,0 +1,28 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import Side from '../../../../components/dvla/Side.astro';
+import { Notice, Select } from '@gsds/astro';
+import { at, places } from '../../../../lib/dvla';
+import rows from '../../../../lib/dvla-places.json';
+export const getStaticPaths = () => Object.entries(places).map(([kind, p]) => ({ params: { kind }, props: { p } }));
+const { p } = Astro.props;
+const all = rows[p.key as 'schools'] as string[][]; const regions = [...new Set(all.map((r) => r[2]))];
+---
+<Dvla title={p.title} lede={p.lede}>
+  <form data-find={`${p.many}|${p.one}`} hidden><Select id="region" label="Region" options={[{ value: '', label: 'All regions' }, ...regions.map((r) => ({ value: r, label: r }))]} /></form>
+  <p role="status" class="count" data-count>{all.length} {p.many}</p>
+  <div data-list>{regions.map((r) => <section data-region={r}><h2>{r}</h2><ul class="site-rows">{all.filter((x) => x[2] === r).map(([name, town, , address]) => <li><h3>{name}</h3><p>{[town, address && `Digital address ${address}`].filter(Boolean).join('. ')}</p></li>)}</ul></section>)}</div>
+  <Notice title="Check before you go" level={2}><p>Ask to see a school's or centre's DVLA approval. If you are not sure, <a href={at('contact/')}>ask DVLA</a>.</p></Notice>
+  <Side section="find" slot="side" />
+</Dvla>
+<style>form { max-inline-size: 22rem; } .count { font-weight: 600; } section + section { margin-block-start: var(--gs-space-7); } section[hidden] { display: none; } section > ul { margin-block-start: var(--gs-space-3); } h3 { font-size: inherit; } .site-rows li { padding-block: var(--gs-space-3); } @media (min-width: 48rem) { section > ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gs-space-6); } } .site-rows p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-find]')!, pick = form.querySelector('select')!;
+  const [many, one] = form.dataset.find!.split('|');
+  const show = () => {
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-region]').forEach((s) => { s.hidden = !!pick.value && s.dataset.region !== pick.value; if (!s.hidden) n += s.querySelectorAll('li').length; });
+    document.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? one : many}`;
+  };
+  form.hidden = false; form.addEventListener('submit', (event) => event.preventDefault()); pick.addEventListener('change', show); show();
+</script>

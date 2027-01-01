@@ -1,0 +1,14 @@
+---
+// One question of the complaint form.
+import Nita from '../../layouts/Nita.astro';
+import { BackLink, StepIndicator } from '@gsds/astro';
+import { at } from '../../lib/nita';
+interface Props { title: string; back?: string; step?: number }
+const { title, back, step } = Astro.props;
+---
+<Nita title={title} kind="step"><div class="wrap nita-step">
+  {back && <BackLink href={at(back)} />}<div data-errors></div>
+  {step && <StepIndicator steps={['What happened', 'Your details', 'Check']} current={step} />}
+  <h1>{title}</h1><slot />
+</div></Nita>
+<style is:global>.nita-step { display: grid; gap: var(--gs-space-5); justify-items: start; padding-block-start: var(--gs-space-4); } .nita-step > * { inline-size: 100%; max-inline-size: 42rem; } .nita-step > :is(.gs-back-link, .gs-button) { inline-size: auto; } .nita-step > [data-errors]:empty { display: none; } .nita-step form .gs-field { inline-size: 100%; }</style>

@@ -1,0 +1,18 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Notice } from '@gsds/astro';
+import { at, centres, passportHelp, tel } from '../../../../lib/foreign-affairs';
+const regions = [...new Set(centres.map((c) => c.region))];
+---
+<ForeignAffairs title="Passport centres" lede="There is one in every region. You need an appointment, which you book when you apply." trail={[{ label: 'Passports', path: 'passports/' }]}>
+  <dl>{regions.map((r) => <div><dt>{r}</dt>{centres.filter((c) => c.region === r).map((c) => <dd><strong>{c.name}</strong><span>{c.where}</span>{c.gps && <span>Digital address {c.gps}</span>}</dd>)}</div>)}</dl>
+  <Notice title="Before you go" level={2}><p>Opening hours can differ. Call <a href={tel(passportHelp.phone)}>{passportHelp.phone}</a> if you are not sure, {passportHelp.hours}.</p></Notice>
+  <p>Do you live outside Ghana? <a href={at('missions/')}>Find an embassy</a>.</p>
+  <Side section="passports" slot="side" />
+</ForeignAffairs>
+<style>
+  dl { margin: 0; } dl > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--gs-space-3) var(--gs-space-5); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } dl > div:last-child { border-block-end: 0; }
+  dt { grid-row: 1 / span 9; font-weight: 600; } dd { grid-column: 2; display: grid; margin: 0; } dd span + span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (max-width: 36rem) { dl > div { grid-template-columns: minmax(0, 1fr); } dt { grid-row: auto; color: var(--gs-color-text-muted); } dd { grid-column: 1; } }
+</style>

@@ -1,17 +1,21 @@
 ---
 import Button from './Button.astro';
+const english = { email: 'Email', copy: 'Copy link', copied: 'Link copied', failed: 'Could not copy' };
 interface Props {
   /** The full address of the page. */
   url: string; title: string; label?: string;
+  /** The words on the buttons, for a page in another language. */
+  words?: Partial<typeof english>;
 }
-const { url, title, label = 'Share this page' } = Astro.props;
+const { url, title, label = 'Share this page', words } = Astro.props;
+const say = { ...english, ...words };
 const text = encodeURIComponent(`${title} ${url}`);
 ---
-<div class="gs-share" data-gs-share={url}>
+<div class="gs-share" data-gs-share={url} data-copied={words?.copied} data-failed={words?.failed}>
   <p>{label}</p>
   <ul>
     <li><Button variant="secondary" href={`https://wa.me/?text=${text}`}>WhatsApp</Button></li>
-    <li><Button variant="secondary" href={`mailto:?subject=${encodeURIComponent(title)}&body=${text}`}>Email</Button></li>
-    <li hidden><Button variant="secondary" icon="link">Copy link</Button></li>
+    <li><Button variant="secondary" href={`mailto:?subject=${encodeURIComponent(title)}&body=${text}`}>{say.email}</Button></li>
+    <li hidden><Button variant="secondary" icon="link">{say.copy}</Button></li>
   </ul>
 </div>

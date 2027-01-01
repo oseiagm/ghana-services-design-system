@@ -1,0 +1,19 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, ContactDetails, Details, StepList } from '@gsds/astro';
+import { at, contact } from '../../../../lib/nita';
+---
+<Nita title="Make a complaint" lede="If you are unhappy with a NITA service, or how you were treated, say so. It is free, and you do not have to give your name." trail={[{ label: 'Help', path: 'help/' }]}>
+  <p>You can complain about anything to do with a NITA service, such as a delay, a mistake, a decision you think is wrong, information you could not find, or how staff treated you.</p>
+  <p>You can complain for yourself or for someone else. You can still go to court or to another authority.</p>
+  <p class="site-go"><Button size="large" href={at('complaint/what-happened/')} iconEnd="arrow-right">Start now</Button></p>
+  <h2>What happens next</h2>
+  <StepList><li><h3>You get a reference</h3><p>Keep it. You need it to ask about your complaint.</p></li><li><h3>NITA looks into it</h3><p>Someone may contact you to understand it better.</p></li><li><h3>You get a reply</h3><p>By phone or email, as you choose. It says what NITA found and what it will do.</p></li></StepList>
+  <h2>Your information</h2>
+  <p>NITA uses what you tell it only to look into your complaint, reply to you and keep its register of complaints. It does not publish it.</p>
+  <Details summary="How NITA keeps your information"><p>NITA follows the Data Protection Act, 2012 (Act 843). It keeps a complaint for 5 years after it is closed, then deletes it. Give your reference to see, correct or delete your information. If you are not happy with how NITA handles it, you can complain to the Data Protection Commission.</p></Details>
+  <h2>Other ways to complain</h2>
+  <ContactDetails title="Call, email or visit" level={3} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digital} />
+  <More section="help" slot="side" />
+</Nita>

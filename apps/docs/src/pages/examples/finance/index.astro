@@ -1,0 +1,75 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import Picture from './_Picture.astro';
+import LineChart from '../../../components/site/LineChart.astro';
+import { Button, ContactDetails, NavigationList, NewsList } from '@gsds/astro';
+import { at, cedis, contact, day, debt, hundred, sectors, stories } from '../../../lib/finance';
+const lead = stories.find((s) => s.slug === 'financial-health')!;
+const rest = stories.filter((s) => s !== lead).slice(0, 4);
+const main = ['education', 'health', 'roads', 'security', 'local', 'farming', 'protection', 'youth'].map((id) => sectors.find((s) => s.id === id)!).sort((a, b) => b.value - a.value);
+const year = [['12 November 2026', 'Budget goes to Parliament'], ['1 January 2027', 'The budget year begins'], ['By 31 July 2027', 'Mid-year review'], ['31 December 2027', 'The budget year ends']];
+---
+<Finance title="Ministry of Finance" kind="home">
+  <section class="hero"><div class="wrap">
+    <div class="say">
+      <h1><span>In 2027, Ghana plans to spend</span> <b>GH₵ 389.2 billion</b></h1>
+      <p class="lede">There are no new taxes. More of the money goes into roads, hospitals, power and jobs.</p>
+      <p class="site-go"><Button size="large" href={at('budget/')} iconEnd="arrow-right">Read the budget</Button><a href={at('budget/documents/')}>Get the documents</a></p>
+    </div>
+    <div class="share">
+      <h2>What GH₵ 100 of it pays for</h2>
+      <ul style={`--cols:${hundred.map((h) => `${h.value}fr`).join(' ')}`}>{hundred.map((h) => <li style={`--part:${h.value}%`}><i aria-hidden="true"></i><strong>GH₵ {h.value.toFixed(2)}</strong><span>{h.label}</span></li>)}</ul>
+    </div>
+  </div></section>
+
+  <section class="wrap two part">
+    <div class="intro"><h2>Find your part of the budget</h2><p>See what is planned for the things you use and the work you do.</p><p class="site-go"><Button href={at('budget/spending/')}>See all spending</Button></p></div>
+    <NavigationList items={main.map((s) => ({ title: s.title, text: s.short, href: at(`budget/spending/#${s.id}`), value: cedis(s.value) }))} />
+  </section>
+
+  <section class="plan"><div class="wrap">
+    <div class="cover"><Picture name="new-economy-cover" sizes="(max-width: 48rem) 60vw, 20rem" /></div>
+    <div class="words"><h2>US$ 10 billion to build a New Economy</h2><p>From 2027 to 2030, government will put money into farming, power, minerals, medicines and four other areas. The aim is more things made in Ghana, and more jobs.</p><p class="site-go"><Button size="large" href={at('budget/new-economy/')} iconEnd="arrow-right">See the plan</Button></p></div>
+  </div></section>
+
+  <section class="wrap two wide part">
+    <div class="intro"><h2>What Ghana owes</h2><p>Debt was GH₵ 759.3 billion at the end of October 2026.</p><p>Next to the size of the economy, it is much lower than in 2021. It went up a little in 2026.</p><p class="site-go"><Button href={at('economy/debt/')}>More about public debt</Button><a href={at('economy/bonds/')}>I hold a bond</a></p></div>
+    <LineChart title="Public debt" note="Percent of the size of the economy, at the end of each year" summary="Public debt fell from 78.7% of the size of the economy in 2021 to 44.7% in 2025, then rose to 47.5% in October 2026." points={debt.map((d) => ({ label: d.label, value: d.share }))} top={80} step={20} unit="%" />
+  </section>
+
+  <section class="tint"><div class="wrap">
+    <div class="top"><h2>The budget year</h2><a href={at('budget/how-it-is-made/')}>How the budget is made</a></div>
+    <ol class="year">{year.map(([date, text], i) => <li class:list={[i < 2 && 'past']}><strong>{date}</strong><span>{text}</span></li>)}</ol>
+  </div></section>
+
+  <section class="wrap part">
+    <div class="top"><h2>News</h2><a href={at('news/')}>All news</a></div>
+    <div class="news">
+      <article><div class="lead"><Picture name="financial-health" alt="" sizes="(max-width: 56rem) 100vw, 40rem" position="35% 50%" /></div><h3><a href={at(`news/${lead.slug}/`)}>{lead.title}</a></h3><p class="when"><time datetime={lead.date}>{day(lead.date)}</time></p><p>{lead.text}</p></article>
+      <NewsList items={rest.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind }))} />
+    </div>
+  </section>
+
+  <section class="tint"><div class="wrap two">
+    <div class="intro"><h2>Ask the ministry</h2><p>Calls to the call centre are free.</p><p>You can also <a href={at('about/right-to-information/')}>ask for information</a> the ministry holds, or <a href={at('help/#complaints')}>make a complaint</a>.</p></div>
+    <ContactDetails title="Ministry of Finance" level={3} phone={contact.free} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digital} />
+  </div></section>
+</Finance>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .hero { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .hero .wrap { display: grid; gap: clamp(2.5rem, 6vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
+  .say { display: grid; justify-items: start; gap: var(--gs-space-5); } h1 { display: grid; gap: var(--gs-space-2); line-height: 1; } h1 span { font-size: var(--gs-text-2xl); font-weight: 600; line-height: 1.2; } h1 b { font-size: clamp(2.75rem, 10.5vw, 9rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
+  .hero .lede { max-inline-size: 38rem; color: inherit; } .hero :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-block-gold); --_hover: var(--gs-color-block-deep); } .hero .site-go > a:last-child { color: inherit; font-weight: 600; }
+  .share h2 { font-size: var(--gs-text-lg); } .share ul { display: grid; grid-template-columns: var(--cols); gap: 3px; margin-block-start: var(--gs-space-3); padding: 0; list-style: none; } .share li { display: grid; align-content: start; min-inline-size: 0; } .share i { display: block; block-size: 3.5rem; margin-block-end: var(--gs-space-3); background: currentColor; } .share strong { font-size: var(--gs-text-xl); font-variant-numeric: tabular-nums; } .share span { padding-inline-end: var(--gs-space-3); font-size: var(--gs-text-sm); }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); } .two { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .two.wide { grid-template-columns: 1fr 2fr; } .intro { display: grid; gap: var(--gs-space-4); }
+ 
+  .plan { background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .plan .wrap { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: var(--gs-space-9); align-items: center; } .plan .cover { align-self: end; block-size: 20rem; margin-block-start: var(--gs-space-8); overflow: hidden; } .plan .cover :global(img) { block-size: auto; } .plan .words { display: grid; justify-items: start; gap: var(--gs-space-5); padding-block: var(--gs-space-8); } .plan h2 { font-size: var(--gs-text-3xl); line-height: 1.1; } .plan p { max-inline-size: 36rem; }
+  .plan :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-green); --_hover: var(--gs-color-block-gold); } .plan :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-3) var(--gs-space-6); }
+  .year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-start: var(--gs-space-6); padding: 0; list-style: none; } .year li { position: relative; display: grid; gap: var(--gs-space-1); padding-block-start: var(--gs-space-5); padding-inline-end: var(--gs-space-5); border-block-start: 3px solid var(--gs-color-border-control); } .year li.past { border-color: var(--gs-color-action); } .year li::before { content: ''; position: absolute; inset-block-start: calc(-0.5rem - 1.5px); inline-size: 1rem; block-size: 1rem; box-sizing: border-box; border: 3px solid var(--gs-color-border-control); border-radius: 50%; background: var(--gs-color-surface); } .year li.past::before { border-color: var(--gs-color-action); background: var(--gs-color-action); } .year strong { font-size: var(--gs-text-lg); }
+  .news { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: start; margin-block-start: var(--gs-space-6); } .lead { aspect-ratio: 16 / 9; overflow: hidden; } article { display: grid; gap: var(--gs-space-3); } article h3 { font-size: var(--gs-text-2xl); line-height: 1.15; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (max-width: 56rem) { .two, .two.wide, .news { grid-template-columns: minmax(0, 1fr); } .part, .tint { padding-block: var(--gs-space-8); } .news { gap: var(--gs-space-6); } .plan .wrap { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--gs-space-7); } .plan .cover { block-size: 14rem; } }
+  @media (max-width: 48rem) { .share ul { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-3); } .share li { grid-template-columns: 1fr auto; gap: var(--gs-space-1) var(--gs-space-3); align-items: baseline; } .share i { grid-column: 1 / -1; grid-row: 2; inline-size: calc(var(--part) * 3.7); block-size: 0.75rem; margin: 0; } .share span { order: -1; padding: 0; font-size: inherit; } .share strong { font-size: inherit; }
+    .plan .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .plan .cover { display: none; } .year { grid-template-columns: minmax(0, 1fr); } .year li { padding: 0 0 var(--gs-space-5) var(--gs-space-6); border-block-start: 0; border-inline-start: 3px solid var(--gs-color-border-control); } .year li:last-child { padding-block-end: 0; } .year li::before { inset-block-start: 0.25rem; inset-inline-start: calc(-0.5rem - 1.5px); } }
+  @media (forced-colors: active) { .share i { background: CanvasText; } }
+</style>

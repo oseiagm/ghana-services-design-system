@@ -1,0 +1,6 @@
+---
+import Csa from '../../../layouts/Csa.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/csa';
+---
+<Csa title="Search" feedback={false}><SearchResults index={index} at={at} name="the Authority" tryWords={'"PIN" or "licence"'} /></Csa>

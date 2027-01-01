@@ -1,0 +1,24 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import Ended from '../../../../components/gmet/Ended.astro';
+import { Button, Notice, Table } from '@gsds/astro';
+import { at, contact, live, sea } from '../../../../lib/gmet';
+---
+<Gmet title="Sea and coast" lede={`Forecast for Friday 1 January 2027, issued at ${sea.issued}. It covers 24 hours from midnight.`} toc={[{ id: 'forecast', label: 'The forecast' }, { id: 'waves', label: 'How high is dangerous' }, { id: 'flags', label: 'Flags on the beach' }, { id: 'help', label: 'Ask the marine office' }]}>
+  <Ended until={sea.until} href={live.sea} />
+  <p class="site-go"><Button href={live.sea}>See the newest forecast</Button><a href={live.alerts}>Check for live warnings</a></p>
+  <h2 id="forecast">The forecast</h2>
+  <p>The sea is calm. This forecast covers the whole coast of Ghana, and up to 200 nautical miles out.</p>
+  <Table id="sea" caption="Friday 1 January 2027" columns={[{ label: 'What' }, { label: 'First 12 hours, from midnight' }, { label: 'Up to 24 hours' }]} rows={[['Wind', 'South to south-west, 5 knots. At most 18 knots', 'South-west, 5 knots. At most 18 knots'], ['Wave height', '0.6 to 0.9 m', '0.6 to 1.0 m'], ['How far you can see', '3 to 9 km', '3 to 10 km'], ['Water temperature', '28 to 30°C', '28 to 30°C']]} />
+  <p>Mist along the coast early in the morning makes it harder to see. There is a 30 to 40% chance of rain in the morning on the western and eastern coast.</p>
+  <Notice kind="warning" title="Strong currents" level={3}><p>The strongest currents reach 0.61 to 0.97 metres a second.</p></Notice>
+  <h2 id="waves">How high is dangerous</h2>
+  <Table id="limits" caption="Wave height and what it means" columns={[{ label: 'Colour' }, { label: 'Height of the waves' }, { label: 'The sea is' }]} rows={[['Red', '2.5 m or more', 'Dangerous'], ['Yellow', '1.5 m to under 2.5 m', 'Rough'], ['Green', 'Under 1.5 m', 'Calm']]} />
+  <h2 id="flags">Flags on the beach</h2>
+  <p>Some landing beaches use flags to show the state of the sea. Red is dangerous, yellow is rough and green is calm.</p>
+  <p>Many beaches do not fly the flags yet. If you do not see one, check the forecast before you go out.</p>
+  <h2 id="help">Ask the marine office</h2>
+  <p>Email <a href={`mailto:${contact.marine}`}>{contact.marine}</a>. We also make forecasts for ports, ships and oil rigs. See <a href={at('data/fees/')}>the fees</a>.</p>
+  <Aside slot="side" section="forecasts" />
+</Gmet>

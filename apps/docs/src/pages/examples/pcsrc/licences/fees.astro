@@ -1,0 +1,18 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, contact, fee, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Fees" lede="You pay once to register, then a smaller amount each year." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <Table id="start" caption="To register online" columns={[{ label: 'What for' }, { label: 'Amount', number: true }]} rows={[...fee.parts.map((p) => [p.label, p.value]), ['Total', fee.total]]} />
+  <Table id="year" caption="To keep your licence" columns={[{ label: 'What for' }, { label: 'Amount', number: true }]} rows={[['Each year, for a rider', fee.yearly]]} />
+  <h2>More fees for companies</h2>
+  <p>A company that applies on paper also pays to hand in its form. You do not get this back if we say no. Ask us how much it is before you pay.</p>
+  <p>There is also a first licence fee. We do not publish it, because it depends on the kind of licence. Ask us before you apply: <a href={tel(contact.hotline)}>{contact.hotline}</a>.</p>
+  <Notice kind="warning" title="Pay only in the system"><p>Ask for a receipt each time. If someone asks you to pay them directly, <a href={at('contact/')}>tell us</a>.</p></Notice>
+  <h2>When these fees started</h2>
+  <p>The Minister announced them in September 2025. Before that, a rider paid GH₵ 1,000 to register and GH₵ 600 each year. <a href={at('news/lower-fees/')}>Read about the change</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>:global(.prose > .gs-table-wrap + .gs-table-wrap) { margin-block-start: var(--gs-space-6); }</style>

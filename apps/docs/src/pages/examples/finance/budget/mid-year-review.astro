@@ -1,0 +1,24 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import Docs from '../_Docs.astro';
+import { KeyFigures, Table } from '@gsds/astro';
+import { at, documents } from '../../../../lib/finance';
+const docs = documents.find((d) => d.id === 'y2026')!.docs.filter((d) => d.title.includes('Mid-Year'));
+---
+<Finance title="2026 mid-year review" lede="How the 2026 budget was doing by the end of June, and what changed." trail={[{ label: 'The 2027 budget', path: 'budget/' }]}>
+  <p>Each year the Minister must report to Parliament by 31 July. The 2026 review was presented on 23 July 2026.</p>
+  <KeyFigures figures={[{ value: '6.4%', label: 'growth in the first three months', note: 'The target for the year was at least 4.8%' }, { value: '0.9%', label: 'surplus before interest', note: 'By June. The target for the year was 1.5%' }, { value: '5.0 months', label: 'of imports held in reserves', note: 'The target was at least 3 months' }]} />
+  <h2>No extra money was asked for</h2>
+  <p>The total for 2026 stayed the same. Some money was moved inside the budget instead:</p>
+  <ul><li>GH₵ 350 million for emergency help after the June floods.</li><li>GH₵ 226 million for more flood control.</li><li>GH₵ 400 million for high-occupancy buses for Metro Mass Transit and the State Transport Company.</li></ul>
+  <h2>Collected and spent</h2>
+  <p>Less was collected than planned by June, and much less was spent.</p>
+  <Table id="half-year" caption="January to June 2026, as a share of the size of the economy" columns={[{ label: 'Item' }, { label: 'Target', number: true }, { label: 'Result', number: true }]} rows={[['Income and grants', '7.9%', '7.8%'], ['All spending', '9.9%', '8.0%'], ['Spending before interest', '8.1%', '6.6%'], ['Interest', '1.8%', '1.3%']]} />
+  <p>The ministry has since reported on January to October. Income was GH₵ 219.3 billion, which was 3.5% more than planned. Spending was GH₵ 239 billion, which was 7.6% less than planned.</p>
+  <h2>Read the review</h2>
+  <p>These files are large. Use Wi-Fi if you can.</p>
+  <Docs docs={docs} />
+  <p>See <a href={at('economy/')}>how the economy is doing now</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>

@@ -18,4 +18,6 @@
 
 ## Writing
 
-Use plain English and short sentences. Example people, agencies and numbers must be made up.
+Use plain English and short sentences. Use real services and real public information in examples. Make up personal details, such as names of applicants, phone numbers and Ghana Card numbers. The example websites, in `apps/docs/src/pages/examples`, follow the same rule. Use only what the agency has published, and never guess what is missing. Keep these pages out of search engines, and say in the page description that they are not the agency's website. Never ask for passwords, identity documents or payments.
+
+Keep facts such as fees and phone numbers in one place, and translate only the words. Have a fluent speaker check every translation before it is published.

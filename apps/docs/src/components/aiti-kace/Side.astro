@@ -1,0 +1,9 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { at, groups } from '../../lib/aiti-kace';
+interface Props { section: keyof typeof groups }
+const titles = { learn: 'Courses', organisations: 'For organisations', research: 'Research', centres: 'Centres', about: 'About' };
+const { section } = Astro.props;
+---
+<SideNavigation label="In this section" groups={[{ title: titles[section], items: groups[section].map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) })) }]} />

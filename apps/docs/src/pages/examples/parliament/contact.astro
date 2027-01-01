@@ -1,0 +1,13 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import { ContactDetails, NavigationList } from '@gsds/astro';
+import { at, contact } from '../../../lib/parliament';
+---
+<Parliament title="Contact" lede="Call, email or write to Parliament." feedback={false}>
+  <ContactDetails title="Parliament House" phone={contact.phone} email={contact.email} address={contact.address} />
+  <h2>Who can help</h2>
+  <NavigationList items={[{ title: 'Your MP', text: 'For a problem in your area', href: at('members/') }, { title: 'A committee', text: 'For your view on a bill', href: at('take-part/memoranda/') }, { title: 'The Speaker', text: 'For a petition', href: at('take-part/petition/') }]} />
+  <h2>Visits and the museum</h2><p>Email <a href={`mailto:${contact.museum}`}>{contact.museum}</a>, or <a href={at('visit/')}>plan your visit</a>.</p>
+  <h2>Your personal data</h2><p>Write to the Data Protection Officer at <a href="mailto:dataprotection@parliament.gh">dataprotection@parliament.gh</a>. You can also call <a href="tel:+233256407930">025 640 7930</a> or <a href="tel:+233206923000">020 692 3000</a>.</p>
+  <h2>A problem with this website</h2><p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say which page it was and what went wrong.</p>
+</Parliament>

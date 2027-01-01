@@ -1,0 +1,27 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import { Filters, Tag } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+const projects: [string, string, 'Running' | 'Planned' | 'Finished', string, string?][] = [
+  ['Rural Telephony Project', 'Phone sites for communities with no signal. The plan is for 2,016 sites, and all of them are being checked.', 'Running', 'Since 2008', 'network/rural-telephony/'],
+  ['One Million Coders', 'Free digital and coding courses. GIFEC gives laptops, centres and equipment.', 'Running', 'Second phase since May 2026', 'learn/one-million-coders/'],
+  ['Girls in ICT', 'Training for girls and teachers, in different regions each year.', 'Running', 'Savannah and Oti in 2026', 'learn/girls-in-ict/'],
+  ['Computer basics for blind people', 'Training with a screen reader, with the ITU and ST Foundation.', 'Running', '300 people in November 2026', 'learn/blind-and-partially-sighted/'],
+  ['Support for schools', 'Computer labs, repairs, Wi-Fi and training for teachers.', 'Running', 'Last reported in November 2026', 'schools/'],
+  ['African Girls Can Code', 'A first group of 150 girls finished in 2026. The next is for 500.', 'Planned', '2027', 'learn/african-girls-can-code/'],
+  ['New equipment for 170 ICT centres', 'Computers, solar power and fast internet, with money from the World Bank.', 'Planned', 'Offers closed in July 2026', 'centres/services/'],
+  ['Digital Transformation Centres', 'Digital skills for women, young people and artisans. GIFEC ran a class again in Oti in December 2025.', 'Finished', '2020 to 2023', 'learn/small-businesses/'],
+  ['ICT skills for women in business (ISEWE)', 'Training with UNESCO. The aim was 700 women.', 'Finished', '2021 to 2023', 'learn/small-businesses/'],
+  ['Rural Star', '413 small, low-cost sites for places with fewer than 1,000 people, with Huawei and MTN.', 'Finished', '2017 to 2019'],
+  ['First rural phone sites', '120 sites, some of them shared by several networks.', 'Finished', '2008 to 2018'],
+];
+const kinds = { Running: 'success', Planned: 'info', Finished: 'neutral' } as const;
+---
+<Gifec title="Projects" lede="What GIFEC is doing now, what comes next, and what is finished." trail={[{ label: 'About', path: 'about/' }]}>
+  <div data-filter hidden><Filters id="state" legend="Show only" options={Object.keys(kinds).map((k) => ({ value: k, label: k }))} /></div>
+  <p role="status" class="count" data-count>{projects.length} projects</p>
+  <ul class="site-rows list">{projects.map(([name, text, state, when, path]) => <li data-kind={state}><div><h2>{path ? <a href={at(path)}>{name}</a> : name}</h2><p>{text}</p></div><p class="when"><Tag kind={kinds[state]}>{state}</Tag><span>{when}</span></p></li>)}</ul>
+  <p>GIFEC has not confirmed the state of every project. We say "finished" when the dates it gave have passed.</p>
+</Gifec>
+<style>:global(.prose.text) { max-inline-size: none; } .count { font-weight: 600; } .list > li { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: var(--gs-space-3) var(--gs-space-7); } .list > li[hidden] { display: none; } .list p { margin: 0; max-inline-size: 60ch; } .when { display: grid; justify-items: start; gap: var(--gs-space-2); font-size: var(--gs-text-sm); } @media (max-width: 40rem) { .list > li { grid-template-columns: minmax(0, 1fr); } .when { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); } }</style>
+<script>import { filterList } from '../../../../lib/filter-list'; filterList('projects', 'project');</script>

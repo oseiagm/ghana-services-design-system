@@ -1,0 +1,22 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { at } from '../../../../lib/gdcl';
+---
+<Gdcl title="Events and projects" lede="Some of these have ended. Others are plans without a date yet." trail={[{ label: 'Programmes', path: 'programmes/' }]}>
+  <h2>Plans without a date</h2>
+  <ul class="site-rows">
+    <li><h3>Ghana-India Tech Festival</h3><p>Start-ups from both countries show their work, pitch to investors and build things together against the clock. The Indian High Commission supports it. The plan is to hold it every year, in both countries.</p></li>
+    <li><h3>Ghana Developers Conference</h3><p>Two days for people who write software. They can try Ghana's own systems, such as digital addresses and the network that moves money between banks.</p></li>
+    <li><h3>TechConnect</h3><p>A club, online and in person, where people who run technology businesses meet advisers and investors. It will also list technology companies in Ghana.</p></li>
+  </ul>
+  <h2>Ended</h2>
+  <ul class="site-rows">
+    <li><h3>SBC Fasttracks, 2022</h3><p>A short course where new start-ups met investors and mentors.</p></li>
+    <li><h3>AI for leaders, July 2021</h3><p>A free day on artificial intelligence at the Centre, with Braintoy.</p></li>
+    <li><h3>Accra Digital Jobs Fair, December 2020</h3><p>Young people met employers. <a href={at('news/jobs-fair/')}>Read about the fair</a>.</p></li>
+    <li><h3>Cyber Security Awareness Month, October 2020</h3><p>A month of talks and workshops. A website to keep children safe online was launched here.</p></li>
+    <li><h3>NINJA contest, 2020</h3><p>The Japan International Cooperation Agency paid up to US$30,000 for business ideas that answered COVID-19.</p></li>
+  </ul>
+  <Side section="programmes" slot="side" />
+</Gdcl>

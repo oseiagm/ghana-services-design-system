@@ -1,0 +1,15 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import Papers from './_Papers.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, documents, fees, online } from '../../../lib/registrar';
+---
+<Registrar title="Fees" lede="What each service costs in 2026, and the penalties for filing late." toc={[...fees.map((f) => ({ id: f.id, label: f.title })), { id: 'pay', label: 'How to pay' }]}>
+  <Notice title="Fees are not refunded"><p>Check your forms before you pay. Fees in US dollars are paid in cedis.</p></Notice>
+  {fees.map((f) => <><h2 id={f.id}>{f.title}</h2>{f.note && <p>{f.note} {f.id === 'fast' && <a href={at('fast-service/')}>See how fast it is</a>}</p>}<Table id={`${f.id}-table`} caption={f.title === 'Penalties' ? 'For companies that do not file' : `${f.title}: fee for each service`} columns={[{ label: 'Service' }, { label: 'Fee', number: true }]} rows={f.rows} /></>)}
+  <h2 id="pay">How to pay</h2>
+  <p>Pay at the bank inside an ORC office. You can renew a business name or partnership by dialling *222#, and pay for some services on <a href={online.pay}>Ghana.gov</a>. Always ask for a receipt.</p>
+  <p>The full list also has fees for bulk searches and a few other services.</p>
+  <Papers papers={[documents.feeList]} />
+</Registrar>
+<style>:global(.prose.text .gs-table th:last-child), :global(.prose.text .gs-table td:last-child) { inline-size: 40%; }</style>

@@ -1,0 +1,9 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, find, groups, legal, of } from '../../../lib/dvla';
+const list = (g: 'drivers' | 'vehicles') => ({ title: groups[g].title, path: `${g}/`, links: [...(g === 'drivers' ? [{ label: 'Your first licence', path: 'drivers/first-licence/' }] : []), ...of(g).map((s) => ({ label: s.title, path: `${g}/${s.slug}/` }))] });
+---
+<Dvla title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[list('drivers'), list('vehicles'), { title: 'Find', links: find }, { title: 'Help', path: 'help/', links: [{ label: 'Fees', path: 'fees/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'About', path: 'about/', links: about.slice(1) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</Dvla>

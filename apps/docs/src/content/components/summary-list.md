@@ -24,6 +24,7 @@ access:
     - "Send people back to the check page after they change an answer."
 tokens: [text, border, action, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Lines now only separate the rows. There is none on top or after the last row." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

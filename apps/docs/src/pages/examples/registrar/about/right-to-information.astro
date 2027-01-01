@@ -1,0 +1,26 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { ContactDetails, StepList } from '@gsds/astro';
+import { at, contact, documents } from '../../../../lib/registrar';
+---
+<Registrar title="Right to information" lede="You can ask for information that the Office holds. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Before you ask</h2>
+  <p>You do not need this for everything. To see the record of a business or company, <a href={at('fees/#search')}>pay for a search of the register</a>.</p>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Fill in the request form</h3><p>It is at the end of the manual below. Say what you want to know, and for which dates.</p></li>
+    <li><h3>Say how you want the answer</h3><p>You can ask for a certified copy, a photocopy or an electronic copy, by post, email or courier.</p></li>
+    <li><h3>Show who you are</h3><p>Bring one ID: a driver's licence, passport, national ID card or voter's ID card.</p></li>
+    <li><h3>Hand it in</h3><p>Give it to the Information Officer. If there is a fee, they will tell you.</p></li>
+  </StepList>
+  <Papers papers={[documents.rtiManual]} />
+  <p>If you cannot write, you can ask in person. The officer writes your request down, reads it back to you and has someone witness it.</p>
+  <h2>When you get an answer</h2>
+  <ul><li>The Office tells you within 14 days if you can have the information, and why if you cannot.</li><li>It can take up to 7 more days if there is a lot to look through.</li><li>If another institution holds the information, the Office passes your request on within 10 days and tells you.</li></ul>
+  <h2>Correct your own record</h2>
+  <p>If the Office holds wrong or old information about you, write and ask for it to be changed. Say what is wrong, add proof of who you are, sign it and hand it in at an office.</p>
+  <ContactDetails title="Information Officer: Eric Akuamoah Boateng" phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.post} />
+  <More section="about" slot="side" />
+</Registrar>

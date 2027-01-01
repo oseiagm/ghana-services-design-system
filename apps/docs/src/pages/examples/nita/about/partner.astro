@@ -1,0 +1,35 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, StepList } from '@gsds/astro';
+import { at, contact } from '../../../../lib/nita';
+---
+<Nita title="Partner with NITA" lede="NITA works with investors and partners on digital infrastructure, online public services and cyber security." trail={[{ label: 'About', path: 'about/' }]}
+  toc={[{ id: 'why', label: 'Why work with NITA' }, { id: 'how', label: 'How to partner' }, { id: 'fair', label: 'How we keep it fair' }, { id: 'start', label: 'Send your proposal' }]}>
+  <h2 id="why">Why work with NITA</h2>
+  <ul>
+    <li><strong>Help with the rules.</strong> Guidance on national ICT policies and standards.</li>
+    <li><strong>Use what is already built.</strong> Government data centres, the national fibre network and cloud services.</li>
+    <li><strong>Reach the whole country.</strong> Services for millions of people, and for public offices nationwide.</li>
+    <li><strong>Build trust.</strong> Work directly with the agency that puts Ghana's IT plans into action.</li>
+  </ul>
+  <h2 id="how">How to partner</h2>
+  <StepList>
+    <li><h3>Send a proposal</h3><p>Email your proposal, or say that you are interested.</p></li>
+    <li><h3>NITA reviews it</h3><p>Technical and business teams check that it fits national goals.</p></li>
+    <li><h3>Checks are made</h3><p>These cover the law, money and technology.</p></li>
+    <li><h3>You sign an agreement</h3><p>It sets out what each side will do, and the level of service.</p></li>
+    <li><h3>Work starts</h3><p>Someone at NITA is there to support you.</p></li>
+  </StepList>
+  <h2 id="fair">How we keep it fair</h2>
+  <ul>
+    <li>We follow the guidelines of the Public Procurement Authority.</li>
+    <li>We follow the Data Protection Act, 2012 (Act 843).</li>
+    <li>Major national projects go through open, competitive bidding.</li>
+    <li>Independent auditors check and report on the work.</li>
+  </ul>
+  <p>Looking for tenders? They are on <a href={at('services/portals/')}>GhanEPS, the government procurement system</a>.</p>
+  <h2 id="start">Send your proposal</h2>
+  <p class="site-go"><Button size="large" icon="mail" href={`mailto:${contact.email}?subject=Partnership%20proposal`}>Email NITA</Button><span>{contact.email}</span></p>
+  <More section="about" slot="side" />
+</Nita>

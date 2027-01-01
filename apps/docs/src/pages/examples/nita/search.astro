@@ -1,0 +1,6 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/nita';
+---
+<Nita title="Search" feedback={false}><SearchResults index={index} at={at} name="NITA" tryWords={'"certificate" or "payment"'} /></Nita>

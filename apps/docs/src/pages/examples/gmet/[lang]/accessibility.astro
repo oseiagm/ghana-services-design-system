@@ -1,0 +1,11 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Accessibility from '../../../../components/site/Accessibility.astro';
+import { contact } from '../../../../lib/gmet';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, words } = inLanguage(lang);
+---
+<Gmet lang={lang} title={words.access.title} lede={words.access.lede}><Accessibility lang={lang} email={contact.email} phone={contact.phone}><p>{t.pdf}</p></Accessibility></Gmet>

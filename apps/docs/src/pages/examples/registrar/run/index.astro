@@ -1,0 +1,16 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, run } from '../../../../lib/registrar';
+---
+<Registrar title="Keep your registration up to date" lede="Renew or file once a year, and tell the Registrar when something changes.">
+  <Notice kind="warning" title="Business names: renew by 17 January 2027"><p>Names that are not renewed by then will be removed from the register. <a href={at('run/renew/')}>See how to renew</a>.</p></Notice>
+  <h2>Every year</h2>
+  <Table id="yearly" caption="What each type of business does once a year" columns={[{ label: 'Type' }, { label: 'What to do' }, { label: 'Fee', number: true }]} rows={[['Sole proprietor, or second name for a company', 'Renew the name', 'GH₵ 70.00'], ['Partnership', 'Renew the partnership', 'GH₵ 100.00'], ['Company', 'File annual returns', 'GH₵ 175.00'], ['External company', 'File group accounts', 'US$ 720'], ['Professional body', 'File annual returns', 'GH₵ 1,500.00']]} />
+  <h2>When something changes</h2>
+  <p>Tell the Registrar within 28 days. This covers a new address, a new director and most other details.</p>
+  <h2>What do you need to do?</h2>
+  <ul class="site-rows">{run.slice(1).map((r) => <li><h3><a href={at(r.path)}>{r.label}</a></h3><p>{r.text}</p></li>)}</ul>
+  <More section="run" slot="side" />
+</Registrar>

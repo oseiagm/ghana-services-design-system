@@ -1,0 +1,6 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/gdcl';
+---
+<Gdcl title="Search" feedback={false}><SearchResults index={index} at={at} name="Ghana Digital Centres" tryWords={'"office" or "training"'} /></Gdcl>

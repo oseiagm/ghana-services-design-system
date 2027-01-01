@@ -1,0 +1,25 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import Docs from '../_Docs.astro';
+import LineChart from '../../../../components/site/LineChart.astro';
+import { Callout, KeyFigures, Table } from '@gsds/astro';
+import { at, debt, debtDocs } from '../../../../lib/finance';
+---
+<Finance title="Public debt" lede="What Ghana owes, who it owes it to, and how that has changed." trail={[{ label: 'The economy in numbers', path: 'economy/' }]}>
+  <KeyFigures figures={[{ value: 'GH₵ 759.3 billion', label: 'owed at the end of October 2026' }, { value: '47.5%', label: 'of the size of the economy' }, { value: '56.4%', label: 'of it is owed in Ghana', note: 'The other 43.6% is owed abroad' }]} />
+  <h2>How debt has changed</h2>
+  <p>It is easier to judge a debt next to what a country earns in a year. By that measure, debt fell from 78.7% in 2021 to 44.7% in 2025. It then rose to 47.5% by October 2026.</p>
+  <LineChart title="Public debt" note="Percent of the size of the economy, at the end of each year" summary="Public debt fell from 78.7% of the size of the economy in 2021 to 44.7% in 2025, then rose to 47.5% in October 2026." points={debt.map((d) => ({ label: d.label, value: d.share }))} top={80} step={20} unit="%" />
+  <Table id="debt-years" caption="Public debt, in billions of cedis" columns={[{ label: 'End of' }, { label: 'Owed in Ghana', number: true }, { label: 'Owed abroad', number: true }, { label: 'Total', number: true }, { label: 'Share of economy', number: true }]} rows={debt.map((d) => [d.label, d.home.toFixed(1), d.abroad.toFixed(1), d.stock.toFixed(1), `${d.share.toFixed(1)}%`])} />
+  <p>The figures for 2025 and 2026 may still change. Debt owed abroad is in foreign money, so its value in cedis falls when the cedi gets stronger. This happened in 2025.</p>
+  <h2>The limit</h2>
+  <p>The law says that debt must be no more than 45% of the size of the economy by 2034. Government plans to keep close to that level from 2027.</p>
+  <h2>The cost</h2>
+  <p>Interest will cost GH₵ 61 billion in 2027. That is GH₵ 15.70 of every GH₵ 100 the government plans to spend.</p>
+  <p>See <a href={at('economy/bonds/')}>which large repayments are due</a>.</p>
+  <Callout title="Why does government borrow?"><p>It borrows when it plans to spend more than it collects. The aim is to get the money on time, at the lowest cost it can without taking too much risk.</p></Callout>
+  <h2>Reports</h2>
+  <Docs docs={debtDocs} />
+  <More section="economy" slot="side" />
+</Finance>

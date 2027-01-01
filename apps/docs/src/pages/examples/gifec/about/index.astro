@@ -1,0 +1,21 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="What GIFEC does" lede="GIFEC is the government fund that pays for phone signal, internet and digital skills where companies do not reach.">
+  <h2>Our work</h2>
+  <ul class="site-rows">
+    <li><h3><a href={at('network/rural-telephony/')}>Phone sites</a></h3><p>So that people in rural places can call and go online.</p></li>
+    <li><h3><a href={at('centres/')}>Community ICT centres</a></h3><p>Computers and internet that a whole community can use.</p></li>
+    <li><h3><a href={at('schools/')}>Equipment for schools</a></h3><p>Computer labs, for basic schools up to training colleges.</p></li>
+    <li><h3><a href={at('learn/')}>Training</a></h3><p>For girls, women, people with disabilities and people with small businesses.</p></li>
+  </ul>
+  <h2>Our aim</h2>
+  <p>Everyone in Ghana should be able to make a call and use the internet, at a price they can pay. The law calls this universal access.</p>
+  <h2>Our values</h2>
+  <ul><li>Innovation</li><li>Transparency</li><li>Excellence</li><li>Accountability</li></ul>
+  <h2>Who we report to</h2>
+  <p>GIFEC is an agency of the Ministry of Communication, Digital Technology and Innovations. A <a href={at('about/board/')}>Board of Trustees</a> manages the fund, and the Minister is in the chair.</p>
+  <More section="about" slot="side" />
+</Gifec>

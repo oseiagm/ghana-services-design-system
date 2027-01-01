@@ -1,0 +1,18 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { FileDownload, KeyFigures } from '@gsds/astro';
+import { at, file, regions } from '../../../../lib/finance';
+---
+<Finance title="Money for your assembly" lede="What was sent to metropolitan, municipal and district assemblies from October to December 2026." trail={[{ label: 'The 2027 budget', path: 'budget/' }]}>
+  <KeyFigures figures={[{ value: 'GH₵ 1.25 billion', label: 'sent to assemblies', note: '1 October to 31 December 2026' }, { value: '261', label: 'assemblies', note: 'in 16 regions' }]} />
+  <p>Almost all of it, GH₵ 1.24 billion, came from the District Assemblies Common Fund. This was the share for July to September, which was released later.</p>
+  <BarChart title="Sent to each region" note="In millions of cedis." level={2} bars={regions.map(([label, v]) => ({ label, value: v / 1e6 }))} />
+  <h2>Find your own assembly</h2>
+  <p>The full list shows what each assembly got. Use the amounts to ask your assembly member how the money is used.</p>
+  <FileDownload title="Transfers to assemblies, October to December 2026" href={file('reports/economic/2026_Q4_Transfers_Publication.pdf.pdf')} type="PDF" size="194 KB" pages={20} />
+  <h2>In the 2027 budget</h2>
+  <p>The District Assemblies Common Fund gets GH₵ 10.8 billion in 2027. See <a href={at('budget/spending/#local')}>all the money for local government</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>

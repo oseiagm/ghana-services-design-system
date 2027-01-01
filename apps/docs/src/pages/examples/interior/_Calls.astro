@@ -1,0 +1,10 @@
+---
+// Emergency numbers, big enough to tap in a hurry.
+import { emergency, tel } from '../../../lib/interior';
+---
+<ul class="calls">{emergency.map((e) => <li><div><strong>{e.name}</strong><span>{e.text}</span></div><p><a href={tel(e.number)}>{e.number}<span class="gs-visually-hidden">, call {e.name.toLowerCase()}</span></a>{e.other && <span>or <a href={tel(e.other)}>{e.other}</a></span>}</p></li>)}</ul>
+<style>
+  .calls { margin: 0; padding: 0; list-style: none; } li { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent); } li:last-child { border-block-end: 0; } li:last-child { border: 0; }
+  div { display: grid; gap: var(--gs-space-1); } strong { font-size: var(--gs-text-lg); } div span { font-size: var(--gs-text-sm); max-inline-size: 30ch; }
+  p { flex: none; display: grid; justify-items: end; margin: 0; } p > a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; } p > span > a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 700; }
+</style>

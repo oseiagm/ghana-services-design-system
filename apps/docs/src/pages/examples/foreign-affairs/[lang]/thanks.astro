@@ -1,0 +1,11 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { words } from '../../../../lib/words';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, at, say } = inLanguage[lang];
+---
+<ForeignAffairs lang={lang} title={words[lang].thanks.title} lede={words[lang].thanks.text} feedback={false}>
+  <p><a href={at()}>{say(t.goHome)}</a></p>
+</ForeignAffairs>

@@ -1,0 +1,19 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { PersonCard, SideNavigation } from '@gsds/astro';
+import { at, beside, people } from '../../../../lib/health';
+---
+<Health title="Leadership" lede="The people who lead the Ministry of Health." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="people">{people.map((p) => <section><PersonCard name={p.name} role={p.role} level={2}><span slot="photo" aria-hidden="true">{p.short}</span></PersonCard><div>{p.text.map((t) => <p>{t}</p>)}</div></section>)}</div>
+  <h2>Who does what</h2>
+  <p>The Minister sets the direction and answers to Parliament. The Deputy Minister helps and speaks for the Minister. The Chief Director coordinates the work of the ministry and its <a href={at('about/directorates/')}>eleven directorates</a>.</p>
+  <h2>Leaders of agencies</h2>
+  <ul class="site-rows">
+    <li><h3>Dr Samuel Kaba Akoriyea</h3><p>Director-General, Ghana Health Service</p></li>
+    <li><h3>Dr Caroline Reindorf Amissah</h3><p>Deputy Director-General, Ghana Health Service</p></li>
+    <li><h3>Adjoa Obuobia Darko-Opoku</h3><p>Administrator, Ghana Medical Trust Fund</p></li>
+  </ul>
+  <p>To reach any of them, <a href={at('contact/')}>contact the ministry</a> or <a href={at('agencies/')}>the agency</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Health>
+<style>.people { display: grid; gap: var(--gs-space-7); } .people section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--gs-space-6); align-items: start; } .people section > div { display: grid; gap: var(--gs-space-3); } @media (max-width: 30rem) { .people section { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-3); } }</style>

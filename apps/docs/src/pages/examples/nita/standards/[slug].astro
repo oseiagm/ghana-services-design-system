@@ -1,0 +1,30 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Callout, NavigationList, Notice, SummaryList } from '@gsds/astro';
+import { at, contact, kinds, standards, type Doc } from '../../../../lib/nita';
+export const getStaticPaths = () => standards.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props as { d: Doc };
+const what = d.kind === 'act' ? 'Act' : kinds[d.kind].toLowerCase(), email = d.email ?? contact.email;
+const facts = [['Full name', d.official], ['Type', kinds[d.kind]], ['Number', d.number], ['Status', d.status], ['Year', d.year], ['Issued by', d.issuer], ['Topics', d.topics]].flatMap(([label, value]) => value ? [{ label, value }] : []);
+const related = d.related.map((slug) => standards.find((s) => s.slug === slug)!);
+const toc = [{ id: 'covers', label: 'What it covers' }, { id: 'who', label: 'Who it is for' }, { id: 'details', label: 'Details' }, { id: 'get', label: `Get the full ${what}` }, ...(d.next ? [{ id: 'next', label: 'What to read next' }] : []), { id: 'related', label: 'Related documents' }];
+---
+<Nita title={d.title} lede={d.text} trail={[{ label: 'Standards and law', path: 'standards/' }]} toc={toc}>
+  {d.status === 'Draft' && <Notice kind="warning" title="This is a draft"><p>It can still change, so do not treat it as final. <a href={at('contact/')}>Ask NITA</a> before you base a project on it.</p></Notice>}
+  {d.status === 'Under review' && <Notice title={`This ${what} is being reviewed`}><p>It may change. <a href={at('contact/')}>Ask NITA</a> if you have the current version before you base a project on it.</p></Notice>}
+  <h2 id="covers">What it covers</h2>
+  {d.covers.map((p) => <p>{p}</p>)}
+  {d.list && <ul>{d.list.map((l) => <li>{l}</li>)}</ul>}
+  <h2 id="who">Who it is for</h2>
+  <p>{d.who}.</p>
+  <h2 id="details">Details</h2>
+  <SummaryList rows={facts} />
+  <h2 id="get">Get the full {what}</h2>
+  <Callout title="Ask for a copy" level={3}><p>Email <a href={`mailto:${email}?subject=${encodeURIComponent(d.official)}`}>{email}</a> and say which document you need. Say so too if you need it in another format.</p></Callout>
+  <p>This page is a summary, to help you find what you need. The official document is the one to rely on.</p>
+  {d.next && <><h2 id="next">What to read next</h2><NavigationList items={d.next.map((n) => ({ title: n.label, href: at(n.path), text: n.text }))} /></>}
+  <h2 id="related">Related documents</h2>
+  <NavigationList items={related.map((r) => ({ title: r.title, href: at(`standards/${r.slug}/`), text: r.text, icon: 'document' as const }))} />
+  <More section="standards" slot="side" />
+</Nita>

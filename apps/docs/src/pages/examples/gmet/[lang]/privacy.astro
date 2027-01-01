@@ -1,0 +1,17 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, html } = inLanguage(lang);
+const p = t.privacy;
+---
+<Gmet lang={lang} title={p.title} lede={p.lede}>
+  <h2>{p.collect}</h2>
+  {p.collectText.map((l) => <p set:html={html(l)} />)}
+  <h2>{p.ask}</h2>
+  <p>{p.askText}</p>
+  <h2>{p.rights}</h2>
+  <p set:html={html(p.rightsText)} />
+</Gmet>

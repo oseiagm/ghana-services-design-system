@@ -1,0 +1,18 @@
+---
+import Tourism from '../../layouts/Tourism.astro';
+import Blocks from './Blocks.astro';
+import { ContactDetails } from '@gsds/astro';
+import { contact } from '../../lib/tourism';
+import { hoursIn, say, wordsIn, type Tongue } from '../../lib/tourism-words';
+import { contactWords } from '../../lib/tourism-words';
+interface Props { lang?: Tongue }
+const { lang = 'en' } = Astro.props;
+const t = wordsIn(lang).contact, words = contactWords[lang];
+---
+<Tourism lang={lang} title={t.title} lede={t.lede} feedback={false}>
+  <ContactDetails words={words} title={t.centre} phone={contact.centre[0]} hours={hoursIn(lang, contact.hours)} email={contact.help} />
+  <p set:html={say(lang, t.also)} />
+  <ContactDetails words={words} title={t.office} phone={contact.phone} email={contact.email} address={`${contact.address}. P.O. Box GP 3106, Accra`} />
+  <p set:html={say(lang, t.near)} />
+  <Blocks lang={lang} blocks={t.blocks} first="complain" />
+</Tourism>

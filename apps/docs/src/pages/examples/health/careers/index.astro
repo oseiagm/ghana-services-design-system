@@ -1,0 +1,15 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { NavigationList, Notice } from '@gsds/astro';
+import { at, careers } from '../../../../lib/health';
+---
+<Health title="Train and work in health" lede="Ghana needs nurses, midwives, pharmacists and many other health workers. Here is how to start.">
+  <NavigationList items={careers.map((c, i) => ({ title: c.label, text: c.text, href: at(c.path), icon: i ? 'work' : 'education' }))} />
+  <h2>After you train</h2>
+  <p>You register with the council for your profession before you can work. It gives you the number that you need to apply for a public post.</p>
+  <ul><li>Doctors and dentists: Medical and Dental Council</li><li>Nurses and midwives: Nursing and Midwifery Council</li><li>Pharmacists: Pharmacy Council</li><li>Allied health professionals: Allied Health Professions Council</li></ul>
+  <p><a href={at('agencies/#rules')}>See all the councils</a></p>
+  <h2>Become a specialist</h2>
+  <p>Three colleges train specialists: one for doctors, one for nurses and midwives, and one for pharmacists. <a href={at('agencies/#learning')}>Find the colleges</a>.</p>
+  <Notice kind="warning" title="Nobody can sell you a place or a job"><p>Use only the ministry's own portals. Recruitment is free.</p></Notice>
+</Health>

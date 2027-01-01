@@ -1,0 +1,17 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { goals, values } from '../../../../lib/interior';
+---
+<Interior title="What we do" lede="The Ministry keeps the country safe inside its borders, and makes sure that law and order are kept.">
+  <h2>Our job</h2>
+  <p>We write policies and rules, and check that they work. They cover:</p>
+  <ul><li>protecting life and property</li><li>preventing and dealing with disasters</li><li>immigration</li><li>preventing, detecting and controlling crime</li><li>keeping prisoners safe, and helping them to change.</li></ul>
+  <p>The 1992 Constitution and the Civil Service Act, 1993 (PNDCL 327) set out what the Ministry does.</p>
+  <h2>Our goals</h2>
+  <ul>{goals.map((g) => <li>{g}</li>)}</ul>
+  <h2>Our values</h2>
+  <dl class="values">{values.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  <More section="about" slot="side" />
+</Interior>
+<style>.values { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-5) var(--gs-space-6); margin-block-start: var(--gs-space-5); } .values dt { font-weight: 600; } .values dd { margin: var(--gs-space-1) 0 0; }</style>

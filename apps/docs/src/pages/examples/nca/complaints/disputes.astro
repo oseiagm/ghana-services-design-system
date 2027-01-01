@@ -1,0 +1,21 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { FileDownload, StepList, Table } from '@gsds/astro';
+import { at, doc } from '../../../../lib/nca';
+---
+<Nca title="If you still disagree" lede="What you can do when a complaint to NCA does not settle the problem." trail={[{ label: 'How to complain', path: 'complaints/' }]} toc={[{ id: 'steps', label: 'The steps' }, { id: 'committee', label: 'The committee' }, { id: 'cost', label: 'What it costs' }]}>
+  <h2 id="steps">The steps</h2>
+  <StepList><li><h3>A mediator</h3><p>NCA can choose a person who helps you and your provider to agree.</p></li><li><h3>The Dispute Resolution Committee</h3><p>If you cannot agree, the committee hears both sides and decides.</p></li><li><h3>The Electronic Communications Tribunal</h3><p>You can appeal to the Tribunal if you think the committee was wrong. After that, you can go to the Court of Appeal.</p></li></StepList>
+  <p>The law asks you to try these steps before you go to court.</p>
+  <h2 id="committee">How the committee works</h2>
+  <p>The committee settles disputes between providers, and between a provider and a customer. First you must have made a reasonable effort to settle the problem with your provider.</p>
+  <ul><li>You fill in a claim form. Say who is involved, what the problem is and what you want. Add your papers.</li><li>The provider has 14 days to answer.</li><li>Three members hear the case. One of them must be a lawyer.</li><li>You hear about the date at least 7 working days before. The hearing can be in person or online.</li><li>The panel gives its decision in writing, with reasons.</li></ul>
+  <p>You can bring a lawyer or someone else to speak for you. Tell the registry early if you need an interpreter, or help because of a disability. NCA may pay for the interpreter if you cannot.</p>
+  <p>To ask for a claim form, email <a href="mailto:drc@nca.org.gh">drc@nca.org.gh</a> or go to <a href={at('offices/')}>an NCA office</a>.</p>
+  <FileDownload title="Guidelines for using the committee" href={doc('2024/08/GAZETTE-OF-USER-GUIDELINES-OF-THE-DISPUTE-RESOLUTION-COMMITTEE.pdf')} type="PDF" size="3.6 MB" pages={19} />
+  <h2 id="cost">What it costs</h2>
+  <Table id="drc" caption="Fees of the Dispute Resolution Committee" columns={[{ label: 'What you do' }, { label: 'Fee', number: true }]} rows={[['File a claim', 'GH₵ 1,000.00'], ['File a response', 'GH₵ 1,000.00'], ['File more papers', 'GH₵ 1,000.00'], ['File a motion', 'GH₵ 1,000.00'], ['Ask for a search', 'GH₵ 500.00']]} />
+  <p>If you are a customer and not a company, you may get half off.</p>
+  <More section="complaints" slot="side" />
+</Nca>

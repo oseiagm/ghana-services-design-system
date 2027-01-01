@@ -1,0 +1,13 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { at, board } from '../../../../lib/gdnr';
+---
+<Gdnr title="The board" lede="Nine people oversee our work. This board took office in 2025." trail={[{ label: 'About', path: 'about/' }]}>
+  <ul class="site-rows people">{board.map((b) => <li><h2>{b.name}</h2><p>{b.role}</p></li>)}</ul>
+  <h2>Where members come from</h2>
+  <p>The President appoints them, for up to four years. The law gives a seat to each of these:</p>
+  <ul><li>the Council for Scientific and Industrial Research</li><li>law enforcement, chosen by the Minister for the Interior</li><li>public universities</li><li>private universities</li><li>our Executive Director</li><li>the Industry Forum, with two seats</li><li>two people with an interest in .gh names. The Minister chooses them, and one is a woman</li></ul>
+  <p>The board meets at least once every two months. <a href={at('law/')}>Read more about the law</a>.</p>
+  <Side section="about" slot="side" />
+</Gdnr>

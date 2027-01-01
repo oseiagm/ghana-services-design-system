@@ -1,0 +1,21 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="The post office" lede="Ghana Post is the national postal service. We make sure that everyone can use it at a fair price." trail={[{ label: 'Sending', path: 'sending/' }]}>
+  <h2>What only Ghana Post can do</h2>
+  <ul><li>Call itself a post office</li><li>Carry letters, postcards, printed papers and small parcels, up to limits in the Act</li><li>Put up public letter boxes</li></ul>
+  <p>It can ask another company to do some of this work.</p>
+  <h2>What it must do</h2>
+  <ul><li>Show its charges in every post office</li><li>Keep basic services going, for a reasonable price</li></ul>
+  <h2>What we do</h2>
+  <p>We protect basic postal services, check their quality, and look at prices. This includes the price of a letter box.</p>
+  <h2>Track an item, or find a post office</h2>
+  <p>Ghana Post does this, not us. <a href="https://ghanapost.com.gh/">Go to the Ghana Post website</a>.</p>
+  <h2>A problem with the post</h2>
+  <p>Ask at the post office first. If that does not help, <a href={at('parcels/complain/')}>complain to us</a>.</p>
+  <h2>When someone has died</h2>
+  <p>The people in charge of the estate can collect mail addressed to the person. They need to show the probate or letters of administration.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

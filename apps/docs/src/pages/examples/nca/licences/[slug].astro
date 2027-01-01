@@ -1,0 +1,31 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import Fees from '../../../../components/nca/Fees.astro';
+import More from '../../../../components/nca/More.astro';
+import { FileDownload, Notice, StepList, SummaryList } from '@gsds/astro';
+import { at, contact, customer, doc, free, licences, tel, type Licence } from '../../../../lib/nca';
+export const getStaticPaths = () => licences.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+const { l } = Astro.props as { l: Licence };
+const person = l.slug === 'amateur-radio';
+const forms = person ? customer.filter((c) => c.title.includes('one person')) : customer;
+const toc = [...(l.need ? [{ id: 'need', label: 'What you need' }] : []), { id: 'apply', label: 'How to apply' }, { id: 'forms', label: 'Forms' }, { id: 'fees', label: 'Fees' }];
+---
+<Nca title={l.title} lede={l.text} trail={[{ label: 'Licences', path: 'licences/' }]} toc={toc}>
+  {l.notes?.map((n) => <Notice kind="warning" title="Our equipment portal is closed for now"><p>{n}</p></Notice>)}
+  {l.about.map((t) => <p>{t}</p>)}
+  {l.kinds && <SummaryList rows={l.kinds} />}
+  {l.need && <><h2 id="need">What you need</h2>{l.need.map((n) => <><h3>{n.title}</h3><ul>{n.items.map((i) => <li>{i}</li>)}</ul></>)}</>}
+  <h2 id="apply">How to apply</h2>
+  <StepList>
+    <li><h3>Fill in the forms</h3><p>{l.forms.length ? 'You need a customer form and the form for this licence.' : 'You need a customer form. We will tell you which other form to use.'}</p></li>
+    <li><h3>Add your papers</h3><p>{l.need ? 'Use the list above.' : 'The form says what to add.'}</p></li>
+    <li><h3>Pay and send it to NCA</h3><p>Call <a href={tel(contact.phone)}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask how to pay. You can also bring it to <a href={at('offices/')}>an NCA office</a>.</p></li>
+  </StepList>
+  <h2 id="forms">Forms</h2>
+  {[...l.forms, ...forms].map((f) => <FileDownload title={f.title} href={doc(f.u)} type="PDF" size={f.size} />)}
+  <h2 id="fees">Fees</h2>
+  <Fees id={l.slug} sets={l.fees} />
+  <p>Fees are set by the Fees and Charges Regulations of 2025 (L.I. 2512). <a href={at('licences/fees/')}>See all fees</a>.</p>
+  <p>Not sure which licence you need? Call us free on <a href={tel(free)}>{free}</a>.</p>
+  <More section="licences" slot="side" />
+</Nca>

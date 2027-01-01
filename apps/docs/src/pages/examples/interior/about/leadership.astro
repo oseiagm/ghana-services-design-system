@@ -1,0 +1,14 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { PersonCard } from '@gsds/astro';
+import { at, people } from '../../../../lib/interior';
+---
+<Interior title="Leadership" lede="The people who lead the Ministry." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="people">{people.map((p) => <PersonCard name={p.name} role={p.role} level={2} />)}</div>
+  <h2>Who does what</h2>
+  <p>The Minister sets the direction and answers to the President and Parliament. The Deputy Minister supports the Minister. The Chief Director leads the staff and runs the Ministry from day to day.</p>
+  <p>See <a href={at('about/directorates/')}>the directorates</a> and <a href={at('about/past-ministers/')}>past ministers</a>.</p>
+  <More section="about" slot="side" />
+</Interior>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-end: var(--gs-space-7); } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); } }</style>

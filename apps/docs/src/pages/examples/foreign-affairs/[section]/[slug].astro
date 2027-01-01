@@ -1,0 +1,23 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Button, Notice, StepList, SummaryList } from '@gsds/astro';
+import { at, guides, index, sections, type Guide } from '../../../../lib/foreign-affairs';
+export const getStaticPaths = () => guides.map((g) => ({ params: { section: g.section, slug: g.slug }, props: { g } }));
+const { g } = Astro.props as { g: Guide };
+const id = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const bring = g.bringTitle ?? 'What to bring';
+const toc = [...(g.bring ? [{ id: 'bring', label: bring }] : []), ...(g.steps ? [{ id: 'steps', label: 'What to do' }] : []), ...(g.more ?? []).map((m) => ({ id: id(m.title), label: m.title }))];
+const next = (g.next ?? []).map((path) => index.find((i) => i.path === path)!);
+---
+<ForeignAffairs title={g.title} lede={g.text} trail={[{ label: sections[g.section].title, path: `${g.section}/` }]} toc={toc.length > 2 ? toc : []}>
+  {g.intro?.map((p) => <p>{p}</p>)}
+  {g.facts && <SummaryList rows={g.facts} />}
+  {g.go && <p class="site-go"><Button size="large" href={g.go.href} iconEnd="external">{g.go.label}</Button></p>}
+  {g.bring && <><h2 id="bring">{bring}</h2><ul>{g.bring.map((b) => <li>{b}</li>)}</ul></>}
+  {g.steps && <><h2 id="steps">What to do</h2><StepList>{g.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</StepList></>}
+  {g.more?.map((m) => <><h2 id={id(m.title)}>{m.title}</h2>{m.text?.map((p) => <p>{p}</p>)}{m.list && <ul>{m.list.map((l) => <li>{l}</li>)}</ul>}</>)}
+  {g.note && <Notice title={g.note.title} kind={g.note.kind} level={2}><p>{g.note.text}</p></Notice>}
+  {next.length > 0 && <><h2 id="next">Next</h2><ul>{next.map((n) => <li><a href={at(n.path)}>{n.label}</a></li>)}</ul></>}
+  <Side section={g.section} slot="side" />
+</ForeignAffairs>

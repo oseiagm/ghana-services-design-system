@@ -1,0 +1,20 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, report, scams, tel, type Scam } from '../../../../lib/csa';
+export const getStaticPaths = () => scams.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Scam };
+---
+<Csa title={s.label} lede={s.text} trail={[{ label: 'Scams', path: 'scams/' }]}>
+  <p class="jump"><a href="#now">Has it happened to you? Do this first</a></p>
+  <h2>How it works</h2>
+  <ol class="how">{s.how.map((h) => <li>{h}</li>)}</ol>
+  {s.fact && <Callout><p>{s.fact.text} <a href={s.fact.href}>{s.fact.link}</a></p></Callout>}
+  <h2>How to avoid it</h2>
+  <ul>{s.avoid.map((a) => <li>{a}</li>)}</ul>
+  <h2 id="now">If it has happened to you</h2>
+  <StepList>{s.now.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}<li><h3>Tell us on {report.short}</h3><p>Call or text <a href={tel(report.short)}>{report.short}</a>, day and night. You can also send a WhatsApp message to <a class="chat" href={report.chat}>{report.whatsapp}</a>, or <a href={at('report/')}>report in another way</a>.</p></li></StepList>
+  {s.links && <><h2>Alerts about this</h2><ul>{s.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></>}
+  <SideNavigation slot="side" label="Scams" items={scams.map((x) => ({ label: x.label, href: at(`scams/${x.slug}/`), current: x === s }))} />
+</Csa>
+<style>.chat { white-space: nowrap; } .jump { font-size: var(--gs-text-lg); font-weight: 600; } .how li { margin-block-end: var(--gs-space-2); }</style>

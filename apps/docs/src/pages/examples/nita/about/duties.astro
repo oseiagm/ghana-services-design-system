@@ -1,0 +1,22 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Accordion, AccordionItem, Notice } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+---
+<Nita title="Duties under the law" lede="What the National Information Technology Agency Act, 2008 (Act 771) tells NITA to do." trail={[{ label: 'About', path: 'about/' }]}>
+  <Notice title="This is a summary"><p>Read <a href={at('standards/act-771/')}>Act 771</a> for the exact words.</p></Notice>
+  <h2>Aims</h2>
+  <p>Section 2 of the Act gives NITA four aims:</p>
+  <ul><li>Regulate how information and communications technology is provided.</li><li>Make sure that technology is of good quality.</li><li>Promote standards of efficiency.</li><li>Make sure the quality of service is high.</li></ul>
+  <h2>Duties</h2>
+  <Accordion>
+    <AccordionItem title="Licences and registers" open><ul><li>Issue licences, and keep competition between licence holders fair.</li><li>Check that licence holders keep to their conditions and tariffs.</li><li>Keep registers of licences, applications and approved equipment.</li><li>Let people see those registers, unless the information is commercially confidential.</li><li>Collect fees and charges.</li></ul></AccordionItem>
+    <AccordionItem title="Complaints and investigations"><ul><li>Settle disputes between licence holders when they ask.</li><li>Look into complaints from people who could not get a licence holder to put things right.</li><li>Investigate anyone who may be breaking the Act.</li><li>Investigate price-fixing and other unfair trade.</li></ul></AccordionItem>
+    <AccordionItem title="Policy and standards"><ul><li>Put the national ICT policy into action, and check progress.</li><li>Publish guidelines and standards on its website and in the Gazette.</li><li>Set measures of service quality that licence holders must report on.</li></ul></AccordionItem>
+    <AccordionItem title="Electronic transactions"><ul><li>Act as the certifying agency under the Electronic Transactions Act, 2008 (Act 772).</li><li>Put both Acts, and the regulations under them, into effect and enforce them.</li></ul></AccordionItem>
+    <AccordionItem title="Running the Agency"><ul><li>Set its own strategy, policies and resources.</li><li>Carry out the Minister's policy directions.</li><li>Keep high standards of conduct and good governance.</li><li>Use its staff and resources well.</li></ul></AccordionItem>
+  </Accordion>
+  <More section="about" slot="side" />
+</Nita>
+<style>:global(.gs-accordion__body ul) { padding-inline-start: 1.25rem; } :global(.gs-accordion__body li + li) { margin-block-start: var(--gs-space-2); }</style>

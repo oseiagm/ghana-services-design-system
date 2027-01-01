@@ -1,0 +1,38 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { Callout, StepList, Table } from '@gsds/astro';
+import { at, contact } from '../../../../lib/registrar';
+---
+<Registrar title="Close a company" lede="There are three ways. The right one depends on what the company owes." trail={[{ label: 'Close a business', path: 'close/' }]} toc={[{ id: 'pay', label: 'It can pay its debts' }, { id: 'cannot', label: 'It cannot pay its debts' }, { id: 'stopped', label: 'It has stopped and owes nothing' }, { id: 'ask', label: 'Get advice' }]}>
+  <Table id="ways" caption="Which way is yours?" columns={[{ label: 'The company' }, { label: 'How it closes' }]} rows={[['Can pay everything it owes within 12 months', 'Private liquidation'], ['Cannot pay its debts when they are due', 'Official liquidation'], ['Has stopped working and owes nothing', 'Dissolution without full winding up']]} />
+  <h2 id="pay">It can pay its debts</h2>
+  <p>This is private liquidation. The members choose it, and a liquidator sells what the company owns and pays what it owes. First bring your annual returns and accounts up to date.</p>
+  <StepList>
+    <li><h3>The directors swear that the company can pay</h3><p>They sign an affidavit of solvency. It says that the company owns more than it owes, and can pay its debts within 12 months.</p></li>
+    <li><h3>The members vote</h3><p>They pass a special resolution. At least 75% have to agree.</p></li>
+    <li><h3>Choose a liquidator</h3><p>The liquidator has to agree in writing.</p></li>
+    <li><h3>File the papers</h3><p>Give the affidavit, the resolution and the liquidator's consent to the Registrar. The notice is published in the Companies Bulletin.</p></li>
+    <li><h3>The liquidator finishes the work</h3><p>They send a report to the Registrar. If everything is complete, the company is taken off the register and this is published too.</p></li>
+  </StepList>
+  <h2 id="cannot">It cannot pay its debts</h2>
+  <p>This is official liquidation. It can start in one of these ways:</p>
+  <ul><li>the company passes a special resolution</li><li>someone petitions the Registrar</li><li>someone petitions the court</li><li>a private liquidation, or an attempt to rescue the company, turns into one.</li></ul>
+  <p>The Registrar or a licensed insolvency practitioner becomes the official liquidator. Then:</p>
+  <StepList>
+    <li><h3>The directors explain the finances</h3><p>Every director gives the liquidator a statement of what the company owns and owes.</p></li>
+    <li><h3>The public is told</h3><p>A notice in a national daily newspaper gives people a date to claim what the company owes them, and to pay what they owe it.</p></li>
+    <li><h3>Creditors meet</h3><p>The liquidator tells them how things stand.</p></li>
+    <li><h3>The assets are sold</h3><p>The money goes to the people the company owes. The official liquidation fee is 7.8% of the value of the assets.</p></li>
+  </StepList>
+  <h2 id="stopped">It has stopped and owes nothing</h2>
+  <p>The Registrar can take a company off the register without a full winding up. Publishing it in the Companies Bulletin costs GH₵ 500.00.</p>
+  <StepList>
+    <li><h3>Tell the Registrar</h3><p>Write to say that the company has stopped working. The Registrar may write back to check.</p></li>
+    <li><h3>A notice is published</h3><p>The Companies Bulletin says that the company may be struck off.</p></li>
+    <li><h3>Wait three months</h3><p>If nobody objects, the company is struck off and this is published too.</p></li>
+  </StepList>
+  <h2 id="ask">Get advice</h2>
+  <Callout title="Speak to someone before you start"><p>Closing a company has legal effects for its directors. Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={at('offices/')}>visit an office</a>. If the company could recover, <a href={at('close/rescue/')}>look at rescue first</a>.</p></Callout>
+  <More section="close" slot="side" />
+</Registrar>

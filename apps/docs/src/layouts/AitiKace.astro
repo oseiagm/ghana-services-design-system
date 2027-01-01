@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/aiti-kace';
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'>;
+---
+<Agency agency={agency} {...Astro.props}><slot /><slot name="side" slot="side" /></Agency>
+<style is:global>
+  /* The globe has thin lines, so it is a little bigger than most crests. */
+  .gs-header__logo.gs-header__logo img { block-size: auto; inline-size: 4rem; } .gs-footer .seal.seal { block-size: auto; inline-size: 5.5rem; }
+  .gs-header__brand.gs-header__brand { text-wrap: balance; }
+  @media (max-width: 40rem) { .gs-header__logo.gs-header__logo img { inline-size: 3rem; } .gs-header__brand.gs-header__brand { font-size: var(--gs-text-md); line-height: 1.2; } }
+  @media (max-width: 22.5rem) { .gs-header__logo.gs-header__logo img { inline-size: 2.5rem; } .gs-header__brand.gs-header__brand { font-size: var(--gs-text-sm); } .gs-header__brand.gs-header__brand small { display: none; } }
+</style>

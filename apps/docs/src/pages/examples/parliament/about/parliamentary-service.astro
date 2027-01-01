@@ -1,0 +1,17 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { SideNavigation } from '@gsds/astro';
+import { about, at, beside } from '../../../../lib/parliament';
+---
+<Parliament title="Parliamentary Service" lede="The Service runs Parliament from day to day. Its staff do not belong to any party while they do their work." trail={[{ label: 'About', path: 'about/' }]}>
+  <p>It was set up in 1993 by the Parliamentary Service Act (Act 460), under article 124 of the Constitution. It supports the House and its committees, and tells the public what Parliament does.</p>
+  <h2>The Clerk to Parliament</h2>
+  <p>The Clerk is Ebenezer Ahumah Djietror. The Clerk leads the Service, with three Deputy Clerks, and advises the Speaker and Members on the rules of the House.</p>
+  <ul><li>Arranges the sittings of the House</li><li>Prepares the Order Paper, and keeps the record of each sitting</li><li>Checks the text of bills before they go to the President</li><li>Presides when a new Parliament first meets, until the Speaker is elected</li></ul>
+  <h2>The Board</h2>
+  <p>The Parliamentary Service Board makes the policy of the Service, and looks after the welfare of Members and staff. It has six members:</p>
+  <ul><li><a href={at('members/speaker/')}>the Speaker</a>, who chairs it</li><li>four members the Speaker appoints, on the advice of a committee</li><li>the Clerk</li></ul>
+  <p>The Board has <a href={at('news/audit-committee/')}>an Audit Committee</a>, which checks how money is used.</p>
+  <h2>Ask the Service</h2><p>See <a href={at('contact/')}>how to contact Parliament</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(about, Astro.url.pathname)} />
+</Parliament>

@@ -1,0 +1,21 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Button, Notice } from '@gsds/astro';
+import { at, visaPortal } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Visit Ghana" lede="Find out if you need a visa before you book your journey.">
+  <p>It depends on your nationality, and the kind of passport you have. Check on the eVisa website. It takes a minute, and it is free.</p>
+  <p class="site-go"><Button size="large" href={visaPortal} iconEnd="external">Check if you need a visa</Button></p>
+  <h2>Three ways to come</h2>
+  <dl class="ways">
+    <div><dt>Without a visa</dt><dd>For citizens of ECOWAS countries, and of Burkina Faso, Mali and Niger. Bring a passport that is still valid.</dd></div>
+    <div><dt>With a travel authorisation</dt><dd>Also called an ETA. It is for citizens of the other African countries, and of countries that have a visa agreement with Ghana. You get it online.</dd></div>
+    <div><dt>With a visa</dt><dd>For everyone else. <a href={at('visit/evisa/')}>Apply for an eVisa</a> for a holiday or business. For longer stays, <a href={at('visit/other-visas/')}>apply through a mission</a>.</dd></div>
+  </dl>
+  <h2>What everyone needs</h2>
+  <ul><li>A yellow fever vaccination certificate. Officers at the airport or border can ask to see it.</li><li>The passport that you used to apply.</li><li>Your return or onward ticket, and proof of where you will stay.</li></ul>
+  <Notice title="A visa does not promise entry" level={2}><p>An immigration officer decides when you arrive, and how long you can stay.</p></Notice>
+  <Side section="visit" slot="side" />
+</ForeignAffairs>
+<style>.ways { margin: var(--gs-space-5) 0 0; } .ways > div { padding: var(--gs-space-4) var(--gs-space-5); border-inline-start: 6px solid var(--gs-color-block-red); } .ways > div:nth-child(2) { border-color: var(--gs-color-block-gold); } .ways > div:nth-child(3) { border-color: var(--gs-color-block-green); } dt { font-size: var(--gs-text-lg); font-weight: 600; } dd { margin: var(--gs-space-2) 0 0; }</style>

@@ -1,0 +1,21 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import { SummaryList } from '@gsds/astro';
+import { at } from '../../../lib/nita';
+---
+<Nita title="Privacy" lede="What this website collects, and why." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'complaints', label: 'Complaints' }, { id: 'visits', label: 'Counting visits' }, { id: 'others', label: 'Portals and payments' }, { id: 'rights', label: 'Your rights' }]}>
+  <h2 id="collect">What we collect</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies, and we do not follow you to other websites.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="complaints">Complaints</h2>
+  <p>If you complain to NITA, it uses what you tell it only to look into your complaint, reply to you and keep its register of complaints. It keeps a complaint for 5 years after it is closed, then deletes it.</p>
+  <h2 id="visits">Counting visits</h2>
+  <p>We only count visits if you say yes to extra cookies. This helps us see which pages to improve.</p>
+  <h2 id="others">Portals and payments</h2>
+  <p>You apply on the regulatory portal and pay on Ghana.Gov. They are separate websites, with their own privacy notices.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>NITA follows the Data Protection Act, 2012 (Act 843). You can ask to see, correct or delete what it holds about you.</p>
+  <p>Email <a href="mailto:legal@nita.gov.gh">legal@nita.gov.gh</a>. If you are not happy with the answer, you can complain to the Data Protection Commission.</p>
+  <p>NITA's <a href={at('standards/data-privacy/')}>data privacy policy statement</a> covers all its services and events.</p>
+</Nita>

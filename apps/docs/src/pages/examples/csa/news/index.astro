@@ -1,0 +1,10 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/csa';
+const sets = [{ kind: 'News', title: 'News' }, { kind: 'Decision', title: 'Decisions' }];
+---
+<Csa title="News" lede="What the Authority has been doing, and decisions it has made.">
+  {sets.map((s) => <><h2>{s.title}</h2><NewsList items={stories.filter((x) => x.kind === s.kind).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`), date: x.date, text: x.text }))} /></>)}
+  <p>Looking for a warning about a scam? <a href={at('alerts/')}>See the alerts</a>. Older news is on <a href="https://www.csa.gov.gh/news">csa.gov.gh</a>.</p>
+</Csa>

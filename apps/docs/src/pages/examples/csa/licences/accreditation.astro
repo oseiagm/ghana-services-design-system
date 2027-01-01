@@ -1,0 +1,22 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Button, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, licences, portal } from '../../../../lib/csa';
+---
+<Csa title="Accreditation" lede="Proof that a professional or a facility meets the national standard." trail={[{ label: 'Who needs a licence', path: 'licences/' }]} toc={[{ id: 'professionals', label: 'Professionals' }, { id: 'abroad', label: 'Professionals from abroad' }, { id: 'establishments', label: 'Labs and operations centres' }, { id: 'keep', label: 'Keep your accreditation' }]}>
+  <p class="site-go"><Button size="large" href={portal} iconEnd="external">Apply on the portal</Button></p>
+  <SummaryList rows={[{ label: 'Decision', value: 'Within 30 days of a complete application' }, { label: 'Lasts', value: '2 years' }, { label: 'Renew', value: 'At least 1 month before it ends' }]} />
+  <h2 id="professionals">Professionals</h2>
+  <p>You need this if you work in security testing, digital forensics, managed security, or governance, risk and compliance.</p>
+  <ul><li>Your Ghana Card. If you are not a citizen, use a Non-Citizen Ghana Card or the details page of your passport.</li><li>A CV that shows your experience in cybersecurity</li><li>A letter of recommendation</li><li>Your agreement to background checks</li></ul>
+  <h2 id="abroad">Professionals from abroad</h2>
+  <p>If you live in another country, you also need:</p>
+  <ul><li>a background check from your home country, or from where you have lived for the past five years</li><li>the details page of your travel document</li><li>proof of work in Ghana, such as a job offer</li><li>your certificates</li><li>proof that you belong to a professional body</li><li>a recommendation from your employer</li><li>insurance, where it applies.</li></ul>
+  <h2 id="establishments">Labs and operations centres</h2>
+  <p>This is for digital forensic labs and for places that watch and defend systems, such as response teams and security operations centres.</p>
+  <ul><li>A registered business</li><li>A description of your services and your technology</li><li>Your written procedures</li><li>Staff who have accreditation</li></ul>
+  <p>The portal shows the full list after you register.</p>
+  <h2 id="keep">Keep your accreditation</h2>
+  <p>You cannot pass it to another person or organisation. The Authority can stop it for up to six months if you renew late or break a condition. It can take it away if you got it by fraud, or if you no longer meet the rules.</p>
+  <SideNavigation slot="side" label="Licences" items={licences.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'licences/accreditation/' }))} />
+</Csa>

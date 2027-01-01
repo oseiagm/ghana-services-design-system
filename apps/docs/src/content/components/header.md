@@ -27,6 +27,9 @@ access:
     - "Keep the links in the same order on every page."
 tokens: [block-green, block-deep, block-gold, block-red, on-block, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Made the search box wider where there is room. It gets narrower beside a long name." }
+  - { date: 2027-01-01, text: "You can now change its built-in words with words, for a page in another language." }
+  - { date: 2027-01-01, text: "Made the menu bar taller, and added a way to mark the section a page is in. On gold, the search box now looks the same in dark mode, and the line beside the name is dark. On white and green, the search button is light green in dark mode. Added a place after the small links, for a dark mode button." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
@@ -42,6 +45,7 @@ Use the `logo` slot for your agency's mark. The national flag and coat of arms a
 | `parent` | People should see which ministry or government you belong to. |
 | `tone` | Your office has its own look. Green suits most services. White and gold suit a ministry with a crest. |
 | `quick` | A few links matter on every page but are not part of the main menu. Use four or fewer. |
+| `quick-action` | You have a dark mode button. In React it is `quickAction`. |
 | `search` | The website has more pages than the menu can show. |
 | Links that open | A section has several pages people go to directly. |
 

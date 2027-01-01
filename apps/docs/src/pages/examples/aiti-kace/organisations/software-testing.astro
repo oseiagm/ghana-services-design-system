@@ -1,0 +1,15 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+---
+<AitiKace title="Test your software" lede="We find the faults and weak points before the people who use it do." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <h2>What we test</h2>
+  <ul class="site-rows"><li><h3>Does it work?</h3><p>Functional testing. We check that it does what it should, step by step.</p></li><li><h3>Is it safe?</h3><p>Security testing. We look for weak points that could let someone in.</p></li><li><h3>Can it take a crowd?</h3><p>Load testing. We copy the effect of many people using it at once.</p></li><li><h3>Is it fast?</h3><p>Performance testing. We measure how quickly it answers, when it is quiet and when it is busy.</p></li></ul>
+  <h2>Who it is for</h2>
+  <p>Software companies, teams that build their own software, schools, government agencies, businesses and non-profits.</p>
+  <h2>What we have tested</h2>
+  <ul><li>The MSME Gateway, for small businesses</li><li>e-Leave, for staff leave</li><li>Our invoicing and asset systems</li><li>The election monitoring system</li></ul>
+  <Ask title="Ask for a test" subject="Software testing"><p>Tell us what the software does, who uses it and when you plan to launch.</p></Ask>
+  <Side section="organisations" slot="side" />
+</AitiKace>

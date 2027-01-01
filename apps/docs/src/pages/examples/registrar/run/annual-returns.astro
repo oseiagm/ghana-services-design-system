@@ -1,0 +1,27 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Callout, StepList, Table } from '@gsds/astro';
+import { at, contact, documents, paper } from '../../../../lib/registrar';
+---
+<Registrar title="File annual returns" lede="Every company files once a year, even if it made no money. The fee is GH₵ 175.00." trail={[{ label: 'Run a business', path: 'run/' }]} toc={[{ id: 'when', label: 'When to file' }, { id: 'send', label: 'What to send' }, { id: 'how', label: 'How to file' }, { id: 'small', label: 'Small companies' }, { id: 'late', label: 'If you are late' }, { id: 'others', label: 'Other organisations' }]}>
+  <h2 id="when">When to file</h2>
+  <p>Your first returns are due after 18 months. After that you file every year.</p>
+  <p>In 2026, companies whose financial year ended on 31 December had until 30 June. Ask the Office for the last day in 2027.</p>
+  <h2 id="send">What to send</h2>
+  <ul><li>The annual returns form, signed by a director and the secretary.</li><li>Your financial statements for the year.</li><li>The auditor's report.</li><li>The details of every member and every beneficial owner.</li></ul>
+  <Papers papers={[paper('ANNUAL-RETURNS-FOR-COMPANIES-LIMITED-BY-SHARES.pdf')]} />
+  <h2 id="how">How to file</h2>
+  <StepList><li><h3>Fill in the form</h3><p>Download it, or pick one up from the bank inside an ORC office.</p></li><li><h3>Hand it in</h3><p>Take the form and your financial statements to the annual returns counter at <a href={at('offices/')}>any office</a>.</p></li><li><h3>Pay</h3><p>Pay GH₵ 175.00 for each year at the bank inside the office. Keep your receipt.</p></li></StepList>
+  <h2 id="small">Small companies</h2>
+  <p>Some small companies do not need a full audit. They can send a shorter review report from an auditor. Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> to ask if your company qualifies.</p>
+  <h2 id="late">If you are late</h2>
+  <Table id="penalties" caption="Penalty, on top of the fee for each year" columns={[{ label: 'Years not filed' }, { label: 'Penalty', number: true }]} rows={[['1 to 4 years', 'GH₵ 1,000.00'], ['5 years or more', 'GH₵ 2,000.00']]} />
+  <p>If a company limited by shares or by guarantee missed more than 10 years, it pays for 10 years only.</p>
+  <Callout title="File late rather than never"><p>Companies that do not file can be <a href={at('close/struck-off/')}>struck off the register</a>.</p></Callout>
+  <h2 id="others">Other organisations</h2>
+  <ul><li><strong>External companies</strong> file group accounts every year. This costs US$ 720, paid in cedis.</li><li><strong>Professional bodies</strong> file annual returns with a list of members and a financial statement. This costs GH₵ 1,500.00.</li><li><strong>Business names and partnerships</strong> <a href={at('run/renew/')}>renew each year</a> instead.</li></ul>
+  <Papers papers={[documents.feeList]} />
+  <More section="run" slot="side" />
+</Registrar>

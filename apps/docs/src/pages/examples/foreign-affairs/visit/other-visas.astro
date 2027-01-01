@@ -1,0 +1,20 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Accordion, AccordionItem, Button } from '@gsds/astro';
+import { at, missionVisas } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Visas to study or work" lede="The eVisa is only for holidays and business trips. For everything else, apply through a Ghanaian mission." trail={[{ label: 'Visit Ghana', path: 'visit/' }]}>
+  <p class="site-go"><Button size="large" href={missionVisas} iconEnd="external">Start your application</Button><a href={at('missions/')}>Find an embassy</a></p>
+  <p>Each mission sets its own fee and hours. Ask the one that looks after the country where you live.</p>
+  <h2>What everyone needs</h2>
+  <ul><li>The visa form, filled in and signed</li><li>A passport that is valid for at least 6 months, with 2 blank pages next to each other</li><li>A copy of your passport, and of your residence permit if you have one</li><li>Two recent passport photos in colour, on a white background</li><li>Your return or onward ticket, if the mission asks for it</li><li>Your vaccination certificate</li></ul>
+  <h2>What else you need</h2>
+  <Accordion>
+    <AccordionItem title="To study" open><ul><li>A letter from the school or university that says you have a place</li><li>Proof of the course and its dates</li></ul></AccordionItem>
+    <AccordionItem title="To work"><ul><li>A job offer or a letter from the employer</li><li>The approval or work permit that the job needs</li></ul></AccordionItem>
+    <AccordionItem title="To volunteer"><ul><li>A letter that confirms your place</li><li>The details of the organisation</li><li>Proof that the organisation is registered</li></ul></AccordionItem>
+  </Accordion>
+  <p>The mission can ask for more papers. Your application can take longer if something is missing.</p>
+  <Side section="visit" slot="side" />
+</ForeignAffairs>

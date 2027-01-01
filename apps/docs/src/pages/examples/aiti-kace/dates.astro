@@ -1,0 +1,25 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import Ask from '../../../components/aiti-kace/Ask.astro';
+import Side from '../../../components/aiti-kace/Side.astro';
+import { Notice, Tag } from '@gsds/astro';
+import { at, course, money, say, starts, title, weekday } from '../../../lib/aiti-kace';
+const months = ['January', 'February', 'March'].map((name, i) => ({ name, list: starts.filter((s) => +s.date.slice(5, 7) === i + 1) }));
+---
+<AitiKace title="Dates and fees" lede="Courses we plan to start from January to March 2027." trail={[{ label: 'Courses', path: 'courses/' }]}>
+  <Notice title="These dates and fees can change"><p>They are our plan. We confirm them before each class starts, so call us before you pay.</p></Notice>
+  {months.map((m) => <><h2>{m.name}</h2><ul class="site-rows list">{m.list.map((s) => <li data-date={s.date}>
+    <p><strong><time datetime={s.date}>{weekday(s.date)} {say(s.date, false)}</time></strong><span data-started hidden><Tag>Started</Tag></span></p>
+    <div><h3><a href={at(`courses/${s.course}/`)}>{title(course(s.course))}</a></h3><p>{[s.what, s.length].filter(Boolean).join(', ')}</p></div><p class="fee">{money(s.fee)}</p></li>)}</ul></>)}
+  <h2>Before you pay</h2>
+  <p>Call us first. Check that the class has a place, that the date has not changed, and how to pay. The CCNA fee is for the first semester only.</p>
+  <h2>Other courses</h2>
+  <p>Some of our courses are not on this list. <a href={at('courses/')}>See every course</a>, then ask us when it runs next.</p>
+  <Ask title="Ask about a date or a fee" subject="Course dates and fees" />
+  <Side section="learn" slot="side" />
+</AitiKace>
+<style>.list > li { grid-template-columns: 11.5rem minmax(0, 1fr) 8rem; align-items: baseline; gap: var(--gs-space-3) var(--gs-space-5); } .list p { margin: 0; } .list div p { font-size: var(--gs-text-sm); color: var(--gs-color-text-muted); } .fee { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; } [data-started] { display: block; margin-block-start: var(--gs-space-1); } [data-started][hidden] { display: none; } @media (max-width: 40rem) { .list > li { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-1); } .fee { text-align: start; } }</style>
+<script>
+  const today = new Date().toLocaleDateString('en-CA');
+  document.querySelectorAll<HTMLElement>('[data-date]').forEach((li) => { li.querySelector<HTMLElement>('[data-started]')!.hidden = li.dataset.date! >= today; });
+</script>

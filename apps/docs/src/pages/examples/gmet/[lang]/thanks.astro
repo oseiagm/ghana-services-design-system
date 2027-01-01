@@ -1,0 +1,10 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import { Button } from '@gsds/astro';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, words } = inLanguage(lang);
+---
+<Gmet lang={lang} title={words.thanks.title} lede={words.thanks.text} feedback={false}><p class="site-go"><Button href={at()}>{t.back}</Button></p></Gmet>

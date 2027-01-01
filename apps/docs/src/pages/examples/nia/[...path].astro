@@ -1,0 +1,33 @@
+---
+// Every guide on this site. The words are in src/lib/nia.ts.
+import { Picture } from 'astro:assets';
+import { Button, Notice, StepList, SummaryList, Table } from '@gsds/astro';
+import Nia from '../../../layouts/Nia.astro';
+import Side from '../../../components/nia/Side.astro';
+import laptops from '../../../assets/nia/laptops.webp';
+import cards from '../../../assets/nia/cards.webp';
+import { at, guides, page, sections, type Guide } from '../../../lib/nia';
+export const getStaticPaths = () => guides.map((g) => ({ params: { path: g.path.slice(0, -1) }, props: { g } }));
+const { g } = Astro.props as { g: Guide };
+const id = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const photo = g.photo && { laptops: { src: laptops, alt: 'Two staff of the Authority at work behind a row of laptops' }, cards: { src: cards, alt: 'A hand with the front and back of a sample Ghana Card' } }[g.photo];
+const bring = g.bringTitle ?? (g.section === 'abroad' ? 'What you need' : 'What to bring'), steps = g.stepsTitle ?? 'What to do';
+const toc = [...(g.bring && g.stepsTitle === undefined ? [{ id: 'bring', label: bring }] : []), ...(g.steps ? [{ id: 'steps', label: steps }] : []), ...(g.bring && g.stepsTitle !== undefined ? [{ id: 'bring', label: bring }] : []), ...(g.table ? [{ id: 'fees', label: g.table.title }] : []), ...(g.more ?? []).map((m) => ({ id: id(m.title), label: m.title }))];
+const first = g.path === `${g.section}/`;
+---
+<Nia title={g.title ?? g.label} lede={g.text} trail={first ? [] : [{ label: sections[g.section].title, path: `${g.section}/` }]} toc={toc.length > 2 ? toc : []}>
+  {g.first && <Notice title={g.first.title} kind="warning" level={2}><p>{g.first.text}</p></Notice>}
+  {photo && <Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 44rem" quality={74} />}
+  {g.intro?.map((p) => <p>{p}</p>)}
+  {g.facts && <SummaryList rows={g.facts} />}
+  {g.go && <p class="site-go"><Button size="large" href={g.go.href} iconEnd={g.go.label.startsWith('Download') ? 'download' : 'external'}>{g.go.label}{g.go.label.startsWith('Download') && ' (PDF)'}</Button></p>}
+  {g.bring && !g.stepsTitle && <><h2 id="bring">{bring}</h2>{g.bringIntro && <p>{g.bringIntro}</p>}<ul>{g.bring.map((b) => <li>{b}</li>)}</ul>{g.bringAfter && <p>{g.bringAfter}</p>}</>}
+  {g.steps && <><h2 id="steps">{steps}</h2><StepList>{g.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</StepList></>}
+  {g.bring && g.stepsTitle && <><h2 id="bring">{bring}</h2><ul>{g.bring.map((b) => <li>{b}</li>)}</ul></>}
+  {g.table && <><h2 id="fees">{g.table.title}</h2><Table id="fee-table" caption={g.table.caption} columns={g.table.columns} rows={g.table.rows} />{g.table.after && <p>{g.table.after}</p>}</>}
+  {g.more?.map((m) => <><h2 id={id(m.title)}>{m.title}</h2>{m.text?.map((p) => <p>{p}</p>)}{m.list && <ul>{m.list.map((l) => <li>{l}</li>)}</ul>}{m.after && <p>{m.after}</p>}</>)}
+  {g.note && <Notice title={g.note.title} kind={g.note.kind} level={2}><p>{g.note.text}</p></Notice>}
+  {g.next && <><h2 id="next">Next</h2><ul>{g.next.map((n) => <li><a href={at(n)}>{page(n).label}</a></li>)}</ul></>}
+  <Side section={g.section} slot="side" />
+</Nia>
+<style>picture { display: block; } picture :global(img), img { display: block; inline-size: 100%; block-size: auto; }</style>

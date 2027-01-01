@@ -1,0 +1,7 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/registrar';
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'>;
+---
+<Agency agency={agency} {...Astro.props}><slot /><slot name="side" slot="side" /></Agency>

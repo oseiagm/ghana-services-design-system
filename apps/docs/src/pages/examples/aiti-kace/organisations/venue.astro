@@ -1,0 +1,19 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+---
+<AitiKace title="Hire a venue" lede="Space in Accra for a meeting, a workshop, an exhibition or a press briefing." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <Photo name="hall" ratio="16 / 9" />
+  <h2>What you can hire</h2>
+  <ul><li>The auditorium</li><li>A video conference room, for meetings and interviews</li><li>The exhibition lounge</li><li>An area with canopies, for meals</li></ul>
+  <h2>What comes with it</h2>
+  <ul><li>Internet</li><li>Power for 24 hours a day</li><li>Secure parking</li><li>Staff who help you to plan</li></ul>
+  <h2>What you can add</h2>
+  <ul><li>Food from our caterer, or bring your own</li><li>Graphic design</li><li>Photography</li></ul>
+  <h2>Price and number of seats</h2>
+  <p>We have not published these. Call us with your date and the number of people you expect. Ask about ramps, lifts and toilets if someone needs them.</p>
+  <Ask title="Ask about a date" subject="Hire a venue" />
+  <Side section="organisations" slot="side" />
+</AitiKace>

@@ -1,0 +1,12 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import { EventList, Table } from '@gsds/astro';
+import { at, coming, contact, regular } from '../../../lib/statistics';
+---
+<Statistics title="Release calendar" lede="When the next figures come out.">
+  <h2>Dates that are set</h2>
+  <EventList items={coming.map((c) => ({ title: c.title, date: c.date, time: 'New figures', place: 'On this website' }))} />
+  <h2>What we publish, and how often</h2>
+  <Table id="often" caption="Regular releases" columns={[{ label: 'Statistics' }, { label: 'How often' }]} rows={regular} />
+  <p>For the date of another release, email <a href={`mailto:${contact.email}`}>{contact.email}</a>. See <a href={at('releases/')}>what has come out already</a>.</p>
+</Statistics>

@@ -1,0 +1,28 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { Button, Callout, KeyFigures } from '@gsds/astro';
+import { at, budget, file } from '../../../../lib/finance';
+---
+<Finance title="The 2027 budget" lede="What government plans to collect, spend and borrow from 1 January to 31 December 2027.">
+  <p>The Minister for Finance, Dr. Cassiel Ato Forson, presented the budget to Parliament on 12 November 2026. Its name is "The New Economy, New Ghana, Jobs and Prosperity".</p>
+  <KeyFigures figures={[{ value: 'GH₵ 389.2 billion', label: 'to spend', note: '21.6% of the size of the economy' }, { value: 'GH₵ 323.4 billion', label: 'to collect', note: '17.9% of the size of the economy' }, { value: 'GH₵ 65.8 billion', label: 'to borrow for the gap', note: '3.6% of the size of the economy' }]} />
+  <h2>What it says, in short</h2>
+  <ul>
+    <li><strong>No new taxes.</strong> Solar panels and batteries will be free of import duty and VAT.</li>
+    <li><strong>More building.</strong> GH₵ 100.4 billion is for roads, hospitals, power and other lasting things. That is more than wages and salaries, at GH₵ 92.6 billion.</li>
+    <li><strong>A plan for jobs.</strong> GH₵ 30 billion starts <a href={at('budget/new-economy/')}>the New Economy</a>, a four-year programme.</li>
+    <li><strong>Work for young people.</strong> A limit on money for youth jobs goes, which frees another GH₵ 1 billion.</li>
+    <li><strong>Old bills.</strong> GH₵ 13.9 billion is for people and companies that government has owed for some time.</li>
+  </ul>
+  <p class="site-go"><Button href={at('budget/spending/')} iconEnd="arrow-right">See where the money goes</Button><a href={at('budget/income/')}>See where it comes from</a></p>
+  <h2>Targets for 2027</h2>
+  <p>These are the results government wants by the end of the year.</p>
+  <ul><li>The economy grows by at least 5.2%.</li><li>Prices rise by between 6% and 10% a year.</li><li>Before interest is paid, income is higher than spending by at least 0.5% of the size of the economy.</li><li>Ghana holds enough foreign money to pay for at least six months of imports.</li></ul>
+  <p>See <a href={at('economy/')}>how the economy is doing now</a>.</p>
+  <Callout title="What is a budget?"><p>A national budget is a plan. It says how much money government will collect, and how it will spend it. It works like a budget for a home, but for the whole country.</p></Callout>
+  <h2>More about the budget</h2>
+  <ul class="site-rows">{budget.slice(3).map((b) => <li><h3><a href={at(b.path)}>{b.label}</a></h3><p>{b.text}</p></li>)}</ul>
+  <p>To read it all, get the <a href={file('budget-statements/2027-Budget-Speech.pdf')}>budget speech (PDF, 1.6 MB, 55 pages)</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>

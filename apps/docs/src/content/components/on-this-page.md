@@ -22,8 +22,9 @@ access:
     - "The section being read is marked for screen readers too."
   you:
     - "Link to real headings."
-tokens: [action, focus, focus-band]
+tokens: [action, surface, border, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Made it a box with bigger links on phones and tablets." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
@@ -34,4 +35,4 @@ Use the same words as the headings, so people know they landed in the right plac
 
 ## Where it goes
 
-On a wide screen, put it beside the text and let it stay in view. On a phone, put it above the first section or leave it out.
+On a wide screen, put it beside the text and let it stay in view. On a phone or tablet, put it above the first section. It turns into a box with bigger links there.

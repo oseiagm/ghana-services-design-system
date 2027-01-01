@@ -1,0 +1,13 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { laws, otherLaws } from '../../../../lib/registrar';
+---
+<Registrar title="The law" lede="The Acts and regulations behind registration, and what each one covers." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Laws the Office works under</h2>
+  {laws.map((l) => <><h3>{l.title}</h3><p>{l.text}</p><Papers papers={[{ title: `Download ${l.number}`, note: '', file: l.file, size: l.size }]} /></>)}
+  <h2>Other laws that affect businesses</h2>
+  <Papers papers={otherLaws} />
+  <More section="about" slot="side" />
+</Registrar>

@@ -1,0 +1,16 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import { NewsList, Share } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/gdnr';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+---
+<Gdnr title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p>Published <time datetime={s.date}>{say(s.date)}</time></p>
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.slug === 'new-board' && <p><a href={at('about/board/')}>See who is on the board</a></p>}{s.slug === 'parliament-visit' && <p><a href={at('law/bill/')}>Read what the draft Bill says</a></p>}
+  <p><a href={s.from}>Read the full story on gdnr.org.gh</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).slice(0, 4).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date }))} /></div>
+</Gdnr>
+<style>.more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

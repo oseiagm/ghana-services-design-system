@@ -1,0 +1,16 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Pic from '../../../../components/nca/Pic.astro';
+import { PersonCard } from '@gsds/astro';
+type P = [string, string, string?];
+const top: P[] = [['Rev. Ing. Edmund Yirenkyi Fianko', 'Director General', 'fianko'], ['Mr Suleman Salifu', 'Deputy Director General, Technical Operations', 'salifu'], ['Mrs Etta Mosore', 'Deputy Director General, Managerial Operations', 'mosore']];
+const board: P[] = [['Ms Mavis A. Ampah', 'Chair', 'ampah'], ['Rev. Ing. Edmund Yirenkyi Fianko', 'Director General', 'fianko'], ['Hon. Mohammed Adams Sukparu', 'Deputy Minister for Communication, Digital Technology and Innovations', 'sukparu'], ['Dr George Atta-Boateng', 'Member', 'atta-boateng'], ['Mr George Sarpong', 'Member', 'sarpong'], ['Dr Selaise Agyinasare', 'Member', 'agyinasare'], ['Mad. Barbara Serwaa Asamoah', 'Member', 'asamoah'], ['Alhaji Abdul Rauf Tanko Ibrahim', 'Member', 'ibrahim'], ['Prof. Agyapomaa Gyeke-Dako', 'Member', 'gyeke-dako'], ['Mrs Golda Sowah Adjei', 'Secretary to the Authority', 'adjei']];
+const directors: P[] = [['Ms Salome Odoom', 'Administration', 'odoom'], ['Ms Beatrice Heming', 'Consumer Affairs'], ['Mrs Nana Defie Badu', 'Corporate Affairs', 'badu'], ['Mr Kenneth Egya-Ansah', 'Cybersecurity (acting)', 'egya-ansah'], ['Mr Ebenezer Nartey', 'Finance', 'nartey'], ['Dr Charles Amoah-Wilson', 'Human Resource', 'amoah-wilson'], ['Mr Bright Oduro-Nimo', 'Internal Audit', 'oduro-nimo'], ['Mr Robert Apaya', 'Legal', 'apaya'], ['Mrs Rahmata Issahaq-Pelpuo', 'Procurement', 'pelpuo'], ['Dr Abdul-Majeed Iddrisu', 'Regional Operations', 'iddrisu'], ['Mr Kofi Ntim Yeboah-Kordieh', 'Regulatory Administration (acting)'], ['Dr Ing. Kwame Baah-Acheamfuor', 'Research, Innovation, Policy and Strategy', 'baah-acheamfuor']];
+const sets = [{ id: 'management', title: 'Director General and deputies', list: top }, { id: 'board', title: 'The Board', list: board }, { id: 'directors', title: 'Directors', list: directors }];
+---
+<Nca title="Leadership" lede="The Board sets the direction. The Director General runs NCA from day to day." trail={[{ label: 'About', path: 'about/' }]} toc={sets.map((s) => ({ id: s.id, label: s.title }))}>
+  {sets.map((s) => <><h2 id={s.id}>{s.title}</h2><div class="people">{s.list.map(([name, role, photo]) => <PersonCard name={name} role={role}>{photo && <Pic slot="photo" name={photo} sizes="(max-width: 30rem) 6rem, 14rem" widths={[240, 370, 600]} />}</PersonCard>)}</div></>)}
+  <More section="about" slot="side" />
+</Nca>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); } .people :global(img) { object-position: 50% 12%; } .people :global(picture) { display: block; inline-size: 100%; block-size: 100%; } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-5); } }</style>

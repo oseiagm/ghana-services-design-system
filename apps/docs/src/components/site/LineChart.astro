@@ -1,0 +1,37 @@
+---
+// One measure over time. Put a table with the same numbers next to it, for people who cannot see the line.
+interface Props {
+  title: string; note?: string;
+  /** What the line shows, in a sentence. Screen readers hear this in place of the picture. */
+  summary: string;
+  points: { label: string; value: number }[];
+  /** The highest number on the scale, and how far apart the lines are. The scale starts at 0. */
+  top: number; step: number; unit?: string; level?: 2 | 3 | 4;
+}
+const { title, note, summary, points, top, step, unit = '', level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const x = (i: number) => (i / (points.length - 1)) * 100, y = (v: number) => 100 - (v / top) * 100;
+const lines = Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step);
+const last = points.length - 1;
+// Labels that fit side by side: about five, counted back from the newest.
+const every = Math.max(1, Math.ceil(last / 4));
+---
+<div class="line">
+  <Heading>{title}</Heading>{note && <p>{note}</p>}
+  <div class="frame" role="img" aria-label={summary}>
+    {lines.map((v) => <span class="rule" style={`inset-block-start:${y(v)}%`}><span>{v}{unit}</span></span>)}
+    <div class="area">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} /></svg>
+      {points.map((p, i) => <span class:list={['spot', i === last && 'last', i < 2 && 'start', i > last - 2 && 'end']} style={`inset-inline-start:${x(i)}%;--y:${y(p.value)}%`}><i></i><b>{p.label}: {p.value.toFixed(1)}{unit}</b><em class:list={[(last - i) % every !== 0 && 'skip']}>{p.label}</em></span>)}
+    </div>
+  </div>
+</div>
+<style>
+  .line { display: grid; gap: var(--gs-space-2); } .line > p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .frame { position: relative; block-size: 20rem; margin-block: var(--gs-space-4) var(--gs-space-7); padding-inline-start: 2.5rem; padding-inline-end: 1.5rem; font-size: var(--gs-text-sm); }
+  .rule { position: absolute; inset-inline: 2.5rem 0; border-block-start: 1px solid var(--gs-color-border); } .rule > span { position: absolute; inset-inline-end: calc(100% + 0.5rem); translate: 0 -50%; color: var(--gs-color-text-muted); font-variant-numeric: tabular-nums; }
+  .area { position: relative; block-size: 100%; margin-inline-start: 1rem; } svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; } polyline { fill: none; stroke: var(--gs-color-action); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .spot { position: absolute; inset-block: 0; inline-size: 2rem; translate: -50% 0; } .spot > i { position: absolute; inset-block-start: var(--y); inset-inline-start: 50%; inline-size: 8px; block-size: 8px; translate: -50% -50%; border-radius: 50%; background: var(--gs-color-action); box-shadow: 0 0 0 2px var(--gs-color-page); } .spot.last > i { inline-size: 12px; block-size: 12px; }
+  .spot > b { position: absolute; z-index: 1; inset-block-start: calc(var(--y) - 2.75rem); inset-inline-start: 50%; translate: -50% 0; padding: 0.25rem 0.5rem; background: var(--gs-color-text); color: var(--gs-color-page); white-space: nowrap; font-weight: 600; opacity: 0; } .spot.start > b { inset-inline-start: 0; translate: 0; } .spot.end > b { inset-inline: auto 0; translate: 0; } .spot:hover > b, .spot.last > b { opacity: 1; } .area:hover .spot.last:not(:hover) > b { opacity: 0; }
+  .spot > em { position: absolute; inset-block-start: calc(100% + 0.5rem); inset-inline-start: 50%; translate: -50% 0; font-style: normal; white-space: nowrap; color: var(--gs-color-text-muted); } .spot > em.skip { display: none; } @media (max-width: 48rem) { .frame { block-size: 15rem; } } @media (max-width: 30rem) { .spot:not(.last, :first-of-type) > em { display: none; } }
+  @media (forced-colors: active) { polyline { stroke: CanvasText; } .spot > i { background: CanvasText; } }
+</style>

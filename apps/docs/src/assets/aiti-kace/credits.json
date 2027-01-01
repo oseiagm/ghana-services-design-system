@@ -1,0 +1,21 @@
+{
+  "owner": "Ghana-India Kofi Annan Centre of Excellence in ICT",
+  "site": "https://gi-kace.gov.gh/",
+  "read": "2027-01-01",
+  "note": "The logo and the photos belong to the Centre. Permission is not confirmed. mark-on-dark.png is the same logo with the thin lines and the black parts in white, and lighter land, red and green. Some photos are cropped to leave out a stamp in the corner.",
+  "files": { "mark.png": "https://gi-kace.gov.gh/agencies/gi-kace/icons/icon-512.png", "mark-on-dark.png": "https://gi-kace.gov.gh/agencies/gi-kace/icons/icon-512.png" },
+  "pictures": {
+    "typing": { "alt": "A student in an orange dress types on a laptop in class", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/06/8L6A0026.jpg" },
+    "trainer": { "alt": "A trainer leans over to help two students at their laptops", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/06/8L6A0036.jpg" },
+    "writing": { "alt": "A woman with a laptop writes notes in a busy classroom", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/12/8L6A4414.jpg" },
+    "asking": { "alt": "A woman in a dark jacket asks a question in class", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/12/8L6A4461.jpg" },
+    "laptop": { "alt": "A man works on a laptop, with other people in class behind him", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/12/8L6A4503.jpg" },
+    "talk": { "alt": "A woman points to a screen while she speaks to a group of visitors", "from": "https://gi-kace.gov.gh/wp-content/uploads/2026/05/8L6A6293.jpg" },
+    "class": { "alt": "A full classroom, with people seated at rows of desks", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/12/IMG_4487.jpg" },
+    "farm-tech": { "alt": "A group of people behind a table with two small model greenhouses and electronic parts", "from": "https://gi-kace.com.gh/wp-content/uploads/2026/12/WFP.jpg" },
+    "desktop": { "alt": "A woman in a green dress works at a desktop computer", "from": "https://gi-kace.com.gh/wp-content/uploads/2025/05/3C3A1251.jpg" },
+    "certificate": { "alt": "A woman receives a certificate on a stage", "from": "https://gi-kace.com.gh/wp-content/uploads/2023/12/8L6A7403.jpg" },
+    "hall": { "alt": "People sit in rows in a large hall with tall windows", "from": "https://gi-kace.com.gh/wp-content/uploads/2024/03/FL3A2445.jpg" },
+    "women-data": { "alt": "A woman receives her certificate for data analytics on a stage", "from": "https://gi-kace.com.gh/wp-content/uploads/2023/11/FL3A9044.jpg" }
+  }
+}

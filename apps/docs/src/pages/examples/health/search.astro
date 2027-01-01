@@ -1,0 +1,6 @@
+---
+import Health from '../../../layouts/Health.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/health';
+---
+<Health title="Search" feedback={false}><SearchResults index={index} at={at} name="the ministry" tryWords={'"insurance" or "clinic"'} /></Health>

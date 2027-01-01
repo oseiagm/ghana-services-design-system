@@ -1,0 +1,14 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, business, businesses, plan } from '../../lib/tourism';
+import { agencyIn, atIn, wordsIn, type Tongue } from '../../lib/tourism-words';
+import { words } from '../../lib/words';
+interface Props { section: 'plan' | 'business' | 'about'; lang?: Tongue }
+const { section, lang = 'en' } = Astro.props;
+const at = atIn(lang);
+const list = (items: { label: string; path: string }[]) => items.map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) }));
+const groups = section === 'plan' ? [{ title: wordsIn(lang).plan.index.title, items: list(lang === 'en' ? plan : agencyIn(lang).menu.find((m) => m.path === 'plan/')!.links!) }] : section === 'about' ? [{ title: 'About', items: list([...about, { label: 'Offices', path: 'offices/' }]) }]
+  : [{ title: 'Licences', items: list(business) }, { title: 'Your business', items: list(businesses.map((b) => ({ label: b.name, path: `business/${b.slug}/` }))) }];
+---
+<SideNavigation label={words[lang].section} groups={groups} />

@@ -1,19 +1,18 @@
 ---
 import { Icon } from '@gsds/astro';
+// The page knows the mode before it is drawn (ThemeScript), so CSS picks the right icon and words at once. Without scripts the button stays hidden.
 /** A copy for people using a pointer. The keyboard goes to the first one. */
-interface Props { spare?: boolean }
-const { spare } = Astro.props;
+interface Props { spare?: boolean; /** What it says, for a page in another language. */ words?: { toDark: string; toLight: string; dark: string; light: string } }
+const { spare, words = { toDark: 'Switch to dark mode', toLight: 'Switch to light mode', dark: 'Dark mode', light: 'Light mode' } } = Astro.props;
 ---
-<button class="theme-toggle" type="button" data-theme-toggle tabindex={spare ? -1 : undefined} hidden>
+<button class="theme-toggle" type="button" data-theme-toggle data-to-dark={words.toDark} data-to-light={words.toLight} tabindex={spare ? -1 : undefined}>
   <Icon name="moon" class="to-dark" /><Icon name="sun" class="to-light" />
-  <span class="gs-visually-hidden" data-theme-label>Switch to dark mode</span><span class="word" data-theme-word aria-hidden="true">Dark mode</span>
+  <span class="gs-visually-hidden"><span class="to-dark">{words.toDark}</span><span class="to-light">{words.toLight}</span></span><span class="word" aria-hidden="true"><span class="to-dark">{words.dark}</span><span class="to-light">{words.light}</span></span>
 </button>
 <style>
   .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-block-size: 3rem; min-inline-size: var(--gs-target); padding: 0; border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; }
-  .theme-toggle[hidden] { display: none; }
+  :global(html:not([data-mode])) .theme-toggle { display: none; }
   .theme-toggle:hover { color: var(--gs-color-block-gold); } .theme-toggle:hover .word { text-decoration: underline; text-underline-offset: 0.3em; }
   @media (max-width: 48rem) { .word { display: none; } }
-  .theme-toggle :global(.to-light) { display: none; }
-  :global(html[data-mode="dark"]) .theme-toggle :global(.to-light) { display: block; }
-  :global(html[data-mode="dark"]) .theme-toggle :global(.to-dark) { display: none; }
+  :global(html:not([data-mode="dark"])) .theme-toggle :global(.to-light), :global(html[data-mode="dark"]) .theme-toggle :global(.to-dark) { display: none; }
 </style>

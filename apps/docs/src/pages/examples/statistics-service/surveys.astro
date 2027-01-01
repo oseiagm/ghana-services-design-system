@@ -1,0 +1,17 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import Side from '../../../components/statistics/Side.astro';
+import { Table, Timeline } from '@gsds/astro';
+import { at } from '../../../lib/statistics';
+---
+<Statistics title="Surveys and censuses" lede="What we are asking about now, and the next census.">
+  <h2>Happening now</h2>
+  <Table id="now" caption="Surveys in progress" columns={[{ label: 'Survey' }, { label: 'What it is about' }]} rows={[['Integrated Business Establishment Survey, phase 2 (IBES II)', 'Businesses'], ['Food security monitoring by phone (mVAM)', 'Food'], ['Governance Series, wave 3', 'Government and public services']]} />
+  <h2>Coming up</h2>
+  <ul><li>The quarterly labour force survey, about work and jobs</li><li>The survey of tourism businesses</li></ul>
+  <p>Has one of our officers contacted you? <a href={at('taking-part/')}>See what to expect</a>.</p>
+  <h2>Counting everyone</h2>
+  <p>A population and housing census counts every person and home in Ghana. The next one is planned for 2030.</p>
+  <Timeline label="Population and housing censuses" events={[{ title: 'Census', date: '1984', state: 'done' }, { title: 'Census', date: '2000', state: 'done' }, { title: 'Census', date: '2010', state: 'done' }, { title: 'The latest census', date: '2021', text: 'It covers every region and district.', state: 'done' }, { title: 'The next census', date: '2030', text: 'Planning has started.', state: 'next' }]} />
+  <Side section="surveys" slot="side" />
+</Statistics>

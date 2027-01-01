@@ -1,0 +1,29 @@
+---
+// One of this website's photos, in the sizes a page needs.
+import { Picture } from 'astro:assets';
+import certificate from '../../assets/gdcl/certificate.webp';
+import lesson from '../../assets/gdcl/class.webp';
+import design from '../../assets/gdcl/design.webp';
+import electronics from '../../assets/gdcl/electronics.webp';
+import floor from '../../assets/gdcl/floor.webp';
+import green from '../../assets/gdcl/green.webp';
+import hub from '../../assets/gdcl/hub.webp';
+import launch from '../../assets/gdcl/launch.webp';
+import maker from '../../assets/gdcl/maker.webp';
+const all = {
+  certificate: { src: certificate, alt: 'A young person shakes hands and receives a certificate' },
+  lesson: { src: lesson, alt: 'A teacher points at a screen in front of people with laptops. The wall says Ghana Tech Lab' },
+  design: { src: design, alt: 'People with laptops sit around a table and look at a design on a screen' },
+  electronics: { src: electronics, alt: 'Two people connect wires to a small circuit board beside a laptop' },
+  floor: { src: floor, alt: 'Rows of people work at computers on a large office floor with bright green chairs' },
+  green: { src: green, alt: 'Someone works at a long desk in a room with leaves over the walls and a small tree' },
+  hub: { src: hub, alt: 'A group of visitors stands in front of a wall that says Ghana Innovation Hub' },
+  launch: { src: launch, alt: 'Six people stand on a stage at the launch of the Ghana Knowledge and Skills Bank' },
+  maker: { src: maker, alt: 'A person in a blue T-shirt reaches into a large cutting machine while others look on' },
+};
+interface Props { name: keyof typeof all; sizes?: string; eager?: boolean; position?: string; /** Leave the description out, when the words next to it say the same. */ quiet?: boolean }
+const { name, sizes = '(max-width: 48rem) 100vw, 44rem', eager, position, quiet } = Astro.props;
+const p = all[name];
+---
+<Picture src={p.src} alt={quiet ? '' : p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280, 1600, 2240].filter((w) => w <= p.src.width)} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'shot' }} style={position && `object-position:${position}`} />
+<style is:global>.shot { display: block; block-size: 100%; } .shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

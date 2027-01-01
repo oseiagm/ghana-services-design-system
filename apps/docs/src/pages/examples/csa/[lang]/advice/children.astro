@@ -1,0 +1,24 @@
+---
+import Csa from '../../../../../layouts/Csa.astro';
+import Pic from '../../../../../components/csa/Pic.astro';
+import { Callout, Media, StepList, Tabs } from '@gsds/astro';
+import { type Local } from '../../../../../lib/csa';
+import { inLanguage, paths } from '../../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, fill, html } = inLanguage(lang);
+const c = t.children;
+---
+<Csa lang={lang} title={c.title} lede={c.lede}>
+  <h2 id="happened">{c.happened}</h2>
+  <StepList>{c.steps.map((s) => <li><h3>{fill(s.title)}</h3><p set:html={html(s.text)} /></li>)}</StepList>
+  <h2 id="do">{c.advice}</h2>
+  <Tabs label={c.advice} tabs={[{ id: 'parents', label: c.parents }, { id: 'young', label: c.young }]}>
+    <ul slot="parents">{c.parentsList.map((l) => <li>{l}</li>)}</ul>
+    <ul slot="young">{c.youngList.map((l) => <li>{l}</li>)}</ul>
+  </Tabs>
+  <Media><Pic name="children-talk" alt={c.photo} sizes="(max-width: 48rem) 100vw, 44rem" /></Media>
+  <h2 id="groomer">{c.pretend}</h2>
+  <p>{c.pretendText}</p>
+  <Callout><p set:html={html(c.law)} /></Callout>
+</Csa>

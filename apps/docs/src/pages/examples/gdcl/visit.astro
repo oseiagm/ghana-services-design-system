@@ -1,0 +1,18 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import Side from '../../../components/gdcl/Side.astro';
+import { Notice, OfficeLocation } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/gdcl';
+---
+<Gdcl title="Getting here" lede="The Centre is on Ring Road West in Accra, next to the State Housing Company." trail={[{ label: 'The Centre', path: 'centre/' }]}>
+  <OfficeLocation name="Accra Digital Centre" level={2} address={contact.address} near={contact.near} digitalAddress={contact.digitalAddress} mapHref={contact.map} />
+  <h2>Find the way</h2>
+  <ul><li><strong>With a map.</strong> Type {contact.digitalAddress} into the GhanaPost GPS app. It brings you to the Centre.</li><li><strong>By taxi or trotro.</strong> Ask for the State Housing Company on Ring Road West.</li><li><strong>By car.</strong> There is parking at the Centre.</li></ul>
+  <Notice title="Call before you come"><p>We do not publish opening hours. Call <a href={tel(contact.phone)}>{contact.phone}</a> to check that someone can see you.</p></Notice>
+  <h2>If you need help to get in</h2>
+  <p>We do not have details yet about ramps, lifts and toilets. Call us first. Say which building you are going to and what you need.</p>
+  <h2>When you are here</h2>
+  <p>There are shops, and places to print, copy and send a parcel. The Centre has twelve buildings, so ask for the name of the company and the number of its building before you come.</p>
+  <p>Coming with a group? <a href={at('tours/')}>Ask for a group visit</a>.</p>
+  <Side section="centre" slot="side" />
+</Gdcl>

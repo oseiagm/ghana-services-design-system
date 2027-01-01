@@ -1,0 +1,71 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import Photo from './_Photo.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, close, contact, offices, run, start, stories, types } from '../../../lib/registrar';
+const pick = (items: typeof start, ...paths: string[]) => paths.map((p) => items.find((i) => i.path === p)!);
+const stages = [
+  { title: 'Start', text: 'Choose a type, check your name and register.', path: 'start/', more: 'Find your type of business', links: pick(start, 'start/sole-proprietor/', 'start/partnership/', 'start/limited-by-shares/', 'start/limited-by-guarantee/', 'start/choose-a-name/') },
+  { title: 'Run', text: 'Renew or file each year, and report changes.', path: 'run/', more: 'Everything you have to do', links: pick(run, 'run/renew/', 'run/annual-returns/', 'run/changes/', 'run/beneficial-owners/') },
+  { title: 'Close', text: 'Stop properly, so nothing follows you later.', path: 'close/', more: 'Find the right way to close', links: pick(close, 'close/company/', 'close/rescue/', 'close/struck-off/') },
+];
+const prices = types.filter((t) => ['sole-proprietor', 'partnership', 'limited-by-guarantee', 'limited-by-shares'].includes(t.slug));
+const news = stories.filter((s) => s.slug !== 'renew-by-17-january').slice(0, 4);
+---
+<Registrar title="Office of the Registrar of Companies" kind="home">
+  <section class="hero"><div class="wrap">
+    <div class="words"><h1>Start, run and close a business in Ghana</h1><p class="lede">Register your business, keep it in good standing, and end it properly when the time comes.</p></div>
+    <div class="image"><Photo name="desk" eager sizes="(max-width: 56rem) 100vw, 40vw" position="60% 40%" /></div>
+  </div></section>
+
+  <section class="wrap path" aria-label="What do you want to do?">
+    <ol>{stages.map((s) => <li>
+      <h2><a href={at(s.path)}>{s.title}</a></h2><p>{s.text}</p>
+      <ul>{s.links.map((l) => <li><a href={at(l.path)}>{l.label}</a></li>)}</ul>
+      <p class="all"><a href={at(s.path)}>{s.more}<Icon name="arrow-right" /></a></p>
+    </li>)}</ol>
+  </section>
+
+  <section class="due"><div class="wrap">
+    <div><h2>Renew your business name by 17 January 2027</h2><p>After that day, names that are not renewed come off the register. It costs GH₵ 70.00 for each year, and you can do it on any phone.</p><p class="site-go"><Button size="large" href={at('run/renew/')} iconEnd="arrow-right">How to renew</Button></p></div>
+    <p class="code"><span>Dial</span><a href="tel:*222%23">*222#</a><span>and choose 4, ORC</span></p>
+  </div></section>
+
+  <section class="wrap part two">
+    <div class="intro"><h2>What it costs to register</h2><p>Here are four types side by side. Sole proprietors and partnerships renew each year. Companies file annual returns.</p><p><a href={at('fees/')}>See all fees</a></p></div>
+    <ul class="prices">{prices.map((t) => <li><h3><a href={at(`start/${t.slug}/`)}>{t.label}</a></h3><p>{t.text}</p><p class="fee"><strong>{t.fee.split(',')[0].trim()}</strong><span>{t.slug === 'limited-by-shares' ? 'and 1% of stated capital' : 'once'}</span></p><p class="fee"><strong>{t.yearly}</strong><span>each year</span></p></li>)}</ul>
+  </section>
+
+  <section class="tint"><div class="wrap two">
+    <div class="intro"><h2>Is your company on the list?</h2><p>The Registrar has asked 45,688 companies to show that they are still working. They have two months from 2 December 2026 to reply.</p></div>
+    <div class="intro"><p>If your company is listed and nobody replies, it can be struck off the register. Look it up by name, then write to the Office and file what is missing.</p><p class="site-go"><Button href={at('close/struck-off/')} iconEnd="arrow-right">Check your company</Button></p></div>
+  </div></section>
+
+  <section class="wrap part">
+    <div class="top"><h2>News and notices</h2><a href={at('news/')}>All news and notices</a></div>
+    <div class="news"><NewsList items={news.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind, text: s.text }))} /><div class="picture"><Photo name="clinic" sizes="(max-width: 56rem) 100vw, 40vw" /></div></div>
+  </section>
+
+  <section class="wrap two visit">
+    <div class="intro"><h2>Visit an office</h2><p>Open {contact.hours}.</p><p>Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> or send a WhatsApp message to <a href={`https://wa.me/233${contact.whatsapp.replaceAll(' ', '').slice(1)}`}>{contact.whatsapp}</a>.</p></div>
+    <ul class="places">{offices.map((o) => <li><a href={at(`offices/#${o.id}`)}>{o.name}</a><span>{o.region}</span></li>)}</ul>
+  </section>
+</Registrar>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .hero { background: var(--gs-color-surface); } .hero .wrap { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gs-space-8); align-items: end; } .words { display: grid; gap: var(--gs-space-5); padding-block: var(--gs-space-8); } .hero .image { align-self: stretch; min-block-size: 20rem; position: relative; } .hero .image :global(.orc-picture) { position: absolute; inset: 0; }
+  .path ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } .path ol > li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--gs-space-3); padding: var(--gs-space-7) var(--gs-space-6) 0; border-inline-start: 1px solid var(--gs-color-border); } .path ol > li:first-child { padding-inline-start: 0; border: 0; } .path ol > li:last-child { padding-inline-end: 0; }
+  .path h2 { font-size: var(--gs-text-3xl); letter-spacing: -0.02em; } .path h2 a { text-decoration: none; } .path h2 a:hover { text-decoration: underline; } .path ol > li > p { color: var(--gs-color-text-muted); } .path ul { align-content: start; display: grid; margin: var(--gs-space-2) 0 0; padding: 0; list-style: none; } .path ul a:not(:hover) { text-decoration: none; } .path ul a { display: flex; font-weight: 600; align-items: center; min-block-size: var(--gs-target); padding-block: var(--gs-space-2); }
+  .path .all a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); } .path .all :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+  .due { margin-block-start: var(--gs-space-8); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .due .wrap { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gs-space-6) var(--gs-space-8); align-items: center; padding-block: var(--gs-space-7); } .due .wrap > div { display: grid; gap: var(--gs-space-4); justify-items: start; } .due :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-block-gold); --_hover: var(--gs-color-block-deep); } .due :global(.gs-button:hover) { --_fg: var(--gs-color-on-block); }
+  .code { display: grid; } .code a { color: inherit; font-size: clamp(3.5rem, 9vw, 6.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-decoration: none; } .code a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; } .code span { font-size: var(--gs-text-lg); }
+  .part { padding-block: var(--gs-space-9); } .tint { padding-block: var(--gs-space-8); background: var(--gs-color-surface); } .two { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .intro { display: grid; gap: var(--gs-space-4); justify-items: start; }
+  .prices { margin: 0; padding: 0; list-style: none; } .prices li { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem 7.5rem; column-gap: var(--gs-space-5); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .prices li:last-child { border-block-end: 0; } .prices h3 { grid-column: 1; font-size: var(--gs-text-lg); } .prices li > p:not(.fee) { grid-column: 1; color: var(--gs-color-text-muted); } .fee { grid-row: 1 / span 2; display: grid; align-content: start; } .fee:nth-of-type(2) { grid-column: 2; } .fee:nth-of-type(3) { grid-column: 3; } .fee strong { font-size: var(--gs-text-lg); white-space: nowrap; } .fee span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-3) var(--gs-space-6); } .news { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gs-space-8); margin-block-start: var(--gs-space-6); } .picture { position: relative; aspect-ratio: 4 / 3; align-self: start; } .picture :global(.orc-picture) { position: absolute; inset: 0; }
+  .visit { padding-block: var(--gs-space-7) var(--gs-space-9); } .places { columns: 2; column-gap: var(--gs-space-7); margin: 0; padding: 0; list-style: none; } .places li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--gs-space-3); min-block-size: var(--gs-target); break-inside: avoid; border-block-end: 1px solid var(--gs-color-border); } .places li:last-child { border-block-end: 0; } @media (min-width: 40.01rem) { .places li:nth-child(4) { border-block-end: 0; } } .places span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (max-width: 56rem) {
+    .hero .wrap, .due .wrap, .two, .news { grid-template-columns: minmax(0, 1fr); } .hero .wrap { gap: 0; } .words { padding-block: var(--gs-space-7); } .hero .image, .picture { min-block-size: 0; aspect-ratio: 16 / 9; } .hero .image { margin-inline: calc(-1 * var(--gs-gutter)); }
+    .path ol { grid-template-columns: minmax(0, 1fr); } .path ol > li, .path ol > li:first-child { padding: var(--gs-space-6) 0 0; border: 0; } .part { padding-block: var(--gs-space-8); }
+  }
+  @media (max-width: 40rem) { .prices li { grid-template-columns: 1fr 1fr; row-gap: var(--gs-space-2); } .prices h3, .prices li > p:not(.fee) { grid-column: 1 / -1; } .fee.fee { grid-row: auto; grid-column: auto; } .places { columns: 1; } }
+</style>

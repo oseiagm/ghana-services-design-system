@@ -1,6 +1,6 @@
 ---
-import { icons } from './icons.js';
+import { icons, turns } from './icons.js';
 interface Props { name: keyof typeof icons; label?: string; class?: string }
 const { name, label, class: className } = Astro.props;
 ---
-<svg class:list={['gs-icon', className]} viewBox="0 0 24 24" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><path d={icons[name]}></path></svg>
+<svg class:list={['gs-icon', turns.includes(name) && 'gs-icon--turns', className]} viewBox="0 0 24 24" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><path d={icons[name]}></path></svg>

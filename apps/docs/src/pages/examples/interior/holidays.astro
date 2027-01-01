@@ -1,0 +1,15 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import { Callout, Table } from '@gsds/astro';
+import { at, holidays, say } from '../../../lib/interior';
+---
+<Interior title="Public holidays in 2027" lede="Every holiday, and the day you get off. The day off can be different from the date of the holiday.">
+  <Table id="holidays" caption="Public holidays in Ghana, 2027" columns={[{ label: 'Holiday' }, { label: 'Date' }, { label: 'Day off' }]} rows={holidays.map((h) => [h.text ? `${h.name} (${h.text[0].toLowerCase()}${h.text.slice(1)})` : h.name, h.day ? say(h.day) : 'Date comes later', h.day ? say(h.off ?? h.day) : 'Date comes later'])} />
+  <h2>Eid and Shaqq Day</h2>
+  <p>The dates of Eid-ul-Fitr, Shaqq Day and Eid-ul-Adha depend on the moon. The Office of the National Chief Imam gives them during the year.</p>
+  <h2>A day to remember, but not a day off</h2>
+  <p>African Union Day is on Tuesday 25 May. It is a commemorative day, so work and school go on as usual.</p>
+  <h2>Why a day off can move</h2>
+  <p>The President can move the day off to a Friday or a Monday, so that people get a long weekend. The law is the Public Holidays and Commemorative Days Act (Act 601), as amended.</p>
+  <Callout title="This month" level={2}><p>Constitution Day is on Thursday 7 January. The day off is Friday 8 January. <a href={at('news/january-holidays/')}>Read the notice</a>.</p></Callout>
+</Interior>

@@ -1,0 +1,6 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/gdnr';
+---
+<Gdnr title="Search" feedback={false}><SearchResults index={index} at={at} name="the Registry" tryWords={'"renew" or "price"'} /><p>Looking for a .gh name? <a href={at('check/')}>Check it here</a>.</p></Gdnr>

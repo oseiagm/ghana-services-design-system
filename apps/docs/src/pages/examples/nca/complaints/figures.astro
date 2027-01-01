@@ -1,0 +1,20 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { KeyFigures } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+const whole = (v: number) => String(v);
+---
+<Nca title="What people complain about" lede="The complaints we received from January to June 2025." trail={[{ label: 'How to complain', path: 'complaints/' }]}>
+  <KeyFigures figures={[{ value: '371', label: 'complaints' }, { value: '94%', label: 'settled', note: '350 complaints' }, { value: '17', label: 'not settled' }]} />
+  <p>Another 4 were still open at the end of June. Most people called us: 210 by phone, 136 by email and 12 in person.</p>
+  <h2>What went wrong</h2>
+  <BarChart title="Main problems" note="Number of complaints" show={whole} bars={[{ label: 'Internet', value: 59 }, { label: 'SIM cards', value: 54 }, { label: 'Quality of service', value: 47 }, { label: 'Bills, credit and prices', value: 43 }, { label: 'Mobile money problems', value: 34 }, { label: 'Mobile money fraud', value: 34 }]} />
+  <BarChart title="Kind of service" note="Number of complaints" show={whole} bars={[{ label: 'Mobile', value: 272 }, { label: 'Broadband', value: 59 }, { label: 'TV and radio', value: 37 }, { label: 'Masts and cables', value: 3 }]} />
+  <BarChart title="Month by month" note="Number of complaints in 2025" show={whole} bars={[['January', 47], ['February', 54], ['March', 44], ['April', 67], ['May', 61], ['June', 98]].map(([label, value]) => ({ label: label as string, value: value as number }))} />
+  <h2>Which companies</h2>
+  <p>MTN had half of the complaints, Telecel 26%, AT 8% and K-NET 7%. MTN also has the most customers. <a href={at('figures/')}>See how many customers each network has</a>.</p>
+  <More section="complaints" slot="side" />
+</Nca>
+<style>:global(.prose) > :global(.chart) { margin-block-start: var(--gs-space-7); }</style>

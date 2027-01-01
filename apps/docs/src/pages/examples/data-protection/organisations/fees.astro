@@ -1,0 +1,13 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { FileDownload, Notice, SideNavigation, Table } from '@gsds/astro';
+import { at, contact, docs, fees, organisations, tel } from '../../../../lib/data-protection';
+---
+<DataProtection title="Fees" lede="Your registration fee depends on the size of your organisation and the work it does." trail={[{ label: 'Organisations', path: 'organisations/' }]}>
+  <Notice title="Check the amount before you pay"><p>These are the fees in the Fees and Charges Regulations, 2025 (L.I. 2512). We are still confirming them for this website. The registration website shows the fee for your organisation. You can also call <a href={tel(contact.phone)}>{contact.phone}</a>.</p></Notice>
+  {fees.map((f, i) => <><h2>{f.title}</h2><Table id={`fees-${i}`} caption={`${f.title}, fees in GH₵`} columns={[{ label: "What for" }, { label: "Fee" }]} rows={f.rows} />{i === 0 && <p>The number of staff, members or customers can also decide your size. Quarries are not counted as mining companies. Ask us if you are not sure which fee is yours.</p>}{i === 2 && <p>Training fees do not include the venue, food, or what the training institution charges.</p>}</>)}
+  <h2>What is free</h2>
+  <ul><li>Making a complaint</li><li>Searching the register</li><li>The online check for organisations</li><li>Our public awareness sessions</li></ul>
+  <FileDownload title={docs.fees.title} href={docs.fees.href} type="PDF" size={docs.fees.size} pages={docs.fees.pages} />
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/fees/' }))} />
+</DataProtection>

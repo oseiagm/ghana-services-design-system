@@ -1,0 +1,6 @@
+---
+import Plain from '../../../../components/tourism/Plain.astro';
+import { langPaths, type Tongue } from '../../../../lib/tourism-words';
+export const getStaticPaths = langPaths;
+---
+<Plain page="privacy" lang={Astro.params.lang as Tongue} />

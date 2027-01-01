@@ -3,9 +3,9 @@ import { StepList } from '@gsds/react';
 export default function Example() {
   return (
     <StepList>
-      <li><h3>Apply online</h3><p>It takes about 5 minutes. You need your phone.</p></li>
-      <li><h3>Pay the fee</h3><p>Pay GH₵ 120.00 by mobile money or at a bank.</p></li>
-      <li><h3>Collect your permit</h3><p>We text you when it is ready, within 15 working days.</p></li>
+      <li><h3>Fill in the form online</h3><p>You get an invoice at the end.</p></li>
+      <li><h3>Pay the fee</h3><p>Take your licence to any DVLA office, and pay there.</p></li>
+      <li><h3>Have an eye test</h3><p>Then you get a renewal sticker on your licence.</p></li>
     </StepList>
   );
 }

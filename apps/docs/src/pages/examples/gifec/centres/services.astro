@@ -1,0 +1,21 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Photo from '../../../../components/gifec/Photo.astro';
+import { Media, Table } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="What a community ICT centre offers" lede="A centre is a place with computers and internet that everyone in the community can use." trail={[{ label: 'ICT centres', path: 'centres/' }]}>
+  <ul><li>Use a computer and go online.</li><li>Use government services on the internet, with someone near who can help.</li><li>Get business services.</li><li>Take a class. Centres are used for GIFEC's own training and for One Million Coders.</li></ul>
+  <p>Some services may have a price. Ask at the centre before you start.</p>
+  <Media caption="Learners at the Ho Community Information Centre, October 2026" credit="Picture: Ministry of Communication, Digital Technology and Innovations"><Photo name="ho" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2>What is planned</h2>
+  <p>The government plans to repair and equip 170 centres, with money from the World Bank. Companies sent in their offers by 16 July 2026. The winner has not been published.</p>
+  <Table id="kit" caption="For each centre" columns={[{ label: 'What' }, { label: 'How many', number: true }]} rows={[['Desktop computers', '20'], ['Wi-Fi access points', '2'], ['Solar power system', '1'], ['Smart TV for meetings and classes', '1'], ['Printer that also scans and copies', '1']]} />
+  <h2>For people with disabilities</h2>
+  <p>The plan also says what each centre must have:</p>
+  <ul><li>five places that disabled people can use</li><li>desks at a height that suits a wheelchair, with room to move between them</li><li>computers with a screen reader, larger text and voice input</li></ul>
+  <p>Until the work is done, call first to ask about steps and equipment.</p>
+  <p><a href={at('centres/')}>Find a centre</a></p>
+  <More section="centres" slot="side" />
+</Gifec>

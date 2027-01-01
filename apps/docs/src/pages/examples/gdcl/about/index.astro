@@ -1,0 +1,17 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { at, contact, partners } from '../../../../lib/gdcl';
+---
+<Gdcl title="What we do" lede="We build and run places where technology businesses can start, work and grow.">
+  <p>Ghana Digital Centres Limited is a company that the government set up in 2017. We work under the Ministry of Communication, Digital Technology and Innovations. We run <a href={at('centre/')}>the Accra Digital Centre</a>.</p>
+  <h2>Our job</h2>
+  <ul><li>Plan and run technology parks and digital centres in Ghana.</li><li>Bring in technology and outsourcing companies, and help them stay.</li><li>Help new businesses to start and grow.</li><li>Teach digital skills that lead to jobs.</li></ul>
+  <h2>What we want for Ghana</h2>
+  <p>We want Ghana to be the place in this region where digital work is done, with an economy built on what people know.</p>
+  <h2 id="partners">Our partners</h2>
+  <dl class="site-rows">{partners.map((p) => <div><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
+  <p>Do you want to work with us? Email <a href={`mailto:${contact.email}?subject=Partnership`}>{contact.email}</a>.</p>
+  <Side section="about" slot="side" />
+</Gdcl>
+<style>dl { margin-block: var(--gs-space-5); } dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gs-space-1) var(--gs-space-5); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } dl > div:last-child { border-block-end: 0; } dt { font-weight: 600; } dd { margin: 0; } @media (max-width: 40rem) { dl > div { grid-template-columns: minmax(0, 1fr); } }</style>

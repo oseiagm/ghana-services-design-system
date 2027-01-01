@@ -11,7 +11,7 @@ const preview = (e: any) => views[`../../demos/${e.id}/${e.data.demos[0].id}.ast
 const widths: Record<string, number | 'max-content'> = {
   'account-menu': 'max-content', 'back-link': 'max-content', breadcrumbs: 'max-content', button: 'max-content', details: 'max-content', 'exit-this-page': 'max-content', 'language-switcher': 'max-content', pagination: 'max-content', 'skip-link': 'max-content', 'view-switcher': 'max-content',
   header: 60, footer: 60, 'cookie-banner': 52, 'official-banner': 42, 'phase-banner': 34,
-  'email-signup': 48, 'key-figures': 40, tile: 22, 'person-card': 22, media: 30, quote: 34, 'news-list': 34, 'event-list': 34, 'office-location': 34, 'contact-details': 30, 'step-list': 30, 'summary-list': 30, 'task-list': 30, table: 30, timeline: 28, tabs: 28, share: 28, feedback: 34, callout: 28, dialog: 34, tag: 20,
+  'email-signup': 48, 'key-figures': 40, tile: 22, 'navigation-list': 30, 'person-card': 22, media: 30, quote: 34, 'news-list': 34, 'event-list': 34, 'office-location': 34, 'contact-details': 30, 'step-list': 30, 'summary-list': 30, 'task-list': 30, table: 30, timeline: 28, tabs: 28, share: 28, feedback: 34, callout: 28, dialog: 34, tag: 20,
 };
 // These touch the edges of a real page, so they do here too.
 const edges = ['header', 'footer', 'cookie-banner', 'official-banner', 'phase-banner'];
@@ -20,7 +20,7 @@ const widthOf = (id: string) => { const w = widths[id] ?? 24; return typeof w ==
 <Base title="Components" description="Every component, with a live demo, guidance and code to copy.">
   <Opener title="Components" lede="Working parts for forms and pages. Each has a live demo, guidance and code to copy." />
   <div class="wrap page">
-    <div class="narrow-down" data-find hidden><TextInput id="find" label="Find a component" hint={`Type part of a name, such as date. There are ${groups.reduce((n, g) => n + g.entries.length, 0)}.`} type="search" autocomplete="off" /><p role="status" data-count></p></div>
+    <div class="narrow-down" data-find hidden><TextInput id="find" label="Find a component" hint="Type part of a name, such as date." type="search" autocomplete="off" /><p role="status" data-count></p></div>
     {groups.map((g) => <section data-group><h2>{g.title}</h2><ul>{g.entries.map((e) => { const View = preview(e); return (
       <li data-words={`${e.data.title} ${e.data.also ?? ''} ${e.data.summary}`.toLowerCase()}><div class="art" data-gs-preview inert data-pagefind-ignore><div class:list={['sheet', edges.includes(e.id) && 'edge', e.id === 'footer' && 'end']}><div class="part" style={`inline-size: ${widthOf(e.id)}`}><View /></div></div></div><div class="body"><h3><a href={url(`/components/${e.id}/`)}>{e.data.title}</a></h3><p>{e.data.summary}</p></div></li>
     ); })}</ul></section>)}

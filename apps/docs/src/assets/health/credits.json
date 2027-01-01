@@ -1,0 +1,9 @@
+{
+  "note": "The pictures belong to the Ministry of Health and its agencies. They are here only to show the example. They are not covered by this repository's licence. Ask the owner before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "nurses": { "alt": "Four smiling nurses in blue uniforms stand in a bright hospital corridor.", "owner": "Korle Bu Teaching Hospital", "from": "https://kbth.gov.gh/images/hero/hero1.jpg" },
+    "heart-team": { "alt": "A hospital team in blue gowns, caps and masks works beside an operating table covered in blue sheets.", "owner": "Ghana Medical Trust Fund", "from": "https://gmtf.gov.gh/wp-content/uploads/2026/02/23932668-8C2B-4509-945F-B1D2E80876EE-1024x576.jpg" },
+    "ho-hospital": { "alt": "A two-storey hospital building and a covered walkway, behind a wide lawn and a tall pine tree.", "owner": "Ho Teaching Hospital", "from": "https://hth.gov.gh/assets/images/image_for_new_update/IMGC-1_.jpg" }
+  }
+}

@@ -1,0 +1,9 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import { NewsList } from '@gsds/astro';
+import { at, source, stories } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="News" lede="What the Centre and its students have been doing.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  <p><a href={`${source}news-notices/`}>Older news is on gi-kace.gov.gh</a></p>
+</AitiKace>

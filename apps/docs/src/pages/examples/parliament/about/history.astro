@@ -1,0 +1,15 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { SideNavigation, Timeline } from '@gsds/astro';
+import { about, at, beside } from '../../../../lib/parliament';
+const done = 'done' as const;
+const colony = [['1850', 'The first Legislative Council', 'It advises the Governor of the Gold Coast on laws.'], ['1925', 'The first elections to the Council', 'They are held under the Guggisberg Constitution. The Governor still controls the laws.'], ['1946', 'Most seats go to elected members', 'The Burns Constitution brings this change.'], ['1951', 'The first large election', 'People vote for a Legislative Assembly. It elects its first Speaker, Sir Emmanuel Charles Quist.']];
+const free = [['1957', 'Independence', 'Ghana has a constitution modelled on the Westminster system.'], ['1960', 'Ghana becomes a republic', 'Ten women are elected to the National Assembly, to bring women into Parliament.'], ['1966', 'The first military coup', 'The First Republic ends.'], ['1969', 'Parliament returns', 'The Second Republic lasts until 1972.'], ['1979', 'The Third Republic', 'It ends with another coup, in 1981.'], ['1993', 'The Fourth Republic', 'Parliament returns under the 1992 Constitution. It has met ever since.'], ['2025', 'The Ninth Parliament', 'It is the ninth of the Fourth Republic.']];
+const list = (rows: string[][]) => rows.map(([date, title, text]) => ({ date, title, text, state: done }));
+---
+<Parliament title="History" lede="Ghana has had a law-making body since 1850. It took a century for the people to choose it." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>The Gold Coast</h2><Timeline label="Gold Coast, 1850 to 1951" events={list(colony)} />
+  <h2>Ghana</h2><Timeline label="Ghana, 1957 to now" events={list(free)} />
+  <p>See <a href={at('members/speaker/')}>everyone who has been Speaker</a> since 1951, or <a href={at('visit/')}>visit the Parliament Museum</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(about, Astro.url.pathname)} />
+</Parliament>

@@ -1,0 +1,22 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import Picture from '../_Picture.astro';
+import { PersonCard } from '@gsds/astro';
+import { at, leaders } from '../../../../lib/finance';
+---
+<Finance title="Ministers and directors" lede="The people who lead the ministry." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="people">{leaders.map((p) => <PersonCard name={p.name} role={p.role} level={2}><Picture slot="photo" name={`people/${p.photo}` as 'people/forson'} sizes="(max-width: 40rem) 50vw, 16rem" position="50% 15%" /></PersonCard>)}</div>
+  <div class="lives">
+    <section><h2>Dr. Cassiel Ato Forson (MP)</h2><p>Dr. Forson is an economist, a chartered accountant and a tax practitioner, with more than 20 years of experience.</p>
+      <ul><li>Member of Parliament for Ajumako Enyan Essiam, in the Central Region, since 2009</li><li>Deputy Minister for Finance from April 2013 to January 2017</li><li>Minority Leader in Parliament from January 2023, and later Majority Leader until January 2025</li></ul>
+      <p>Dr. Forson has a PhD in Finance from KNUST and a master's degree in Taxation from the University of Oxford.</p></section>
+    <section><h2>Hon. Thomas Nyarko Ampem</h2><p>The Deputy Minister has worked in teaching, finance and local government.</p>
+      <ul><li>Member of Parliament for Asuogyaman, in the Eastern Region, since January 2017</li><li>Chairman of the Budget Committee in the Eighth Parliament</li><li>District Chief Executive for Asuogyaman from September 2013 to January 2017</li></ul>
+      <p>The Deputy Minister has a master's degree in Finance from Virginia Commonwealth University, and studied Economics and Geography at KNUST.</p></section>
+  </div>
+  <p>See <a href={at('about/divisions/')}>who leads each division</a>.</p>
+</Finance>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gs-space-6) var(--gs-space-5); } .lives { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-8); margin-block-start: var(--gs-space-8); } .lives section { display: grid; align-content: start; gap: var(--gs-space-3); } .lives section > :global(*) { margin-block: 0; } .lives h2 { font-size: var(--gs-text-xl); }
+  @media (max-width: 62rem) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 48rem) { .lives { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 40rem) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-4); } }
+</style>

@@ -1,0 +1,55 @@
+---
+import Pcsrc from '../../../layouts/Pcsrc.astro';
+import Shot from '../../../components/pcsrc/Shot.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, banned, contact, fee, proof, stories, tel } from '../../../lib/pcsrc';
+---
+<Pcsrc title="Help with post and couriers in Ghana" kind="home">
+  <section class="hero">
+    <div class="say"><div>
+      <h1>My parcel is <a href={at('parcels/late/')}>late</a>, <a href={at('parcels/lost/')}>lost</a>, <a href={at('parcels/damaged/')}>damaged</a> or <a href={at('parcels/opened/')}>opened</a></h1>
+      <p>Choose the word that fits, and see what to do. If the courier does not put it right, <a href={at('parcels/complain/')}>complain to us</a>.</p>
+      <p class="call"><Icon name="phone" /><a href={tel(contact.hotline)}>{contact.hotline}</a><span>{contact.hours}</span></p>
+    </div></div>
+    <div class="pic"><Shot name="parcel" eager sizes="(max-width: 40rem) 150vw, 105vw" /></div>
+  </section>
+
+  <section class="wrap part check" aria-labelledby="check">
+    <div><h2 id="check">Sending something? Check the courier first</h2><p>Every rider and delivery company in Ghana needs a licence from us. Before you hand over a parcel, ask to see these.</p><p class="site-go"><Button href={at('sending/check/')} iconEnd="arrow-right">How to check</Button><a href={at('sending/report/')}>Report an unlicensed courier</a></p></div>
+    <ol>{proof.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>
+  </section>
+
+  <section class="licence" aria-labelledby="licence"><div class="wrap">
+    <div><h2 id="licence">Deliver for a living? Get your licence on your phone</h2><p>Riders can register on WhatsApp, by short code or online. You get your Rider ID and sticker the same way.</p><p class="site-go"><Button href={at('licences/riders/')} iconEnd="arrow-right">I am a rider</Button><a href={at('licences/companies/')}>I run a company</a></p></div>
+    <div class="bill">
+      <h3>What a rider pays</h3>
+      <dl>{fee.parts.map((p) => <div><dt>{p.label}</dt><dd>{p.value}</dd></div>)}<div class="total"><dt>To start</dt><dd>{fee.total}</dd></div><div><dt>Then, each year</dt><dd>{fee.yearly}</dd></div></dl>
+    </div>
+  </div></section>
+
+  <section class="wrap part banned" aria-labelledby="banned">
+    <div><h2 id="banned">Leave these out of the box</h2><p>It is against the law to send them.</p><p><a href={at('sending/not-allowed/')}>See what each one means</a></p></div>
+    <ul>{banned.map((b) => <li><Icon name="close" />{b.title}</li>)}</ul>
+  </section>
+
+  <section class="tint"><div class="wrap news"><div><h2>News</h2><p><a href={at('news/')}>All news</a></p></div><NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} /></div></section>
+</Pcsrc>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  /* One sentence, and each way it can end is a link. */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-block-size: clamp(30rem, 42vw, 46rem); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .hero a { color: inherit; } .hero a:focus-visible { border-radius: 2px; }
+  .say { display: grid; align-items: center; padding-block: clamp(2.5rem, 5vw, 5rem); padding-inline: max(clamp(1rem, 0.5rem + 2.5vw, 2.5rem), (100vw - var(--gs-page)) / 2) clamp(1.5rem, 4vw, 4rem); } .say > div { display: grid; gap: var(--gs-space-5); } .say p { max-inline-size: 30rem; font-size: var(--gs-text-lg); text-wrap: pretty; }
+  h1 { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.25rem); line-height: 1.12; letter-spacing: -0.035em; } h1 a { text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; } h1 a:hover { background: var(--gs-color-on-gold); color: var(--gs-color-block-gold); text-decoration-color: transparent; }
+  .call.call { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-1) var(--gs-space-3); font-size: var(--gs-text-md); } .call a { font-weight: 600; }
+  .pic { position: relative; min-block-size: 16rem; } .pic :global(.shot) { position: absolute; inset: 0; } .pic :global(.shot img) { object-position: 48% 50%; } @media (min-width: 110rem) { .pic :global(.shot img) { object-position: 30% 50%; } }
+  .part { padding-block: var(--gs-space-9); } .check, .banned { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gs-space-6) var(--gs-space-9); } .part > div, .licence .wrap > div:first-child { display: grid; align-content: start; gap: var(--gs-space-4); }
+  .check ol { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: n; } .check li { counter-increment: n; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--gs-space-1) 0; padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .check li:last-child { border-block-end: 0; } .check li:first-child { padding-block-start: 0; } .check li:last-child { border: 0; } .check li::before { content: counter(n); grid-row: span 2; font-size: var(--gs-text-2xl); font-weight: 700; line-height: 1; color: var(--gs-color-action); } .check h3 { font-size: var(--gs-text-xl); } .check li p { grid-column: 2; }
+  .licence { padding-block: var(--gs-space-9); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .licence .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: var(--gs-space-7) var(--gs-space-9); } .licence .wrap > div:first-child { font-size: var(--gs-text-lg); } .licence .site-go { font-size: var(--gs-text-md); } .licence :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-deep); --_hover: var(--gs-color-block-gold); } .licence :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); } .licence .site-go > a:last-child { color: inherit; font-weight: 600; }
+  /* A till receipt, with a torn edge. */
+  .bill { --tooth: 0.75rem; padding: var(--gs-space-6) var(--gs-space-6) calc(var(--gs-space-6) + var(--tooth)); background: #fff; color: #14201a; mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 0.5px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tooth)) var(--tooth) repeat-x; }
+  .bill h3 { font-size: var(--gs-text-lg); } dl { margin: var(--gs-space-3) 0 0; } dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-2); } dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .total { margin-block: var(--gs-space-2); padding-block: var(--gs-space-3); border-block: 2px dashed #7b857f; font-weight: 700; } .total dd { font-size: var(--gs-text-2xl); line-height: 1; letter-spacing: -0.02em; }
+  .banned ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-4) var(--gs-space-6); margin: 0; padding: 0; list-style: none; } .banned li { display: flex; gap: var(--gs-space-3); font-weight: 600; } .banned li :global(.gs-icon) { flex: none; margin-block-start: 0.15em; color: var(--gs-color-danger); }
+  .tint { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .news { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gs-space-5) var(--gs-space-7); } .news > div { display: grid; align-content: start; gap: var(--gs-space-3); }
+  @media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); min-block-size: 0; } .pic { min-block-size: clamp(14rem, 50vw, 26rem); } .pic :global(.shot img) { object-position: 30% 50%; } .check, .banned, .licence .wrap, .news { grid-template-columns: minmax(0, 1fr); } .part, .licence, .tint { padding-block: var(--gs-space-8); } .say { padding-inline-end: clamp(1rem, 0.5rem + 2.5vw, 2.5rem); } }
+  @media (max-width: 30rem) { .banned ul { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-3); } .bill { padding-inline: var(--gs-space-5); } }
+</style>

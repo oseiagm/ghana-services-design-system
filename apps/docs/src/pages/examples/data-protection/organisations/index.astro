@@ -1,0 +1,26 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, organisations, source } from '../../../../lib/data-protection';
+---
+<DataProtection title="What you must do" lede="The law applies to every person or organisation that collects or uses personal data in Ghana, large or small." trail={[{ label: 'Organisations', path: 'organisations/' }]} toc={[{ id: 'who', label: 'Who this is for' }, { id: 'duties', label: 'Your duties' }, { id: 'answer', label: 'When someone asks about their data' }, { id: 'check', label: 'Check how you are doing' }]}>
+  <h2 id="who">Who this is for</h2>
+  <ul><li>You decide why and how personal data is used. The law calls you a data controller.</li><li>You handle personal data for someone else, such as a payroll company. The law calls you a data processor.</li><li>Your company is registered in another country, but works with data in Ghana.</li></ul>
+  <p>It covers paper files too, not only computers. Every ministry, department and agency is also included.</p>
+  <h2 id="duties">Your duties</h2>
+  <StepList>
+    <li><h3>Register</h3><p>A new organisation has 20 days from the start of its business. <a href={at('organisations/register/')}>Register or renew</a>.</p></li>
+    <li><h3>Choose a data protection supervisor</h3><p>Medium and large organisations must have one. <a href={at('organisations/supervisors/')}>About supervisors</a>.</p></li>
+    <li><h3>Tell people what you do with their data</h3><p>Publish a privacy policy in every place where you collect data. Follow <a href={at('organisations/principles/')}>the eight principles</a>.</p></li>
+    <li><h3>Keep the data safe</h3><p>Look for risks, protect against them, and check often that it works. Sign a contract with anyone who handles data for you.</p></li>
+    <li><h3>Report a breach</h3><p>Tell us, and the people affected. <a href={at('organisations/breach/')}>How to report</a>.</p></li>
+    <li><h3>Renew every two years</h3><p>You will need a report that shows how you follow the law.</p></li>
+  </StepList>
+  <h2 id="answer">When someone asks about their data</h2>
+  <ul><li>To see their data: answer within 40 days.</li><li>To stop using it: answer in writing within 21 days.</li><li>To look again at a decision made by a computer: answer in writing within 21 days.</li><li>To correct it: make the change, or show why the data is right.</li></ul>
+  <h2 id="check">Check how you are doing</h2>
+  <p>Our free online check gives you a score and a report that you can send to us. It asks for your name, organisation and email.</p>
+  <p><a href={`${source}self-assessment-compliance-tool/`}>Start the check on dpc.gov.gh</a></p>
+  <Callout title="Share data with care"><p>Before you give personal data to another company, <a href={at('check/')}>check that it is registered</a>.</p></Callout>
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/' }))} />
+</DataProtection>

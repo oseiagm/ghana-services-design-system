@@ -1,0 +1,25 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Pic from '../../../../components/csa/Pic.astro';
+import { Media, SideNavigation, Timeline } from '@gsds/astro';
+import { about, at, contact } from '../../../../lib/csa';
+---
+<Csa title="National Cyber Security Awareness Month" lede="Every October, talks, training and school visits across Ghana help people to stay safe online." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>In 2026</h2>
+  <p>The theme was "Securing Ghana's Digital Finance Ecosystem: Building Trust Through Collaboration and Cyber Resilience". It was about mobile money, online banking and the trust that people need to use them.</p>
+  <Media caption="The opening at the University of Ghana, October 2026"><Pic name="opening" sizes="(max-width: 48rem) 100vw, 44rem" /></Media>
+  <h3>Some of the events</h3>
+  <Timeline label="Events in October 2026" events={[
+    { title: 'Opening', date: '1 October', text: 'Cedi Conference Centre, University of Ghana', state: 'done' },
+    { title: 'Cybersecurity week at Komfo Anokye Teaching Hospital', date: '8 October', text: 'Kumasi', state: 'done' },
+    { title: 'Workshop for small and medium businesses', date: '19 October', text: 'NCA Conference Room, Accra', state: 'done' },
+    { title: 'Digital parenting forum', date: '23 October', text: 'NCA Conference Room, Accra', state: 'done' },
+    { title: 'National Cyber Drill', date: '26 to 30 October', text: 'Response teams practise together', state: 'done' },
+    { title: 'National Cybersecurity Education Conference', date: '27 and 28 October', text: 'GTEC Auditorium, Accra', state: 'done' },
+  ]} />
+  <h2>In 2027</h2>
+  <p>The dates and the theme are not out yet. To invite the Authority to speak at your school or workplace, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <h2>Earlier years</h2>
+  <p>The Authority has a report for each year from 2020 to 2025 on <a href="https://www.csa.gov.gh/resources.php">csa.gov.gh</a>.</p>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'awareness-month/' }))} />
+</Csa>

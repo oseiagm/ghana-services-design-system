@@ -20,9 +20,10 @@ access:
   you:
     - "Make each headline make sense on its own."
 words:
-  - { good: "Permit fees change on 1 April", bad: "Press release: Re: Review of fees", why: "Put the news in the headline." }
+  - { good: "Prices rose by 5.4% in the year to November", bad: "Press release: Re: CPI bulletin", why: "Put the news in the headline." }
 tokens: [border, text, text-muted, action]
 changes:
+  - { date: 2027-01-01, text: "Lines now only separate the rows. There is none on top or after the last row." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

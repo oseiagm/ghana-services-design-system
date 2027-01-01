@@ -1,0 +1,6 @@
+---
+import PlanPage from '../../../../../components/tourism/PlanPage.astro';
+import { langPaths, type Tongue } from '../../../../../lib/tourism-words';
+export const getStaticPaths = langPaths;
+---
+<PlanPage page="money" lang={Astro.params.lang as Tongue} />

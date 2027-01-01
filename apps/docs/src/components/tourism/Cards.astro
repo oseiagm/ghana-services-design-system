@@ -1,0 +1,20 @@
+---
+// Places as pictures with a few words under them. A place without a page of its own has no link.
+import Shot from './Shot.astro';
+import type { Place } from '../../lib/tourism';
+import { atIn, placeIn, type Tongue } from '../../lib/tourism-words';
+interface Props { places: Place[]; level?: 2 | 3; lang?: Tongue }
+const { level = 2, lang = 'en' } = Astro.props;
+const places = Astro.props.places.map((p) => placeIn(lang, p)), at = atIn(lang);
+const H = `h${level}` as 'h2';
+---
+<ul class="cards">{places.map((p) => <li data-region={p.region} data-kind={p.kind}>
+  <div class="image"><Shot lang={lang} name={p.photo} sizes="(max-width: 40rem) 100vw, (max-width: 62rem) 50vw, 24rem" /></div>
+  <H>{p.page ? <a href={at(`places/${p.id}/`)}>{p.name}</a> : p.name}</H><p class="where">{p.where}{p.called && lang === 'zh' && <><br /><span lang="en">{p.called}</span></>}</p><p>{p.text}</p>
+</li>)}</ul>
+<style>
+  ul.cards.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-7) var(--gs-space-5); margin: var(--gs-space-5) 0 0; padding: 0; list-style: none; }
+  .cards.cards > li { position: relative; display: grid; align-content: start; gap: var(--gs-space-1); margin: 0; } .cards.cards > li[hidden] { display: none; } .image { aspect-ratio: 3 / 2; margin-block-end: var(--gs-space-2); overflow: hidden; background: var(--gs-color-surface-strong); } .image :global(img) { transition: scale 400ms var(--gs-ease); } li:has(a:hover) .image :global(img) { scale: 1.04; }
+  .cards.cards :is(h2, h3) { margin: 0; font-size: var(--gs-text-lg); line-height: 1.25; } a::after { content: ""; position: absolute; inset: 0; } a:not(:hover) { text-decoration: none; } p { margin: 0; } .where { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (prefers-reduced-motion: reduce) { .image :global(img) { transition: none; } li:has(a:hover) .image :global(img) { scale: 1; } }
+</style>

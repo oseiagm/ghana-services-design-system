@@ -1,0 +1,20 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import More from '../../../components/nita/More.astro';
+import { ContactDetails, OfficeLocation } from '@gsds/astro';
+import { at, contact } from '../../../lib/nita';
+const mail = (e: string) => `mailto:${e}`;
+---
+<Nita title="Contact NITA" lede="Choose the right address, so your message reaches the right team.">
+  <ContactDetails title="General questions" phone={contact.phone} hours={contact.hours} email={contact.email} />
+  <h2>Other teams</h2>
+  <ul class="site-rows">
+    <li><h3>Payments for certification</h3><p><a href={mail(contact.payments)}>{contact.payments}</a></p></li>
+    <li><h3>Problems with the portal</h3><p><a href={mail(contact.support)}>{contact.support}</a> or <a href="tel:+233302661777">{contact.supportPhone}</a></p></li>
+    <li><h3>Cyber incident on a government system</h3><p><a href={mail(contact.govcert)}>{contact.govcert}</a>. <a href={at('help/report-an-incident/')}>Read what to do first</a>.</p></li>
+    <li><h3>Complaints</h3><p><a href={at('complaint/')}>Make a complaint online</a>, or call, write or visit.</p></li>
+  </ul>
+  <h2>Visit</h2>
+  <OfficeLocation name="Head office" address={contact.address} digitalAddress={contact.digital} hours={contact.hours} mapHref={contact.map}><p>Write to: {contact.post}</p></OfficeLocation>
+  <More section="help" slot="side" />
+</Nita>

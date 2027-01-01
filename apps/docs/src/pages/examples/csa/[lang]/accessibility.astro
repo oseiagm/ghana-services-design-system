@@ -1,0 +1,11 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Accessibility from '../../../../components/site/Accessibility.astro';
+import { contact } from '../../../../lib/csa';
+import { type Local } from '../../../../lib/csa';
+import { inLanguage, paths } from '../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, words } = inLanguage(lang);
+---
+<Csa lang={lang} title={words.access.title} lede={words.access.lede}><Accessibility lang={lang} email={contact.email} phone={contact.phones[0]!}><p>{t.pdf}</p></Accessibility></Csa>

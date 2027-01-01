@@ -1,0 +1,31 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { Button, Callout, SideNavigation, Timeline } from '@gsds/astro';
+import { at, beside, ghs } from '../../../../lib/health';
+---
+<Health title="Free primary health care" lede="Go to a clinic that takes part, and you pay nothing for check-ups and common illness. You do not need insurance." trail={[{ label: 'Programmes', path: 'programmes/' }]} toc={[{ id: 'free', label: 'What is free' }, { id: 'where', label: 'Where to go' }, { id: 'bring', label: 'What to bring' }, { id: 'hospital', label: 'If you need a hospital' }, { id: 'districts', label: 'When it reaches your district' }]}>
+  <p>It is for every citizen and legal resident of Ghana.</p>
+  <h2 id="free">What is free</h2>
+  <ul>
+    <li>Checks for high blood pressure, diabetes, obesity and some cancers.</li>
+    <li>Treatment for common illness, such as malaria and chest infections.</li>
+    <li>Care before and after a baby is born.</li>
+    <li>Vaccines, and checks on how a child is growing.</li>
+    <li>Family planning, and advice on food and nutrition.</li>
+  </ul>
+  <p>Health workers also visit homes, schools, markets, churches and mosques to check people's health there.</p>
+  <h2 id="where">Where to go</h2>
+  <p>Go to a CHPS compound, a health centre or a polyclinic that takes part. It is not for district, regional or teaching hospitals.</p>
+  <p class="site-go"><Button href={ghs.free} iconEnd="external">Find a clinic that takes part</Button></p>
+  <BarChart title="Places that give free care" note="On the Ghana Health Service list, 1 January 2027" bars={[{ label: 'CHPS compounds', value: 3774 }, { label: 'Health centres', value: 632 }, { label: 'Polyclinics', value: 41 }]} show={(v) => v.toLocaleString('en-GB')} />
+  <h2 id="bring">What to bring</h2>
+  <p>Bring your Ghana Card. You can also use another ID that proves you live in the community.</p>
+  <h2 id="hospital">If you need a hospital</h2>
+  <p>The clinic sends you to one. Hospital care is not part of this programme, so you need an active health insurance card.</p>
+  <Callout title="Get insurance before you need it"><p>New members wait for one month before they can use it. <a href={at('care/insurance/')}>Join the NHIS</a>.</p></Callout>
+  <h2 id="districts">When it reaches your district</h2>
+  <Timeline label="When districts join" events={[{ title: 'The first 150 districts', date: 'From April 2026', state: 'done' }, { title: '60 more districts', date: 'By March 2027', text: 'This brings the total to about 210.', state: 'now' }, { title: 'The next group', date: 'Last quarter of 2027', text: 'This depends on how the first phases go.', state: 'next' }, { title: 'The whole country', date: 'Expected by 2028', state: 'next' }]} />
+  <p>If your district has not joined yet, you can use your health insurance at the clinic.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('programmes', Astro.url.pathname)} />
+</Health>

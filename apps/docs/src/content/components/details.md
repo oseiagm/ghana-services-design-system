@@ -24,6 +24,7 @@ words:
   - { good: "Where is my Ghana Card number?", bad: "More information", why: "Use the question people have." }
 tokens: [action, action-hover, border-control, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Now works in languages that read from right to left." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

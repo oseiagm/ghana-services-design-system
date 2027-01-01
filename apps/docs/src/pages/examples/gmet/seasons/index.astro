@@ -1,0 +1,28 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import SeasonYear from '../../../../components/gmet/SeasonYear.astro';
+import { FileDownload, Notice, Table } from '@gsds/astro';
+import { at, seasonFiles } from '../../../../lib/gmet';
+---
+<Gmet title="Rainy seasons" lede="The north has one rainy season. The south has two." toc={[{ id: 'year', label: 'The year' }, { id: 'north', label: 'Rain in the north' }, { id: 'south', label: 'Short rains in the south' }, { id: 'dry', label: 'Dry spells' }, { id: 'forecasts', label: 'Forecasts for a season' }]}>
+  <Notice title="Forecasts for 2027 are not out yet" level={2}><p>The rainy seasons of 2026 are over. We will publish new seasonal forecasts early in 2027. Until then, this page shows what is usual.</p></Notice>
+  <h2 id="year">The year</h2>
+  <SeasonYear />
+  <h2 id="north">Rain in the north</h2>
+  <p>These dates are the usual range from 1991 to 2020. Weeks are weeks of the month.</p>
+  <Table id="north-dates" caption="When the northern season usually starts and ends" columns={[{ label: 'Area' }, { label: 'Starts' }, { label: 'Ends' }]} rows={[['Transition zone', '4th week of March to 2nd week of April', '2nd week of September to 4th week of October'], ['North', '2nd to 4th week of April', '1st week of October to 1st week of November'], ['Upper West', '3rd week of April to 1st week of May', '1st to 4th week of October'], ['Upper East', '4th week of April to 2nd week of May', '1st to 3rd week of October']]} />
+  <h2 id="south">Short rains in the south</h2>
+  <p>The main rains in the south come between March and July. The short rains follow in the second half of the year.</p>
+  <Table id="south-dates" caption="When the short rains usually start and end" columns={[{ label: 'Area' }, { label: 'Starts' }, { label: 'Ends' }, { label: 'Total rain (mm)', number: true }]} rows={[['Transition zone', '3rd week of August to 1st week of September', '1st to 3rd week of November', '334 to 443'], ['Forest', '3rd week of August to 1st week of September', '1st week of November to 1st week of December', '311 to 498'], ['West coast', '4th week of August to 2nd week of September', '4th week of October to 4th week of November', '264 to 480'], ['East coast', '1st to 3rd week of September', '3rd to 4th week of October', '126 to 402']]} />
+  <h2 id="dry">Dry spells</h2>
+  <p>Rain can stop for days in the middle of a season. This is a dry spell. The table shows the longest one in a usual year, in the first 50 days of the season and after that.</p>
+  <Table id="dry-north" caption="Longest dry spell in the northern season" columns={[{ label: 'Area' }, { label: 'First 50 days', number: true }, { label: 'After that', number: true }]} rows={[['Transition zone', '8 days', '15 days'], ['North', '11 days', '14 days'], ['Upper West', '10 days', '15 days'], ['Upper East', '11 days', '15 days']]} />
+  <Table id="dry-south" caption="Longest dry spell in the short rains" columns={[{ label: 'Area' }, { label: 'First 50 days', number: true }, { label: 'After that', number: true }]} rows={[['Transition zone', '6 to 7 days', '10 to 17 days'], ['Forest', '6 to 10 days', '9 to 16 days'], ['West coast', '7 to 8 days', '10 to 13 days'], ['East coast', '10 to 13 days', '11 to 14 days']]} />
+  <h2 id="forecasts">Forecasts for a season</h2>
+  <p>Before each season we say when the rain should start and end, how much will fall, and how long dry spells may last. These two are from 2026 and have ended.</p>
+  {seasonFiles.map((f) => <FileDownload title={f.title} href={f.href} type="PDF" size={f.size} />)}
+  <p>A strong <a href={at('seasons/el-nino/')}>El Niño</a> could change the seasons of 2027. If you farm, read <a href={at('farming/')}>when to plant</a>.</p>
+  <Aside slot="side" section="seasons" />
+</Gmet>
+<style>:global(.gs-table-scroll + .gs-table-scroll) { margin-block-start: var(--gs-space-6); }</style>

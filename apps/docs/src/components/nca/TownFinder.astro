@@ -1,0 +1,11 @@
+---
+// Choose a town to see how the networks did there. It is an ordinary form, so it works without scripts too.
+import { Button } from '@gsds/astro';
+import { at } from '../../lib/nca';
+import { regions, towns } from '../../lib/nca-networks';
+---
+<form class="finder" action={at('quality/')} method="get">
+  <div class="gs-field"><label class="gs-label" for="town">Town</label><div class="gs-select"><select class="gs-input" id="town" name="town"><option value="">All 48 towns</option>{regions.map((r) => <optgroup label={r}>{towns.filter((t) => t.region === r).map((t) => <option value={t.id}>{t.name}</option>)}</optgroup>)}</select></div></div>
+  <Button type="submit">Show results</Button>
+</form>
+<style>.finder { display: flex; flex-wrap: wrap; align-items: end; gap: var(--gs-space-4); } .finder .gs-field { flex: 1 1 14rem; max-inline-size: 22rem; }</style>

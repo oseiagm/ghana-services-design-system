@@ -32,8 +32,10 @@
 @container (max-width: 34rem) { .gs-steps li { padding: 0; font-size: 0; } }
 
 .gs-on-this-page { font-size: var(--gs-text-sm); } .gs-on-this-page > p { font-weight: 700; } .gs-on-this-page ul { list-style: none; margin-block-start: var(--gs-space-2); padding: 0; }
-.gs-on-this-page a { display: block; padding: 0.4rem 0 0.4rem 0.875rem; border-inline-start: 4px solid transparent; text-decoration: none; } .gs-on-this-page a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.gs-on-this-page a { display: block; padding-block: 0.4rem; padding-inline: 0.875rem 0; border-inline-start: 4px solid transparent; text-decoration: none; } .gs-on-this-page a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .gs-on-this-page a[aria-current] { border-color: var(--gs-color-action); font-weight: 700; }
+/* On phones and tablets it sits above the text, as a box with links that are easy to press. */
+@media (max-width: 61.99rem) { .gs-on-this-page { padding: var(--gs-space-4) var(--gs-space-5); background: var(--gs-color-surface); font-size: inherit; } .gs-on-this-page a { display: flex; align-items: center; min-block-size: var(--gs-target); padding: 0.25rem 0; border: 0; } .gs-on-this-page a[aria-current] { font-weight: inherit; } .gs-on-this-page li + li { border-block-start: 1px solid var(--gs-color-border); } }
 
 .gs-exit { position: sticky; z-index: 4; inset-block-start: var(--gs-space-3); display: flex; justify-content: flex-end; }
 @media print { .gs-exit { display: none; } }

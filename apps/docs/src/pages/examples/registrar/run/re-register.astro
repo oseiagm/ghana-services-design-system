@@ -1,0 +1,23 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Accordion, AccordionItem, StepList } from '@gsds/astro';
+import { at, contact, paper } from '../../../../lib/registrar';
+const card = 'A copy of both sides of the Ghana Card';
+const kinds = [
+  { title: 'Business name, or second name for a company', forms: ['re-soleprop.zip', 'RE-REGISTRATION-Form-C.pdf'], bring: ['Receipts for your yearly renewals', 'Your old certificate of registration, and Form A or Form C', 'Form D, if you ever changed a detail', `${card} of the owner`] },
+  { title: 'Partnership', forms: ['re-partnership.zip'], bring: ['Receipts for your yearly renewals', 'Your old certificate of incorporation and Form A', 'Any change to the partnership agreement, and Form B for changes', `${card} of every partner`] },
+  { title: 'Company', forms: ['re-PrivateLimitedCompany.zip', 're-pub_limited.zip', 'Re-PrivateLimited-by-Guarantee.zip', 're-PublicLimitedbyGuarantee.zip', 're-pri_unlimited.zip', 're-public-unlimited.zip'], bring: ['Annual returns and financial statements up to date, with any penalties paid', 'Your old certificate of incorporation, certificate of commencement and Form 3', 'Form 4, for companies limited by shares', 'Your regulations, and papers for any change', `${card} of every director, secretary, shareholder and beneficial owner`] },
+  { title: 'External company', forms: ['RE-REGISTRATION-FORM-20.pdf'], bring: ['Group accounts up to date, with any penalties paid', 'Your old certificate of registration, Form 20 and Form 21', 'The documents that set up the company in its home country', "A copy of both sides of the local manager's Ghana Card, or their passport if they are not Ghanaian"] },
+  { title: 'Professional body', forms: [], bring: ['Annual returns and financial statements up to date, with any penalties paid', 'Your old certificate of registration and Form A', 'Your constitution, and any change to it', 'A list of your members today', `${card} of every executive member`] },
+];
+---
+<Registrar title="Re-register an older business" lede="If you registered before 5 December 2011, move your records to the electronic register. You do it once, and it is free." trail={[{ label: 'Run a business', path: 'run/' }]}>
+  <p>Your old registration is still valid. But your business is not in good standing until you re-register. If you have done it already, just keep <a href={at('run/')}>renewing or filing each year</a>.</p>
+  <h2>How it works</h2>
+  <StepList><li><h3>Pay what you owe</h3><p>Bring your yearly renewals, annual returns or group accounts up to date. These still cost money.</p></li><li><h3>Fill in the re-registration form</h3><p>There is a form for each type of business.</p></li><li><h3>Hand in your papers</h3><p>Take them to <a href={at('offices/')}>any office</a>.</p></li><li><h3>Get your new certificate</h3><p>You also get a copy of your new profile. Partnerships, companies and professional bodies get a new registration number and a TIN.</p></li></StepList>
+  <h2>What you need</h2>
+  <Accordion>{kinds.map((k) => <AccordionItem title={k.title}><ul>{k.bring.map((b) => <li>{b}</li>)}</ul>{k.forms.length ? <Papers papers={k.forms.map(paper)} /> : <p>You cannot download this form. Email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask for a copy.</p>}</AccordionItem>)}</Accordion>
+  <More section="run" slot="side" />
+</Registrar>

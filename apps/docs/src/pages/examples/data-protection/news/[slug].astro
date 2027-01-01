@@ -1,0 +1,17 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import Pic from '../../../../components/data-protection/Pic.astro';
+import { Media, NewsList, Share } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/data-protection';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+---
+<DataProtection title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p>Published <time datetime={s.date}>{say(s.date)}</time></p>
+  {s.photo && <Media><Pic name={s.photo} sizes="(max-width: 48rem) 100vw, 44rem" eager /></Media>}
+  {s.body.map((b) => <p>{b}</p>)}
+  <p><a href={s.from}>Read the full story on dpc.gov.gh</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date }))} /></div>
+</DataProtection>
+<style>.more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

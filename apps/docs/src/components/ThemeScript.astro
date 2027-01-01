@@ -1,9 +1,10 @@
 <script is:inline>
-  // Runs before paint so the saved theme never flashes.
+  // Runs before paint so the saved theme never flashes, and the cookie banner never pushes the page down.
   (function () {
     var root = document.documentElement, saved = null;
     try { saved = localStorage.getItem('gs-theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    if (root.dataset.cookies && document.cookie.indexOf(root.dataset.cookies + '=') < 0) root.dataset.gsAsk = '';
     root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   })();
 </script>

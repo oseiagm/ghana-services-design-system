@@ -1,0 +1,29 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Button, ContactDetails, Notice, StepList, SummaryList, Table } from '@gsds/astro';
+import { at, contact, portal, services, type Service } from '../../../../lib/interior';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const where = { online: 'Online, on the e-Services portal', office: 'At the Ministry in Accra', immigration: 'At the Ghana Immigration Service in Accra' }[s.how];
+const gis = s.how === 'immigration';
+---
+<Interior title={s.label} lede={s.text} trail={[{ label: 'Services', path: 'services/' }]}>
+  <SummaryList rows={[{ label: 'Where to apply', value: where }, { label: 'Cost', value: s.cost }, { label: 'How long it takes', value: s.time }]} />
+  {s.how === 'online' && <p class="site-go"><Button size="large" href={portal} iconEnd="external">Go to the e-Services portal</Button></p>}
+  <h2>Who can apply</h2>
+  <p>{s.whoText ?? (s.who.length > 1 ? 'All of these must be true.' : 'This must be true.')}</p>
+  <ul>{s.who.map((w) => <li>{w}</li>)}</ul>
+  {s.note && <Notice title="Good to know" level={3}><p>{s.note}</p></Notice>}
+  <h2>What you need</h2>
+  {s.need.length === 0 && <p>It depends on the country you are going to. Call the Ministry for the list.</p>}
+  {s.need.map((n) => <>{n.title && <h3>{n.title}</h3>}<ul>{n.list.map((l) => <li>{l}</li>)}</ul></>)}
+  <h2>How to apply</h2>
+  <StepList>{s.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</StepList>
+  <h2>What it costs</h2>
+  {s.fees ? <><Table id="fees" caption={`Fees: ${s.label}`} columns={[{ label: 'What for' }, { label: 'Fee' }]} rows={s.fees} /><p>Ask for a receipt each time you pay. If someone asks for money that is not on this page, <a href={at('complaints/')}>tell the Ministry</a>.</p></> : <p>The fee is set by law and can change. {gis ? 'The Ghana Immigration Service will tell you what you have to pay.' : 'Call the number below to find out what you have to pay.'}</p>}
+  <h2>Ask about this service</h2>
+  <ContactDetails title={gis ? 'Ghana Immigration Service' : s.line === '+233 303 956 713' ? 'Migration Directorate' : s.line === '+233 303 956 558' ? 'Private security licensing' : 'Front desk'} level={3} phone={s.line} email={gis ? 'info@immigration.gov.gh' : contact.email} address={gis ? undefined : contact.address} digitalAddress={gis ? undefined : contact.digital} />
+  {s.more && <p><a href={s.more.href.startsWith('http') ? s.more.href : at(s.more.href)}>{s.more.label}</a></p>}
+  <More section="services" slot="side" />
+</Interior>

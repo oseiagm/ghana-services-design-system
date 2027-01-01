@@ -1,0 +1,41 @@
+---
+// A map of the four climate zones, with the forecast for each one beside it. Each row lines up with its zone at the eastern border.
+// The outline and the lake are from Natural Earth, which is in the public domain. The zone borders follow the map in GMet's seasonal forecasts.
+import map from '../../lib/gmet-map.json';
+import { at, forecast, zone, type ZoneId } from '../../lib/gmet';
+/** The words in another language. Then the rows show only the temperatures, because the forecast is written in English. */
+interface Props { words?: { zones: Record<ZoneId, string>; map: string; low: string; high: string; key: string } }
+const { words } = Astro.props;
+const from = 10, to = 40;
+const ends = [0, ...map.ends, 1];
+const rows = ends.slice(1).map((end, i) => `minmax(${((end - ends[i]!) * 100).toFixed(2)}%, auto)`).join(' ');
+const place = (t: number) => ((t - from) / (to - from)) * 100;
+/** A stronger gold is a hotter day. */
+const heat = (high: number) => `--heat:${Math.round(35 + ((high - 33) / 5) * 65)}%`;
+---
+<div class="box"><div class="zones">
+  <svg viewBox={`-2 -2 ${map.width + 4} ${map.height + 4}`} role="img" aria-label={words?.map ?? 'Map of Ghana in four zones. From north to south: north, transition, forest and coast.'}>
+    <clipPath id="gh-land"><path d={map.country} /></clipPath>
+    <g clip-path="url(#gh-land)">{forecast.zones.map((z) => <path class="zone" style={heat(z.high)} d={map.bands[z.id]} />)}<path class="lake" d={map.lake} /></g>
+    <path class="line" d={map.country} />
+  </svg>
+  <ul style={`--rows:${rows}`}>{forecast.zones.map((z) => <li style={heat(z.high)}>
+    <div class="what">{words ? <h3>{words.zones[z.id]}</h3> : <h2><a href={at(`climate/${z.id}/`)}>{zone(z.id).name}</a></h2>}<p class="places">{zone(z.id).places}</p>{!words && <p>{z.text}</p>}</div>
+    <div class="temp"><p><span class="gs-visually-hidden">{words?.low ?? 'Lowest'} </span><span>{z.low}°</span><span class="gs-visually-hidden">C, {words?.high ?? 'highest'} </span><strong>{z.high}°<abbr>C</abbr></strong></p><span class="scale" aria-hidden="true"><span style={`inset-inline:${place(z.low)}% ${100 - place(z.high)}%`}></span></span></div>
+  </li>)}</ul>
+  <p class="key">{words?.key ?? 'Night low and day high. A stronger gold on the map means a hotter day.'}</p>
+</div></div>
+<style>
+  .box { container-type: inline-size; }
+  .zones { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gs-space-5); } svg { display: block; block-size: 36rem; inline-size: auto; aspect-ratio: 442.5 / 644; }
+  .zone { fill: color-mix(in oklab, var(--gs-color-block-gold) var(--heat), var(--gs-color-page)); stroke: var(--gs-color-page); stroke-width: 3; } .lake { fill: var(--gs-color-page); } .line { fill: none; stroke: var(--gs-color-border-control); stroke-width: 1.5; }
+  ul { display: grid; grid-template-rows: var(--rows); block-size: 36rem; margin: 0; padding: 0; list-style: none; } li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); align-items: center; gap: var(--gs-space-3) var(--gs-space-6); border-block-end: 1px solid var(--gs-color-border); } li:last-child { border-block-end: 0; }
+  h2, h3 { font-size: var(--gs-text-xl); line-height: 1.2; } h2 a { color: inherit; } h2 a:not(:hover) { text-decoration: none; } .places { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .what p:last-child:not(.places) { margin-block-start: var(--gs-space-1); }
+  .temp p { display: flex; align-items: baseline; justify-content: space-between; font-size: var(--gs-text-2xl); line-height: 1; font-variant-numeric: tabular-nums; } .temp p > span:not(.gs-visually-hidden) { color: var(--gs-color-text-muted); } .temp strong { font-size: var(--gs-text-3xl); letter-spacing: -0.03em; } abbr { font-size: 0.6em; letter-spacing: 0; }
+  .scale { position: relative; display: block; block-size: 0.5rem; margin-block-start: var(--gs-space-3); border-radius: 4px; background: var(--gs-color-surface-strong); } .scale > span { position: absolute; inset-block: 0; border-radius: 4px; background: var(--gs-color-block-gold); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35); }
+  .key { grid-column: 1 / -1; margin-block-start: var(--gs-space-4); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  /* In a narrow space: a small map, then the zones in the same order. The colour on each row matches the map. */
+  @container (max-width: 55.99rem) { .zones { grid-template-columns: auto minmax(0, 1fr); gap: var(--gs-space-5); } svg { block-size: 15rem; } ul { grid-column: 1 / -1; grid-template-rows: none; block-size: auto; } .key { grid-area: 1 / 2; align-self: center; margin: 0; } li { grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 34%); align-items: start; padding-block: var(--gs-space-4); } .temp p { font-size: var(--gs-text-xl); } .temp strong { font-size: var(--gs-text-2xl); } :is(h2, h3)::before { content: ""; display: inline-block; inline-size: 0.875rem; block-size: 0.875rem; margin-inline-end: var(--gs-space-2); border: 1px solid var(--gs-color-border-control); background: color-mix(in oklab, var(--gs-color-block-gold) var(--heat), var(--gs-color-page)); } }
+  @container (min-width: 36rem) and (max-width: 55.99rem) { svg { block-size: 20rem; } }
+  @media (forced-colors: active) { .scale { border: 1px solid CanvasText; } .scale > span { background: CanvasText; } }
+</style>

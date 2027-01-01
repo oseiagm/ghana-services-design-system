@@ -1,0 +1,21 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, contact, part } from '../../../../lib/parliament';
+---
+<Parliament title="Send a petition" lede="A petition asks Parliament to look into a problem. It can be about you, or about something that matters to everyone." trail={[{ label: 'Take part', path: 'take-part/' }]}>
+  <h2>What to write</h2>
+  <ul><li>The date</li><li>Your full name and address</li><li>What the petition is about</li><li>What you want Parliament to do</li></ul>
+  <p>Address it to the Speaker of Parliament. Sign it, or mark it with your thumbprint. Someone else can sign for you if you let them.</p>
+  <h2>What happens</h2>
+  <StepList>
+    <li><h3>Ask an MP to present it</h3><p>A Member presents the petition to the House for you. They tell the Speaker first. <a href={at('members/')}>Find your MP</a>.</p></li>
+    <li><h3>The Speaker looks at it</h3><p>The Speaker sends it to the Committee on Petitions, or to another committee that knows the subject.</p></li>
+    <li><h3>The committee looks into it</h3><p>It reports to the House. The Speaker sets the time, which is not more than 30 days.</p></li>
+  </StepList>
+  <Callout title="When Parliament may not look into it"><p>The Speaker and the leaders of the House may decide that a petition needs no investigation. They look at whether it:</p><ul><li>is serious, and made in good faith</li><li>is about a case or a decision in court</li><li>is already before a commission of enquiry or a similar body</li><li>is about dealings between Ghana and another government or an international organisation</li></ul></Callout>
+  <h2>If you need help</h2>
+  <p>A petition has to follow a set form. Ask the Clerk's office for it. Call <a href="tel:+233302633030">{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <p>See <a href={at('committees/petitions/')}>who is on the Committee on Petitions</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(part, Astro.url.pathname)} />
+</Parliament>

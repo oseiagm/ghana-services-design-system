@@ -1,0 +1,34 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import NameBox from '../../../components/gdnr/NameBox.astro';
+import Expiry from '../../../components/gdnr/Expiry.astro';
+import { Icon, NewsList } from '@gsds/astro';
+import { at, endings, stories } from '../../../lib/gdnr';
+const sets = [{ title: 'For people, businesses and organisations', list: endings.filter((e) => !e.closed) }, { title: 'Only for these institutions', list: endings.filter((e) => e.closed) }];
+---
+<Gdnr title="Names that end in .gh" kind="home">
+  <section class="hero"><div class="wrap"><h1>What will you call it?</h1><p class="sub">Give your website and email an address that says Ghana.</p><NameBox big /><p>We check the spelling rules. The .gh registry then tells you if the name is free.</p></div></section>
+
+  <section class="wrap endings" aria-labelledby="endings">
+    <div class="top"><h2 id="endings">Nine ways to end it</h2><a href={at('endings/')}>Compare the endings</a></div>
+    {sets.map((s) => <div class="set"><h3>{s.title}</h3><ul>{s.list.map((e) => <li><a href={at(`endings/#${e.id}`)}><span class="end">{e.name}</span><span class="who">{e.who}<Icon name="arrow-right" /></span></a></li>)}</ul></div>)}
+  </section>
+
+  <section class="tint"><div class="wrap"><div class="top"><h2>If you forget to renew</h2><a href={at('expiry/')}>What to do when a name expires</a></div><Expiry /></div></section>
+
+  <section class="wrap now"><div><h2>.gh is moving to us</h2></div><div class="say"><p>The law gives us the job of running .gh. Ghana Dot Com has run it since 1996, and still does today. You buy, renew and look up names there until the move is complete.</p><p><a href={at('about/who-runs-gh/')}>Who runs .gh today</a></p></div></section>
+
+  <section class="wrap news" aria-labelledby="news"><div><h2 id="news">News</h2><p><a href={at('news/')}>All news</a></p></div><NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} /></section>
+</Gdnr>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); margin-block-end: var(--gs-space-6); } .top > a { font-weight: 600; }
+  .hero { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .hero .wrap { display: grid; gap: var(--gs-space-4); padding-block: clamp(3rem, 7vw, 6rem); } h1 { font-size: var(--gs-text-display); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; } .sub { font-size: var(--gs-text-lg); } .hero :global(.namebox) { margin-block: var(--gs-space-5) var(--gs-space-2); }
+  /* The gold is the same in dark mode, so the box on it is too. */
+  .hero :global(.gs-label) { color: inherit; } .hero :global(.gs-input) { border-color: var(--gs-color-on-gold); background: var(--gs-color-on-block); color: var(--gs-color-on-gold); color-scheme: light; } .hero :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-on-block); --_hover: var(--gs-color-block-green); }
+  .hero :global(.gs-select)::after { border-color: var(--gs-color-on-gold); }
+  .endings { padding-block: var(--gs-space-9); } .set + .set { margin-block-start: var(--gs-space-7); } .set h3 { padding-block-end: var(--gs-space-3); border-block-end: 2px solid var(--gs-color-text); font-size: var(--gs-text-md); }
+  .set ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gs-space-7); margin: 0; padding: 0; list-style: none; } .set li { min-inline-size: 0; }
+  .set a { display: grid; gap: var(--gs-space-1); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); text-decoration: none; } .set li:last-child a { border-block-end: 0; } .end { font-size: var(--gs-text-xl); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; } .who { display: flex; align-items: center; justify-content: space-between; color: var(--gs-color-text); } .who :global(.gs-icon) { color: var(--gs-color-action); transition: translate var(--gs-duration-base) var(--gs-ease); } .set a:hover .end { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; } .set a:hover :global(.gs-icon) { translate: 0.25rem 0; }
+  .tint { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .now, .news { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-4) var(--gs-space-7); } .now { padding-block: var(--gs-space-9); } .say { display: grid; gap: var(--gs-space-3); max-inline-size: 42rem; } .say p:first-child { font-size: var(--gs-text-lg); } .news { padding-block-end: var(--gs-space-9); } .news > div { display: grid; align-content: start; gap: var(--gs-space-3); }
+  @media (max-width: 56rem) { .set ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gs-space-5); } .now, .news { grid-template-columns: minmax(0, 1fr); } .endings, .tint, .now { padding-block: var(--gs-space-8); } .news { padding-block-end: var(--gs-space-8); } } @media (max-width: 26rem) { .set ul { grid-template-columns: minmax(0, 1fr); } .set a { padding-block: var(--gs-space-4); } }
+</style>

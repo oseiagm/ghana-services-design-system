@@ -1,0 +1,23 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Callout } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+---
+<Nca title="Your rights as a customer" lede="These apply to phone, internet, TV and radio services." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'rights', label: 'Your rights' }, { id: 'sign', label: 'Before you sign' }, { id: 'keep', label: 'After you join' }]}>
+  <h2 id="rights">Your rights</h2>
+  <ul class="site-rows">
+    <li><h3>To get the service</h3><p>You should be able to get basic communications services.</p></li>
+    <li><h3>To be told</h3><p>Your provider must give you clear information about its services, prices and terms.</p></li>
+    <li><h3>To choose</h3><p>You pick your provider. You can <a href={at('phone/keep-your-number/')}>change network and keep your number</a>.</p></li>
+    <li><h3>To complain</h3><p>Your provider must have a way to take complaints. If it does not help, <a href={at('complaints/')}>tell NCA</a>.</p></li>
+    <li><h3>To say no to messages</h3><p>You can <a href={at('phone/unwanted-messages/')}>stop adverts</a> at no cost.</p></li>
+    <li><h3>To privacy</h3><p>Your provider must protect your personal details, your calls and your messages.</p></li>
+  </ul>
+  <h2 id="sign">Before you sign or join</h2>
+  <ul><li>Compare prices, quality and what is included.</li><li>Read the terms, also for offers and promotions.</li><li>Ask about anything you do not understand.</li></ul>
+  <h2 id="keep">After you join</h2>
+  <ul><li>Pay your bills on time, so you are not cut off.</li><li>Tell your provider when your details change.</li><li>Keep your contract, bills and receipts.</li></ul>
+  <Callout title="If you need to complain later"><p>Your contract, your bills and the number of your complaint are the best proof you can have.</p></Callout>
+  <More section="phone" slot="side" />
+</Nca>

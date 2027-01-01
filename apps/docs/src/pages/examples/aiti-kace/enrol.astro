@@ -1,0 +1,23 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import Photo from '../../../components/aiti-kace/Photo.astro';
+import Side from '../../../components/aiti-kace/Side.astro';
+import { NavigationList, StepList } from '@gsds/astro';
+import { at, centres, contact, tel } from '../../../lib/aiti-kace';
+---
+<AitiKace title="How to join a course" lede="You join by phone, by email or at one of our centres." trail={[{ label: 'Courses', path: 'courses/' }]}>
+  <h2>Four steps</h2>
+  <StepList>
+    <li><h3>Choose a course</h3><p><a href={at('courses/')}>Find one that suits you</a>. Read the part called "Who can join".</p></li>
+    <li><h3>Check the date and the fee</h3><p><a href={at('dates/')}>See what starts from January to March 2027</a>.</p></li>
+    <li><h3>Contact us</h3><p>Call the centre you want to go to, or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p><ul class="lines">{centres.map((c) => <li><strong>{c.town}</strong> <a href={tel(c.phone)}>{c.phone}</a></li>)}</ul></li>
+    <li><h3>Ask these questions</h3><ul><li>Is there a place in the class I want?</li><li>Which days and times does it run?</li><li>What do I need to bring?</li><li>How do I pay, and can I pay in parts?</li><li>Does the fee include an exam or books?</li></ul></li>
+  </StepList>
+  <Photo name="class" ratio="16 / 9" />
+  <h2>Stay safe when you pay</h2>
+  <p>Pay only in the way our staff tell you when you call {contact.phone}. Ask for a receipt. We do not take payments or documents on this website.</p>
+  <h2>You may also need</h2>
+  <NavigationList items={[{ title: 'Certificates and exams', href: at('certificates/') }, { title: 'Funded programmes', href: at('programmes/') }, { title: 'Our centres', href: at('centres/') }]} />
+  <Side section="learn" slot="side" />
+</AitiKace>
+<style>.lines { padding: 0; list-style: none; } .lines strong { display: inline-block; min-inline-size: 7rem; }</style>

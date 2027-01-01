@@ -1,0 +1,8 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { media } from '../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={media.email} phone={media.phone}><p>The passport and eVisa portals are separate websites. They may not work as well with a screen reader or a keyboard. Call us if you need help with them.</p></Accessibility>
+</ForeignAffairs>

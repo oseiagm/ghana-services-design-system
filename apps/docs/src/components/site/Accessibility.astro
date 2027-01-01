@@ -1,0 +1,17 @@
+---
+import { words, type Lang } from '../../lib/words';
+interface Props { email: string; phone: string; lang?: Lang }
+const { email, phone, lang = 'en' } = Astro.props;
+const t = words[lang].access;
+const report = t.reportText.replace('{email}', `<a href="mailto:${email}?subject=${encodeURIComponent(t.title)}">${email}</a>`).replace('{phone}', `<a href="tel:${phone.replaceAll(' ', '')}">${phone}</a>`);
+---
+<h2>{t.can}</h2>
+<ul>{t.list.map((l) => <li>{l}</li>)}</ul>
+<h2>{t.target}</h2>
+<p>{t.targetText}</p>
+<h2>{t.test}</h2>
+<p>{t.testText}</p>
+<h2>{t.wrong}</h2>
+<slot />
+<h2>{t.report}</h2>
+<p set:html={report} />

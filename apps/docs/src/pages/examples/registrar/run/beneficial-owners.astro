@@ -1,0 +1,32 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Details, Table } from '@gsds/astro';
+import { at, contact, forms } from '../../../../lib/registrar';
+---
+<Registrar title="Report beneficial owners" lede="A beneficial owner is a living person who really owns or controls a company. Every company has to tell the Registrar who they are." trail={[{ label: 'Run a business', path: 'run/' }]} toc={[{ id: 'who', label: 'Who to report' }, { id: 'when', label: 'When to report' }, { id: 'forms', label: 'Forms and ID' }, { id: 'public', label: 'What the public can see' }, { id: 'private', label: 'Keep details private' }, { id: 'penalty', label: 'If you do not report' }]}>
+  <p>This is for companies limited by shares or by guarantee, unlimited companies and external companies. Sole proprietors and partnerships do not have to do it.</p>
+  <h2 id="who">Who to report</h2>
+  <p>It depends on how much of the company a person holds, directly or through others.</p>
+  <Table id="limits" caption="When a person has to be reported" columns={[{ label: 'Who' }, { label: 'Report them if they hold' }]} rows={[['Anyone, in most companies', '10% or more'], ['Anyone, in a high-risk sector', '5% or more, or strong control'], ['A politically exposed person from another country', '5% or more, in any sector'], ['A politically exposed person from Ghana', 'Any share or any control, in any sector']]} />
+  <p>The Registrar decides which sectors are high risk. Ask the Office if yours is one.</p>
+  <Details summary="Who is a politically exposed person?"><p>Someone who has, or had, an important public role in any country. Examples are:</p><ul><li>heads of state, ministers and politicians</li><li>senior officials of political parties</li><li>senior government officials, judges and military leaders</li><li>chief executives of companies the state owns.</li></ul><p>Their family and close associates can count too.</p></Details>
+  <h2 id="when">When to report</h2>
+  <ul><li>When you register a new company.</li><li>Within 30 days of any change to a beneficial owner.</li><li>Every year, with your annual returns.</li></ul>
+  <h2 id="forms">Forms and ID</h2>
+  <p>Each person needs a valid ID from a government agency, such as a national identity card, a passport, a driving licence, a TIN or a social security number.</p>
+  <p>The company can ask an officer or its lawyer to collect, check and hand in the details.</p>
+  <Papers papers={forms.find((f) => f.id === 'owners')!.papers} />
+  <h2 id="public">What the public can see</h2>
+  <ul><li>Full name, and any former names</li><li>Month and year of birth</li><li>Place of birth</li><li>How much of the company they own</li><li>If they are a politically exposed person</li></ul>
+  <p>Government authorities can get every detail if the law allows it.</p>
+  <h2 id="private">Keep details private</h2>
+  <p>A beneficial owner can ask the Registrar to hide their details if showing them puts someone in immediate danger. This covers:</p>
+  <ul><li>harm to them or their family</li><li>an attack on their home or workplace</li><li>kidnap, blackmail or extortion</li><li>a large loss of money through crime.</li></ul>
+  <p>You need evidence, such as a police report, a record of threats or a court order. Being rich or well known is not enough. Write to <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask how to apply.</p>
+  <h2 id="penalty">If you do not report</h2>
+  <p>The penalty for not filing is GH₵ 500.00. Anyone who hides information on purpose, or gives false information, can be fined up to GH₵ 6,000, sent to prison for two years, or both.</p>
+  <p><a href={at('fees/')}>See all fees and penalties</a></p>
+  <More section="run" slot="side" />
+</Registrar>

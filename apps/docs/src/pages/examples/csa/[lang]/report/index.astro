@@ -1,0 +1,24 @@
+---
+import Csa from '../../../../../layouts/Csa.astro';
+import Ways from '../../../../../components/csa/Ways.astro';
+import { Notice, StepList } from '@gsds/astro';
+import { type Local } from '../../../../../lib/csa';
+import { inLanguage, paths } from '../../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, html } = inLanguage(lang);
+const r = t.report;
+---
+<Csa lang={lang} title={r.title} lede={r.lede}>
+  <h2 id="ways">{r.how}</h2>
+  <Ways words={r.ways} />
+  <Notice kind="danger" title={r.danger} level={3}><p set:html={html(r.dangerText)} /></Notice>
+  <h2 id="ready">{r.ready}</h2>
+  <ul>{r.readyList.map((l) => <li>{l}</li>)}</ul>
+  <p>{r.never}</p>
+  <h2 id="what">{r.what}</h2>
+  <ul>{r.whatList.map((l) => <li>{l}</li>)}</ul>
+  <h2 id="next">{r.next}</h2>
+  <StepList>{r.nextList.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}</StepList>
+  <p set:html={html(r.office)} />
+</Csa>

@@ -114,7 +114,7 @@ export function exitThisPage(link) {
 export function share(box) {
   const button = box.querySelector('button');
   if (!button || !navigator.clipboard) return;
-  const label = button.lastChild;
+  const label = button.lastChild, copy = label.textContent;
   const spoken = document.createElement('p');
   spoken.className = 'gs-visually-hidden';
   spoken.setAttribute('role', 'status');
@@ -122,12 +122,12 @@ export function share(box) {
   button.parentElement.hidden = false;
   let timer;
   button.addEventListener('click', async () => {
-    let text = 'Link copied';
-    try { await navigator.clipboard.writeText(box.dataset.gsShare); } catch { text = 'Could not copy'; }
+    let text = box.dataset.copied ?? 'Link copied';
+    try { await navigator.clipboard.writeText(box.dataset.gsShare); } catch { text = box.dataset.failed ?? 'Could not copy'; }
     label.textContent = text;
     spoken.textContent = text;
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = 'Copy link'; spoken.textContent = ''; }, 4000);
+    timer = setTimeout(() => { label.textContent = copy; spoken.textContent = ''; }, 4000);
   });
 }
 

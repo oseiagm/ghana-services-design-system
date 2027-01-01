@@ -1,0 +1,13 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import { Callout } from '@gsds/astro';
+import { at, business, free, kinds, licences, tel } from '../../../../lib/nca';
+---
+<Nca title="Licences" lede="Find the licence you need, what to send and what it costs." toc={[...kinds.map((k) => ({ id: k.id, label: k.title })), { id: 'other', label: 'Other licences' }]}>
+  <Callout title="Two forms"><p>Everyone who applies fills in a customer form and the form for the licence. The fees are set by law.</p></Callout>
+  {kinds.map((k) => <><h2 id={k.id}>{k.title}</h2><ul class="site-rows">{licences.filter((l) => l.group === k.id).map((l) => <li><h3><a href={at(`licences/${l.slug}/`)}>{l.label}</a></h3><p>{l.text}</p></li>)}</ul></>)}
+  <h2 id="other">Other licences</h2>
+  <p>We also license mobile networks, satellite services, submarine cables, fibre networks and aircraft radio. Call us on <a href={tel(free)}>{free}</a> to ask about any of these.</p>
+  <h2>More for business</h2>
+  <ul>{business.map((b) => <li><a href={at(b.path)}>{b.label}</a>: {b.text}</li>)}</ul>
+</Nca>

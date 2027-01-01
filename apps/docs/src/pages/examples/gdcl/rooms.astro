@@ -1,0 +1,20 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import Shot from '../../../components/gdcl/Shot.astro';
+import { Button, Media, Notice, OfficeLocation } from '@gsds/astro';
+import { contact, letter, tel } from '../../../lib/gdcl';
+const mail = letter('A room at the Accra Digital Centre', ['Date', 'Start and end time', 'How many people', 'What the event is', 'Equipment you need']);
+---
+<Gdcl title="Meeting rooms" lede="Hold a meeting, a course or an event at the Accra Digital Centre.">
+  <h2>The rooms</h2>
+  <ul><li><strong>Event centre</strong>, for launches and conferences</li><li><strong>Training rooms</strong>, for courses and workshops</li><li><strong>Board room</strong>, for meetings</li></ul>
+  <Media caption="The launch of the Ghana Knowledge and Skills Bank at the Centre, in September 2024"><Shot name="launch" /></Media>
+  <h2>Ask for a room</h2>
+  <p>Call or email, and tell us:</p>
+  <ul><li>the date, and the start and end time</li><li>how many people will come</li><li>what the event is</li><li>what you need in the room, such as a screen</li></ul>
+  <p class="site-go"><Button href={mail} icon="mail">Email us about a room</Button><a href={tel(contact.phone)}>{contact.phone}</a></p>
+  <Notice title="Wait for us to confirm"><p>The room is yours only when we say so. Please do not send invitations before then.</p></Notice>
+  <h2>Size, price and access</h2>
+  <p>We do not publish how many people each room holds, or what it costs. Ask when you call. If someone in your group uses a wheelchair or needs other help, tell us, and ask how to get to the room.</p>
+  <OfficeLocation name="Where it is" level={2} address={contact.address} near={contact.near} digitalAddress={contact.digitalAddress} mapHref={contact.map} />
+</Gdcl>

@@ -1,0 +1,32 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Accordion, AccordionItem, Button, ContactDetails, Notice, StepList, SummaryList, Tabs } from '@gsds/astro';
+import { at, evisa, visaHelp, visaPortal } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Apply for an eVisa" lede="For a holiday, a family visit or a business trip. You do everything online." trail={[{ label: 'Visit Ghana', path: 'visit/' }]}
+  toc={[{ id: 'papers', label: 'What you need' }, { id: 'steps', label: 'What to do' }, { id: 'after', label: 'After you apply' }, { id: 'help', label: 'Get help' }]}>
+  <SummaryList rows={[{ label: 'What it costs', value: `US$${evisa.cost}` }, { label: 'How long it takes', value: `${evisa.hours} hours` }, { label: 'How long it lasts', value: `Enter once, within ${evisa.within} days of the date on the visa` }, { label: 'How long you can stay', value: `Up to ${evisa.stay} days` }]} />
+  <p class="site-go"><Button size="large" href={visaPortal} iconEnd="external">Apply for an eVisa</Button></p>
+  <p>Apply shortly before your journey, not months ahead, because the {evisa.within} days start when the visa is issued. Faster services cost more, and are not always open. The eVisa website shows what you can choose.</p>
+  <h2 id="papers">What you need</h2>
+  <ul><li>A passport that is valid for 6 months after you leave Ghana, with 3 blank pages</li><li>A colour photo from the last 6 months, on a white or light background</li><li>A return or onward ticket</li><li>Proof of where you will stay, for the whole journey</li><li>A yellow fever vaccination certificate</li></ul>
+  <Tabs label="Extra papers" tabs={[{ id: 'holiday', label: 'Holiday or family' }, { id: 'business', label: 'Business' }]}>
+    <div slot="holiday"><ul><li>Bank or credit card statements for the last 3 months</li><li>If you stay with someone: a signed letter from them, their address in Ghana, and a copy of their Ghana Card or passport</li></ul></div>
+    <div slot="business"><ul><li>A signed letter from the company that invites you, with the reason for your trip</li><li>A copy of the Ghana Card or passport of the person who signed it</li><li>The company's registration papers</li><li>The company's Tax Clearance Certificate</li></ul></div>
+  </Tabs>
+  <p>A host who is not Ghanaian also gives you a copy of their residence permit.</p>
+  <h2 id="steps">What to do</h2>
+  <StepList><li><h3>Check if you need a visa</h3><p>Some people can come <a href={at('visit/')}>without one</a>.</p></li><li><h3>Create an account and fill in the form</h3><p>Write your details exactly as they are in your passport.</p></li><li><h3>Add your papers</h3><p>Check everything. You cannot change or withdraw the form after you send it.</p></li><li><h3>Pay online</h3><p>If a payment fails three times, wait 24 to 48 hours before you try again.</p></li><li><h3>Watch your email</h3><p>If an officer asks for more papers, you have 3 days to answer.</p></li></StepList>
+  <h2 id="after">After you apply</h2>
+  <Accordion>
+    <AccordionItem title="How will I get my visa?"><p>By email. Keep a copy on your phone, and print one for the journey.</p></AccordionItem>
+    <AccordionItem title="I made a mistake. What can I do?"><p>Ask the help desk, and give your reference number. Do not apply or pay again. The help desk can open a form to correct it, even after you get your visa.</p></AccordionItem>
+    <AccordionItem title="Can I get my money back?"><p>Usually not. Ask the help desk if you paid twice, or if the website made an error.</p></AccordionItem>
+    <AccordionItem title="What if the answer is no?"><p>The email gives the reason. You can appeal once, from your account. A senior officer who did not make the first decision looks at it again.</p></AccordionItem>
+  </Accordion>
+  <Notice title="A visa does not promise entry" level={2}><p>An immigration officer decides when you arrive, and how long you can stay.</p></Notice>
+  <div id="help"><ContactDetails title="Get help with your eVisa" phone={visaHelp.phone} hours={visaHelp.hours} email={visaHelp.email} /></div>
+  <Side section="visit" slot="side" />
+</ForeignAffairs>
+<style>#help { margin-block-start: var(--gs-space-7); }</style>

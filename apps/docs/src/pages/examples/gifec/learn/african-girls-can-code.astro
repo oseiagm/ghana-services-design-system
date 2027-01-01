@@ -1,0 +1,19 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Ask from '../../../../components/gifec/Ask.astro';
+import { KeyFigures } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="African Girls Can Code" lede="Coding and leadership training for girls aged 14 and above." trail={[{ label: 'Learn', path: 'learn/' }]}>
+  <KeyFigures figures={[{ value: '150', label: 'girls trained in 2026' }, { value: '3', label: 'regions in 2026', note: 'Ashanti, Bono East and Northern' }, { value: '500', label: 'girls planned for 2027' }]} />
+  <h2>What you learn</h2>
+  <ul><li>coding</li><li>how to use computers and the internet well</li><li>leadership</li><li>how to turn an idea into a business</li></ul>
+  <h2>How to join</h2>
+  <p>GIFEC has not said where the 2027 training will be, or how to apply. Call or email, and ask to be told when it opens.</p>
+  <p>You do not have to wait. <a href={at('learn/one-million-coders/')}>One Million Coders</a> is free and open now.</p>
+  <Ask title="Ask about the 2027 training" />
+  <h2>Who runs it</h2>
+  <p>GIFEC runs it in Ghana with the International Telecommunication Union (ITU). In June 2026, the ITU and Qualcomm trained 22 GIFEC teachers to lead the classes.</p>
+  <More section="learn" slot="side" />
+</Gifec>

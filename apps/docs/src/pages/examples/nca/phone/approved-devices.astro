@@ -1,0 +1,20 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Pic from '../../../../components/nca/Pic.astro';
+import { Notice } from '@gsds/astro';
+import { at, free, tel } from '../../../../lib/nca';
+---
+<Nca title="Check a phone before you buy" lede="A phone, router or decoder must be approved before anyone can sell it in Ghana." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'check', label: 'How to check' }, { id: 'why', label: 'Why it matters' }, { id: 'report', label: 'Report a fake' }]}>
+  <Notice kind="warning" title="Our equipment portal is closed for now"><p>On 1 January 2027 it was closed for maintenance. Until it opens, call us free on <a href={tel(free)}>{free}</a> to check a device or a dealer.</p></Notice>
+  <h2 id="check">How to check</h2>
+  <ul><li>Buy from a dealer that has an NCA licence.</li><li>Look for the make, type and model in the list of approved devices on <a href="https://portal.nca.org.gh/">portal.nca.org.gh</a>. It is free.</li><li>Ask for a receipt and a warranty.</li></ul>
+  <h2 id="why">Why it matters</h2>
+  <p>We test phones for the radio energy they give off, and check that they work well on the networks here. A fake phone may be unsafe, drop calls or break soon, and has no warranty.</p>
+  <figure><Pic name="robot" sizes="(max-width: 62rem) 100vw, 44rem" /><figcaption>A robot arm in our laboratory measures the radio energy near a phone.</figcaption></figure>
+  <h2 id="report">Report a fake or unapproved device</h2>
+  <p>Call us free on <a href={tel(free)}>{free}</a>. Tell us what it is and where it is sold.</p>
+  <p>Do you sell phones? See <a href={at('licences/sell-equipment/')}>the licence you need</a> and <a href={at('licences/type-approval/')}>how to get a device approved</a>.</p>
+  <More section="phone" slot="side" />
+</Nca>
+<style>figure { margin: var(--gs-space-6) 0 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; } figcaption { margin-block-start: var(--gs-space-2); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

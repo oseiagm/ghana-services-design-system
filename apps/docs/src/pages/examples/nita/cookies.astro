@@ -1,0 +1,7 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import CookieChoice from '../../../components/site/CookieChoice.astro';
+---
+<Nita title="Cookies" lede="Cookies are small files that a website keeps on your phone or computer." askCookies={false} feedback={false}>
+  <CookieChoice name="gs-nita-cookies" also={[['gs-nita-complaint', 'Keeps your answers while you fill in the form', 'Until you close the tab']]} />
+</Nita>

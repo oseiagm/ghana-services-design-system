@@ -1,0 +1,40 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Ended from '../../../../components/gmet/Ended.astro';
+import Phone from '../../../../components/gmet/Phone.astro';
+import SeasonYear from '../../../../components/gmet/SeasonYear.astro';
+import ZoneForecast from '../../../../components/gmet/ZoneForecast.astro';
+import { Button, Icon, NavigationList } from '@gsds/astro';
+import { forecast, live } from '../../../../lib/gmet';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths, safe } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, html } = inLanguage(lang);
+const h = t.home;
+---
+<Gmet lang={lang} title={h.title} kind="home">
+  <section class="wrap top">
+    <div><h1>{h.title}</h1><p class="lede">{h.lede}</p><p class="site-go"><Button href={live.forecast}>{h.today}</Button><a href={at('warnings/')}>{h.colours}</a></p></div>
+    <NavigationList items={safe(lang).map((s) => ({ title: s.label, text: s.text, href: at(s.path) }))} />
+  </section>
+
+  <section class="live"><div class="wrap"><p><strong>{h.live}</strong></p><p><a href={live.alerts}>{h.liveLink}</a></p></div></section>
+
+  <section class="wrap part">
+    <div class="head"><h2>{h.heat}</h2><p>{html(h.date)}</p></div>
+    <Ended until={forecast.until} href={live.forecast} words={{ title: h.ended, text: html(h.endedText, { live: live.forecast }) }} />
+    <ZoneForecast words={{ zones: t.zones, map: h.map, low: h.low, high: h.high, key: h.key }} />
+  </section>
+
+  <Phone title={h.phone} text={h.phoneText} button={h.follow} alt={h.photo} />
+
+  <section class="wrap part"><div class="head"><h2>{h.year}</h2><p><a href={at('seasons/')}>{h.yearLink}</a></p></div><SeasonYear words={{ months: t.months, year: t.year }} /></section>
+</Gmet>
+<style>
+  h1 { font-size: var(--gs-text-3xl); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--gs-space-7) var(--gs-space-9); padding-block: var(--gs-space-8); } .top > div { display: grid; gap: var(--gs-space-4); }
+  .live { padding-block: var(--gs-space-4); background: var(--gs-color-surface-strong); } .live > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-6); }
+  .part { display: grid; gap: var(--gs-space-5); padding-block: var(--gs-space-9); } .part > :global([hidden]) { display: none; } .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); }
+  @media (max-width: 56rem) { .top { grid-template-columns: minmax(0, 1fr); padding-block: var(--gs-space-6) var(--gs-space-7); } .part { padding-block: var(--gs-space-8); } }
+</style>

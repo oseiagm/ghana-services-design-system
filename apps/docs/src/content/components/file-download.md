@@ -20,7 +20,7 @@ access:
     - "Make the file accessible too, with headings and alt text."
     - "Offer the same information as a page."
 words:
-  - { good: "Market stall rules 2027. PDF, 240 KB", bad: "Click here to download", why: "Say what it is and how big." }
+  - { good: "2025 Citizens' Budget. PDF, 2.6 MB", bad: "Click here to download", why: "Say what it is and how big." }
 tokens: [border-control, action, action-subtle, text-muted, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: "Added a React version." }

@@ -1,0 +1,23 @@
+---
+// One of this website's photos, in the sizes a page needs.
+import { Picture } from 'astro:assets';
+import clipboard from '../../assets/pcsrc/clipboard.webp';
+import fair from '../../assets/pcsrc/fair.webp';
+import parcel from '../../assets/pcsrc/parcel.webp';
+import stand from '../../assets/pcsrc/stand.webp';
+import union from '../../assets/pcsrc/union.webp';
+import van from '../../assets/pcsrc/van.webp';
+const all = {
+  parcel: { src: parcel, alt: 'A smiling courier in a blue cap hands over a large box with a red Fragile label' },
+  clipboard: { src: clipboard, alt: 'A courier in a red cap holds out a clipboard to a customer, over a parcel' },
+  van: { src: van, alt: 'A courier in a yellow jacket stands beside a van full of boxes' },
+  union: { src: union, alt: 'A large group of people in formal dress, in front of a tent in Arusha' },
+  fair: { src: fair, alt: 'Ghana\'s president at the time talks with officials at the Commission\'s stand' },
+  stand: { src: stand, alt: 'Two people stand in front of a wall with the Commission\'s name and mark' },
+};
+interface Props { name: keyof typeof all; sizes?: string; eager?: boolean; position?: string; /** Leave the description out, when the words next to it say the same. */ quiet?: boolean }
+const { name, sizes = '(max-width: 48rem) 100vw, 44rem', eager, position, quiet } = Astro.props;
+const p = all[name];
+---
+<Picture src={p.src} alt={quiet ? '' : p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280, 1600, 1920].filter((w) => w <= p.src.width)} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'shot' }} style={position && `object-position:${position}`} />
+<style is:global>.shot { display: block; block-size: 100%; } .shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

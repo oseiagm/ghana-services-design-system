@@ -1,0 +1,17 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, NewsList, Share } from '@gsds/astro';
+import { at, stories, type Story } from '../../../../lib/health';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+const day = new Date(s.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const more = stories.filter((x) => x !== s).slice(0, 3);
+---
+<Health title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when"><time datetime={s.date}>{day}</time></p>
+  {s.body.map((b) => typeof b === 'string' ? <p>{b}</p> : 'title' in b ? <h2>{b.title}</h2> : <ul>{b.list.map((l) => <li>{l}</li>)}</ul>)}
+  {s.next && <p class="site-go"><Button variant="secondary" href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button></p>}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={more.map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date }))} /></div>
+</Health>
+<style>.when { color: var(--gs-color-text-muted); } .more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

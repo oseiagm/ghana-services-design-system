@@ -1,0 +1,23 @@
+---
+import { Button, Table } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, contact, ghana, offices, placeColumns, portal, tel } from '../../../../lib/nia';
+const day = offices.filter((o) => o.kind === '24-hour'), premium = offices.filter((o) => o.premium);
+---
+<Nia title="Premium and 24-hour centres" lede="You pay more, and choose a time that suits you." trail={[{ label: 'Offices', path: 'centres/' }]}>
+  <p>You never have to use one of these centres. Every district office offers the same card, at a lower fee.</p>
+  <h2>24-hour centres</h2>
+  <p>NIA also calls these Prestige Centres. They are open day and night, at weekends and on public holidays.</p>
+  <ul class="site-rows">{day.map((o) => <li><h3>{o.name}, {o.region === 'Ashanti' ? 'Kumasi' : 'Greater Accra'}</h3><p>{o.street}</p>{o.gps && <p>{o.gps}</p>}</li>)}</ul>
+  <p>Here you can get a first card, replace or renew a card, and change your details or nationality.</p>
+  <h2>Premium centres</h2>
+  <p>Book a time online before you go. They are open from Monday to Friday.</p>
+  <ul class="site-rows">{premium.map((o) => <li><h3>{o.name}</h3><p>{o.gps}{o.phone && <>, <a href={tel(o.phone)}>{o.phone}</a></>}</p></li>)}</ul>
+  <p>There are more premium centres. Call <a href={tel(contact.phone)}>{contact.phone}</a> to ask for the nearest one.</p>
+  <p class="site-go"><Button href={portal} iconEnd="external">Book a time</Button></p>
+  <h2>What it costs</h2>
+  <Table id="fees" caption="Fees in Ghana, by kind of office" columns={placeColumns} rows={ghana} />
+  <p>Pay by dialling *771#, in the CalBank app or at a CalBank branch. <a href={at('fees/')}>See all fees</a>.</p>
+  <Side section="centres" slot="side" />
+</Nia>

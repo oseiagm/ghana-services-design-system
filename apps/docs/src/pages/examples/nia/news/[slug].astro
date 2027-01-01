@@ -1,0 +1,21 @@
+---
+import { NewsList, Share } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import { at, news, page, type Story } from '../../../../lib/nia';
+export const getStaticPaths = () => news.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+const { n } = Astro.props as { n: Story };
+const date = new Date(n.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = news.filter((x) => x !== n).slice(0, 3);
+---
+<Nia title={n.title} lede={n.text} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="date">{n.kind}, <time datetime={n.date}>{date}</time></p>
+  {n.body.map((p) => <p>{p}</p>)}
+  {n.list && <ul>{n.list.map((l) => <li>{l}</li>)}</ul>}
+  {n.after?.map((p) => <p>{p}</p>)}
+  <h2>What you can do</h2>
+  <ul>{n.links.map((l) => <li><a href={at(l)}>{page(l).label}</a></li>)}</ul>
+  <Share url={new URL(Astro.url.pathname, Astro.site).href} title={n.title} />
+  <h2>More news</h2>
+  <NewsList items={others.map((o) => ({ title: o.title, href: at(`news/${o.slug}/`), date: o.date, kind: o.kind }))} />
+</Nia>
+<style>.date { color: var(--gs-color-text-muted); }</style>

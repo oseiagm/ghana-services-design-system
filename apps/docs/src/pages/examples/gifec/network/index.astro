@@ -1,0 +1,25 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Ask from '../../../../components/gifec/Ask.astro';
+import { Callout, StepList } from '@gsds/astro';
+import { at, nca } from '../../../../lib/gifec';
+---
+<Gifec title="No network where you live?" lede="GIFEC pays for phone sites in places that the phone companies do not reach. You can tell us about your community.">
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Tell GIFEC</h3><p>Call or email. Say the name of the community, the district and the region, and about how many people live there.</p></li>
+    <li><h3>Tell your MP</h3><p>In 2026, Members of Parliament sent the ministry a list of communities with the worst network problems. Those places were chosen for 800 new sites that MTN Ghana is building with the government.</p></li>
+    <li><h3>Help the team when it comes</h3><p>GIFEC goes to communities to test the signal and see what is needed. What the team finds helps to plan new sites.</p></li>
+  </StepList>
+  <Callout title="There is no form and no set waiting time"><p>GIFEC does not say how long it takes to answer, or when a place will get a site. Keep a copy of what you send, and ask again if you do not hear back.</p></Callout>
+  <Ask title="Tell GIFEC about your community" />
+  <h2>You have a signal, but it is bad</h2>
+  <p>This is a matter for your phone company. If the company does not fix it, <a href={nca}>complain to the National Communications Authority</a>.</p>
+  <h2>Near a border</h2>
+  <p>In some border towns in the Volta Region, phones join a network in Togo, and calls cost more. The ministry is looking at these places. Tell GIFEC if this happens where you live.</p>
+  <h2>Look after the site</h2>
+  <p>If your community already has a site, protect the equipment. Damage can cut everyone off. Tell GIFEC if the site stops working.</p>
+  <p><a href={at('network/rural-telephony/')}>How sites get built</a></p>
+  <More section="network" slot="side" />
+</Gifec>

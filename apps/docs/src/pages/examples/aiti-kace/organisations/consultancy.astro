@@ -1,0 +1,18 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { at } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="Consultancy" lede="Advice on technology, strategy and how work is done, from GI-KACE Consult." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <h2>What we can help with</h2>
+  <ul><li>Getting ready for cyber attacks</li><li>Plans and strategy</li><li>Managing risk</li><li>Better ways to do the same work</li><li>Rules and steps for staff to follow</li><li>IT audits</li><li>Managing a project, and checking its results</li><li>Business software and databases</li></ul>
+  <h2>Who we have worked with</h2>
+  <p>Public bodies, including the ministries for finance, education, fisheries, tourism and communications, the Judicial Service, the Lands Commission, the Ghana Education Service and the National Youth Authority.</p>
+  <p>Some of this work was paid for by the European Union, USAID, ECOWAS, the World Bank, the United Kingdom, UNDP and UNESCO.</p>
+  <p><a href={at('organisations/our-work/')}>See some of the work</a></p>
+  <h2>Where</h2>
+  <p>In Accra, and at our centres in <a href={at('centres/sunyani/')}>Sunyani</a> and <a href={at('centres/bolgatanga/')}>Bolgatanga</a>.</p>
+  <Ask title="Talk to a consultant" subject="Consultancy" />
+  <Side section="organisations" slot="side" />
+</AitiKace>

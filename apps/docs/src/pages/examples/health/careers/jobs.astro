@@ -1,0 +1,28 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { Button, Notice, SideNavigation, StepList, Table } from '@gsds/astro';
+import { at, beside, jobs, tel } from '../../../../lib/health';
+---
+<Health title="Jobs in public health care" lede="Registered health workers apply for public posts on the ministry's recruitment portal. It is free." trail={[{ label: 'Train and work', path: 'careers/' }]} toc={[{ id: 'now', label: 'Recruitment now' }, { id: 'who', label: 'Who can apply' }, { id: 'apply', label: 'How to apply' }, { id: 'where', label: 'Where you could work' }, { id: 'help', label: 'Get help' }]}>
+  <Notice kind="danger" title="Never pay for a job"><p>Applying and posting are free. If someone asks you for money, <a href={at('complaint/')}>tell the ministry</a>.</p></Notice>
+  <h2 id="now">Recruitment now</h2>
+  <p>The ministry is recruiting 10,000 people. Checks on applicants were due to begin on 15 December 2026.</p>
+  <BarChart title="Who the ministry is recruiting" note="Number of people" bars={[{ label: 'Nurses and midwives', value: 7000 }, { label: 'Allied health professionals', value: 1350 }, { label: 'Non-clinical staff', value: 700 }, { label: 'Pharmacy staff', value: 350 }, { label: 'Physician assistants and anaesthetists', value: 350 }, { label: 'Staff for health agencies', value: 200 }, { label: 'Mortuary attendants', value: 50 }]} show={(v) => v.toLocaleString('en-GB')} />
+  <h2 id="who">Who can apply</h2>
+  <p>You need financial clearance from the Ministry of Finance. Without it, you cannot make an account or be paid by government. The Ministry of Health cannot get it for you.</p>
+  <Table id="numbers" caption="The number you use to check your clearance" columns={[{ label: 'You are a' }, { label: 'Use your' }]} rows={[['Medical officer', 'Medical and Dental Council registration number'], ['Nurse or midwife', 'Index number'], ['Pharmacy professional', 'Pharmacy Council PIN'], ['Allied health professional', 'PIN']]} />
+  <h2 id="apply">How to apply</h2>
+  <StepList>
+    <li><h3>Check your clearance</h3><p><a href={jobs.check}>Enter your number on the portal</a>.</p></li>
+    <li><h3>Make an account</h3><p>You can do this only if the portal finds your clearance.</p></li>
+    <li><h3>Send your application</h3><p>Choose the region where you want to work. Sometimes you can also choose the district.</p></li>
+    <li><h3>Go to the interview</h3><p>It takes place in the area you chose, before your final posting.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={jobs.portal} iconEnd="external">Go to the recruitment portal</Button></p>
+  <h2 id="where">Where you could work</h2>
+  <ul><li>Ghana Health Service</li><li>The teaching hospitals in Accra, Kumasi, Tamale, Cape Coast and Ho</li><li>Mental Health Authority</li><li>Christian Health Association of Ghana</li><li>Ahmadiyya Mission Health Services</li></ul>
+  <h2 id="help">Get help</h2>
+  <p>Call the recruitment help line on {jobs.phones.map((p, i) => <>{i > 0 && (i === jobs.phones.length - 1 ? ' or ' : ', ')}<a href={tel(p)}>{p}</a></>)}.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('careers', Astro.url.pathname)} />
+</Health>

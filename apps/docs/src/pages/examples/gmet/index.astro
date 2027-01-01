@@ -1,0 +1,43 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Ended from '../../../components/gmet/Ended.astro';
+import Phone from '../../../components/gmet/Phone.astro';
+import SeasonYear from '../../../components/gmet/SeasonYear.astro';
+import ZoneForecast from '../../../components/gmet/ZoneForecast.astro';
+import { Button, Icon, NavigationList, NewsList } from '@gsds/astro';
+import { at, forecast, live, news } from '../../../lib/gmet';
+const work = [['Farm', 'When to plant, and our ten-day bulletin', 'farming/'], ['Fish or sail', 'Wind and waves at sea and on the Volta Lake', 'sea/'], ['Fly', 'Weather for pilots and airports', 'aviation/'], ['Build, insure or study', 'Past weather for any place and date we hold', 'data/']];
+---
+<Gmet title="Weather for Ghana" kind="home">
+  <section class="wrap now">
+    <div class="top"><div><h1>{forecast.title}</h1><p class="lede">{forecast.summary}</p></div>
+      <div class="issued"><p>Issued at <strong>{forecast.issued}</strong>. It covers {forecast.from} to {forecast.to}.</p><p class="site-go"><Button href={live.forecast}>See the newest forecast</Button><a href={at('forecast/')}>More detail and risks</a></p></div></div>
+    <Ended until={forecast.until} href={live.forecast} />
+    <ZoneForecast />
+  </section>
+
+  <section class="alerts"><div class="wrap"><p><strong>No weather warnings</strong> when we last checked, on 1 January 2027.</p><p><a href={live.alerts}>Check for live warnings</a></p><p><a href={at('warnings/')}>What the colours mean</a></p></div></section>
+
+  <section class="wrap part two">
+    <div><h2>Harmattan can last until March</h2><p class="lede">This season is expected to be drier and dustier than usual in many areas.</p><p class="site-go"><Button variant="secondary" href={at('prepare/harmattan/')}>How to stay well</Button></p></div>
+    <ul class="site-rows"><li><h3>Drink more water</h3><p>The air is very dry at this time of year.</p></li><li><h3>Cover your nose</h3><p>Wear a mask when there is a lot of dust.</p></li><li><h3>Drive with your lights on</h3><p>Dust and mist are worst early in the morning and late at night.</p></li><li><h3>Do not burn rubbish</h3><p>Fire spreads easily in dry weather.</p></li></ul>
+  </section>
+
+  <Phone title="Get the weather on your phone" text="We post our forecasts on our WhatsApp channel. You can also sign up to get news from us by email." button="Follow us on WhatsApp"><a href={live.email}>Sign up for email</a></Phone>
+
+  <section class="wrap part"><div class="head"><h2>The year in weather</h2><p><a href={at('seasons/')}>When the rain usually starts and ends</a></p></div><SeasonYear /></section>
+
+  <section class="tint"><div class="wrap two">
+    <div><h2>Weather for your work</h2><NavigationList items={work.map(([title, text, path]) => ({ title, text, href: at(path) }))} /></div>
+    <div><div class="head"><h2>News</h2><p><a href={at('news/')}>All news</a></p></div><NewsList items={news.slice(0, 3).map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, text: n.text }))} /></div>
+  </div></section>
+</Gmet>
+<style>
+  .now { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-7) var(--gs-space-8); } .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: end; gap: var(--gs-space-5) var(--gs-space-8); } .top > div { display: grid; gap: var(--gs-space-3); } h1 { font-size: var(--gs-text-3xl); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+  .now > :global([hidden]) { display: none; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .alerts { padding-block: var(--gs-space-4); background: var(--gs-color-surface-strong); } .alerts > div { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-6); } .alerts p:first-child { margin-inline-end: auto; }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-9); align-items: start; } .part.two > div { display: grid; gap: var(--gs-space-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); margin-block-end: var(--gs-space-5); }
+ 
+  @media (max-width: 56rem) { .top, .two { grid-template-columns: minmax(0, 1fr); } .now { padding-block-start: var(--gs-space-6); } .part, .tint { padding-block: var(--gs-space-8); } }
+</style>

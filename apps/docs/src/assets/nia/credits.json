@@ -1,0 +1,16 @@
+{
+  "note": "The mark and the photos belong to the National Identification Authority. They are shown here as part of a design example. They are not covered by this repository's licence.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://nia.gov.gh/wp-content/uploads/cropped-favicon.png", "changed": "The white around it was made see-through" },
+    "street": { "alt": "Three staff of the Authority show a leaflet to a trader at a busy market", "from": "https://nia.gov.gh/wp-content/uploads/IMG_4265-scaled.jpg", "changed": "Cropped at the bottom" },
+    "head-office": { "alt": "The head office in Accra, with the words National Identification Authority above the entrance", "from": "https://nia.gov.gh/wp-content/uploads/2023/09/NIA-Lunch-e1695343743477.jpg" },
+    "laptops": { "alt": "Two staff of the Authority at work behind a row of laptops", "from": "https://nia.gov.gh/wp-content/uploads/IMG_4342-scaled.jpg", "changed": "Cropped at the bottom" },
+    "cards": { "alt": "A hand with the front and back of a sample Ghana Card", "from": "https://nia.gov.gh/wp-content/uploads/2023/09/NIA-card-about-1024x1024.png", "changed": "Cropped, on a plain background" },
+    "deku": { "alt": "", "from": "https://nia.gov.gh/wp-content/uploads/Wisdom-Deku-1.png" },
+    "seidu": { "alt": "", "from": "https://nia.gov.gh/wp-content/uploads/Naziru.png" },
+    "bedzrah": { "alt": "", "from": "https://nia.gov.gh/wp-content/uploads/dr-fred.png" },
+    "positive": { "alt": "", "from": "https://nia.gov.gh/wp-content/uploads/IMG_7157.png" }
+  },
+  "lists": { "nia-offices.json": ["https://nia.gov.gh/nia-regional-and-operational-district-offices/", "https://nia.gov.gh/nia-prestige-centres/"] }
+}

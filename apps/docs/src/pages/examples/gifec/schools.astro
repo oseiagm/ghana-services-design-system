@@ -1,0 +1,24 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import More from '../../../components/gifec/More.astro';
+import Photo from '../../../components/gifec/Photo.astro';
+import { Button, Media } from '@gsds/astro';
+import { at } from '../../../lib/gifec';
+---
+<Gifec title="Support for schools" lede="Computers, internet and training, so that children everywhere can learn with technology.">
+  <Media caption="Teachers train for Girls in ICT in Wa, September 2025" credit="Picture: Ministry of Communication, Digital Technology and Innovations"><Photo name="teacher" eager sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2>What GIFEC does for schools</h2>
+  <ul class="site-rows">
+    <li><h3>Computer labs</h3><p>Computers, printers, scanners, projectors and servers. GIFEC calls these labs CyberLabs.</p></li>
+    <li><h3>Repairs and Wi-Fi</h3><p>In 2026, GIFEC repaired the computers at Bimbilla Senior High School and put in Wi-Fi.</p></li>
+    <li><h3>Training for ICT teachers</h3><p>So that the school can look after its own lab.</p></li>
+    <li><h3>Coding for Kids</h3><p>First steps in coding for children in basic school.</p></li>
+    <li><h3><a href={at('learn/girls-in-ict/')}>Girls in ICT</a></h3><p>Training for girls and teachers. The schools of the top girls can win a lab.</p></li>
+  </ul>
+  <h2>How to ask</h2>
+  <p>There is no form, and GIFEC does not say how it chooses schools. Write a letter from the head of the school. Say how many students you have, what equipment you have, if it works, and if you have electricity and internet.</p>
+  <p class="site-go"><Button href={at('help/')} iconEnd="arrow-right">How to ask for help</Button></p>
+  <h2>Schools helped recently</h2>
+  <ul><li><strong>Bimbilla Senior High School</strong>, Northern Region: repairs and Wi-Fi, November 2026</li><li><strong>Anfoega Senior High School</strong>, Volta Region: 20 desktop computers, October 2025</li></ul>
+  <More section="support" slot="side" />
+</Gifec>

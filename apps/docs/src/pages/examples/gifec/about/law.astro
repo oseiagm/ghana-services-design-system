@@ -1,0 +1,20 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { Notice, Table } from '@gsds/astro';
+---
+<Gifec title="The law" lede="GIFEC was set up by the Electronic Communications Act, 2008 (Act 775)." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>What GIFEC must do</h2>
+  <p>Section 32 of the Act gives the fund two jobs:</p>
+  <ul><li>pay for phone and internet services to reach all communities</li><li>help those communities to get basic phones, internet, broadband and broadcasting</li></ul>
+  <h2>What "universal access" means</h2>
+  <p>In section 24, it means all of these:</p>
+  <ul><li>voice, data, internet, community radio and government services close to where people live, at a price they can pay</li><li>mobile and broadcast signals in remote places</li><li>the same services in schools, health facilities, universities and community centres</li></ul>
+  <h2>Where to look in the Act</h2>
+  <Table id="parts" caption="Parts about GIFEC" columns={[{ label: 'Sections' }, { label: 'What they cover' }]} rows={[['31 and 32', 'The fund and what it is for'], ['33', 'Who pays in'], ['34 to 41', 'The Board of Trustees'], ['42 and 43', 'The Administrator and staff'], ['44 to 46', 'How money is kept and given out'], ['47 and 48', 'Accounts, audit and yearly reports']]} />
+  <p><a href="https://www.itu.int/ITU-D/projects/ITU_EC_ACP/hipssa/events/2012/Libreville%20docs/Presentations/NCA_Electronic_Communications_Act_775.doc">Read the whole Act</a> (Word, 330 KB, on the ITU's website).</p>
+  <h2>The plan to change the law</h2>
+  <p>In June 2026, GIFEC discussed a draft bill with phone and internet companies. It would turn GIFEC into the Digital Economy and Innovation Development Fund. The draft goes to Cabinet first, and then to Parliament.</p>
+  <Notice title="This is not law yet" level={3}><p>GIFEC keeps its name and duties for now. It has not published the draft, or said how the public can comment.</p></Notice>
+  <More section="about" slot="side" />
+</Gifec>

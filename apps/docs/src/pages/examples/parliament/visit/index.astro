@@ -1,0 +1,25 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Picture } from 'astro:assets';
+import photo from '../../../../assets/parliament/mace-bearer.webp';
+import { Button, Media, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, beside, booking, contact, visits } from '../../../../lib/parliament';
+---
+<Parliament title="Visit Parliament" lede="Parliament is open to visitors all year, from Monday to Friday. It is closed on public holidays." toc={[{ id: 'gallery', label: 'The public gallery' }, { id: 'museum', label: 'The museum' }, { id: 'groups', label: 'Groups and schools' }, { id: 'here', label: 'Getting here' }]}>
+  <h2 id="gallery">The public gallery</h2>
+  <p>You can watch the House at work. Most days you can just come, without booking.</p>
+  <SummaryList rows={[{ label: 'When', value: 'Usually Tuesday to Friday, when the House sits' }, { label: 'Book', value: 'You do not need to book' }, { label: 'Bring', value: 'A form of identification, such as a passport or a Ghana Card' }]} />
+  <p>You go through a security check at the entrance. Read <a href={at('visit/rules/')}>the rules for visitors</a> before you come. If you cannot come, <a href={at('visit/watch/')}>watch online</a>.</p>
+  <h2 id="museum">The museum</h2>
+  <p>The Parliament Museum tells the story of how Ghana has made its laws.</p>
+  <SummaryList rows={[{ label: 'When', value: 'Monday to Friday. On your own, from 12pm to 1pm' }, { label: 'Book', value: 'At least 24 hours before' }, { label: 'Answer', value: 'In 24 to 48 hours. Your pass comes by email' }, { label: 'Groups', value: 'Up to 60 people at a time' }]} />
+  <p class="site-go"><Button href={booking.museum} iconEnd="external">Book the museum</Button><a href={`mailto:${contact.museum}`}>{contact.museum}</a></p>
+  <div class="tall"><Media caption="The mace is carried in front of the Speaker. It stands before the House at every sitting." credit="Picture: Parliament of Ghana"><Picture src={photo} alt="A person in white uniform carries the golden mace along a red carpet" formats={['avif']} fallbackFormat="webp" widths={[320, 480, 800]} sizes="(max-width: 40rem) 100vw, 24rem" quality={72} /></Media></div>
+  <h2 id="groups">Groups and schools</h2>
+  <p>Schools, tour agencies and other groups must book. Choose this if you want to watch the chamber, tour the grounds, or do both and see the museum.</p>
+  <p class="site-go"><Button href={booking.group} iconEnd="external">Ask for a group visit</Button></p>
+  <h2 id="here">Getting here</h2>
+  <p>Parliament House is in Accra. There is parking for visitors in front of the main entrance. Call <a href="tel:+233302633030">{contact.phone}</a> if you need help to get in or around.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(visits, Astro.url.pathname)} />
+</Parliament>
+<style>.tall { max-inline-size: 24rem; margin-block-start: var(--gs-space-6); }</style>

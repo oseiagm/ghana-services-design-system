@@ -1,0 +1,6 @@
+---
+import Nia from '../../../layouts/Nia.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/nia';
+---
+<Nia title="Search" feedback={false}><SearchResults index={index} at={at} name="the National Identification Authority" tryWords={'"lost card" or "fees"'} /></Nia>

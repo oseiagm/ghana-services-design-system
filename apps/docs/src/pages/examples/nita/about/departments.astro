@@ -1,0 +1,15 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { at, departments } from '../../../../lib/nita';
+---
+<Nita title="Departments" lede="NITA has nine departments. This is what each one does." trail={[{ label: 'About', path: 'about/' }]} toc={departments.map((d) => ({ id: d.id, label: d.title }))}>
+  {departments.map((d) => <section>
+    <h2 id={d.id}>{d.title}</h2>
+    <p>{d.text}</p>
+    {d.head && <p>Led by <a href={at('about/people/')}>{d.head}</a>.</p>}
+    {d.units && <ul>{d.units.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}</ul>}
+  </section>)}
+  <More section="about" slot="side" />
+</Nita>
+<style>section { display: grid; gap: var(--gs-space-3); } section + section { margin-block-start: var(--gs-space-7); } section ul { display: grid; gap: var(--gs-space-2); padding-inline-start: 1.25rem; }</style>

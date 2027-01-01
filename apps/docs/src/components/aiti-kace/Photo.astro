@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/aiti-kace/credits.json';
+interface Props { name: string; sizes?: string; eager?: boolean; position?: string; /** Like 3 / 2. Leave it out to fill the box around the photo. */ ratio?: string }
+const { name, sizes = '(max-width: 48rem) 100vw, 44rem', eager, position = 'center', ratio } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/aiti-kace/*.webp', { eager: true });
+const file = files[`../../assets/aiti-kace/${name}.webp`]!.default;
+---
+<Picture src={file} alt={(credits.pictures as Record<string, { alt: string }>)[name]!.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600, 2000].filter((w) => w <= file.width)} sizes={sizes} quality={72}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: ratio ? 'kace-photo kace-photo--set' : 'kace-photo' }} style={`object-position:${position}${ratio ? `;aspect-ratio:${ratio}` : ''}`} />
+<style is:global>.kace-photo { display: block; block-size: 100%; } .kace-photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; } .kace-photo--set, .kace-photo--set img { block-size: auto; } .prose > .kace-photo { margin-block: var(--gs-space-5) var(--gs-space-6); }</style>

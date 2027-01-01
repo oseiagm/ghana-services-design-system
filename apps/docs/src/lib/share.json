@@ -1,19 +1,19 @@
 {
  "about": {
   "title": "About the project",
-  "place": "ankasa"
+  "place": "nakore-mosque"
  },
  "accessibility": {
   "title": "Accessibility",
-  "place": "aburi-gardens"
+  "place": "boabeng-fiema"
  },
  "components-accordion": {
   "title": "Accordion",
-  "place": "upper-west"
+  "place": "bono-east"
  },
  "components-account-menu": {
   "title": "Account menu",
-  "place": "yendi-road"
+  "place": "bia-national-park"
  },
  "components-autocomplete": {
   "title": "Autocomplete",
@@ -33,11 +33,11 @@
  },
  "components-callout": {
   "title": "Callout",
-  "place": "bono-east"
+  "place": "savannah"
  },
  "components-card": {
   "title": "Card",
-  "place": "savannah"
+  "place": "ashanti"
  },
  "components-checkboxes": {
   "title": "Checkboxes",
@@ -45,11 +45,11 @@
  },
  "components-contact-details": {
   "title": "Contact details",
-  "place": "bia-national-park"
+  "place": "national-theatre"
  },
  "components-cookie-banner": {
   "title": "Cookie banner",
-  "place": "national-theatre"
+  "place": "keta-lagoon"
  },
  "components-date-input": {
   "title": "Date input",
@@ -57,15 +57,15 @@
  },
  "components-details": {
   "title": "Details",
-  "place": "ashanti"
+  "place": "northern"
  },
  "components-dialog": {
   "title": "Dialog",
-  "place": "northern"
+  "place": "western-north"
  },
  "components-email-signup": {
   "title": "Email sign-up",
-  "place": "keta-lagoon"
+  "place": "elmina-harbour"
  },
  "components-error-summary": {
   "title": "Error summary",
@@ -73,7 +73,7 @@
  },
  "components-event-list": {
   "title": "Event list",
-  "place": "western-north"
+  "place": "greater-accra"
  },
  "components-exit-this-page": {
   "title": "Exit this page",
@@ -81,11 +81,11 @@
  },
  "components-feedback": {
   "title": "Feedback",
-  "place": "elmina-harbour"
+  "place": "tongo-hills"
  },
  "components-file-download": {
   "title": "File download",
-  "place": "greater-accra"
+  "place": "volta"
  },
  "components-file-upload": {
   "title": "File upload",
@@ -97,47 +97,55 @@
  },
  "components-footer": {
   "title": "Footer",
-  "place": "tongo-hills"
+  "place": "bui-national-park"
  },
  "components-header": {
   "title": "Header",
-  "place": "bui-national-park"
+  "place": "oti-river"
  },
  "components": {
   "title": "Components",
-  "place": "upper-east"
+  "place": "oti"
  },
  "components-key-figures": {
   "title": "Key figures",
-  "place": "central"
+  "place": "upper-east"
+ },
+ "components-key-points": {
+  "title": "Key points",
+  "place": "bono"
  },
  "components-language-switcher": {
   "title": "Language switcher",
-  "place": "oti-river"
+  "place": "ahafo"
  },
  "components-media": {
   "title": "Image and video",
-  "place": "volta"
+  "place": "central"
+ },
+ "components-navigation-list": {
+  "title": "Navigation list",
+  "place": "gambaga-escarpment"
  },
  "components-news-list": {
   "title": "News list",
-  "place": "upper-east"
+  "place": "oti"
  },
  "components-notice": {
   "title": "Notice",
-  "place": "bono"
+  "place": "mim-lake"
  },
  "components-office-location": {
   "title": "Office location",
-  "place": "oti"
+  "place": "gambaga-escarpment"
  },
  "components-official-banner": {
   "title": "Official banner",
-  "place": "ahafo"
+  "place": "north-east"
  },
  "components-on-this-page": {
   "title": "On this page",
-  "place": "gambaga-escarpment"
+  "place": "ankasa"
  },
  "components-one-time-code": {
   "title": "One-time code",
@@ -145,7 +153,7 @@
  },
  "components-pagination": {
   "title": "Pagination",
-  "place": "ankasa"
+  "place": "aburi-gardens"
  },
  "components-password-input": {
   "title": "Password input",
@@ -153,19 +161,19 @@
  },
  "components-person-card": {
   "title": "Person card",
-  "place": "mim-lake"
+  "place": "ankasa"
  },
  "components-phase-banner": {
   "title": "Phase banner",
-  "place": "north-east"
+  "place": "western"
  },
  "components-progress": {
   "title": "Progress",
-  "place": "gambaga-escarpment"
+  "place": "aburi-gardens"
  },
  "components-quote": {
   "title": "Quote",
-  "place": "ankasa"
+  "place": "nakore-mosque"
  },
  "components-radios": {
   "title": "Radios",
@@ -181,43 +189,43 @@
  },
  "components-share": {
   "title": "Share",
-  "place": "western"
+  "place": "eastern"
  },
  "components-side-navigation": {
   "title": "Side navigation",
-  "place": "aburi-gardens"
+  "place": "nakore-mosque"
  },
  "components-skip-link": {
   "title": "Skip link",
-  "place": "eastern"
+  "place": "upper-west"
  },
  "components-step-indicator": {
   "title": "Step indicator",
-  "place": "nakore-mosque"
+  "place": "boabeng-fiema"
  },
  "components-step-list": {
   "title": "Step list",
-  "place": "aburi-gardens"
+  "place": "boabeng-fiema"
  },
  "components-summary-list": {
   "title": "Summary list",
-  "place": "nakore-mosque"
+  "place": "mole-national-park"
  },
  "components-table": {
   "title": "Table",
-  "place": "boabeng-fiema"
+  "place": "lake-bosomtwe"
  },
  "components-tabs": {
   "title": "Tabs",
-  "place": "boabeng-fiema"
+  "place": "mole-national-park"
  },
  "components-tag": {
   "title": "Tag",
-  "place": "mole-national-park"
+  "place": "yendi-road"
  },
  "components-task-list": {
   "title": "Task list",
-  "place": "lake-bosomtwe"
+  "place": "bia-national-park"
  },
  "components-text-input": {
   "title": "Text input",
@@ -229,119 +237,119 @@
  },
  "components-tile": {
   "title": "Tile",
-  "place": "mole-national-park"
+  "place": "lake-bosomtwe"
  },
  "components-timeline": {
   "title": "Timeline",
-  "place": "yendi-road"
+  "place": "national-theatre"
  },
  "components-view-switcher": {
   "title": "View switcher",
-  "place": "lake-bosomtwe"
+  "place": "yendi-road"
  },
  "cookies": {
   "title": "Cookies",
-  "place": "nakore-mosque"
+  "place": "mole-national-park"
  },
  "credits": {
   "title": "Licences and credits",
-  "place": "boabeng-fiema"
+  "place": "lake-bosomtwe"
  },
  "examples": {
   "title": "Example services",
-  "place": "gambaga-escarpment"
+  "place": "aburi-gardens"
  },
  "foundations-accessibility": {
   "title": "Accessibility",
-  "place": "western"
+  "place": "upper-west"
  },
  "foundations-coat-of-arms": {
   "title": "Coat of arms",
-  "place": "upper-west"
+  "place": "savannah"
  },
  "foundations-colour": {
   "title": "Colour",
-  "place": "tongo-hills"
+  "place": "oti-river"
  },
  "foundations-icons": {
   "title": "Icons",
-  "place": "ahafo"
+  "place": "western"
  },
  "foundations": {
   "title": "Foundations",
-  "place": "oti"
+  "place": "gambaga-escarpment"
  },
  "foundations-layout": {
   "title": "Spacing and layout",
-  "place": "oti-river"
+  "place": "north-east"
  },
  "foundations-motion": {
   "title": "Motion",
-  "place": "north-east"
+  "place": "eastern"
  },
  "foundations-tokens": {
   "title": "Design tokens",
-  "place": "bono-east"
+  "place": "ashanti"
  },
  "foundations-typography": {
   "title": "Typography",
-  "place": "bui-national-park"
+  "place": "ahafo"
  },
  "foundations-writing": {
   "title": "Writing",
-  "place": "eastern"
+  "place": "bono-east"
  },
  "get-started-astro": {
   "title": "Astro",
-  "place": "national-theatre"
+  "place": "elmina-harbour"
  },
  "get-started-html": {
   "title": "HTML and CSS",
-  "place": "bia-national-park"
+  "place": "keta-lagoon"
  },
  "get-started": {
   "title": "Get started",
-  "place": "bono"
+  "place": "mim-lake"
  },
  "get-started-react": {
   "title": "React",
-  "place": "keta-lagoon"
+  "place": "tongo-hills"
  },
  "get-started-wordpress": {
   "title": "WordPress",
-  "place": "elmina-harbour"
+  "place": "bui-national-park"
  },
  "patterns-check-answers": {
   "title": "Check your answers",
-  "place": "greater-accra"
+  "place": "central"
  },
  "patterns-confirmation": {
   "title": "Confirmation",
-  "place": "volta"
+  "place": "upper-east"
  },
  "patterns-digital-address": {
   "title": "Digital address",
-  "place": "northern"
+  "place": "greater-accra"
  },
  "patterns-ghana-card": {
   "title": "Ghana Card number",
-  "place": "savannah"
+  "place": "northern"
  },
  "patterns": {
   "title": "Patterns",
-  "place": "mim-lake"
+  "place": "ankasa"
  },
  "patterns-mobile-money": {
   "title": "Mobile money payment",
-  "place": "western-north"
+  "place": "volta"
  },
  "patterns-page-not-found": {
   "title": "Page not found",
-  "place": "central"
+  "place": "bono"
  },
  "patterns-phone-number": {
   "title": "Phone number",
-  "place": "ashanti"
+  "place": "western-north"
  },
  "places": {
   "title": "Places in our pictures"
@@ -351,6 +359,6 @@
  },
  "typeface": {
   "title": "Okoh",
-  "place": "mole-national-park"
+  "place": "yendi-road"
  }
 }

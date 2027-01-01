@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { PersonCard, SummaryList } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import deku from '../../../../assets/nia/deku.webp';
+import seidu from '../../../../assets/nia/seidu.webp';
+import bedzrah from '../../../../assets/nia/bedzrah.webp';
+import positive from '../../../../assets/nia/positive.webp';
+import { people } from '../../../../lib/nia';
+const top = [{ name: 'Mr. Wisdom Kwaku Deku', role: 'Executive Secretary', src: deku }, { name: 'Alhaji Mohammed Naziru Seidu', role: 'Deputy Executive Secretary, General Services', src: seidu }, { name: 'Dr. Fred Bedzrah', role: 'Deputy Executive Secretary, Technical Services', src: bedzrah }, { name: 'Mr. Moses Afetsi Positive', role: 'Chairperson of the board', src: positive }];
+const rows = (list: string[][]) => list.map(([label, value]) => ({ label, value }));
+---
+<Nia title="Leadership" lede="The people who lead the National Identification Authority." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="people">{top.map((p) => <PersonCard level={2} name={p.name} role={p.role}><Image slot="photo" src={p.src} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 60vw, 18rem" /></PersonCard>)}</div>
+  <h2>About the Executive Secretary</h2>
+  <p>Mr. Wisdom Kwaku Deku has worked in information technology and its security for more than 15 years. Before this, Mr. Deku was Head of Systems Administration at NIA, and helped to build the National Identification System. Mr. Deku studied cyber security at the University of Liverpool.</p>
+  <h2>About the deputies</h2>
+  <p>Alhaji Mohammed Naziru Seidu has more than 20 years of experience in marketing and public administration, and a military background.</p>
+  <p>Dr. Fred Bedzrah is a family doctor who specialises in public health. Dr. Bedzrah worked before at Komfo Anokye Teaching Hospital.</p>
+  <h2>The board</h2>
+  <p>The board decides on policy. Mr. Positive is the chairperson, and the Executive Secretary is a member. The other members are:</p>
+  <SummaryList rows={rows(people.board)} />
+  <h2>Heads of department</h2>
+  <SummaryList rows={rows(people.heads)} />
+  <Side section="about" slot="side" />
+</Nia>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-6); } .people + h2 { margin-block-start: var(--gs-space-8); }</style>

@@ -1,0 +1,20 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { Button, Callout, FileDownload } from '@gsds/astro';
+import { at, businesses, contact, portal, tel } from '../../../../lib/tourism';
+export const getStaticPaths = () => businesses.map((b) => ({ params: { type: b.slug }, props: { b } }));
+const { b } = Astro.props;
+---
+<Tourism title={b.title} lede={b.text} trail={[{ label: 'For businesses', path: 'business/' }]}>
+  {b.papers.length > 0 && <><h2>What you need</h2><ul>{b.papers.map((p) => <li>{p}</li>)}</ul></>}
+  {b.rules && <><h2>{b.slug === 'short-stays' ? 'How long it lasts' : 'Rules to know'}</h2><ul>{b.rules.map((r) => <li>{r}</li>)}</ul></>}
+  {b.note && <Callout title={b.papers.length ? 'Three listings?' : 'Ask for the form'} level={2}><p>{b.note}</p><p><a href={tel(contact.centre[0])}>{contact.centre[0]}</a>, or <a href={`mailto:${contact.help}`}>{contact.help}</a></p></Callout>}
+  {b.form && <><h2>The form</h2><p>Read the form first, so that you have every answer ready.</p><FileDownload title={`Application form: ${b.name.toLowerCase()}`} href={b.form.href} type="PDF" size={b.form.size} pages={b.form.pages} /></>}
+  <h2>Apply</h2>
+  <p>Apply on the licence portal. You make an account, fill in the form and hand in your papers there. The Authority may visit before it gives you a licence.</p>
+  <p class="site-go"><Button href={portal} iconEnd="external">Go to the licence portal</Button><a href={at('business/how-to-apply/')}>See all the steps</a></p>
+  <h2>What it costs</h2>
+  <p>You pay a registration fee once and a licence fee every year. {b.slug === 'car-rental' ? 'You also pay for each vehicle.' : 'Your regional office can tell you the amount.'} <a href={at('business/fees-and-levy/')}>See fees and the 1% levy</a>.</p>
+  <Side section="business" slot="side" />
+</Tourism>

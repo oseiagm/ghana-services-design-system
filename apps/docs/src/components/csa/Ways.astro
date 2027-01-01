@@ -1,0 +1,19 @@
+---
+// The ways to reach the reporting team, largest first.
+import { Icon } from '@gsds/astro';
+import { report, tel } from '../../lib/csa';
+const english = { call: 'Call or text', callNote: 'Day and night', whatsappNote: 'You can send pictures of the messages', email: 'Email', emailNote: 'Good for long reports', form: 'Online form', formLink: 'Report on csa.gov.gh', formNote: 'Choose what happened from a list' };
+interface Props { words?: typeof english }
+const { words: t = english } = Astro.props;
+---
+<ul class="ways">
+  <li class="first"><h3>{t.call}</h3><p><a href={tel(report.short)}>{report.short}</a></p><p class="note">{t.callNote}</p></li>
+  <li><h3>WhatsApp</h3><p><a href={report.chat}>{report.whatsapp}</a></p><p class="note">{t.whatsappNote}</p></li>
+  <li><h3>{t.email}</h3><p><a href={`mailto:${report.email}`}>{report.email}</a></p><p class="note">{t.emailNote}</p></li>
+  <li><h3>{t.form}</h3><p><a href={report.form}>{t.formLink}<Icon name="external" /></a></p><p class="note">{t.formNote}</p></li>
+</ul>
+<style>
+  .ways.ways.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--gs-space-5) var(--gs-space-6); margin-inline: 0; padding: 0; list-style: none; } .ways li { display: grid; align-content: start; gap: var(--gs-space-1); margin: 0; }
+  h3 { margin: 0; font-size: var(--gs-text-base); } .ways p { margin: 0; } .ways a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); font-size: var(--gs-text-lg); font-weight: 600; } .ways a :global(.gs-icon) { inline-size: 1.125rem; block-size: 1.125rem; }
+  .first { grid-column: 1 / -1; } .first a { font-size: clamp(3.5rem, 2.5rem + 5vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; } .note { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+</style>

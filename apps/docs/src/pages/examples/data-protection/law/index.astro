@@ -1,0 +1,26 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Accordion, AccordionItem, FileDownload, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, docs, law } from '../../../../lib/data-protection';
+---
+<DataProtection title="The law in plain words" lede="The Data Protection Act, 2012 (Act 843) protects the privacy of people and sets rules for everyone who uses their data. It has been in force since 16 October 2012." trail={[{ label: 'The law', path: 'law/' }]} toc={[{ id: 'parts', label: 'What the Act says' }, { id: 'words', label: 'Words in the Act' }, { id: 'not', label: 'When the Act does not apply' }, { id: 'change', label: 'Plans for a new law' }]}>
+  <FileDownload title={docs.act.title} href={docs.act.href} type="PDF" size={docs.act.size} pages={docs.act.pages} />
+  <h2 id="parts">What the Act says</h2>
+  <SummaryList rows={[{ label: 'Sections 1 to 16', value: 'The Commission, its Board and its money' }, { label: 'Sections 17 to 31', value: 'The principles, permission, safety and breaches' }, { label: 'Sections 32 to 44', value: 'The rights of people' }, { label: 'Sections 45 to 59', value: 'Who must register, and how' }, { label: 'Sections 60 to 74', value: 'When the rules do not apply' }, { label: 'Sections 75 to 95', value: 'How the Commission enforces the law, and the penalties' }]} />
+  <h2 id="words">Words in the Act</h2>
+  <Accordion>
+    <AccordionItem title="Personal data"><p>Facts about a person who can be identified from them, alone or together with other facts.</p></AccordionItem>
+    <AccordionItem title="Data subject"><p>The person that the data is about.</p></AccordionItem>
+    <AccordionItem title="Data controller"><p>The person or organisation that decides why and how data is used.</p></AccordionItem>
+    <AccordionItem title="Data processor"><p>Someone who handles data for a controller, but does not work for it as staff.</p></AccordionItem>
+    <AccordionItem title="Processing"><p>Anything you do with data: collecting, keeping, changing, using, sharing or deleting it.</p></AccordionItem>
+    <AccordionItem title="Special personal data"><p>Facts about race, colour, ethnic or tribal origin, politics, religion, health, DNA, sexual orientation, or crimes.</p></AccordionItem>
+  </Accordion>
+  <h2 id="not">When the Act does not apply</h2>
+  <p>Some or all of the rules do not apply to:</p>
+  <ul><li>public order, public safety, public morality, national security and the public interest</li><li>preventing crime, catching offenders and collecting tax</li><li>journalism, literature and art, under certain conditions</li><li>research, if nobody can be identified in the results</li><li>data you keep only for your own family or home</li><li>exam marks and exam scripts</li></ul>
+  <h2 id="change">Plans for a new law</h2>
+  <p>The Ministry of Communication, Digital Technology and Innovations asked people for their views on a draft Data Protection Bill, 2025. It would replace this Act. The time for comments ended on 14 November 2025. Until Parliament passes a new law, Act 843 applies.</p>
+  <p>This page is a summary, not legal advice. Read the Act for the full rules.</p>
+  <SideNavigation slot="side" label="The law" items={law.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'law/' }))} />
+</DataProtection>

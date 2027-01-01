@@ -1,0 +1,29 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Photo from '../../../../components/gifec/Photo.astro';
+import Ask from '../../../../components/gifec/Ask.astro';
+import { Media, StepList, Table } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="Girls in ICT" lede="Each year, girls and their teachers in chosen regions learn computer skills and coding, and meet women who work in technology." trail={[{ label: 'Learn', path: 'learn/' }]}>
+  <Media caption="Girls in ICT training in the Upper West Region, October 2025" credit="Picture: Ministry of Communication, Digital Technology and Innovations"><Photo name="girls" eager sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2>How it works</h2>
+  <StepList>
+    <li><h3>Teachers learn first</h3><p>GIFEC and the Ghana Education Service choose teachers from every district in the region.</p></li>
+    <li><h3>Girls are chosen</h3><p>Schools and the Ghana Education Service put girls forward.</p></li>
+    <li><h3>The training</h3><p>Girls learn to use a computer and to code. In the Upper West Region in 2025, it took three weeks.</p></li>
+    <li><h3>A day with role models</h3><p>Women who work in technology talk about their jobs and answer questions.</p></li>
+    <li><h3>The final ceremony</h3><p>The best 100 girls are each given a laptop. The top girls win money, and their schools get a computer lab.</p></li>
+  </StepList>
+  <h2>How to take part</h2>
+  <p>There is no form for parents or girls. Ask the head of your school, or your District Education Office, if your region is next.</p>
+  <h2>Where it has been</h2>
+  <Table id="where" caption="Regions" columns={[{ label: 'Year' }, { label: 'Regions' }]} rows={[['2026', 'Savannah and Oti'], ['2025', 'Upper East, Upper West and Volta'], ['2024', 'Ashanti and Greater Accra'], ['2023', 'Eastern, Northern and Savannah']]} />
+  <p>GIFEC has not said which regions are next in 2027.</p>
+  <h2>Who runs it</h2>
+  <p>The programme belongs to the Ministry of Communication, Digital Technology and Innovations. GIFEC puts it into practice, and pays for laptops and school labs. Girls in ICT Day is marked around the world, and was started by the International Telecommunication Union (ITU).</p>
+  <Ask title="Ask about Girls in ICT" />
+  <p>Are you 14 or older and want to code? See <a href={at('learn/african-girls-can-code/')}>African Girls Can Code</a>.</p>
+  <More section="learn" slot="side" />
+</Gifec>

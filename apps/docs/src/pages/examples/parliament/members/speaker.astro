@@ -1,0 +1,20 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Picture } from 'astro:assets';
+import photo from '../../../../assets/parliament/speaker.webp';
+import { Media, SideNavigation, Table } from '@gsds/astro';
+import { beside, earlierSpeakers, people, speakers } from '../../../../lib/parliament';
+const columns = [{ label: 'Speaker' }, { label: 'In office' }];
+---
+<Parliament title="The Speaker" lede="The Speaker leads the House, keeps order and does not take sides." trail={[{ label: 'Members', path: 'members/' }]}>
+  <div class="now"><Media credit="Picture: Parliament of Ghana"><Picture src={photo} alt="Rt. Hon. Alban S. K. Bagbin in the Speaker's robes" formats={['avif']} fallbackFormat="webp" widths={[320, 480, 800]} sizes="(max-width: 40rem) 100vw, 20rem" quality={76} loading="eager" /></Media>
+  <div><h2>Rt. Hon. Alban S. K. Bagbin</h2><p>Speaker of Parliament since 7 January 2021, in the Eighth and Ninth Parliaments.</p></div></div>
+  <h2>What the Speaker does</h2>
+  <ul><li>Presides at every sitting. A Deputy Speaker takes over when the Speaker is away.</li><li>Keeps order, and applies the rules of the House fairly.</li><li>Helps the two sides to agree on major issues.</li><li>Sends bills and petitions to the right committee.</li><li>Chairs the Parliamentary Service Board.</li></ul>
+  <p>The Speaker is expected to be impartial, and does not take part in debates. The Speaker ranks third in the State, after the President and the Vice-President.</p>
+  <h2>Everyone who has been Speaker</h2><p>The office was created in 1950, when the country was still the Gold Coast.</p>
+  <Table id="fourth" caption="The Fourth Republic" columns={columns} rows={speakers} />
+  <Table id="before" caption="Before 1993" columns={columns} rows={earlierSpeakers} />
+  <SideNavigation slot="side" label="In this section" items={beside(people, Astro.url.pathname)} />
+</Parliament>
+<style>.now { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: end; gap: var(--gs-space-6); } .now h2 { margin-block-end: var(--gs-space-3); font-size: var(--gs-text-2xl); } @media (max-width: 40rem) { .now { grid-template-columns: minmax(0, 1fr); } }</style>

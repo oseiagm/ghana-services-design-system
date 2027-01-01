@@ -9,7 +9,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/places/*.j
 const place = await placeFor(Astro.url.pathname);
 ---
 <div class:list={['opener', place && 'has-place']}>
-  {place && <div class="place" aria-hidden="true"><Picture src={files[`../assets/places/${place.id}.jpg`].default} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 56rem) 100vw, 55vw" quality={45} loading="eager" style={`object-position:${place.position}`} /></div>}
+  {place && <div class="place" aria-hidden="true"><Picture src={files[`../assets/places/${place.id}.jpg`].default} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 56rem) 100vw, 55vw" quality={45} loading="eager" style={`object-position:${place.position}`} /></div>}
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol><li><a href={url('/')}>Home</a></li>{trail.map((t) => <li><a href={url(t.path)}>{t.label}</a></li>)}<li aria-current="page">{title}</li></ol></nav>
     <h1>{title}</h1>

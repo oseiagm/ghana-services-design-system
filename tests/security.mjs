@@ -21,10 +21,9 @@ const blocked = [];
 await c.exposeFunction('noteBlocked', (x) => { blocked.push(x); });
 await c.addInitScript(() => document.addEventListener('securitypolicyviolation', (e) => window.noteBlocked(`${location.pathname} ${e.violatedDirective} ${e.blockedURI} ${e.sample}`)));
 const m = await c.newPage(); m.on('pageerror', (e) => blocked.push(`${m.url()} ${e.message}`));
-for (const path of ['', 'components/', 'components/tabs/', 'components/media/', 'patterns/ghana-card/', 'get-started/react/', 'foundations/colour/', 'places/', 'examples/agency/', 'examples/permit/details/', 'preview/header/main/', 'preview/react/tabs/main/', 'preview/react/one-time-code/main/']) { await m.goto(process.argv[2] + path); await m.waitForTimeout(150); }
+for (const path of ['', 'components/', 'components/tabs/', 'components/media/', 'patterns/ghana-card/', 'get-started/react/', 'foundations/colour/', 'places/', 'examples/dvla/', 'examples/nita/complaint/what-happened/', 'preview/header/main/', 'preview/react/tabs/main/', 'preview/react/one-time-code/main/']) { await m.goto(process.argv[2] + path); await m.waitForTimeout(150); }
 await m.goto(`${process.argv[2]}preview/react/tabs/main/`); await m.waitForSelector('[role=tab]');
 await m.goto(`${process.argv[2]}search/?q=button`); await m.locator('main a[href*="/components/"]').first().waitFor(); check('search still works', true);
-await m.goto(`${process.argv[2]}examples/permit-react/`); await m.waitForTimeout(300); await m.click('text=Start now'); await m.locator('#name').waitFor(); check('React example still works', true);
 const evil = await m.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.hacked = true'; document.body.append(s); return !!window.hacked; });
 await m.waitForTimeout(100); check('a script that is not ours is stopped', !evil && blocked.filter((x) => x.includes('script-src')).length === 1, blocked);
 check('nothing we need is blocked', blocked.length === 1, blocked);

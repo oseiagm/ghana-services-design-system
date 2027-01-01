@@ -1,0 +1,27 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { Accordion, AccordionItem, Button, Table } from '@gsds/astro';
+import { at, contact, portal, vehicleFees } from '../../../../lib/tourism';
+---
+<Tourism title="Fees and the 1% levy" lede="What you pay, when, and what you collect from customers." trail={[{ label: 'For businesses', path: 'business/' }]} toc={[{ id: 'fees', label: 'Fees for a licence' }, { id: 'vehicles', label: 'Car rental: fees for each vehicle' }, { id: 'levy', label: 'The 1% tourism levy' }, { id: 'questions', label: 'Questions about the levy' }]}>
+  <h2 id="fees">Fees for a licence</h2>
+  <ul><li>A registration fee, which you pay once.</li><li>A licence fee, which you pay every year.</li></ul>
+  <p>The amount depends on your kind of business. Ask <a href={at('offices/')}>your regional office</a> before you apply.</p>
+  <h2 id="vehicles">Car rental: fees for each vehicle</h2>
+  <Table id="vehicle-fees" caption="Registration fee for each vehicle" columns={[{ label: 'Vehicle' }, { label: 'Fee', number: true }]} rows={vehicleFees} />
+  <p>You also pay a sticker fee for each vehicle every year.</p>
+  <h2 id="levy">The 1% tourism levy</h2>
+  <p>Customers of tourism businesses pay a levy of 1%. You add it to the bill, and pass it on to the Tourism Development Fund. On a bill of GH₵ 500.00, the levy is GH₵ 5.00.</p>
+  <p>The money pays for the promotion of Ghana, training, research, and better facilities for visitors.</p>
+  <p class="site-go"><Button href={portal} iconEnd="external">Pay the levy on the portal</Button></p>
+  <h2 id="questions">Questions about the levy</h2>
+  <Accordion>
+    <AccordionItem title="Who collects it?"><p>Hotels, guest houses, hostels, serviced apartments, restaurants, drinking bars, traditional caterers, tourist sites, tour companies, car rental, conference and banquet venues, nightclubs, spas, cinemas and theatres.</p></AccordionItem>
+    <AccordionItem title="Does my business pay it?"><p>No. The customer pays it. You collect it and pass it on.</p></AccordionItem>
+    <AccordionItem title="What goes on the receipt?"><p>Give the customer an invoice that shows the levy. The law asks for this (L.I. 2185).</p></AccordionItem>
+    <AccordionItem title="Since when?"><p>Businesses have collected the levy since 1 October 2012.</p></AccordionItem>
+  </Accordion>
+  <p>Another question? Email <a href={`mailto:${contact.help}`}>{contact.help}</a>.</p>
+  <Side section="business" slot="side" />
+</Tourism>

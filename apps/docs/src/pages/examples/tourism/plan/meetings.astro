@@ -1,0 +1,14 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { ContactDetails, Table } from '@gsds/astro';
+---
+<Tourism title="Meetings and conferences" lede="A team at the Authority helps you to plan a conference, a meeting or an event in Ghana." trail={[{ label: 'Plan your visit', path: 'plan/' }]}>
+  <h2>How the team can help</h2>
+  <ul><li>Prepare and present a bid to host an event.</li><li>Put you in touch with the right people in government and business.</li><li>Find a venue, hotels and transport.</li><li>Advise you on marketing, sponsors and your budget.</li><li>Plan the social programme.</li><li>Give you guides, videos and other material about Ghana.</li></ul>
+  <ContactDetails title="Meetings team" phone="024 497 4349" email="mice@visitghana.com" />
+  <p>You can also call <a href="tel:0546629411">054 662 9411</a>.</p>
+  <h2>Events that Ghana has hosted</h2>
+  <Table id="hosted" caption="Large conferences in Ghana" columns={[{ label: 'Event' }, { label: 'Year', number: true }]} rows={[['World Tourism Forum Africa Summit', '2017'], ['Africa Tourism Leadership Forum', '2018'], ['Euromoney Ghana and West Africa Conference', '2018'], ['Ghana International Trade and Finance Conference', '2018'], ['Africa Green Revolution Forum', '2019'], ['UNWTO Regional Congress on Women\'s Empowerment', '2019'], ['International Conference on Finance, Bank and Economics', '2020'], ['Africa Youth in Tourism Innovation Summit and Challenge', '2021']]} />
+  <Side section="plan" slot="side" />
+</Tourism>

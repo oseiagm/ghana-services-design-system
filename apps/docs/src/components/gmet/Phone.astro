@@ -1,0 +1,21 @@
+---
+// How to get the weather on a phone, beside a photo of the forecast room. A second link can go in the slot.
+import { Picture } from 'astro:assets';
+import { Button } from '@gsds/astro';
+import room from '../../assets/gmet/forecast-room.webp';
+import credits from '../../assets/gmet/credits.json';
+import { live } from '../../lib/gmet';
+interface Props { title: string; text: string; button: string; alt?: string }
+const { title, text, button, alt = credits.pictures['forecast-room'].alt } = Astro.props;
+---
+<section class="room">
+  <div class="words"><h2>{title}</h2><p>{text}</p><p class="site-go"><Button size="large" href={live.whatsapp}>{button}</Button><slot /></p></div>
+  <div class="photo"><Picture src={room} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600, 2000]} sizes="(max-width: 56rem) 100vw, 60vw" quality={72} /></div>
+</section>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) max(40vw, (100vw - var(--gs-page)) / 2 + 0.5 * var(--gs-page)); min-block-size: 30rem; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
+  .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-5); padding-block: var(--gs-space-8); padding-inline: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) clamp(1.5rem, 4vw, 4rem); } .words :global(a:not(.gs-button)) { color: inherit; } .words :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-deep); --_hover: var(--gs-color-block-gold); } .words :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
+  .photo { position: relative; overflow: hidden; } .photo :global(picture) { position: absolute; inset: 0; } .photo :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  @media (max-width: 56rem) { .room { grid-template-columns: minmax(0, 1fr); min-block-size: 0; } .words { padding-inline: var(--gs-gutter); } .photo { order: -1; aspect-ratio: 16 / 10; } }
+</style>

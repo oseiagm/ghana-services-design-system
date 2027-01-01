@@ -1,0 +1,18 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Filters, Tag } from '@gsds/astro';
+import { alertLink, alerts, at, say, scam, type AlertKind } from '../../../../lib/csa';
+const kinds: AlertKind[] = ['Scam', 'Blackmail and bullying', 'Software'];
+---
+<Csa title="Alerts" lede="Warnings from CERT-GH, the national team for online attacks. The newest is first.">
+  <div data-filter hidden><Filters id="type" legend="Show only" options={kinds.map((k) => ({ value: k, label: k === 'Scam' ? 'Scams' : k }))} /></div>
+  <p role="status" class="count" data-count>{alerts.length} alerts</p>
+  <ul class="site-rows">{alerts.map((a) => <li data-kind={a.kind}>
+    <p class="top"><time datetime={a.date}>{say(a.date)}</time><Tag>{a.kind}</Tag></p>
+    <h2><a href={alertLink(a.n)}>{a.title}</a></h2><p>{a.text}</p>
+    {a.guide && <p><a href={at(`scams/${a.guide}/`)}>What to do: {scam(a.guide).label.toLowerCase().replace('whatsapp', 'WhatsApp')}</a></p>}
+  </li>)}</ul>
+  <p>Older alerts are on <a href="https://www.csa.gov.gh/cert-gh-alerts">csa.gov.gh</a>.</p>
+</Csa>
+<style>.count { font-weight: 600; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); color: var(--gs-color-text-muted); } li[hidden] { display: none !important; }</style>
+<script>import { filterList } from '../../../../lib/filter-list'; filterList('alerts', 'alert');</script>

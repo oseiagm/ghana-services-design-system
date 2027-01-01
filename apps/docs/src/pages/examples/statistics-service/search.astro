@@ -1,0 +1,6 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/statistics';
+---
+<Statistics title="Search" feedback={false}><SearchResults index={index} at={at} name="the Statistical Service" tryWords={'"prices" or "population"'} /></Statistics>

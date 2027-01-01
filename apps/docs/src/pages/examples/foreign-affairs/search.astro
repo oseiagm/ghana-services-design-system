@@ -1,0 +1,6 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Search" feedback={false}><SearchResults index={index} at={at} name="the Ministry of Foreign Affairs" tryWords={'"passport" or "embassy"'} /></ForeignAffairs>

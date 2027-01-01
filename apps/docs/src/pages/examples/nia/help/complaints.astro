@@ -1,0 +1,20 @@
+---
+import { Notice } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, contact, tel } from '../../../../lib/nia';
+---
+<Nia title="Report a problem or fraud" lede="Tell us when something is not right. You do not have to pay for this." trail={[{ label: 'Help', path: 'help/' }]} toc={[{ id: 'money', label: 'Someone asks for money' }, { id: 'refused', label: 'Your card is refused' }, { id: 'copied', label: 'Your card was copied' }, { id: 'say', label: 'What to tell us' }]}>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>, or call <a href={tel(contact.phones[3])}>{contact.phones[3]}</a>.</p>
+  <h2 id="money">Someone asks for money</h2>
+  <p>Staff may not ask for more than <a href={at('fees/')}>the official fees</a>, and they may not take cash. Some people only pretend to work for NIA. Do not pay them, and do not give them your card or your documents.</p>
+  <p>Have you paid already? Report it to the police too.</p>
+  <h2 id="refused">Your card is refused</h2>
+  <p>An organisation has to accept the Ghana Card as proof of who you are. Tell us which organisation refused it.</p>
+  <h2 id="copied">Your card was copied</h2>
+  <p>Since 9 June 2026, organisations may not copy, scan or photograph your card to check who you are. Ask them to check your fingerprint or face. If they say no, tell us. <a href={at('card/checks/')}>Read the rules</a>.</p>
+  <h2 id="say">What to tell us</h2>
+  <ul><li>What happened, and when</li><li>The office or the name of the organisation</li><li>Who you spoke to, if you know it</li><li>Proof of payment, if you paid</li></ul>
+  <Notice title="Never email your card" kind="warning" level={2}><p>Do not send a photo of your Ghana Card, or your PINs and passwords.</p></Notice>
+  <Side section="help" slot="side" />
+</Nia>

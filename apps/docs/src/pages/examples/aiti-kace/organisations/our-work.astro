@@ -1,0 +1,11 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { at } from '../../../../lib/aiti-kace';
+const jobs = [['UNDP', 'Planned and built a website for small businesses, the MSME Gateway.'], ['Ghana Broadcasting Corporation', 'Built a phone system that sent in election results in 2020. Reporters in all 275 constituencies used it, and it fed the charts on television.'], ['Ghana EXIM', 'Set up its core banking system.'], ['Bono East', 'Helped to write a strategic plan.'], ['COTVET', 'Built an online store of data on technical and vocational training.'], ['CHRAJ', 'Built a website for online courses.'], ['National Road Safety Authority', 'Reviewed, updated and ran its website.']];
+---
+<AitiKace title="Work we have done" lede="Some of the projects we have finished for others." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <ul class="site-rows">{jobs.map(([who, what]) => <li><h2>{who}</h2><p>{what}</p></li>)}</ul>
+  <p>We also make software of our own. <a href={at('research/projects/')}>See what we have built</a>.</p>
+  <Side section="organisations" slot="side" />
+</AitiKace>

@@ -1,0 +1,20 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import Ended from '../../../../components/gmet/Ended.astro';
+import { Button, Table } from '@gsds/astro';
+import { at, contact, lake, live } from '../../../../lib/gmet';
+---
+<Gmet title="Volta Lake" lede={`Forecast for Friday 1 January 2027, issued at ${lake.issued}. It covers midnight to 6 pm.`} trail={[{ label: 'Sea and coast', path: 'sea/' }]}>
+  <Ended until={lake.until} href={live.lake} />
+  <p class="site-go"><Button href={live.lake}>See the newest forecast</Button><a href={live.alerts}>Check for live warnings</a></p>
+  <p>Mist over hills and thick forest near the lake makes it harder to see early in the morning.</p>
+  <Table id="lake" caption="The lake on Friday 1 January 2027" columns={[{ label: 'Part of the lake' }, { label: 'Weather' }]} rows={[['North', 'Dry and hazy all day'], ['Middle', 'Fairly dry, with a light haze'], ['South', 'Mist at night and in the morning. Then a light haze, with some cloud']]} />
+  <p>The wind is light, between 5 and 12 knots. It blows from the north-east in the north, and from the south or south-west further down.</p>
+  <h2>When we publish</h2>
+  <p>We publish a lake forecast three times a day. The morning one comes out at 4 am.</p>
+  <h2>Before you travel</h2>
+  <p>Check the newest forecast, and see <a href={at('prepare/storms/')}>what to do in a storm</a>.</p>
+  <p>To ask about the lake forecast, email <a href={`mailto:${contact.marine}`}>{contact.marine}</a>.</p>
+  <Aside slot="side" section="forecasts" />
+</Gmet>

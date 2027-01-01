@@ -1,0 +1,14 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import { Callout } from '@gsds/astro';
+import { at, groups, services, tools } from '../../../../lib/interior';
+---
+<Interior title="Services" lede="Citizenship, permits and licences from the Ministry. Each page says who can apply, what to bring, what it costs and how long it takes." toc={[...groups.map((g) => ({ id: g.id, label: g.title })), { id: 'more', label: 'Fees and checks' }]}>
+  {groups.map((g) => <><h2 id={g.id}>{g.title}</h2><p>{g.text}</p><ul class="site-rows list">{services.filter((s) => s.group === g.id).map((s) => <li><div><h3><a href={at(`services/${s.slug}/`)}>{s.label}</a></h3><p>{s.text}</p></div><p class="time"><span>Takes</span>{s.time.split('. ')[0]}</p></li>)}</ul></>)}
+  <h2 id="more">Fees and checks</h2>
+  <ul class="site-rows">{tools.map((t) => <li><h3><a href={at(t.path)}>{t.label}</a></h3><p>{t.text}</p></li>)}</ul>
+  <Callout title="Passports and visas" level={2}><p>The Ministry of Foreign Affairs issues passports. The Ghana Immigration Service issues visas, and you can <a href="https://evisa.immigration.gov.gh/">apply for an e-Visa online</a>.</p></Callout>
+</Interior>
+<style>
+  .list > li { grid-template-columns: minmax(0, 1fr) 11rem; gap: var(--gs-space-2) var(--gs-space-6); } .list div { display: grid; align-content: start; gap: var(--gs-space-1); } .time { display: grid; align-content: start; } .time span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } @media (max-width: 40rem) { .list > li { grid-template-columns: minmax(0, 1fr); } .time { display: flex; gap: var(--gs-space-2); align-items: baseline; } }
+</style>

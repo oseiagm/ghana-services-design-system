@@ -1,0 +1,19 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import Pic from '../../../../components/gdnr/Pic.astro';
+import { Media } from '@gsds/astro';
+import { at } from '../../../../lib/gdnr';
+---
+<Gdnr title="What we do" lede="We look after .gh, the part of the internet that belongs to Ghana.">
+  <p>The Ghana Domain Name Registry is an agency of the Ministry of Communication, Digital Technology and Innovations. <a href={at('law/')}>A law of 2008</a> set us up. We do not make a profit.</p>
+  <Media><Pic name="boardroom" /></Media>
+  <h2>Our job</h2>
+  <ul><li>Run .gh safely and fairly.</li><li>Accredit the registrars who sell names.</li><li>Publish the rules for .gh names.</li><li>Train people who run websites and networks.</li><li>Bring the internet community together.</li></ul>
+  <h2>What we want to change</h2>
+  <p>We plan to do this when .gh has moved to us:</p>
+  <ul><li>lower the price of a .gh name, after we talk to the community</li><li>let you register online, and pay with mobile money</li><li>keep the registry and the registrars apart, so that more companies can sell names and compete</li><li>publish how many names are sold, and where the money goes</li><li>make names work in every language and script</li></ul>
+  <h2>Who leads us</h2>
+  <p>Wisdom Kwasi Donkor is the Acting Executive Director. Estelle Akofio-Sowah chairs <a href={at('about/board/')}>the board</a>.</p>
+  <Side section="about" slot="side" />
+</Gdnr>

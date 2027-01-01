@@ -1,6 +1,6 @@
 // Optional extras. Every component works without this file.
 import { cookieBanner } from './cookies.js';
-import { countText } from './shared.js';
+import { countText, sendAnswer } from './shared.js';
 import { autocomplete, exitThisPage, menu, onThisPage, passwordInput, share } from './fields.js';
 
 /** Counts characters as people type. Screen readers hear it after a pause, not on every key. */
@@ -98,11 +98,26 @@ export function dialogButton(button) {
   });
 }
 
+/** Says thank you in place. Without this, or if sending fails, the answer goes to the next page as usual. */
+export function feedback(form) {
+  const thanks = form.querySelector('.gs-feedback__thanks');
+  let sending = false, usual = false;
+  form.addEventListener('submit', async (event) => {
+    if (usual) return;
+    event.preventDefault();
+    if (sending) return;
+    sending = true;
+    const button = event.submitter;
+    if (await sendAnswer(form, button)) { form.setAttribute('data-answered', ''); thanks.hidden = false; thanks.focus({ preventScroll: true }); }
+    else { usual = true; form.requestSubmit(button); }
+  });
+}
+
 const parts = [
   ['[data-gs-count]', characterCount], ['.gs-error-summary', errorSummary], ['[data-gs-tabs]', tabs],
   ['.gs-header', headerMenu], ['button[command][commandfor]', dialogButton],
   ['[data-gs-cookies]', cookieBanner], ['[data-gs-password]', passwordInput], ['[data-gs-autocomplete]', autocomplete],
-  ['[data-gs-on-this-page]', onThisPage], ['[data-gs-exit]', exitThisPage], ['[data-gs-share]', share], ['[data-gs-menu]', menu],
+  ['[data-gs-on-this-page]', onThisPage], ['[data-gs-exit]', exitThisPage], ['[data-gs-share]', share], ['[data-gs-menu]', menu], ['[data-gs-feedback]', feedback],
 ];
 
 /** Adds the extras to everything inside root. Safe to call again after adding content. */

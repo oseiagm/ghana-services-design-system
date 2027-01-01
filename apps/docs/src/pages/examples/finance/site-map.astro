@@ -1,0 +1,9 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, budget, economy, site, stories } from '../../../lib/finance';
+const groups = [{ title: 'Budget', path: 'budget/', links: budget.slice(1) }, { title: 'Debt and economy', path: 'economy/', links: economy.slice(1) }, { title: 'About', path: 'about/', links: about.slice(1) }, { title: 'Help', path: 'help/', links: [{ label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', path: '', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Finance title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap groups={groups} at={at} />
+</Finance>

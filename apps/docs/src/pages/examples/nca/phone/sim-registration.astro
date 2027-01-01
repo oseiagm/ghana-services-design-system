@@ -1,0 +1,31 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Details, FileDownload, Notice, Table } from '@gsds/astro';
+import { at, doc, free, tel } from '../../../../lib/nca';
+---
+<Nca title="SIM registration" lede="Every phone number in Ghana must be registered to a real person or organisation." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'now', label: 'What to do now' }, { id: 'id', label: 'The ID you need' }, { id: 'how', label: 'How it will work' }, { id: 'family', label: 'Children and family' }, { id: 'change', label: 'If something changes' }, { id: 'data', label: 'Your personal details' }]}>
+  <Notice title="No start date yet"><p>The new rules took effect on 27 August 2026. NCA will announce the day when everyone starts to register. Do not pay anyone who says they can do it for you now.</p></Notice>
+  <h2 id="now">What to do now</h2>
+  <ul><li>Make sure you have your Ghana Card, and that it works.</li><li><a href={at('phone/check-your-sims/')}>Check which numbers are registered to your card</a>, and ask the network to remove any that are not yours.</li><li>Wait for the announcement from NCA or your network.</li></ul>
+  <p>Under the new rules, a number that is not registered must be registered within 6 months of 27 August 2026. NCA can give more time. After that, the number can be switched off.</p>
+  <p><strong>Registration is free.</strong> If someone asks you to pay, call us on <a href={tel(free)}>{free}</a>.</p>
+  <h2 id="id">The ID you need</h2>
+  <Table id="ids" caption="What to bring" columns={[{ label: 'Who you are' }, { label: 'What you need' }]} rows={[['Citizen of Ghana', 'Ghana Card'], ['Foreigner who lives in Ghana', 'Non-Citizen Ghana Card'], ['Refugee', 'Refugee Non-Citizen ID Card'], ['Visitor', 'Passport, and proof that you entered legally'], ['Diplomat', 'ID from the Ministry of Foreign Affairs'], ['Company', 'Certificate of incorporation, and the Ghana Card of the person who signs'], ['Business with one owner', 'Business registration certificate, and the Ghana Card of the owner']]} />
+  <h2 id="how">How it will work</h2>
+  <p>Your details and your face or fingerprint are checked against the National Identification Authority’s records while you wait. A new SIM works only after the check.</p>
+  <p>You choose one number as your main number. If someone tries to register another SIM on your card, a code goes to that number first. This stops people from using your card without asking you.</p>
+  <p>NCA plans an app for Android and iPhone so that people can register a SIM or an eSIM themselves. In rural areas, mobile teams, post offices and community information centres will help.</p>
+  <h2 id="family">Children and family</h2>
+  <Details summary="A phone for a child"><p>A parent or legal guardian registers the number in their own name. When the child is 18, the guardian starts the transfer to them.</p></Details>
+  <Details summary="When someone dies"><p>Take the certified entry of death to the network. It suspends the number, and can give it out again once the estate is settled.</p></Details>
+  <Details summary="Give your number to someone else"><p>You both go to the network in person, and both of you are checked. You cannot just hand over the SIM.</p></Details>
+  <h2 id="change">If something changes</h2>
+  <ul><li><strong>Your name or other details:</strong> tell your network within 30 days.</li><li><strong>You lose your SIM:</strong> go to your network. It checks that you are the owner before it gives you a new one.</li><li><strong>You are visiting:</strong> your SIM works for 90 days, or for as long as you are allowed to stay.</li><li><strong>Your card is blocked from registering:</strong> write to appeal within 7 days. You get a decision within 30 days.</li></ul>
+  <p>If you complain about registration, your network must answer within 14 days.</p>
+  <h2 id="data">Your personal details</h2>
+  <p>Your network must keep your details safe and in Ghana. It needs your clear permission to send them abroad or to use them for adverts. If someone gets in and steals them, it must tell you within 24 hours.</p>
+  <p>It is an offence to sell a SIM that is already registered.</p>
+  <FileDownload title="Electronic Communications (Numbering Resource Registration) Regulations, 2026 (L.I. 2533)" href={doc('2026/12/ELECTRONIC-COMMUNICATIONS-NUMBERING-RESOURCE-REGISTRATION-REGULATIONS-2026.pdf')} type="PDF" size="18.2 MB" pages={44} />
+  <More section="phone" slot="side" />
+</Nca>

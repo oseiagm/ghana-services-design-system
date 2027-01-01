@@ -1,0 +1,19 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Your duties" lede="What you must do once you have a licence." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <h2>For your customers</h2>
+  <ul><li>Be able to trace every item you collect.</li><li>Deliver within the times that we approved for you.</li><li>Keep to your compensation policy when something goes wrong.</li><li>Treat everyone the same, and charge fairly.</li><li>Keep mail private. Open it only <a href={at('parcels/opened/')}>when the law lets you</a>.</li><li>Turn away <a href={at('sending/not-allowed/')}>things that are banned</a>.</li></ul>
+  <h2>For us</h2>
+  <ul><li>Record each delivery in the online system.</li><li>Carry your sticker, and show it when an officer asks.</li><li>Show us your accounts and records if we ask in writing.</li><li>Let our inspectors in at reasonable times.</li><li>Pay your fee every year.</li></ul>
+  <h2>Ask us first</h2>
+  <ul><li>You cannot sell your licence or give it to someone else, unless we agree in writing.</li><li>You cannot call your business a post office.</li><li>You cannot do <a href={at('sending/post-office/')}>the work that only Ghana Post can do</a>.</li></ul>
+  <h2>If we want to change your licence</h2>
+  <p>We give you at least 60 working days' notice in writing. Tell us if you do not agree, and we will think about it before we decide.</p>
+  <h2>If you break the rules</h2>
+  <p>We can suspend or cancel your licence. We have to write to you first, say what is wrong, and give you time to fix it. You have the right to be heard.</p>
+  <p>If you do not agree with the result, <a href={at('licences/challenge/')}>challenge the decision</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>

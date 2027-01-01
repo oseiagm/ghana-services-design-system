@@ -1,0 +1,13 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import { at, contact } from '../../../lib/gmet';
+---
+<Gmet title="Privacy" lede="What this website collects, and why.">
+  <h2>What we collect</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies. If you search, your words are used only to show results.</p>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>When you ask for data</h2>
+  <p>You send your request on our data website, by email or by letter. You give your name and how to reach you, so that we can answer. You do not give these details on this website.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) lets you ask what an organisation holds about you, and ask it to correct mistakes. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Gmet>

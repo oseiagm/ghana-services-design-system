@@ -1,0 +1,6 @@
+---
+import Pcsrc from '../../../layouts/Pcsrc.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/pcsrc';
+---
+<Pcsrc title="Search" feedback={false}><SearchResults index={index} at={at} name="PCSRC" tryWords={'"lost parcel" or "fees"'} /></Pcsrc>

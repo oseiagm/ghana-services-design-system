@@ -1,0 +1,9 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import { NewsList } from '@gsds/astro';
+import { at, live, news } from '../../../../lib/gmet';
+---
+<Gmet title="News" lede="What is new at the agency.">
+  <NewsList level={2} items={news.map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, text: n.text }))} />
+  <p><a href={live.email}>Get our news by email</a></p>
+</Gmet>

@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency, type Local } from '../lib/csa';
+import { agencies } from '../lib/csa-local';
+/** lang: a page in another language. */
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'> & { lang?: Local };
+const { lang, ...page } = Astro.props;
+---
+<Agency agency={lang ? agencies[lang] : agency} {...page}><slot /><slot name="side" slot="side" /></Agency>
+<style is:global>.gs-media img { block-size: auto; }</style>

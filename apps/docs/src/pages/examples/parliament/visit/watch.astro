@@ -1,0 +1,16 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Picture } from 'astro:assets';
+import photo from '../../../../assets/parliament/chamber.webp';
+import { Button, Media, SideNavigation } from '@gsds/astro';
+import { at, beside, live, visits } from '../../../../lib/parliament';
+---
+<Parliament title="Watch the House" lede="Every Ghanaian can see how Parliament makes its decisions." trail={[{ label: 'Visit', path: 'visit/' }]}>
+  <Media credit="Picture: Parliament of Ghana"><Picture src={photo} alt="The chamber of Parliament, with curved rows of desks and a full public gallery" formats={['avif']} fallbackFormat="webp" widths={[480, 706]} sizes="(max-width: 62rem) 100vw, 45rem" quality={80} loading="eager" /></Media>
+  <h2>Online</h2><p>Sittings are shown live. You can also watch earlier ones again.</p>
+  <p class="site-go"><Button href={live.youtube} iconEnd="external">Watch on YouTube</Button><a href={live.facebook}>Watch on Facebook</a></p>
+  <h2>From the public gallery</h2><p>The gallery is usually open from Tuesday to Friday, when the House sits. You do not need to book if you come on your own. <a href={at('visit/')}>Plan your visit</a>.</p>
+  <h2>Follow what is going on</h2><p>Open the Order Paper for the day. It lists everything in the order that the House will take it. Afterwards, Hansard has every word that was said. <a href={at('business/papers/')}>Get the papers</a>.</p>
+  <p>It also helps to know <a href={at('about/sittings/')}>how a sitting works</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(visits, Astro.url.pathname)} />
+</Parliament>

@@ -1,0 +1,25 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import Photo from '../../../../components/gifec/Photo.astro';
+import { Icon } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+const who = [
+  ['Anyone who wants digital skills', 'Free courses at a centre, in a live online class or at your own speed.', 'One Million Coders', 'learn/one-million-coders/', 'Open now'],
+  ['Schoolgirls', 'Three weeks of training in the regions chosen for the year. Your school puts you forward.', 'Girls in ICT', 'learn/girls-in-ict/', 'Through your school'],
+  ['Girls aged 14 and above', 'Coding, leadership and business skills.', 'African Girls Can Code', 'learn/african-girls-can-code/', 'Next group in 2027'],
+  ['Blind and partially sighted people', 'Use a computer and a phone with a screen reader.', 'Computer basics', 'learn/blind-and-partially-sighted/', 'Ask GIFEC'],
+  ['People with a small business or a trade', 'Sell online, stay safe and use digital money.', 'Digital skills for work', 'learn/small-businesses/', 'Ask GIFEC'],
+  ['Teachers and young children', 'Training for ICT teachers, and first steps in coding.', 'Support for schools', 'schools/', 'Ask GIFEC'],
+];
+---
+<Gifec title="Learn digital skills" lede="GIFEC's training is for people who have had the least chance to learn. Find the one for you.">
+  <ul class="who">{who.map(([people, text, name, path, when]) => <li><div><h2>{people}</h2><p>{text}</p></div><p class="go"><a href={at(path)}>{name} <Icon name="arrow-right" /></a><span>{when}</span></p></li>)}</ul>
+  <div class="shot"><Photo name="north" position="50% 60%" sizes="(max-width: 75rem) 100vw, 75rem" /></div>
+  <h2>No computer at home?</h2>
+  <p>You can learn at a community ICT centre. <a href={at('centres/')}>Find one in your region</a>.</p>
+</Gifec>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .who.who { padding: 0; list-style: none; max-inline-size: none; } .who li { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: var(--gs-space-3) var(--gs-space-8); margin: 0; padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); } .who li:last-child { border-block-end: 0; } .who h2 { margin: 0; font-size: var(--gs-text-xl); } .who div { display: grid; gap: var(--gs-space-2); } .who p { margin: 0; }
+  .go { display: grid; gap: var(--gs-space-1); } .go a { display: inline-flex; align-items: center; gap: var(--gs-space-2); font-size: var(--gs-text-lg); font-weight: 600; } .go :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; } .go span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .shot { block-size: clamp(14rem, 32vw, 26rem); overflow: hidden; margin-block-start: var(--gs-space-8); } @media (max-width: 48rem) { .who li { grid-template-columns: minmax(0, 1fr); } }
+</style>

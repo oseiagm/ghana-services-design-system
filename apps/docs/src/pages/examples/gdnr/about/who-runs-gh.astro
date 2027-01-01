@@ -1,0 +1,17 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { Table, Timeline } from '@gsds/astro';
+import { at } from '../../../../lib/gdnr';
+---
+<Gdnr title="Who runs .gh today" lede="Ghana Dot Com does. The law gives the job to us, and .gh is moving." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>What this means for you</h2>
+  <p>Until the move is complete, go to the same places as before.</p>
+  <Table id="where" caption="Where to go today" columns={[{ label: 'To do this' }, { label: 'Go to' }]} rows={[['Buy or renew a name', 'Ghana Dot Com, or another registrar'], ['Look up a name', 'nic.gh'], ['Get a .gov.gh name', 'NITA'], ['Become a registrar', 'Us'], ['Comment on the rules', 'Us']]} />
+  <p>See <a href={at('registrars/')}>how to contact each registrar</a>. Look at <a href={at('news/')}>our news</a> to see when the move is complete.</p>
+  <h2>How we got here</h2>
+  <Timeline label="History of .gh" events={[{ title: '.gh begins', text: '1995. Professor Nii Quaynor looks after it. Network Computer Systems, now Ghana Dot Com, runs it from 1996.', state: 'done' }, { title: 'The law sets up the Registry', text: '2008. The Electronic Transactions Act gives us the job.', state: 'done' }, { title: 'The internet community starts to meet', text: 'January 2023. Its support is needed for a move.', state: 'done' }, { title: '.gh moves to us', text: 'The Ministry says this is in progress.', state: 'now' }]} />
+  <h2>Who decides</h2>
+  <p>IANA keeps the world's record of who runs each ending. It asks for proof that the internet community in the country supports a change. <a href="https://www.iana.org/domains/root/db/gh.html">Its record for .gh</a> still names Network Computer Systems.</p>
+  <Side section="about" slot="side" />
+</Gdnr>

@@ -4,7 +4,7 @@ import Snippet from '../../components/Snippet.astro';
 import tokens from '@gsds/tokens/tokens.json';
 const spaces = Object.entries(tokens.size).filter(([k]) => k.startsWith('space-'));
 ---
-<Guide section="foundations" toc={[['spacing', 'Spacing'], ['page', 'Page width'], ['grids', 'Grids'], ['screens', 'Small screens first']]}>
+<Guide section="foundations" toc={[['spacing', 'Spacing'], ['page', 'Page width'], ['grids', 'Grids'], ['lines', 'Lines and space'], ['screens', 'Small screens first']]}>
   <h2 id="spacing">Spacing</h2>
   <p>Use these nine spaces. Things that belong together sit closer than things that do not.</p>
   <ul class="spaces">{spaces.map(([k, v]) => <li><code>--gs-{k}</code><span aria-hidden="true" style={`inline-size:${v}`}></span>{parseFloat(v) * 16} px</li>)}</ul>
@@ -21,6 +21,9 @@ const spaces = Object.entries(tokens.size).filter(([k]) => k.startsWith('space-'
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--gs-space-5);
 }`} />
+  <h2 id="lines">Lines and space</h2>
+  <p>Use a line only to separate rows in a list or table. Every row but the last has one thin line below it. Put space, not lines, between things that are side by side.</p>
+  <p>Do not put a line or a coloured bar on top of a heading, number, list or box. It adds weight and tells people nothing. A line can have a meaning of its own, as in a timeline or a step indicator.</p>
   <h2 id="screens">Small screens first</h2>
   <ul>
     <li>Design for a phone 360 pixels wide, then add room.</li>

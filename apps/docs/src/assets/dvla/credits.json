@@ -1,0 +1,9 @@
+{
+  "owner": "Driver and Vehicle Licensing Authority",
+  "site": "https://dvla.gov.gh/",
+  "read": "2027-01-01",
+  "files": {
+    "mark.png": "https://dvla.gov.gh/oop.png",
+    "office.webp": "A DVLA office, from the gallery at https://dvla.gov.gh/gallery"
+  }
+}

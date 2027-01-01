@@ -1,0 +1,9 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import { NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/gdcl';
+---
+<Gdcl title="News" lede="What we have been doing.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  <p><a href="https://gdcl.gov.gh/news-notices/">Older news is on gdcl.gov.gh</a></p>
+</Gdcl>

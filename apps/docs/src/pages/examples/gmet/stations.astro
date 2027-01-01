@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+import Gmet from '../../../layouts/Gmet.astro';
+import Aside from '../../../components/gmet/Aside.astro';
+import achimota from '../../../assets/gmet/achimota.webp';
+import credits from '../../../assets/gmet/credits.json';
+import { at, contact } from '../../../lib/gmet';
+---
+<Gmet title="Weather stations" lede="Every forecast starts with a measurement. Our stations measure rain, heat, wind and more, all over Ghana." toc={[{ id: 'synoptic', label: 'Our main stations' }, { id: 'automatic', label: 'Automatic stations' }, { id: 'adopt', label: 'Adopt a station' }, { id: 'rules', label: 'If you want your own station' }]}>
+  <h2 id="synoptic">Our main stations</h2>
+  <p>We have 22 main weather stations. They are called synoptic stations, and they follow international standards.</p>
+  <h2 id="automatic">Automatic stations</h2>
+  <p>These measure the weather by themselves and send us the figures. In May 2026 we received <a href={at('news/nine-weather-stations/')}>nine new ones</a> from UNESCO and the Government of Japan.</p>
+  <h2 id="adopt">Adopt a station</h2>
+  <p>Schools and companies can help to put up a weather station and look after it. Achimota School and Methodist Girls High School got theirs in March 2026.</p>
+  <figure><Picture src={achimota} alt={credits.pictures.achimota.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 46rem" quality={74} /><figcaption>The opening of the station at Achimota School, 11 March 2026.</figcaption></figure>
+  <p>To take part, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <h2 id="rules">If you want your own station</h2>
+  <p>You need our approval to set up a weather station. Write to us before you buy equipment. See <a href={at('about/law/')}>the law</a>.</p>
+  <Aside slot="side" section="data" />
+</Gmet>
+<style>figure { margin: var(--gs-space-5) 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; } figcaption { margin-block-start: var(--gs-space-2); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

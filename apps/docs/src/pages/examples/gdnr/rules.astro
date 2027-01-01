@@ -1,0 +1,25 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import NameBox from '../../../components/gdnr/NameBox.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Accordion, AccordionItem } from '@gsds/astro';
+import { at } from '../../../lib/gdnr';
+---
+<Gdnr title="What a name can have in it" lede="The registry refuses a name that breaks one of these rules." trail={[{ label: 'Get a name', path: 'get/' }]}>
+  <h2>Spelling</h2>
+  <ul><li>Use the letters a to z, the numbers 0 to 9, and hyphens. Accents and letters such as ɛ and ɔ do not work yet.</li><li>Use three characters or more.</li><li>Do not start or end with a hyphen.</li><li>Use at least one letter. Only numbers is not allowed.</li><li>Do not use another ending as your name, such as org.com.gh.</li></ul>
+  <h2>Try a name</h2>
+  <NameBox />
+  <h2>Names that are kept back</h2>
+  <p>A name can follow the spelling rules, and still not be for sale to everyone.</p>
+  <Accordion>
+    <AccordionItem title="Short and common words"><p>Names of two or three characters, and words such as "cat", cost more. Some are sold by auction. You may have to show papers.</p></AccordionItem>
+    <AccordionItem title="Towns, cities and regions"><p>For a name such as accra.com.gh, you need permission from the local authority.</p></AccordionItem>
+    <AccordionItem title="Government and the military"><p>Words that make people think you are part of the government or the military are refused. The name of a government programme needs formal approval from the government.</p></AccordionItem>
+    <AccordionItem title="Well-known organisations and people"><p>You need legal papers that show they agree.</p></AccordionItem>
+    <AccordionItem title="Trade marks"><p>You cannot use a trade mark that is registered in Ghana, unless its owner agrees.</p></AccordionItem>
+    <AccordionItem title="Offensive words"><p>The registry keeps a list, and refuses every name on it.</p></AccordionItem>
+  </Accordion>
+  <p>These are the rules of the current .gh registry, from February 2026. <a href={at('law/rules/')}>Read the full policy</a>.</p>
+  <Side section="get" slot="side" />
+</Gdnr>

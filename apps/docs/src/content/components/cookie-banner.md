@@ -23,6 +23,8 @@ access:
     - "Keep the page usable while the banner shows."
 tokens: [surface, text, border-control, action, on-action, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "The banner can now show before the page is drawn, so the page does not jump." }
+  - { date: 2027-01-01, text: "You can now change its built-in words with words, for a page in another language." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
@@ -53,8 +55,20 @@ document.addEventListener('gs:cookies', (event) => {
 
 Put it at the top of the page, after the skip link and before the header. It pushes the page down and does not cover it, so people can keep reading.
 
+## Stop the page from jumping
+
+The banner shows once your scripts have loaded. On a slow phone that can push the page down while someone is reading. To show it from the start, put this small script in the `head`:
+
+```html
+<script>
+  if (document.cookie.indexOf('gs-cookies=') < 0) document.documentElement.dataset.gsAsk = '';
+</script>
+```
+
+If you gave the cookie your own `name`, use that name here too. If your website has a content security policy, allow this script with its hash.
+
 ## Give people a cookies page
 
-List every cookie, what it does and how long it lasts, and let people change their answer there. The [example agency](../../examples/cookies/) has one that works.
+List every cookie, what it does and how long it lasts, and let people change their answer there. The [NITA example](../../examples/nita/cookies/) has one that works.
 
 Many cookies hold personal data, which is covered by the Data Protection Act, 2012 (Act 843). If you are not sure what applies to you, ask the Data Protection Commission.

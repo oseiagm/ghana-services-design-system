@@ -1,0 +1,21 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { Timeline } from '@gsds/astro';
+---
+<Gmet title="History" lede="People have measured the weather in Ghana for almost 200 years." trail={[{ label: 'About', path: 'about/' }]}>
+  <Timeline label="History of the agency" events={[
+    { date: '1830s', title: 'First measurements', text: 'Weather records begin at Aburi Gardens.', state: 'done' },
+    { date: '1886', title: 'Three stations on the coast', text: 'The Medical Department runs them.', state: 'done' },
+    { date: '1937', title: 'A department for the weather', text: 'The Meteorological Department begins.', state: 'done' },
+    { date: '1957', title: 'Independence', text: 'It becomes the Meteorological Services Department, with 14 main stations and about 350 smaller ones.', state: 'done' },
+    { date: '1989', title: 'Pictures from space', text: 'Satellite receivers start work at the airport in Accra.', state: 'done' },
+    { date: 'About 1990', title: 'The weather on television', text: 'Viewers see the forecast at home.', state: 'done' },
+    { date: '2001', title: 'Our first website', state: 'done' },
+    { date: '2004', title: 'The agency', text: 'A new law, Act 682, turns the department into the Ghana Meteorological Agency.', state: 'done' },
+    { date: '2019', title: 'More money from aviation', text: 'Parliament changes the law, and gives the agency a share of some aviation charges.', state: 'done' },
+    { date: '2025', title: 'A quality standard', text: 'The agency meets the international standard ISO 9001:2015.', state: 'done' },
+    { date: '2026', title: 'A new operations building', text: 'Forecasts for the public, the sea and aircraft now come from one place in East Legon.', state: 'done' },
+  ]} />
+  <Aside slot="side" section="about" />
+</Gmet>

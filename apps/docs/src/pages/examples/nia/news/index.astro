@@ -1,0 +1,8 @@
+---
+import { NewsList } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import { at, news } from '../../../../lib/nia';
+---
+<Nia title="News" lede="Notices and press releases from the Authority.">
+  <NewsList level={2} items={news.map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, kind: n.kind, text: n.text }))} />
+</Nia>

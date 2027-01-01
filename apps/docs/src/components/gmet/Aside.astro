@@ -1,0 +1,6 @@
+---
+import { SideNavigation } from '@gsds/astro';
+import { beside, sections } from '../../lib/gmet';
+interface Props { section: keyof typeof sections }
+---
+<SideNavigation label="In this section" groups={beside(Astro.props.section, Astro.url.pathname)} />

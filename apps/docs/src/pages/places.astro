@@ -16,7 +16,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/places/*.j
         <h2 id={`name-${r.id}`}>{r.name} Region</h2>
         <div class="pair">{r.places.map((p) => (
           <article id={p.id}>
-            <Picture src={files[`../assets/places/${p.id}.jpg`].default} alt={p.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 36rem" quality={50} loading="lazy" style={`object-position:${p.position}`} />
+            <Picture src={files[`../assets/places/${p.id}.jpg`].default} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 36rem" quality={50} loading="lazy" style={`object-position:${p.position}`} />
             <h3>{p.name}</h3>
             <p>{p.text}</p>
             <p><a href={p.more}>Read more about {p.about}</a></p>
@@ -30,7 +30,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/places/*.j
 <style>
   .page { padding-block-start: var(--gs-space-8); }
   nav { margin-block-start: var(--gs-space-6); } nav ul { display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-5); padding: 0; list-style: none; } nav a { display: inline-block; padding-block: 0.25rem; }
-  section { margin-block-start: var(--gs-space-8); padding-block-start: var(--gs-space-6); border-block-start: 1px solid var(--gs-color-border); }
+  section { margin-block-start: var(--gs-space-8); }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-7); margin-block-start: var(--gs-space-5); }
   article { display: grid; align-content: start; gap: var(--gs-space-3); } article :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--gs-radius-field); }
   h3 { margin-block-start: var(--gs-space-2); } .credit { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }

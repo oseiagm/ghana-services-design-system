@@ -23,8 +23,9 @@ access:
     - "Use a heading level that follows the rest of the page."
 words:
   - { good: "Bring someone with you", bad: "Tip", why: "Put the point in the title." }
-tokens: [surface, action]
+tokens: [action-subtle]
 changes:
+  - { date: 2027-01-01, text: "Removed the bar on top. It now has a pale green background, so it also shows on a grey section." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

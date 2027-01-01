@@ -1,0 +1,11 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { FileDownload, SideNavigation } from '@gsds/astro';
+import { about, at, docs } from '../../../../lib/csa';
+const kinds = [...new Set(docs.map((d) => d.kind))];
+---
+<Csa title="Reports and documents" lede="All files are PDFs. Some are large, so check the size before you open them on mobile data." trail={[{ label: 'About', path: 'about/' }]}>
+  {kinds.map((k) => <><h2>{k}</h2>{docs.filter((d) => d.kind === k).map((d) => <FileDownload title={d.title} href={d.href} type="PDF" size={d.size} pages={d.pages} />)}</>)}
+  <p>There is more on <a href="https://www.csa.gov.gh/resources.php">csa.gov.gh</a>, including the reports of each awareness month.</p>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/documents/' }))} />
+</Csa>

@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from 'astro';
+import Parliament from '../../../../layouts/Parliament.astro';
+import { at, called, committees, contact, details, leaders, members, parties, slug, type Member } from '../../../../lib/parliament';
+export const getStaticPaths = () => members.map((m) => ({ params: { slug: slug(m) }, props: { m } }));
+const { m } = Astro.props as { m: Member };
+const more = details(m);
+// Small portraits, made once. They go out as they are, so the build does not redo 276 of them.
+const photo = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/parliament/members/*.webp', { eager: true })[`../../../../assets/parliament/members/${m.id}.webp`]?.default;
+const role = Object.values(leaders).flat().find((l) => l[2] === m.seat)?.[1];
+const sits = committees.flatMap((c) => c.seats.filter((s) => s[0] === m.seat).map((s) => ({ c, as: s[1] }))).sort((a, b) => Number(a.as === 'Member') - Number(b.as === 'Member') || a.c.name.localeCompare(b.c.name));
+const nth = (n: number) => n + (['th', 'st', 'nd', 'rd'][n] ?? 'th'), terms = [...more.before, 9].sort((a, b) => a - b).map(nth);
+const sat = terms.length > 1 ? `${terms.slice(0, -1).join(', ')} and ${terms.at(-1)}` : terms[0];
+---
+<Parliament title={m.name} lede={`Member of Parliament for ${m.seat}${role ? `, and ${role}` : ''}.`} trail={[{ label: 'Members', path: 'members/' }]}>
+  <div class="top">
+    {photo && <img src={photo.src} width="200" height="240" alt={`Portrait of ${m.name}`} />}
+    <dl class="gs-summary-list">
+      <div><dt>Party</dt><dd>{parties[m.party]}</dd></div>
+      <div><dt>{terms.length > 1 ? 'Parliaments' : 'Parliament'}</dt><dd>{sat}</dd></div>
+      {more.email && <div><dt>Email</dt><dd><a href={`mailto:${more.email}`}>{more.email}</a></dd></div>}
+      <div><dt>Phone</dt><dd><a href="tel:+233302633030">{contact.phone}</a>{more.ext && `, extension ${more.ext}`}</dd></div>
+      <div><dt>Write to</dt><dd>{contact.address}</dd></div>
+    </dl>
+  </div>
+  {sits.length > 0 && <><h2>Committees</h2><ul class="site-rows">{sits.map((s) => <li><a href={at(`committees/${s.c.slug}/`)}>{called(s.c)}</a><span>{s.as}</span></li>)}</ul></>}
+  {more.work.length > 0 && <><h2>Work</h2><ul class="site-rows plain">{more.work.map(([what, where]) => <li><strong>{what}</strong><span>{where}</span></li>)}</ul></>}
+  {more.study.length > 0 && <><h2>Education</h2><ul class="site-rows plain">{more.study.map(([what, where, year]) => <li><strong>{what}</strong><span>{[where, year].filter(Boolean).join(', ')}</span></li>)}</ul></>}
+  <p class="other">Is this not your MP? <a href={at('members/')}>Find your MP</a></p>
+</Parliament>
+<style>
+  .top { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: var(--gs-space-6); align-items: start; } .top img { display: block; inline-size: 100%; block-size: auto; background: var(--gs-color-surface); } .top dl { margin: 0; }
+  .site-rows > li { grid-template-columns: 3fr 2fr; align-items: baseline; gap: 0 var(--gs-space-5); padding-block: var(--gs-space-3); } .site-rows.plain > li { grid-template-columns: 2fr 3fr; } .site-rows strong { font-weight: 600; } .site-rows span { color: var(--gs-color-text-muted); }
+  .other { margin-block-start: var(--gs-space-7); }
+  @media (max-width: 40rem) { .top { grid-template-columns: minmax(0, 1fr); } .top img { max-inline-size: 11rem; } .site-rows > li, .site-rows.plain > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,17 @@
+---
+import Step from '../../../../components/nita/Step.astro';
+import { Button, SummaryList } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+const a = at('complaint/what-happened/'), b = at('complaint/your-details/');
+---
+<Step title="Check your answers" back="complaint/your-details/" step={3}>
+  <SummaryList rows={[{ label: 'What happened', value: 'The portal did not accept my invoice number.', change: `${a}#what` }, { label: 'Reply by', value: 'Email', change: `${b}#reply`, changeLabel: 'how NITA replies' }, { label: 'Phone number', value: 'Not given', change: `${b}#phone` }, { label: 'Email address', value: 'ama@example.com', change: `${b}#email` }, { label: 'Name', value: 'Not given', change: `${b}#name` }]} />
+  <p>NITA will use this only to look into your complaint and reply to you.</p>
+  <Button href={at('complaint/done/')}>Finish</Button>
+</Step>
+<style is:global>.nita-step .gs-summary-list dd { overflow-wrap: anywhere; white-space: pre-line; }</style>
+<script>
+  import { load } from '../../../../lib/complaint';
+  const c = load(); const rows = document.querySelectorAll('.gs-summary-list > div');
+  if (c.what) [c.what, c.reply === 'phone' ? 'Phone' : 'Email', c.phone, c.email, c.name].forEach((v, i) => { rows[i].querySelector('dd')!.textContent = v || 'Not given'; });
+</script>

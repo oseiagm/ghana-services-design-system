@@ -1,0 +1,26 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { Picture } from 'astro:assets';
+import { NewsList, Share } from '@gsds/astro';
+import restitution from '../../../../assets/foreign-affairs/restitution.webp';
+import rights from '../../../../assets/foreign-affairs/human-rights.webp';
+import { at, media, news, type Story } from '../../../../lib/foreign-affairs';
+export const getStaticPaths = () => news.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+const { n } = Astro.props as { n: Story };
+const photo = n.photo && { restitution, 'human-rights': rights }[n.photo];
+const date = new Date(n.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = news.filter((x) => x !== n).slice(0, 3);
+---
+<ForeignAffairs title={n.title} lede={n.text} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="date">{n.kind}, <time datetime={n.date}>{date}</time></p>
+  {photo && <Picture src={photo} alt={n.alt!} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1060]} sizes="(max-width: 48rem) 100vw, 44rem" quality={75} />}
+  {n.body.map((p) => <p>{p}</p>)}
+  {n.list && <ul>{n.list.map((l) => <li>{l}</li>)}</ul>}
+  {n.after?.map((p) => <p>{p}</p>)}
+  {n.slug === 'work-in-iraq-and-syria' && <p><a href={at('abroad/work/')}>What to check before you take a job abroad</a></p>}
+  <p>Journalists can email <a href={`mailto:${media.email}`}>{media.email}</a>.</p>
+  <Share url={new URL(Astro.url.pathname, Astro.site).href} title={n.title} />
+  <h2>More news</h2>
+  <NewsList items={others.map((o) => ({ title: o.title, href: at(`news/${o.slug}/`), date: o.date, kind: o.kind }))} />
+</ForeignAffairs>
+<style>.date { color: var(--gs-color-text-muted); } picture { display: block; } picture :global(img), img { display: block; inline-size: 100%; block-size: auto; }</style>

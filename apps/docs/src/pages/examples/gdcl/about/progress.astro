@@ -1,0 +1,19 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { KeyFigures } from '@gsds/astro';
+import { at, contact } from '../../../../lib/gdcl';
+---
+<Gdcl title="Results and plans" lede="What we did in the first half of 2025, and what we are building." trail={[{ label: 'About', path: 'about/' }]}>
+  <KeyFigures figures={[{ value: '219', label: 'young people trained' }, { value: '61', label: 'start-ups helped' }, { value: '250', label: 'new jobs at companies we support' }]} />
+  <p>The Minister gave these figures on 2 July 2025.</p>
+  <h2>A new ICT hub</h2>
+  <p>We are building the Ghana ICT Hub at the Accra Digital Centre. It will have room for training, for start-ups and for labs. It was 34% complete in July 2025.</p>
+  <h2>Other plans</h2>
+  <ul><li><strong>Sunlight for power.</strong> Solar panels, and places to charge electric cars.</li><li><strong>Open day and night.</strong> We are checking what the Centre needs for the 24-hour economy, such as better lighting and security.</li><li><strong>More training.</strong> We are helping to grow One Million Coders, the free national course.</li><li><strong>More outsourcing work.</strong> A national plan to bring these jobs to Ghana is being written.</li></ul>
+  <h2>In earlier years</h2>
+  <p>By November 2020, the Centre had helped to create about 4,000 jobs. More than 5,000 young people had learned digital skills here, with the <a href={at('centre/hubs/')}>Tech Lab and Innovation Hub</a>.</p>
+  <h2>Ask for a report</h2>
+  <p>We have an impact report for 2025, and a guide for investors. They are not on this website. Email <a href={`mailto:${contact.email}?subject=Impact%20report%202025`}>{contact.email}</a> to ask for a copy.</p>
+  <Side section="about" slot="side" />
+</Gdcl>

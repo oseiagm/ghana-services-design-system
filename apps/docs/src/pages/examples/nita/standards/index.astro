@@ -1,0 +1,14 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import { Filters, Notice, Tag } from '@gsds/astro';
+import { at, kinds, standards } from '../../../../lib/nita';
+const plural = { act: 'Acts', standard: 'Standards', framework: 'Frameworks', policy: 'Policies' };
+---
+<Nita title="Standards and law" lede="The standards government systems must follow, the frameworks being developed, and the two Acts behind NITA's work.">
+  <Notice title="Before you rely on a document"><p>The official document and the Ghana Gazette have the final wording. Drafts, and standards under review, can still change.</p></Notice>
+  <div data-filter hidden><Filters id="type" legend="Show only" options={Object.entries(plural).map(([value, label]) => ({ value, label }))} /></div>
+  <p role="status" class="count" data-count>{standards.length} documents</p>
+  <ul class="site-rows">{standards.map((s) => <li data-kind={s.kind}><h2><a href={at(`standards/${s.slug}/`)}>{s.title}</a></h2><p>{s.text}</p><p class="about"><strong>{kinds[s.kind]}</strong>{s.version && <span>{s.version}</span>}{s.status && <Tag kind={s.status === 'Draft' ? 'warning' : undefined}>{s.status}</Tag>}</p></li>)}</ul>
+</Nita>
+<style>.count { font-weight: 600; } .about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); margin-block-start: var(--gs-space-1); font-size: var(--gs-text-sm); } li[hidden] { display: none !important; }</style>
+<script>import { filterList } from '../../../../lib/filter-list'; filterList('documents', 'document');</script>

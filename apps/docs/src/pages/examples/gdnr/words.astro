@@ -1,0 +1,10 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import { SummaryList } from '@gsds/astro';
+const words: [string, string][] = [
+  ['Accredited', 'Checked and approved to do a job.'], ['DNS', 'The address book of the internet. It turns a name into the number of the computer that holds the website. DNS stands for Domain Name System.'], ['DNSSEC', 'A digital signature on answers from the DNS, so nobody can fake them.'], ['Domain name', 'The name in a web or email address, such as gdnr.org.gh.'],
+  ['Hosting', 'Space on a computer for your website or email.'], ['IANA and ICANN', 'The bodies that coordinate the internet\'s names and numbers worldwide.'], ['IPv6', 'The newer system of internet addresses. It has room for many more devices.'], ['Registrant', 'The person or organisation that holds a name.'], ['Registrar', 'A company that registers names for other people.'], ['Registry', 'The organisation that runs an ending, such as .gh, and keeps the list of every name in it.'],
+  ['UDRP', 'The rules for disputes over names. ICANN made them for endings such as .com, and .gh follows them too.'], ['Universal Acceptance', 'When every name and email address works in every app, in any language.'], ['WHOIS', 'A public search that shows who registered a name, and when.'],
+];
+---
+<Gdnr title="Words we use" lede="The internet has its own language. This is what we mean."><SummaryList rows={words.map(([label, value]) => ({ label, value }))} /></Gdnr>

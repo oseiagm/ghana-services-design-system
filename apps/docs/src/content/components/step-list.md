@@ -21,6 +21,8 @@ words:
   - { good: "Pay the fee", bad: "Payment", why: "Start with a verb." }
 tokens: [action, on-action, border-control]
 changes:
+  - { date: 2027-01-01, text: "Now works in languages that read from right to left." }
+  - { date: 2027-01-01, text: "Lined up the text with the middle of the number." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

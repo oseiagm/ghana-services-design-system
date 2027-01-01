@@ -1,0 +1,26 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { KeyFigures, Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, ghs } from '../../../../lib/health';
+---
+<Health title="Health alerts" lede="The signs to look for, and how to protect yourself. The Ghana Health Service watches for outbreaks all over the country." trail={[{ label: 'Get care', path: 'care/' }]} toc={[{ id: 'mpox', label: 'Mpox' }, { id: 'ebola', label: 'Ebola' }, { id: 'others', label: 'Cholera and meningitis' }]}>
+  <Notice kind="warning" title="Do you have any of these signs?"><p>Go to the nearest health facility straight away.</p></Notice>
+  <h2 id="mpox">Mpox</h2>
+  <p>Mpox spreads mainly through close contact with someone who has it.</p>
+  <h3>Signs</h3>
+  <ul><li>fever and chills</li><li>a rash</li><li>headache and muscle aches</li><li>swollen lymph nodes</li><li>tiredness.</li></ul>
+  <h3>Protect yourself</h3>
+  <ul><li>Avoid close contact with people who have it.</li><li>Wash your hands often with soap and water.</li><li>Do not touch rashes or body fluids.</li></ul>
+  <h3>Cases in Ghana, up to 5 June 2026</h3>
+  <KeyFigures figures={[{ value: '1,075', label: 'cases in total' }, { value: '8', label: 'deaths' }, { value: '7', label: 'new cases in the last report', note: 'In 4 of the 16 regions' }]} />
+  <h2 id="ebola">Ebola</h2>
+  <p>Ghana checks every arriving passenger for Ebola. The virus can spread through things that carry the body fluids of a person who has it.</p>
+  <h3>Signs</h3>
+  <ul><li>fever and chills</li><li>headache and muscle pain</li><li>vomiting or diarrhoea</li><li>severe weakness</li><li>bleeding or bruising that you cannot explain.</li></ul>
+  <h3>Protect yourself</h3>
+  <ul><li>Wash your hands often with soap under running water, or use a hand sanitiser that contains alcohol.</li><li>Do not touch the bedding, clothes or towels of someone who has it.</li><li>Do not move, sell or give away an animal that looks sick or is dead. Report animals that die suddenly.</li></ul>
+  <p>Are you travelling? <a href={at('care/travel/')}>Complete the health declaration</a>.</p>
+  <h2 id="others">Cholera and meningitis</h2>
+  <p>The Ghana Health Service also reports on these. <a href={ghs.outbreaks}>See its latest outbreak reports</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

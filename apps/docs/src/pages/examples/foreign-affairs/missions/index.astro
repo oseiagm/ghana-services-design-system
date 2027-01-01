@@ -1,0 +1,11 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Missions from '../../../../components/foreign-affairs/Missions.astro';
+import { Notice } from '@gsds/astro';
+import { at, contact, countries, tel } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Find an embassy" lede={`Ghanaian embassies, high commissions and consulates in ${countries.length} countries.`}>
+  <Missions />
+  <Notice title="Is your country not here?" level={2}><p>Some missions look after more than one country. The embassy in Kuwait, for example, also helps people in Iraq. Call the Ministry in Accra on <a href={tel(contact.phone)}>{contact.phone}</a>, and we will tell you which one is yours.</p></Notice>
+  <p>Call before you go. Missions close on public holidays in Ghana, and in the country where they are. Not sure what you need? See <a href={at('abroad/')}>help abroad</a>.</p>
+</ForeignAffairs>

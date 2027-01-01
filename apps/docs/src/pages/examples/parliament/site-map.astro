@@ -1,0 +1,7 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, business, called, committees, part, people, site, stories, visits } from '../../../lib/parliament';
+const groups = [{ title: 'Business', path: 'business/', links: business.slice(1) }, { title: 'Members', path: 'members/', links: people.slice(1) }, { title: 'Take part', path: 'take-part/', links: part.slice(1) }, { title: 'Visit', path: 'visit/', links: visits.slice(1) }, { title: 'About', path: 'about/', links: about.slice(1) }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Contact', path: 'contact/' }, { label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }, { title: 'Committees', path: 'committees/', links: committees.map((c) => ({ label: called(c), path: `committees/${c.slug}/` })) }];
+---
+<Parliament title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Parliament>

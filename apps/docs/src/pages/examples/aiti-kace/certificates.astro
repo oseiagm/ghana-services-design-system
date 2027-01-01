@@ -1,0 +1,21 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import Ask from '../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../components/aiti-kace/Photo.astro';
+import Side from '../../../components/aiti-kace/Side.astro';
+import { at, pages, title } from '../../../lib/aiti-kace';
+const ours = pages.filter((c) => /^(Certificate|Diploma)/.test(c.name)), exams = pages.filter((c) => c.exam);
+---
+<AitiKace title="Certificates and exams" lede="Some courses end with our own certificate or diploma. Others prepare you for an exam that another organisation sets." trail={[{ label: 'Courses', path: 'courses/' }]}>
+  <h2>Our certificates and diploma</h2>
+  <p>These courses carry the name of the certificate or diploma.</p>
+  <ul>{ours.map((c) => <li><a href={at(`courses/${c.slug}/`)}>{title(c)}</a></li>)}</ul>
+  <Photo name="certificate" ratio="16 / 9" position="50% 20%" />
+  <h2>Exams that others set</h2>
+  <ul class="site-rows">{exams.map((c) => <li><h3><a href={at(`courses/${c.slug}/`)}>{title(c)}</a></h3><p>{c.exam}</p></li>)}</ul>
+  <p>We have not published the price of these exams. Ask us if the course fee includes it, and where you can take the exam.</p>
+  <h2>Other courses</h2>
+  <p>Ask us what you get at the end before you join.</p>
+  <Ask title="Ask about a certificate" subject="Certificates and exams"><p>You can also ask about a certificate that you lost, or one that you want to check.</p></Ask>
+  <Side section="learn" slot="side" />
+</AitiKace>

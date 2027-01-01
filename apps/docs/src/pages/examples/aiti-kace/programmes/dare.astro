@@ -1,0 +1,20 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Button, Notice, SummaryList } from '@gsds/astro';
+import { tel } from '../../../../lib/aiti-kace';
+const phone = '+233 53 651 9118';
+---
+<AitiKace title="DARE" lede="Digital Access to Rural Empowerment: digital, business and leadership skills for young women in rural Ghana." trail={[{ label: 'Courses', path: 'courses/' }, { label: 'Funded programmes', path: 'programmes/' }]}>
+  <SummaryList rows={[{ label: 'Who it is for', value: 'Young women aged 15 to 35' }, { label: 'Where', value: 'Somanya and Bekwai, in May 2025' }, { label: 'Ask about a place', value: phone }]} />
+  <Notice title="Check before you travel"><p>We have not published a closing date. Call to ask if DARE is taking new people, and where it runs now.</p></Notice>
+  <h2>Who comes first</h2>
+  <ul><li>Young women without work</li><li>Single mothers and teenage mothers</li><li>Women with disabilities</li><li>Hairdressers, seamstresses, apprentices and bead makers</li></ul>
+  <h2>What you learn</h2>
+  <ul><li>How to use digital tools</li><li>How to start and run a business online</li><li>How to lead, and how to present yourself</li><li>Skills for finding work</li></ul>
+  <h2>How to join</h2>
+  <p>Call, or send a message on WhatsApp.</p><p class="site-go"><Button href={tel(phone)} icon="phone">Call {phone}</Button></p>
+  <h2>Who runs it</h2>
+  <p>GI-KACE Consult, our consultancy company, with UNESCO and the University of Ghana Business School. Mastercard supports it.</p>
+  <Side section="learn" slot="side" />
+</AitiKace>

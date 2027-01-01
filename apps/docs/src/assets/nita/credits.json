@@ -1,0 +1,15 @@
+{
+  "note": "Pictures from nita.gov.gh, belonging to the National Information Technology Agency. They are here only to show the example. They are not covered by this repository's licence. Ask NITA before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "seal": { "alt": "", "from": "https://nita.gov.gh/agencies/nita/brand/nita-seal-128.png" },
+    "govcert": { "alt": "A GovCERT analyst studies a wall of screens that show threats to government networks.", "from": "https://nita.gov.gh/media/images/incident-response.width-960.format-webp.webpquality-78.webp" },
+    "govcert-desk": { "alt": "Two GovCERT analysts at their desks, facing a wall of monitoring screens.", "from": "https://nita.gov.gh/media/images/govcert201.width-1600.format-webp.webpquality-78.webp" },
+    "data-centre": { "alt": "A corridor between glass walls in the National Data Centre.", "from": "https://nita.gov.gh/agencies/nita/images/sections/services-960.webp" },
+    "commerce": { "alt": "A large group of people in rows at the discussion on the National E-Commerce Practitioners Guide.", "from": "https://nita.gov.gh/media/images/image-2_7iiPtaD.width-1600.format-webp.webpquality-78.webp" },
+    "wallet-event": { "alt": "People around a long table at the meeting on the Ghana Electronic Document Wallet.", "from": "https://nita.gov.gh/media/images/image.width-1600.format-webp.webpquality-78.webp" },
+    "leaders": { "alt": "The Minister, Hon. Samuel Nartey George (MP), with NITA management and staff.", "from": "https://nita.gov.gh/media/images/2333-1024x683.width-960.format-webp.webpquality-78.webp" },
+    "ict-week": { "alt": "Poster for National ICT Week 2026. Everything on it is written on this page.", "from": "https://nita.gov.gh/media/images/Picture3.width-480.format-webp.webpquality-78.webp" }
+  },
+  "people": "https://nita.gov.gh/about/#leadership"
+}

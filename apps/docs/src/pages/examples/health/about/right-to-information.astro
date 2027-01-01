@@ -1,0 +1,24 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, contact, tel } from '../../../../lib/health';
+---
+<Health title="Right to information" lede="You can ask the ministry for information it holds. The law gives you that right." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'ask', label: 'How to ask' }, { id: 'write', label: 'If you cannot write' }, { id: 'answer', label: 'When you get an answer' }, { id: 'fees', label: 'Fees' }]}>
+  <p>The law is the Right to Information Act, 2019 (Act 989).</p>
+  <h2 id="ask">How to ask</h2>
+  <StepList>
+    <li><h3>Check if it is public already</h3><p>Look at <a href={at('policies/')}>policies and documents</a> first.</p></li>
+    <li><h3>Write your request</h3><p>Ask for the application form, or write a letter. Include the date, your name, your organisation if you have one, how to reach you, and the information you want. Sign it, or use a thumbprint.</p></li>
+    <li><h3>Show who you are</h3><p>You need one valid ID. It can be a Ghana Card, passport, driving licence or voter ID.</p></li>
+    <li><h3>Take it to the ministry</h3><p>Give it to the Information Officer at {contact.address}. Or post it to {contact.post}.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={`mailto:${contact.email}?subject=Right%20to%20information`}>Ask for the form by email</Button><a href={tel(contact.phone)}>Call {contact.phone}</a></p>
+  <h2 id="write">If you cannot write</h2>
+  <p>You can ask in person. The Information Officer writes your request down for you.</p>
+  <h2 id="answer">When you get an answer</h2>
+  <p>The Information Officer must decide and write to you within 14 days of getting your request.</p>
+  <p>It can take longer if you ask for a lot of information, or if it has to come from several places. They must tell you why, and for how long. If another institution holds the information, they can send your request there and tell you.</p>
+  <h2 id="fees">Fees</h2>
+  <p>You may have to pay, for example for a translation or a written copy of a recording. The ministry tells you the fee in its letter.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Health>

@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/nca/credits.json';
+interface Props { name: string; sizes: string; widths?: number[]; eager?: boolean; alt?: string }
+const { name, sizes, widths = [480, 800, 1200, 1600, 2048], eager, alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/nca/*.jpg', { eager: true });
+const text = (credits.pictures as Record<string, { alt: string }>)[name]?.alt;
+if (text === undefined) throw new Error(`No credit for the picture ${name}`);
+const src = files[`../../assets/nca/${name}.jpg`]!.default;
+---
+<Picture src={src} alt={alt ?? text} formats={['avif']} fallbackFormat="webp" widths={widths.filter((w) => w <= src.width)} sizes={sizes} quality={74} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />

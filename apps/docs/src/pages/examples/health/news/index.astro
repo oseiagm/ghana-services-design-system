@@ -1,0 +1,8 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/health';
+---
+<Health title="News" lede="The latest from the Ministry of Health.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+</Health>

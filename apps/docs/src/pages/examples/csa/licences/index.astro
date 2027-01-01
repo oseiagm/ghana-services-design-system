@@ -1,0 +1,24 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Button, Notice, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, contact, licences, portal, services, tel } from '../../../../lib/csa';
+---
+<Csa title="Who needs a licence" lede="You need approval from the Authority before you sell cybersecurity services in Ghana." toc={[{ id: 'kinds', label: 'Three kinds of approval' }, { id: 'services', label: 'Services that are covered' }, { id: 'without', label: 'Working without one' }, { id: 'ask', label: 'Questions' }]}>
+  <h2 id="kinds">Three kinds of approval</h2>
+  <ul class="site-rows">
+    <li><h3><a href={at('licences/companies/')}>Licence for a company</a></h3><p>For any person or company that is paid to give a cybersecurity service.</p></li>
+    <li><h3><a href={at('licences/accreditation/#establishments')}>Accreditation for a facility</a></h3><p>For digital forensic labs and security operations centres.</p></li>
+    <li><h3><a href={at('licences/accreditation/#professionals')}>Accreditation for a professional</a></h3><p>For people who do this work.</p></li>
+  </ul>
+  <p class="site-go"><Button size="large" href={portal} iconEnd="external">Apply on the portal</Button><a href={at('licences/check/')}>Check a company</a></p>
+  <SummaryList rows={[{ label: 'Decision', value: 'Within 30 days of a complete application' }, { label: 'Lasts', value: '2 years' }, { label: 'Renew', value: 'At least 1 month before it ends' }, { label: 'Fee', value: 'Ask the Authority. It is not on the website.' }]} />
+  <h2 id="services">Services that are covered</h2>
+  <ul class="site-rows">{services.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ul>
+  <p>Is your service not here? You can still apply. The Authority will look at it and decide.</p>
+  <h2 id="without">Working without one</h2>
+  <Notice kind="warning" title="Applying is not enough" level={3}><p>You must have the licence in your hands before you start to work.</p></Notice>
+  <p>Since 31 January 2026 the Authority has acted against people and companies that work without approval. They can be fined, taken to court and named in public. In August 2026 it <a href={at('news/ey-ghana-penalty/')}>fined one company GH₵ 360,000</a>.</p>
+  <h2 id="ask">Questions</h2>
+  <p>Email <a href={`mailto:${contact.compliance}`}>{contact.compliance}</a> or call <a href={tel(contact.compliancePhone)}>{contact.compliancePhone}</a>.</p>
+  <SideNavigation slot="side" label="Licences" items={licences.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'licences/' }))} />
+</Csa>

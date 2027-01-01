@@ -1,0 +1,23 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Button, Notice, Table } from '@gsds/astro';
+import { at, contact, documents, online } from '../../../../lib/registrar';
+---
+<Registrar title="Struck-off companies" lede="The Registrar removes companies that are no longer working. Check that yours is not on a list by mistake." trail={[{ label: 'Close a business', path: 'close/' }]}>
+  <Notice kind="warning" title="45,688 companies were asked to reply"><p>The notice came out on 2 December 2026. Listed companies have two months to show that they are still working.</p></Notice>
+  <h2>Check your company</h2>
+  <p>Type the company's name to search each list.</p>
+  <p class="site-go"><Button href={online.listed} iconEnd="arrow-right">Companies that may be removed</Button><a href={online.dissolved}>Companies already dissolved</a></p>
+  <h2>If your company is on the list</h2>
+  <p>Do this within the time in the notice:</p>
+  <ol><li>Write to the Office and say that the company is active.</li><li><a href={at('run/changes/')}>Update your details</a> on the right forms.</li><li><a href={at('run/annual-returns/')}>File every annual return</a> that is missing, and pay the penalty.</li><li><a href={at('run/beneficial-owners/')}>Report your beneficial owners</a>.</li></ol>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>, call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> or send a WhatsApp message to {contact.whatsapp}.</p>
+  <h2>Recent notices</h2>
+  <Table id="notices" caption="Published in the Companies Bulletin on 15 October 2026" columns={[{ label: 'Volume' }, { label: 'What it says' }, { label: 'Companies', number: true }]} rows={[['48', 'May be struck off after three months', '453'], ['49', 'Struck off and dissolved', '323']]} />
+  <Papers papers={[documents.bulletin48, documents.bulletin49]} />
+  <h2>How a company is struck off</h2>
+  <ol><li>The Registrar writes to the company to ask if it is still working.</li><li>If there is no reply in two months, the Registrar may write again.</li><li>A notice in the Companies Bulletin says that the company may be struck off.</li><li>If nobody gives a good reason against it in three months, the company is struck off and dissolved.</li></ol>
+  <More section="close" slot="side" />
+</Registrar>

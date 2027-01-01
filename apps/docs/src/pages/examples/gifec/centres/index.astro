@@ -1,0 +1,37 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import { Notice, Search, Select } from '@gsds/astro';
+import { at, contact, regions, total } from '../../../../lib/gifec';
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+---
+<Gifec title="Find a community ICT centre" lede={`There are ${total} centres on GIFEC's list for new equipment. Use one to go online or join a class.`}>
+  <div class="tools"><Search id="town" label="Town" action={at('centres/')} /><div data-pick hidden><Select id="region" label="Region" placeholder="All regions" options={regions.map((r) => ({ value: r.id, label: r.name }))} /></div></div>
+  <p role="status" class="count" data-count>{total} centres</p>
+  <div data-list>{regions.map((r) => <section id={r.id} data-region><h2>{r.name}</h2><ul>{r.centres.map((c) => <li data-words={` ${plain(`${c} ${r.name}`)}`}>{c}</li>)}</ul></section>)}</div>
+  <div data-none hidden><p>Check the spelling, or type only the first letters. You can also <a href={at('contact/')}>ask GIFEC</a> which centre is closest.</p></div>
+  <Notice title="Call before you travel" level={2}><p>Some centres are being repaired, and some may be closed. GIFEC does not publish street addresses or opening hours. Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> to ask where a centre is and if it is open.</p></Notice>
+  <h2 class="last">More places to learn</h2>
+  <p>One Million Coders also runs classes in universities, labs and other centres, such as the ones at Kwadaso and Nkwantakese. <a href={at('learn/one-million-coders/')}>See how to join</a>, or <a href={at('centres/services/')}>read what a centre offers</a>.</p>
+</Gifec>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .tools { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 16rem); align-items: end; gap: var(--gs-space-5); } .count { font-weight: 600; }
+  section { display: grid; grid-template-columns: 1fr 4fr; gap: var(--gs-space-3) var(--gs-space-6); padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); scroll-margin-block-start: var(--gs-space-5); } section:last-of-type { border-block-end: 0; } section h2.gs-none, section h2 { margin: 0; font-size: var(--gs-text-xl); line-height: 1.3; } section ul { columns: 4 11rem; column-gap: var(--gs-space-6); margin: 0; padding: 0; list-style: none; max-inline-size: none; } section li { break-inside: avoid; margin: 0; padding-block: 0.25rem; }
+  section:target h2 { color: var(--gs-color-action); } section[hidden], li[hidden] { display: none; } .last { margin-block-start: var(--gs-space-8); }
+  @media (max-width: 48rem) { .tools, section { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 26rem) { section ul { columns: 2 7rem; column-gap: var(--gs-space-4); } }
+</style>
+<script>
+  // Every centre is in the page already. This keeps the ones that match.
+  const box = document.querySelector<HTMLInputElement>('#town')!, pick = document.querySelector<HTMLElement>('[data-pick]')!, list = document.querySelector<HTMLElement>('[data-list]')!;
+  const choice = pick.querySelector('select')!, parts = [...list.querySelectorAll<HTMLElement>('[data-region]')];
+  const run = () => {
+    const words = box.value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean); let n = 0;
+    parts.forEach((p) => { let here = 0; p.querySelectorAll<HTMLElement>('li').forEach((li) => { const ok = (!choice.value || p.id === choice.value) && words.every((w) => li.dataset.words!.includes(` ${w}`)); li.hidden = !ok; if (ok) here++; }); p.hidden = !here; n += here; });
+    document.querySelector('[data-count]')!.textContent = n ? `${n} ${n === 1 ? 'centre' : 'centres'}` : 'No centres found';
+    list.hidden = !n; document.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+  };
+  // The home page links to one region, such as #volta.
+  const fromLink = () => { const id = decodeURIComponent(location.hash.slice(1)); if (parts.some((p) => p.id === id)) { choice.value = id; box.value = ''; run(); } };
+  pick.hidden = false; box.value = new URLSearchParams(location.search).get('q') ?? '';
+  box.addEventListener('input', run); choice.addEventListener('change', run); addEventListener('hashchange', fromLink); box.form!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  run(); fromLink();
+</script>

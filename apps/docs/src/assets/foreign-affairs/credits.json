@@ -1,0 +1,22 @@
+{
+  "note": "Pictures from the Ministry of Foreign Affairs of Ghana and its missions. They are here only to show the example. They are not covered by this repository's licence. Ask the Ministry before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "flag": {
+      "alt": "Soldiers raise a large flag of Ghana on a green lawn in Berlin.",
+      "from": "https://berlin.mfa.gov.gh/"
+    },
+    "restitution": {
+      "alt": "President John Dramani Mahama speaks at a glass stand, in front of the flags of Ghana and Germany.",
+      "from": "https://pretoria.mfa.gov.gh/news/president-mahama-calls-for-concrete-action-on-restitution-of-africas-cultural-heritage"
+    },
+    "human-rights": {
+      "alt": "Four people stand beside a banner for Ghana's place on the United Nations Human Rights Council.",
+      "from": "https://www.ghanamissionun.org/10132026-2/"
+    },
+    "minister": {
+      "alt": "",
+      "from": "https://www.ghanamissionun.org/minister-of-foreign-affairs/"
+    }
+  }
+}

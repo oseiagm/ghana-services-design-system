@@ -1,0 +1,19 @@
+---
+import { ContactDetails } from '@gsds/astro';
+import Nia from '../../../layouts/Nia.astro';
+import { at, contact, emails, tel } from '../../../lib/nia';
+---
+<Nia title="Contact" lede="Call from Monday to Friday, 8am to 5pm. For a question about one office, call that office." feedback={false}>
+  <div class="ways">
+    <section><h2>Your card</h2><p>{contact.phones.map((p, i) => <>{i > 0 && <br />}<a href={tel(p)}>{p}</a></>)}</p><p><a href={`mailto:${contact.email}`}>{contact.email}</a></p></section>
+    <section><h2>An office near you</h2><p>Every office has its own phone number.</p><p><a href={at('centres/')}>Find an office</a></p></section>
+    <section><h2>Fraud and complaints</h2><p>Report staff who ask for money, or a card that was refused.</p><p><a href={at('help/complaints/')}>How to report it</a></p></section>
+    <section><h2>Organisations</h2><p>Checking cards: <a href={`mailto:${emails.verify}`}>{emails.verify}</a></p><p>Registration at work: <a href={`mailto:${emails.groups}`}>{emails.groups}</a></p></section>
+  </div>
+  <ContactDetails title="Head office" phone={contact.phone} hours={contact.hours} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digitalAddress} />
+  <h2>Keep your details safe</h2>
+  <p>Do not put a photo of your card in an email. We never ask for your passwords or PINs.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say which page you were on.</p>
+</Nia>
+<style>.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-end: var(--gs-space-8); } section { display: grid; align-content: start; gap: var(--gs-space-2); } section h2 { margin: 0; font-size: var(--gs-text-lg); } section p { margin: 0; overflow-wrap: anywhere; } section a { display: inline-block; padding-block: 0.25rem; }</style>

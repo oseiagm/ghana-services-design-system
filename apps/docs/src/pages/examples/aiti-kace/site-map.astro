@@ -1,0 +1,7 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, groups, organisations, pages, places, programmes, research, site, stories, title } from '../../../lib/aiti-kace';
+const maps = [{ title: 'Learn', links: [...groups.learn, ...programmes] }, { title: 'Courses', path: 'courses/', links: pages.map((c) => ({ label: title(c), path: `courses/${c.slug}/` })) }, { title: 'For organisations', links: organisations }, { title: 'Research', links: research }, { title: 'Centres', links: places }, { title: 'About', links: about }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'Help', links: [{ label: 'Contact', path: 'contact/' }, { label: 'Search', path: 'search/' }] }, { title: 'About this website', links: site.slice(0, 3) }];
+---
+<AitiKace title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></AitiKace>

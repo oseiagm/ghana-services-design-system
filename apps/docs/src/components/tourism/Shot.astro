@@ -1,0 +1,11 @@
+---
+// One of this website's pictures, in the sizes a page needs.
+import { Picture } from 'astro:assets';
+import { picture } from '../../lib/tourism';
+import { alt, type Tongue } from '../../lib/tourism-words';
+interface Props { name: string; sizes: string; eager?: boolean; position?: string; /** Leave the description out, when the words next to it say the same. */ quiet?: boolean; lang?: Tongue }
+const { name, sizes, eager, position, quiet, lang = 'en' } = Astro.props;
+const p = picture(name);
+---
+<Picture src={p.src} alt={quiet ? '' : alt(lang, name)} formats={['avif']} fallbackFormat="webp" widths={[360, 640, 960, 1280, 1600, 2560].filter((w) => w <= p.src.width).concat(p.src.width < 360 ? [p.src.width] : [])} sizes={sizes} quality={eager ? 76 : 58} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'shot' }} style={position && `object-position:${position}`} />
+<style is:global>.shot { display: block; block-size: 100%; } .shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

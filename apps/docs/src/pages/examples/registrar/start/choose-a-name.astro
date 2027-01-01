@@ -1,0 +1,18 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { Callout } from '@gsds/astro';
+import { at, contact, online } from '../../../../lib/registrar';
+---
+<Registrar title="Choose a name" lede="Check your name before you fill in any form or print a sign." trail={[{ label: 'Start a business', path: 'start/' }]}>
+  <h2>Rules for names</h2>
+  <ul><li>It must not be the same as a name that is already registered.</li><li>It must not look or sound like another name, or use a word that is too close to it.</li><li>It must not mislead people about what you do.</li><li>It must not be undesirable.</li><li>If it is not in English, you have to tell the Registrar what it means.</li></ul>
+  <Callout title="The Registrar decides"><p>A name that looks free can still be refused. Do not print signs, stamps or receipts until you have your certificate.</p></Callout>
+  <h2>How to check a name</h2>
+  <p>You can <a href={online.names}>search for a name online</a>. You do not need an account. The search does not cover every record.</p>
+  <p>If the online search is not open, call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> or ask at <a href={at('offices/')}>any office</a>.</p>
+  <h2>If your name is refused</h2>
+  <p>The Registrar tells you why. For a business name, you have 21 days to appeal to the High Court. You can also choose another name.</p>
+  <p class="site-go"><a href={at('start/')}>Find your type of business</a></p>
+  <More section="start" slot="side" />
+</Registrar>

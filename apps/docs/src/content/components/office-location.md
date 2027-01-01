@@ -20,7 +20,7 @@ access:
   you:
     - "Check the way in yourself before you describe it."
 words:
-  - { good: "Opposite the main lorry station", bad: "Located within the CBD", why: "Many people find places by what is nearby." }
+  - { good: "Opposite Kumasi Catering Rest House", bad: "Located within the CBD", why: "Many people find places by what is nearby." }
 tokens: [border-control, text, action]
 changes:
   - { date: 2026-12-27, text: "Added a React version." }
@@ -37,4 +37,4 @@ A map inside the page uses a lot of data, and may bring cookies from the company
 
 ## Say what the building is like
 
-Tell people about steps, ramps, lifts and toilets before they travel.
+Tell people about steps, ramps, lifts and toilets before they travel. Use `access` for this.

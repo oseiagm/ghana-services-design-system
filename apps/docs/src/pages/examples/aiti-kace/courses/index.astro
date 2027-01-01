@@ -1,0 +1,40 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import { Button, Select } from '@gsds/astro';
+import { at, courses, lengths, levels, money, say, startsOf, subjects, times, title } from '../../../../lib/aiti-kace';
+const options = (o: Record<string, string>) => Object.entries(o).map(([value, label]) => ({ value, label }));
+const sets = [['subject', 'Subject', subjects, 'Any subject'], ['when', 'Time', times, 'Any time'], ['length', 'Length', lengths, 'Any length'], ['level', 'Level', levels, 'Any level']] as const;
+---
+<AitiKace title="Find a course" lede="Courses for people who are starting out, and for people who want to go further.">
+  <form class="filters" data-find hidden>{sets.map(([id, label, set, any]) => <Select id={id} label={label} options={options(set)} placeholder={any} />)}<Button type="reset" variant="secondary">Clear</Button></form>
+  <p role="status" class="count" data-count>{courses.length} courses</p>
+  <ul class="site-rows list" data-list>{courses.map((c) => { const next = startsOf(c.slug); return <li data-subject={c.subject} data-when={c.times.join(' ')} data-length={c.lengths.join(' ')} data-level={c.level ?? ''}>
+    <div><h2>{c.page === false ? c.name : <a href={at(`courses/${c.slug}/`)}>{title(c)}</a>}</h2><p>{c.text}</p></div>
+    <p class="facts"><span>{subjects[c.subject]}</span>{c.length && <span>{c.length}</span>}</p>
+    <p class="facts">{next.length ? <><strong data-from={next.map((n) => n.date).join(' ')}>Starts {say(next[0]!.date, false)}</strong><span>{[...new Set(next.map((n) => money(n.fee)))].sort().join(' or ')}</span></> : <span>Ask us for the next date</span>}</p>
+  </li>; })}</ul>
+  <div data-none hidden><h2>No course fits all of that</h2><p>Change one of your choices, or <a href={at('contact/')}>ask us what is coming</a>.</p></div>
+  <p class="note">Dates and fees are our plan, so call us to confirm them before you pay. We have not published the times or length of every course yet. Those courses show only when you choose "Any".</p>
+</AitiKace>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; gap: var(--gs-space-4); } .filters[hidden] { display: none; } .count { font-weight: 600; } .note { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .list > li { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--gs-space-3) var(--gs-space-6); } .list > li[hidden] { display: none; } .list p { margin: 0; } .list div p { margin-block-start: var(--gs-space-1); max-inline-size: 52ch; } .facts { display: grid; align-content: start; gap: var(--gs-space-1); font-size: var(--gs-text-sm); }
+  @media (max-width: 56rem) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 40rem) { .filters { gap: var(--gs-space-3); } .list > li { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-2); } .facts { display: flex; flex-wrap: wrap; gap: var(--gs-space-1) var(--gs-space-4); } } @media (max-width: 22.5rem) { .filters { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  // Keeps the courses that fit every choice, and puts the choices in the address so the list can be shared. Without it every course shows.
+  const form = document.querySelector<HTMLFormElement>('[data-find]')!, list = document.querySelector<HTMLElement>('[data-list]')!, rows = [...list.children] as HTMLElement[], picks = [...form.querySelectorAll('select')];
+  const asked = new URLSearchParams(location.search), today = new Date().toLocaleDateString('en-CA');
+  picks.forEach((s) => { const v = asked.get(s.name); if (v && [...s.options].some((o) => o.value === v)) s.value = v; });
+  const run = () => {
+    const wanted = picks.filter((s) => s.value);
+    rows.forEach((r) => { r.hidden = !wanted.every((s) => r.dataset[s.name]!.split(' ').includes(s.value)); });
+    const n = rows.filter((r) => !r.hidden).length;
+    document.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? 'course' : 'courses'}`; list.hidden = !n; document.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+  };
+  const save = () => { const q = new URLSearchParams(picks.filter((s) => s.value).map((s) => [s.name, s.value])).toString(); history.replaceState(null, '', q ? `?${q}` : location.pathname); };
+  form.addEventListener('change', () => { run(); save(); }); form.addEventListener('submit', (e) => e.preventDefault()); form.addEventListener('reset', () => setTimeout(() => { run(); save(); }));
+  // A date that has passed gives way to the next one.
+  document.querySelectorAll<HTMLElement>('[data-from]').forEach((s) => { const next = s.dataset.from!.split(' ').find((d) => d >= today); s.textContent = next ? `Starts ${new Date(next).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}` : 'Ask us for the next date'; });
+  form.hidden = false; run();
+</script>

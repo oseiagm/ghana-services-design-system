@@ -1,0 +1,17 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { at } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="Research" lede="We look for ways that technology can solve problems in Ghana, then we build and test them.">
+  <h2>What we work on</h2>
+  <ul class="site-rows"><li><h3>Open source software</h3><p>Software that anyone can use, study and change. We help government, schools and industry to use it.</p></li><li><h3>Artificial intelligence</h3><p>Computers that learn from data, understand language or read sensors. We also look at how to use them fairly.</p></li><li><h3>Internet for rural places</h3><p>TV white space sends the internet over television channels that are not in use.</p></li></ul>
+  <p><a href={at('research/projects/')}>See what we have built</a></p>
+  <Photo name="farm-tech" ratio="16 / 9" position="50% 60%" />
+  <h2>Where we do it</h2>
+  <p>Our research department began in 2018. <a href={at('centres/sunyani/')}>Sunyani</a> works on artificial intelligence, and <a href={at('centres/bolgatanga/')}>Bolgatanga</a> on open source software.</p>
+  <Ask title="Work with our researchers" subject="Research"><p>We work with companies, public bodies and Ghanaians abroad.</p></Ask>
+  <Side section="research" slot="side" />
+</AitiKace>

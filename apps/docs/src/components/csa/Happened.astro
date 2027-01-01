@@ -1,0 +1,16 @@
+---
+// "What happened?": each answer leads to the right steps.
+import { Icon } from '@gsds/astro';
+interface Props { title: string; items: { label: string; href: string }[]; all: string; href: string }
+const { title, items, all, href } = Astro.props;
+---
+<section class="wrap part">
+  <h2>{title}</h2>
+  <ul class="happened">{items.map((i) => <li><a href={i.href}><span>{i.label}</span><Icon name="arrow-right" /></a></li>)}</ul>
+  <p class="site-go"><a href={href}>{all}</a></p>
+</section>
+<style>
+  .part { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-9); } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .happened { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gs-space-8); margin: 0; padding: 0; list-style: none; } .happened li { border-block-end: 1px solid var(--gs-color-border); } .happened li:last-child { border-block-end: 0; } @media (min-width: 44.01rem) { .happened li:nth-last-child(2):nth-child(odd) { border-block-end: 0; } } .happened a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); min-block-size: 4rem; padding-block: var(--gs-space-3); font-size: var(--gs-text-lg); font-weight: 600; text-decoration: none; } .happened a:hover { text-decoration: underline; } .happened :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+  @media (max-width: 56rem) { .part { padding-block: var(--gs-space-8); } } @media (max-width: 44rem) { .happened { grid-template-columns: minmax(0, 1fr); } }
+</style>

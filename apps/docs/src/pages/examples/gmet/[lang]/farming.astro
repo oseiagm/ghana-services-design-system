@@ -1,0 +1,18 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import { live } from '../../../../lib/gmet';
+import { type Local } from '../../../../lib/gmet';
+import { inLanguage, paths } from '../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, html } = inLanguage(lang);
+const f = t.farming;
+---
+<Gmet lang={lang} title={f.title} lede={f.lede}>
+  <h2>{f.plant}</h2>
+  <ul>{f.plantList.map((l) => <li set:html={html(l)} />)}</ul>
+  <h2>{f.dry}</h2>
+  <ul>{f.dryList.map((l) => <li>{l}</li>)}</ul>
+  <h2>{f.bulletin}</h2>
+  <p set:html={html(f.bulletinText, { live: live.farm })} />
+</Gmet>

@@ -1,0 +1,20 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Ask from '../../../../components/gifec/Ask.astro';
+import { Table } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="Digital skills for small businesses" lede="Short training for people who work for themselves, such as hairdressers, dressmakers, mechanics and caterers." trail={[{ label: 'Learn', path: 'learn/' }]}>
+  <h2>What you learn</h2>
+  <ul><li>how to use a computer or phone for work</li><li>how to stay safe online</li><li>how to sell on social media</li><li>how to use digital money</li></ul>
+  <p>Everyone who finishes the training gets a certificate.</p>
+  <h2>Who it is for</h2>
+  <p>Mostly women who run a business, and also young people, people who left school early and people with disabilities.</p>
+  <h2>How to join</h2>
+  <p>Training moves from district to district, and there is no open application. Ask GIFEC or your District Assembly if it is coming to you. A group or association can <a href={at('help/')}>ask for training together</a>.</p>
+  <Ask title="Ask about training near you" />
+  <h2>What has been done</h2>
+  <Table id="done" caption="Training so far" columns={[{ label: 'When' }, { label: 'Who' }, { label: 'With' }]} rows={[['December 2025', '40 women in each of three districts in the Oti Region', 'ITU'], ['2022', '2,650 people, with 150 people with disabilities among them', 'GIZ'], ['2021 to 2023', 'Women who run businesses. The aim was 700', 'UNESCO'], ['2020 to 2023', 'Women, young people and artisans. The aim was 17,000', 'ITU, Cisco and NORAD']]} />
+  <More section="learn" slot="side" />
+</Gifec>

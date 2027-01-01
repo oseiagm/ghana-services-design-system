@@ -1,0 +1,18 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import Pic from '../../../../components/nca/Pic.astro';
+import { NewsList, Share, Tag } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/nca';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+const photo = ({ 'mast-companies': 'tower', 'makola-market': 'makola', 'masts-and-health': 'studio' } as Record<string, string>)[s.slug];
+---
+<Nca title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="about"><Tag>{s.kind}</Tag><span>Published <time datetime={s.date}>{say(s.date)}</time></span></p>
+  {photo && <figure><Pic name={photo} sizes="(max-width: 62rem) 100vw, 44rem" eager /></figure>}
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.link && <p><a href={at(s.link.path)}>{s.link.label}</a></p>}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).slice(0, 5).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date, kind: m.kind }))} /></div>
+</Nca>
+<style>.about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); } .more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); } figure { margin: var(--gs-space-5) 0 0; max-inline-size: 34rem; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; }</style>

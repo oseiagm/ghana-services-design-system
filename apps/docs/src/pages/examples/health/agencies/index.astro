@@ -1,0 +1,14 @@
+---
+import { Picture } from 'astro:assets';
+import Health from '../../../../layouts/Health.astro';
+import hospital from '../../../../assets/health/ho-hospital.webp';
+import credits from '../../../../assets/health/credits.json';
+import { Media, SideNavigation } from '@gsds/astro';
+import { agencies, at, beside } from '../../../../lib/health';
+---
+<Health title="Agencies" lede="The ministry does not run hospitals itself. These agencies do the work, and report to the Minister." trail={[{ label: 'About', path: 'about/' }]} toc={agencies.map((g) => ({ id: g.id, label: g.title }))}>
+  <Media caption="Ho Teaching Hospital, in the Volta Region" credit="Picture: Ho Teaching Hospital"><Picture src={hospital} alt={credits.pictures['ho-hospital'].alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 62rem) 100vw, 45rem" quality={72} /></Media>
+  {agencies.map((g) => <><h2 id={g.id}>{g.title}</h2><p>{g.text}</p><ul class="site-rows">{g.list.map((b) => <li><h3>{b.href ? <a href={b.href}>{b.name}</a> : b.name}</h3><p>{b.text}</p></li>)}</ul></>)}
+  <p>If an agency has no link here, <a href={at('contact/')}>ask the ministry</a> how to reach it.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Health>

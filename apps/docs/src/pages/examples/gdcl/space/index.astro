@@ -1,0 +1,21 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { Callout } from '@gsds/astro';
+import { at, contact, tel } from '../../../../lib/gdcl';
+const kinds = [
+  { label: 'An office', path: 'space/offices/', for: 'For technology and outsourcing companies.', long: 'You rent it for two years, and you can renew.' },
+  { label: 'A shared desk, a suite or a virtual office', path: 'space/shared/', for: 'For start-ups and small companies.', long: 'Ask us how long you can rent it for.' },
+  { label: 'A meeting room', path: 'rooms/', for: 'For a meeting, a course or an event.', long: 'You rent it for the time you need.' },
+];
+---
+<Gdcl title="Rent space" lede="Three kinds of space at the Accra Digital Centre, for companies of every size.">
+  <ul class="site-rows">{kinds.map((k) => <li><h2><a href={at(k.path)}>{k.label}</a></h2><p>{k.for}</p><p>{k.long}</p></li>)}</ul>
+  <Callout title="What it costs"><p>We do not publish prices, or which spaces are free. Call <a href={tel(contact.phone)}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></Callout>
+  <h2 id="included">What comes with the space</h2>
+  <ul><li>Fast internet, by fibre</li><li>Parking</li><li>Security</li><li>Care of the buildings, with water and drains</li></ul>
+  <h2>Help you can ask for</h2>
+  <ul><li>Cleaning</li><li>Printing, copying, scanning, binding and courier</li><li>Finding staff, and interns from universities that work with us</li><li>Registering a company, and work permits, with the offices in charge</li><li>Planning an event</li><li>Running your IT</li><li>Advice on doing business in Ghana</li></ul>
+  <p>Ask which of these are part of the rent, and which cost extra.</p>
+  <Side section="space" slot="side" />
+</Gdcl>

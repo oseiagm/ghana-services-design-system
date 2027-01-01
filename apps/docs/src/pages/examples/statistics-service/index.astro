@@ -1,0 +1,34 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import LineChart from '../../../components/site/LineChart.astro';
+import { Button, EventList, NavigationList, NewsList } from '@gsds/astro';
+import { at, coming, data, figures, inflation, news, releases } from '../../../lib/statistics';
+const latest = [...releases.map((r) => ({ title: r.title, href: at(`releases/${r.slug}/`), date: r.date, kind: r.kind })), ...news.slice(0, 3).map((n) => ({ title: n.title, href: at(`news/#${n.id}`), date: n.date, kind: 'News' }))];
+---
+<Statistics title="Ghana in numbers" kind="home">
+  <section class="hero"><div class="wrap">
+    <div class="words"><p class="tagline">Inflation, November 2026</p><h1><strong>5.4%</strong> Prices are rising more slowly than a year ago</h1><p>In November 2025 it was 6.3%. Food prices rose by 2.6%, and everything else by 7.8%.</p><p class="site-go"><Button size="large" href={at('releases/inflation-november-2026/')} iconEnd="arrow-right">See what costs more</Button></p></div>
+    <div class="panel"><LineChart level={2} title="Inflation over 12 months" note="Change in prices since the same month a year before" top={8} step={2} unit="%" points={inflation.map(([label, value]) => ({ label, value }))} summary="Inflation fell from 6.3% in November 2025 to 3.2% in March 2026. It then rose to 5.5% in October and was 5.4% in November." /></div>
+  </div></section>
+
+  <section class="wrap part">
+    <div class="top"><h2>Ghana in numbers</h2><a href={at('figures/')}>All main figures</a></div>
+    <dl class="numbers">{figures.slice(1, 6).map((f) => <div><dt><a href={at(f.path ?? `figures/#${f.id}`)}>{f.label}</a><span>{f.when}</span></dt><dd>{f.value}</dd></div>)}</dl>
+  </section>
+
+  <section class="ask"><div class="wrap"><h2>Has one of our field officers contacted you?</h2><div><p>We ask people and businesses questions so that Ghana can plan. The law keeps your answers private. We never share them with the police, tax or immigration offices.</p><p class="site-go"><Button href={at('taking-part/')}>What to expect</Button></p></div></div></section>
+
+  <section class="wrap two part">
+    <div><div class="top"><h2>Latest</h2><a href={at('news/')}>All news</a></div><NewsList items={latest.sort((a, b) => b.date.localeCompare(a.date))} /></div>
+    <div><div class="top"><h2>Coming next</h2><a href={at('calendar/')}>Release calendar</a></div><EventList items={coming.slice(0, 2).map((c) => ({ title: c.title, date: c.date, time: 'New figures', place: 'On this website' }))} />
+      <h2 class="find">Find what you need</h2><NavigationList items={data.map((d) => ({ title: d.label, href: at(d.path) }))} /></div>
+  </section>
+</Statistics>
+<style>
+  .hero { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .hero > div { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: var(--gs-space-8); padding-block: var(--gs-space-8); } .hero .words { display: grid; gap: var(--gs-space-4); } .tagline { font-weight: 600; } h1 { display: grid; gap: var(--gs-space-3); font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } h1 strong { font-size: clamp(6rem, 15vw, 11rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; color: var(--gs-color-block-gold); }
+  .hero .words :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-green); --_hover: var(--gs-color-block-gold); } .hero .words :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); } .panel { min-inline-size: 0; padding: var(--gs-space-6) var(--gs-space-6) var(--gs-space-3); background: var(--gs-color-page); color: var(--gs-color-text); }
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; } .part { padding-block: var(--gs-space-9); } .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); margin-block-end: var(--gs-space-5); }
+  .numbers { margin: 0; } .numbers > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--gs-space-6); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .numbers > div:last-child { border-block-end: 0; } dt { display: grid; font-size: var(--gs-text-lg); font-weight: 600; } dt span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); font-weight: 400; } dd { margin: 0; font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ask { padding-block: var(--gs-space-8); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .ask > div, .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .ask > div > div { display: grid; gap: var(--gs-space-4); } .ask :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-block-gold); --_hover: var(--gs-color-block-deep); } .find { margin-block: var(--gs-space-8) var(--gs-space-4); }
+  @media (max-width: 56rem) { .hero > div, .ask > div, .two { grid-template-columns: minmax(0, 1fr); } .part { padding-block: var(--gs-space-8); } .panel { margin-inline: calc(-1 * var(--gs-gutter)); margin-block-end: calc(-1 * var(--gs-space-8)); padding-inline: var(--gs-gutter); } }
+</style>

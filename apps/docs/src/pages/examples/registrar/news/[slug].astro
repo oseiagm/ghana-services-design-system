@@ -1,0 +1,20 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import Photo from '../_Photo.astro';
+import { Button, Media, NewsList, Share, Tag } from '@gsds/astro';
+import { at, stories, type Story } from '../../../../lib/registrar';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+const day = new Date(s.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const more = stories.filter((x) => x !== s).slice(0, 3);
+---
+<Registrar title={s.title} trail={[{ label: 'News and notices', path: 'news/' }]}>
+  <p class="about"><Tag>{s.kind}</Tag><span>Published <time datetime={s.date}>{day}</time></span></p>
+  {s.picture && <Media credit="Picture: ORC"><Photo name={s.picture} eager sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
+  {s.next && <p class="site-go"><Button href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button></p>}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={more.map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date, kind: m.kind }))} /></div>
+</Registrar>
+<style>.about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); } .more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

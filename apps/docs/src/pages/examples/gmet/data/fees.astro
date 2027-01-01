@@ -1,0 +1,25 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { FileDownload, Table } from '@gsds/astro';
+import { at, files } from '../../../../lib/gmet';
+const money = (v: number) => `GH₵ ${v.toLocaleString('en-GB', { minimumFractionDigits: 2 })}`;
+const tables: { id: string; title: string; caption: string; text?: string; rows: [string, number][] }[] = [
+  { id: 'everyone', title: 'General', caption: 'Data, reports and forecasts', text: 'A parameter is one kind of measurement, such as rain or wind.', rows: [['Daily data, for each parameter', 26], ['Monthly averages, for each parameter and year', 13], ['Current daily data, for a month', 130], ['Forecast for an event', 130], ['Special weather report', 260]] },
+  { id: 'students', title: 'Students', caption: 'Data for students', rows: [['Undergraduate', 4], ['Postgraduate', 7]] },
+  { id: 'insurance', title: 'Insurance, banks and builders', caption: 'Insurance, banks and contractors', rows: [['Weather report for insurance', 225], ['Banks', 225], ['Past data for contractors, for a year, with a letterhead', 450], ['Past data for contractors, for a year, without a letterhead', 225], ['Daily forecast for a month', 450]] },
+  { id: 'special', title: 'Special data', caption: 'Special data for engineers and planners', rows: [['Evaporation from land and plants, for a year', 75], ['Solar radiation, for a year', 75], ['Wind roses', 75], ['Sea surface temperature', 150], ['Rain intensity graph (IDF)', 375], ['Rain intensity figures (IDF)', 375]] },
+  { id: 'ports', title: 'Ports, railways and shipping', caption: 'Ports, railways and maritime authorities', rows: [['Daily forecast for a month', 450], ['Weather report', 150], ['Daily data, for each parameter', 30], ['Monthly data, for each parameter', 15], ['Forecast for an event', 225], ['Seasonal forecast', 29], ['Current data, for each parameter, station and month', 113]] },
+  { id: 'industry', title: 'Mines, oil and water', caption: 'Price for each month', rows: [['Large-scale mining', 5000], ['Small-scale mining', 2500], ['Oil companies', 5000], ['Water industry', 500], ['Quarries', 500]] },
+];
+---
+<Gmet title="Fees" lede="These are the approved prices for weather data and reports. Daily forecasts and warnings are free." trail={[{ label: 'Data', path: 'data/' }]} toc={tables.map((t) => ({ id: t.id, label: t.title }))}>
+  <p>The fees are set by law, in the Fees and Charges (Miscellaneous Provisions) (Amendment) Regulations, 2025 (L.I. 2512).</p>
+  <p>Do you need it fast? Express service costs 25% more.</p>
+  {tables.map((t) => <><h2 id={t.id}>{t.title}</h2>{t.text && <p>{t.text}</p>}<Table id={`${t.id}-fees`} caption={t.caption} columns={[{ label: 'What you ask for' }, { label: 'Price', number: true }]} rows={t.rows.map(([a, b]) => [a, money(b)])} /></>)}
+  <h2>The full list</h2>
+  <p>Ask us for the exact price before you pay. Your request may combine several items.</p>
+  <FileDownload title="Approved fees and charges" href={files.fees} type="PDF" size="121 KB" pages={3} />
+  <p><a href={at('data/#how')}>How to ask for data</a></p>
+  <Aside slot="side" section="data" />
+</Gmet>

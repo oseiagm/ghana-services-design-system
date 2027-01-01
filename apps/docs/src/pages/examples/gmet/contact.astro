@@ -1,0 +1,21 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, contact, live, tel } from '../../../lib/gmet';
+---
+<Gmet title="Contact" lede="For the newest weather, check the live forecast first. It is quicker than calling.">
+  <ContactDetails title="Head office" level={2} phone={contact.phone} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <p>The office is behind Trinity College. Our postal address is {contact.post}. Call before you visit, to check that we are open.</p>
+  <h2>WhatsApp</h2>
+  <p>You can send a message to the same number, {contact.phone}. Or <a href={live.whatsapp}>follow our WhatsApp channel</a> for forecasts.</p>
+  <h2>Ask the right team</h2>
+  <ul class="site-rows">
+    <li><h3>Forecasts</h3><p><a href={tel(contact.forecasts)}>{contact.forecasts}</a></p></li>
+    <li><h3>Weather data and reports</h3><p><a href={`mailto:${contact.data}`}>{contact.data}</a>. See <a href={at('data/')}>how to ask</a>.</p></li>
+    <li><h3>Sea and Volta Lake</h3><p><a href={`mailto:${contact.marine}`}>{contact.marine}</a></p></li>
+    <li><h3>Press</h3><p><a href={`mailto:${contact.press}`}>{contact.press}</a></p></li>
+    <li><h3>Right to information</h3><p><a href={at('about/right-to-information/')}>How to ask for information we hold</a></p></li>
+  </ul>
+  <h2>In danger?</h2>
+  <p>We do not run rescue services. Call <a href="tel:112">112</a>.</p>
+</Gmet>

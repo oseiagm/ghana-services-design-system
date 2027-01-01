@@ -1,0 +1,13 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import { at, contact } from '../../../lib/statistics';
+---
+<Statistics title="Privacy" lede="What this website collects, and why.">
+  <h2>When you visit</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies. If you search, your words are used only to show results.</p>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>When you answer a survey</h2>
+  <p>The law keeps your answers private. See <a href={at('taking-part/')}>how we protect them</a>.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) lets you ask what an organisation holds about you, and ask it to correct mistakes. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Statistics>

@@ -1,0 +1,6 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/data-protection';
+---
+<DataProtection title="Search" feedback={false}><SearchResults index={index} at={at} name="the Commission" tryWords={'"register" or "adverts"'} /></DataProtection>

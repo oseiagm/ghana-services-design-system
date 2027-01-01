@@ -1,0 +1,14 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, registrars } from '../../../lib/gdnr';
+const ids = ['com', 'gov', 'mil'];
+---
+<Gdnr title="Registrars" lede="Three organisations register .gh names today. Which one you need depends on the ending." trail={[{ label: 'Get a name', path: 'get/' }]}>
+  {registrars.map((r, i) => <section id={ids[i]}><h2>{r.for}</h2><p>{r.text}</p><ContactDetails title={r.name} level={3} phone={r.phone} email={r.email} /><p><a href={r.href}>Go to the website of {i ? 'the ' : ''}{r.name}</a></p></section>)}
+  <Notice title="Has someone else offered you a .gh name?" level={2}><p>A web designer may offer to register a name for you. Ask which registrar they use, and make sure that the name is in your name, not theirs.</p></Notice>
+  <p>The .gh registry publishes this list on nic.gh. We have not yet published a list of registrars that we accredited. <a href={at('become-a-registrar/')}>Some businesses have asked to become one</a>.</p>
+  <Side section="get" slot="side" />
+</Gdnr>
+<style>section { display: grid; gap: var(--gs-space-3); scroll-margin-block-start: var(--gs-space-5); } section > * { margin: 0; } section + section { margin-block-start: var(--gs-space-7); }</style>

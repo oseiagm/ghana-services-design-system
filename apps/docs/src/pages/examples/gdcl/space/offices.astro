@@ -1,0 +1,21 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Button, Media, Notice, SummaryList } from '@gsds/astro';
+import { at } from '../../../../lib/gdcl';
+---
+<Gdcl title="Offices" lede="Ready-to-use offices for technology and outsourcing companies. We can fit the space to what you need." trail={[{ label: 'Rent space', path: 'space/' }]}>
+  <Media caption="One of the large office floors"><Shot name="floor" /></Media>
+  <h2>Who can rent</h2>
+  <p>Your company must:</p>
+  <ul><li>be registered in Ghana, or plan to register</li><li>work in technology, or do work for other companies, such as a call centre</li><li>follow the rules of the Centre, which are in the lease</li></ul>
+  <h2>Jobs you must create</h2>
+  <p>The Centre was set up to create work, so there are rules about staff:</p>
+  <ul><li>An outsourcing company must plan to employ at least 200 people directly within two years.</li><li>At least 70% of the places for staff must go to new employees.</li><li>5% must go to people trained in our Impact Sourcing programme. At least 40% of those places are for women.</li></ul>
+  <Notice title="Check the rules with us"><p>These rules are from 2021. Ask us if anything has changed before you apply.</p></Notice>
+  <h2>The lease</h2>
+  <SummaryList rows={[{ label: 'Length', value: 'Two years' }, { label: 'Renew', value: 'Yes, if we both agree' }, { label: 'Rent in advance', value: 'At least one year' }, { label: 'Price', value: 'Ask us. We do not publish it.' }]} />
+  <p class="site-go"><Button href={at('space/apply/')} iconEnd="arrow-right">How to apply</Button><a href={at('space/#included')}>What comes with the space</a></p>
+  <Side section="space" slot="side" />
+</Gdcl>

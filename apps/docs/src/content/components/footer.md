@@ -21,6 +21,9 @@ access:
     - "Always link to your accessibility page."
 tokens: [block-deep, block-gold, on-block, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Added a gold line along the top." }
+  - { date: 2027-01-01, text: "You can now change its built-in words with words, for a page in another language." }
+  - { date: 2027-01-01, text: "Added the digital address from Ghana Post, and made the last line slimmer. The lines under the headings stay level when a heading is long. There is more space above and below on wide screens." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

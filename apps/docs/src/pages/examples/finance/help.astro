@@ -1,0 +1,32 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import { Accordion, AccordionItem, FileDownload, StepList, Table } from '@gsds/astro';
+import { at, contact, file } from '../../../lib/finance';
+---
+<Finance title="Help and complaints" lede="Answers to common questions, and what to do if something goes wrong." toc={[{ id: 'questions', label: 'Common questions' }, { id: 'standards', label: 'How long things take' }, { id: 'complaints', label: 'Complaints' }]}>
+  <h2 id="questions">Common questions</h2>
+  <Accordion>
+    <AccordionItem title="How does a charity (NGO) get a tax exemption?"><p>Apply to the ministry in charge of your work, not to the Ministry of Finance. Attach:</p><ul><li>your registration documents</li><li>a letter from the donor, if the goods were given to you</li><li>the bill of lading</li><li>the packing list</li></ul><p>That ministry then recommends your request to the Ministry of Finance.</p></AccordionItem>
+    <AccordionItem title="How does a government contract get a tax exemption?"><p>The ministry, department or agency applies. It attaches:</p><ul><li>a copy of the loan agreement</li><li>the customs validation and valuation reports</li><li>the packing list</li><li>the bill of lading</li></ul></AccordionItem>
+    <AccordionItem title="What do I need for a Government Authority Letter?"><ul><li>Your CV</li><li>A statement from your employer</li><li>Your admission letter</li></ul><p>You must have worked for at least 2 years and finished national service. It usually takes less than 48 hours.</p></AccordionItem>
+    <AccordionItem title="Who can ask for financial clearance?"><p>Only ministries, departments and agencies. They must attach technical clearance from the Public Services Commission or the Office of the Head of the Civil Service, and proof that the budget allows them to hire.</p></AccordionItem>
+    <AccordionItem title="What does a new public worker need for biometric registration?"><ul><li>Financial clearance</li><li>The original appointment letter, or approval letter for a replacement</li><li>The latest payslip</li><li>SSNIT number</li><li>A state-issued ID</li><li>An introductory letter with your staff ID</li></ul><p>You only register once in your life. If your registration has expired, come to the office to have it made active again.</p></AccordionItem>
+    <AccordionItem title="What does a pensioner need for biometric registration?"><ul><li>Release letter</li><li>Valid national ID</li><li>Pensioner's ID</li><li>First pension payment letter</li></ul></AccordionItem>
+    <AccordionItem title="Where can I see the list of priority projects?"><p>It is in the budget each year, at appendix 10C. See <a href={at('budget/documents/')}>budget documents</a>.</p></AccordionItem>
+    <AccordionItem title="Where can I get data on tax collected?"><p>Ask the Ministry of Finance or the Ghana Revenue Authority. Some of it is in <a href={at('economy/')}>the monthly data</a>.</p></AccordionItem>
+  </Accordion>
+  <h2 id="standards">How long things take</h2>
+  <p>These times are from the ministry's Client Service Charter.</p>
+  <Table id="times" caption="Our service times" columns={[{ label: 'What you ask for' }, { label: 'Time', number: true }]} rows={[['General information', '3 working days'], ['Technical information', '10 working days'], ['Release of funds for goods and services', '5 working days'], ['Release of funds for capital projects', '10 working days'], ['Tax exemption', '3 months']]} />
+  <p>If you have an appointment, we see you within ten minutes of the agreed time.</p>
+  <FileDownload title="Client Service Charter" href={file('basic-page/MoF_Client_Services_Charter.pdf')} type="PDF" size="571 KB" pages={29} />
+  <h2 id="complaints">Complaints</h2>
+  <p>Tell us what happened, why you are not satisfied and what you want us to do. Keep a note of dates and names.</p>
+  <StepList>
+    <li><h3>Start with the Client Service Unit</h3><p>Call <a href="tel:0800900104">{contact.free}</a> free, or email <a href={`mailto:${contact.clients}`}>{contact.clients}</a>. You can also write to {contact.post}.</p></li>
+    <li><h3>Write to the Chief Director</h3><p>Email <a href={`mailto:${contact.director}`}>{contact.director}</a>.</p></li>
+    <li><h3>Go to the Head of the Civil Service</h3><p>Write to P. O. Box M49, Ministries, Accra, or call <a href="tel:+233302952371">+233 302 952 371</a>.</p></li>
+    <li><h3>Go to the Public Services Commission</h3><p>Email <a href="mailto:info@psc.gov.gh">info@psc.gov.gh</a> or call <a href="tel:+233302663047">+233 302 663 047</a>.</p></li>
+    <li><h3>Appeal as a last resort</h3><p>Email the Commission on Human Rights and Administrative Justice at <a href="mailto:info@chraj.gov.gh">info@chraj.gov.gh</a>. Its digital address is GA-184-6440.</p></li>
+  </StepList>
+</Finance>

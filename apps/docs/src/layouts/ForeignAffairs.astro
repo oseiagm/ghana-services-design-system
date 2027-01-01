@@ -1,0 +1,9 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/foreign-affairs';
+import { inLanguage, type Translated } from '../lib/foreign-affairs-in';
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'> & { lang?: Translated };
+const { lang, ...rest } = Astro.props;
+---
+<Agency agency={lang ? inLanguage[lang].agency : agency} {...rest}><slot /><slot name="side" slot="side" /></Agency>

@@ -1,0 +1,27 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Media, Notice, Timeline } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+---
+<Nita title="Digital projects" lede="The shared systems behind Ghana's digital services, and a proposed wallet for official documents." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'dpi', label: 'Digital public infrastructure' }, { id: 'plan', label: 'The plan' }, { id: 'wallet', label: 'Document wallet' }]}>
+  <h2 id="dpi">Digital public infrastructure</h2>
+  <p>These are the basic systems that other digital services are built on. Other institutions run the identity and payment systems.</p>
+  <h3>Digital identity</h3><p>The Ghana Card lets people prove who they are on any platform. The work covers fingerprint and face standards, enrolling everyone, and letting companies connect to the system.</p>
+  <h3>Digital payments</h3><p>People, businesses and government can send money to each other quickly and at low cost. The work covers QR codes, instant settlement and payments from government to citizens.</p>
+  <h3>Data exchange</h3><p>Government databases share information securely, with consent, through a system called X-Road. People should only have to give their details once.</p>
+  <h2 id="plan">The plan</h2>
+  <Timeline label="Plan for digital public infrastructure" events={[
+    { title: 'Laying the foundations', date: 'Phase 1', text: 'The national biometric ID system, and the first digital payment systems.', state: 'done' },
+    { title: 'Connecting and growing', date: 'Phase 2', text: 'X-Road for sharing data between agencies, and more shops that take digital payments.', state: 'now' },
+    { title: 'More advanced services', date: 'Phase 3', text: 'Records of consent, public services that use AI, and systems that work across borders.', state: 'next' },
+  ]} />
+  <h2 id="wallet">Ghana Electronic Document Wallet</h2>
+  <Notice title="You cannot use the wallet yet"><p>It is still being planned. NITA will share news here as the work moves on.</p></Notice>
+  <p>The wallet would keep official documents on your phone, and let others check that they are real. It is planned to hold:</p>
+  <ul><li>your Ghana Card, signed by the National Identification Authority</li><li>your driver's licence</li><li>your SSNIT card.</li></ul>
+  <p>Read about <a href={at('news/document-wallet/')}>the first meeting on the wallet</a>.</p>
+  <Media caption="People at the first meeting on the wallet." credit="Picture: NITA"><Picture name="wallet-event" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <More section="about" slot="side" />
+</Nita>

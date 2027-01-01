@@ -1,0 +1,16 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Callout, NavigationList } from '@gsds/astro';
+import { at, contact, parcels, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Parcel problems" lede="Talk to the courier first. If that does not fix it, complain to us.">
+  <h2>What went wrong?</h2>
+  <NavigationList items={parcels.slice(1, 5).map((p) => ({ title: p.label, href: at(p.path), text: p.text }))} />
+  <h2>Keep these</h2>
+  <ul><li>Your receipt, and the tracking number</li><li>The name of the courier, and the rider's ID if you have it</li><li>Messages and the times of calls</li><li>Photos of the parcel</li></ul>
+  <Callout title="Did the courier have a licence?"><p>You can complain to us about a licensed courier or Ghana Post. If you think the courier had no licence, <a href={at('sending/report/')}>report it</a>. If you think it was a theft or a scam, go to the police too.</p></Callout>
+  <h2>Talk to us</h2>
+  <p>Call <a href={tel(contact.hotline)}>{contact.hotline}</a>, {contact.hours}. You can also <a href={at('parcels/complain/')}>complain in writing</a>.</p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>

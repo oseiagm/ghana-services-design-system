@@ -1,0 +1,26 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Button, Callout, Media, Notice, StepList } from '@gsds/astro';
+import { contact } from '../../../../lib/nita';
+---
+<Nita title="Report a cyber incident" lede="For staff of ministries, departments and agencies who suspect an attack on a government system." trail={[{ label: 'Help', path: 'help/' }]}>
+  <Notice kind="danger" title="Act now"><p>Disconnect the system from the network. Do not switch it off. Then email <a href={`mailto:${contact.govcert}`}>{contact.govcert}</a>.</p></Notice>
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Disconnect the system</h3><p>Take it off the network straight away. Leave the power on, because switching it off can destroy evidence.</p></li>
+    <li><h3>Write down what you saw</h3><p>Note the times, the systems affected, any error messages and anything strange.</p></li>
+    <li><h3>Tell GovCERT</h3><p>Email <a href={`mailto:${contact.govcert}`}>{contact.govcert}</a>. Do not send passwords, personal data or harmful files unless GovCERT asks for them.</p></li>
+    <li><h3>Wait before you fix anything</h3><p>Do not clean up or restore the system until the response team says you can.</p></li>
+  </StepList>
+  <p class="site-go"><Button size="large" icon="mail" href={`mailto:${contact.govcert}?subject=Cyber%20incident`}>Email GovCERT</Button></p>
+  <p>During office hours, you can also call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>.</p>
+  <h2>Not a government system?</h2>
+  <p>If cybercrime, fraud or online abuse affects you personally, report it to the Cyber Security Authority (CSA), not GovCERT.</p>
+  <h2>What GovCERT does</h2>
+  <p>GovCERT is the Government Computer Emergency Response Team.</p>
+  <ul><li>Watches government networks for threats.</li><li>Warns agencies about weaknesses and how to fix them.</li><li>Sends a team to contain a serious attack and recover systems safely.</li><li>Finds out how an attack happened, and keeps the evidence.</li><li>Studies harmful software to build defences against it.</li><li>Tests important systems to find gaps first.</li></ul>
+  <Media caption="GovCERT analysts at work." credit="Picture: NITA"><Picture name="govcert-desk" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <More section="help" slot="side" />
+</Nita>

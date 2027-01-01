@@ -1,0 +1,22 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Button, Media, StepList } from '@gsds/astro';
+import { building, contact, opening, portal } from '../../../../lib/nita';
+---
+<Nita title="Register a data centre" lede="Every commercial data centre in Ghana registers twice: before it is built, and before it serves customers." trail={[{ label: 'Services', path: 'services/' }]} toc={[{ id: 'stages', label: 'The stages' }, { id: 'cost', label: 'How long it lasts and what it costs' }]}>
+  <p class="site-go"><Button size="large" href={portal.dataCentres} iconEnd="external">Go to the data centre portal</Button></p>
+  <h2 id="stages">The stages</h2>
+  <StepList>
+    <li><h3>Register to build</h3><p>Do this before any construction starts. NITA reviews your plans, inspects the site and issues a Certificate of Construction Registration.</p><p>You need:</p><ul>{building.map((b) => <li>{b}</li>)}</ul></li>
+    <li><h3>Build what was approved</h3><p>Follow the approved design, and Ghana's building, energy, fire and environmental rules.</p></li>
+    <li><h3>Register to operate</h3><p>Do this before you serve customers. NITA inspects the site again and issues a Certificate of Operational Registration. You cannot start this stage until the first is approved.</p><p>You need:</p><ul>{opening.map((b) => <li>{b}</li>)}</ul></li>
+  </StepList>
+  <h2 id="cost">How long it lasts and what it costs</h2>
+  <p>A construction certificate lasts 24 months, and an operational certificate lasts 5 years. Your data centre must meet a minimum standard of "Tier III+".</p>
+  <p>The portal shows the fees. Check all of these with NITA before you plan around them: <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <Media caption="The National Data Centre, which hosts government systems." credit="Picture: NITA"><Picture name="data-centre" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <More section="services" slot="side" />
+</Nita>
+<style>li ul { padding-inline-start: 1.25rem; }</style>

@@ -1,0 +1,25 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { FileDownload, SummaryList } from '@gsds/astro';
+import { at, contact, file } from '../../../../lib/finance';
+---
+<Finance title="Work with us" lede="Sell to the ministry, propose a project, or invest with government." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Tenders and requests</h2>
+  <p>The ministry asks companies to bid when it needs goods or services. See <a href="https://mofep.gov.gh/adverts">open requests and notices</a>.</p>
+  <p>Have these ready before you send a quotation:</p>
+  <ul><li>a valid business certificate</li><li>a valid VAT certificate</li><li>a valid GRA certificate</li><li>a SSNIT certificate</li></ul>
+  <p>Ask the Procurement Division if you must also register with the Public Procurement Authority.</p>
+  <h2>Propose a project</h2>
+  <p>Send a proposal for a government project to the ministry in charge of that subject, such as health or roads. It checks the proposal, then sends it to the Ministry of Finance. Do not send it here first.</p>
+  <p>If you are a consultant with a proposal for the Ministry of Finance itself, bring it to our registry. <a href={at('contact/')}>See where we are</a>.</p>
+  <h2>Public private partnerships</h2>
+  <p>In a public private partnership (PPP), a company pays for, builds or runs something the public needs. The Public Private Partnership Act, 2020 (Act 1039) sets the rules.</p>
+  <h3>One project was finished in 2025</h3>
+  <SummaryList rows={[{ label: 'Project', value: 'Mall and bus terminal at Afariwa Junction, Ashaiman' }, { label: 'Public partner', value: 'Ashaiman Municipal Assembly' }, { label: 'Private partner', value: 'EU Chinatown Limited' }, { label: 'Cost', value: 'GH₵ 52.25 million' }, { label: 'How long it runs', value: '15 years' }, { label: 'What the assembly gets', value: '10% of the yearly rent' }, { label: 'Jobs', value: 'About 320' }]} />
+  <p>Another 13 projects, worth about GH₵ 5.59 billion, were planned for 2026. Find them on <a href="https://ppp.mofep.gov.gh/">the PPP portal</a>.</p>
+  <FileDownload title="2025 Annual Report on Public Private Partnership Projects" href={file('reports/economic/2025-Annual-Report-on-PPP-Projects.pdf')} type="PDF" size="908 KB" pages={22} />
+  <h2>Jobs</h2>
+  <p>The ministry does not hire staff itself. The Office of the Head of the Civil Service does this for the whole Civil Service. If someone offers you a job here for money, call <a href="tel:0800900104">{contact.free}</a>.</p>
+  <More section="about" slot="side" />
+</Finance>

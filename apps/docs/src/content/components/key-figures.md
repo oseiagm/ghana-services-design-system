@@ -12,7 +12,7 @@ avoid:
   - when: "The number needs a long explanation."
     instead: "Write a sentence."
 demos:
-  - { id: main, title: "Key figures", note: "The numbers are made up." }
+  - { id: main, title: "Key figures", note: "Figures from the Ghana Statistical Service." }
 access:
   built:
     - "They are a list, so screen readers say how many there are."
@@ -21,8 +21,9 @@ access:
     - "Write out what the number means in the text as well."
 words:
   - { good: "9 days, the average wait", bad: "9.27 days mean TAT", why: "Round it, and use plain words." }
-tokens: [action, text, text-muted]
+tokens: [text, text-muted]
 changes:
+  - { date: 2027-01-01, text: "Removed the bar on top of each number." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

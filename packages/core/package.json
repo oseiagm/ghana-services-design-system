@@ -1,6 +1,6 @@
 {
   "name": "@gsds/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "CSS, optional JavaScript and checks for Ghanaian formats, from the Ghana Services Design System. An independent proposal, not endorsed by the Government of Ghana.",
   "keywords": [
     "ghana",

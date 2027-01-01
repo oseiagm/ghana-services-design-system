@@ -1,0 +1,21 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Button, Notice, Table } from '@gsds/astro';
+import { tel } from '../../../../lib/aiti-kace';
+const phone = '+233 53 651 9118', second = '+233 53 646 6032';
+const places = [['Accra', 'Power BI, cyber operations, digital marketing, web technology'], ['Kumasi', 'Data science, AI for office work, Microsoft AI, web technology'], ['Cape Coast', 'Data science, cyber operations, web technology, digital marketing'], ['Ho', 'AI for office work, cyber operations, blogging'], ['Sunyani', 'Power BI, Microsoft AI, graphic design, digital skills for artisans'], ['Tamale', 'Power BI, web technology, digital marketing, cyber operations'], ['Bolgatanga', 'Power BI, data science, graphic design, cyber operations'], ['Juaboso', 'Digital marketing, web technology, graphic design']];
+---
+<AitiKace title="eSkills4Jobs" lede="Digital skills for people who find it hard to get training or work." trail={[{ label: 'Courses', path: 'courses/' }, { label: 'Funded programmes', path: 'programmes/' }]}>
+  <Notice title="Ask if it is open"><p>The first phase began on 14 October 2024. We have not published the dates of the next one.</p></Notice>
+  <h2>Who can join</h2>
+  <ul><li>Young people without work</li><li>Women</li><li>Casual and part-time workers</li><li>People in remote areas</li><li>People with disabilities</li><li>Artisans</li></ul>
+  <h2>Where it ran in the first phase</h2>
+  <Table id="places" caption="Courses in 2024" columns={[{ label: 'Town' }, { label: 'Courses' }]} rows={places} />
+  <p>Some courses were in person, some online, and some were both.</p>
+  <h2>Ask about a place</h2>
+  <p>Call, or send a message on WhatsApp.</p><p class="site-go"><Button href={tel(phone)} icon="phone">Call {phone}</Button><a href={tel(second)}>{second}</a></p>
+  <h2>Who pays for it</h2>
+  <p>The World Bank, through the Ghana Digital Acceleration Project. The first phase trained more than 1,400 people, and half of them were women.</p>
+  <Side section="learn" slot="side" />
+</AitiKace>

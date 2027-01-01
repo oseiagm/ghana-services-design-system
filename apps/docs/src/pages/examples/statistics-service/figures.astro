@@ -1,0 +1,8 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import { at, figures } from '../../../lib/statistics';
+---
+<Statistics title="Latest figures" lede="Ten main figures about Ghana, and what each one means." toc={figures.map((f) => ({ id: f.id, label: f.label }))}>
+  {figures.map((f) => <section><h2 id={f.id}>{f.label}</h2><p class="value">{f.value}</p><p class="when">{f.when}{f.was && `. It was ${f.was}.`}</p><p>{f.means}</p>{f.path && <p><a href={at(f.path)}>See the full release<span class="gs-visually-hidden">: {f.label}</span></a></p>}</section>)}
+</Statistics>
+<style>section { display: grid; gap: var(--gs-space-2); padding-block: var(--gs-space-6); border-block-end: 1px solid var(--gs-color-border); } section:last-of-type { border-block-end: 0; } section:first-child { padding-block-start: 0; } .prose section h2 { margin: 0; font-size: var(--gs-text-lg); } .value { font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

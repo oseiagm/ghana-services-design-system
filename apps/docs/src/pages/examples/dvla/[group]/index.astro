@@ -1,0 +1,14 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, groups, of } from '../../../../lib/dvla';
+export const getStaticPaths = () => (['drivers', 'vehicles'] as const).map((group) => ({ params: { group }, props: { group } }));
+const { group } = Astro.props;
+const parts = group === 'drivers' ? [['Learn and pass', ['learners-licence', 'drivers-licence']], ['Keep your licence up to date', ['renew-licence', 'upgrade-licence', 'change-details']], ['Lost or damaged', ['lost-licence', 'damaged-licence']], ['Driving abroad and from abroad', ['international-permit', 'foreign-licence']], ['For employers', ['proficiency-test']]]
+  : [['Register', ['register', 'personal-number', 'auctioned-vehicle', 'trade-plates']], ['Keep it legal', ['roadworthy-certificate', 'international-vehicle-permit']], ['When something changes', ['change-of-owner', 'change-of-use', 'conversion', 'change-records']], ['Off the road and back', ['lay-off', 'back-on-the-road']], ['Records and reports', ['vehicle-search', 'accident-report']]];
+const all = of(group);
+---
+<Dvla title={groups[group].title} lede={groups[group].lede}>
+  {group === 'drivers' && <><h2>Your first licence</h2><NavigationList items={[{ title: 'The whole journey, step by step', href: at('drivers/first-licence/'), text: 'From learner to full licence, with what to bring and what it costs.' }]} /></>}
+  {(parts as [string, string[]][]).map(([title, slugs]) => <><h2>{title}</h2><NavigationList items={slugs.map((slug) => all.find((s) => s.slug === slug)!).map((s) => ({ title: s.title, text: s.text, href: at(`${group}/${s.slug}/`) }))} /></>)}
+</Dvla>

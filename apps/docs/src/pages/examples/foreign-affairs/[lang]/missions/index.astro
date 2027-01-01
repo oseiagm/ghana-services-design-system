@@ -1,0 +1,14 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import Missions from '../../../../../components/foreign-affairs/Missions.astro';
+import { Notice } from '@gsds/astro';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, say, html } = inLanguage[lang];
+---
+<ForeignAffairs lang={lang} title={s.find} lede={say(t.find.lede)}>
+  <Missions lang={lang} />
+  <Notice title={say(t.find.missing)} level={2}><p set:html={html(t.find.missingText)} /></Notice>
+  <p set:html={html(t.find.before)} />
+</ForeignAffairs>

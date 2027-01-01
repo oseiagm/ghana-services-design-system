@@ -1,0 +1,18 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { NavigationList, Timeline } from '@gsds/astro';
+import { about, at } from '../../../../lib/tourism';
+---
+<Tourism title="About the Authority" lede="The Ghana Tourism Authority brings visitors to Ghana, and makes sure that they are well looked after.">
+  <h2>What we do</h2>
+  <ul><li>Promote Ghana to visitors here and abroad.</li><li>License, inspect and grade hotels, restaurants, tour companies and other tourism businesses.</li><li>Collect the 1% tourism levy.</li><li>Do research, and publish the figures on tourism.</li><li>Help to develop new places to visit.</li></ul>
+  <p>We carry out the policy of the Ministry of Tourism, Culture and Creative Arts.</p>
+  <h2>What we work towards</h2>
+  <ul><li>More use of technology</li><li>Clear rules and standards</li><li>Strong partnerships</li><li>More marketing and investment</li><li>Better service, safety and health</li><li>Openness about how we work</li></ul>
+  <h2>Our history</h2>
+  <Timeline label="History of the Authority" events={[{ title: 'Ghana Tourist Board', date: '1973', text: 'The board that came before the Authority is set up.', state: 'done' }, { title: 'Ghana Tourism Authority', date: '2011', text: 'The Tourism Act, 2011 (Act 817) turns the board into an authority with more powers.', state: 'done' }, { title: 'The tourism levy', date: '1 October 2012', text: 'Businesses start to collect 1% from customers.', state: 'done' }, { title: 'Licences online', date: '19 May 2026', text: 'The Ghana Tourism Information System opens.', state: 'done' }]} />
+  <h2>Find out more</h2>
+  <NavigationList items={about.slice(1).map((a) => ({ title: a.label, text: a.text, href: at(a.path) }))} />
+  <Side section="about" slot="side" />
+</Tourism>

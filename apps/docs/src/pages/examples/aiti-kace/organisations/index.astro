@@ -1,0 +1,12 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import { Icon } from '@gsds/astro';
+import { at, organisations } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="For organisations" lede="We work with ministries, companies, schools, NGOs and development partners.">
+  <div class="both"><ul class="site-rows">{organisations.slice(1).map((o) => <li><h2><a href={at(o.path)}>{o.label}<Icon name="arrow-right" /></a></h2><p>{o.text}</p></li>)}</ul><Photo name="laptop" ratio="4 / 5" position="55% 30%" sizes="(max-width: 56rem) 100vw, 28rem" /></div>
+  <Ask title="Tell us what you need" subject="Work with the Centre"><p>Say what the work is, who it is for and when you need it. We have not published prices, so ask for a quote.</p></Ask>
+</AitiKace>
+<style>:global(.prose.text) { max-inline-size: none; } .both { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: var(--gs-space-6) var(--gs-space-8); } ul { margin: 0; } h2 a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); text-decoration: none; } h2 a:hover { text-decoration: underline; } p { margin: 0; } @media (max-width: 56rem) { .both { grid-template-columns: minmax(0, 1fr); } .both :global(.kace-photo img) { aspect-ratio: 16 / 9 !important; } }</style>

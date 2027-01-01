@@ -1,0 +1,17 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Filters } from '@gsds/astro';
+import { at, called, committees } from '../../../../lib/parliament';
+---
+<Parliament title="Committees" lede="Committees are small groups of Members. They study bills, ask questions and check how the government works.">
+  <p>Select committees each follow a subject, such as health. Standing committees look after things the House always needs, such as its rules, its budget work and petitions. Committees have the powers of the High Court to call witnesses and ask for documents.</p>
+  <div data-filter hidden><Filters id="kind" legend="Show only" options={[{ value: 'Select', label: 'Select committees' }, { value: 'Standing', label: 'Standing committees' }]} /></div>
+  <p role="status" class="count" data-count>{committees.length} committees</p>
+  <ul class="site-rows">{committees.map((c) => <li data-kind={c.kind}><h2><a href={at(`committees/${c.slug}/`)}>{called(c)}</a></h2><p>{c.does}</p></li>)}</ul>
+  <h2>The whole House as a committee</h2><p>Sometimes all the Members sit together as one committee, the Committee of the Whole. It can question the heads of independent bodies, and looks at how large public funds are shared.</p>
+</Parliament>
+<style>.count { font-weight: 600; } li[hidden] { display: none !important; }</style>
+<script>
+  import { filterList } from '../../../../lib/filter-list';
+  filterList('committees', 'committee');
+</script>

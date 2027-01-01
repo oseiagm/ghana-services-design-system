@@ -1,0 +1,14 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { OfficeLocation } from '@gsds/astro';
+import { at, contact, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Offices" lede="Our main office is in Accra. We also have offices in Kumasi and Tamale." trail={[{ label: 'About', path: 'about/' }]}>
+  <OfficeLocation name="Accra" level={2} address={contact.address} near={contact.near} hours={contact.hours} mapHref={contact.map} />
+  <h2>Kumasi and Tamale</h2>
+  <p>We do not publish the addresses of these two offices. Call <a href={tel(contact.hotline)}>{contact.hotline}</a> to ask where to go, and when they are open.</p>
+  <h2>Before you travel</h2>
+  <p>You may not need to come. Riders and companies can <a href={at('licences/')}>register online</a>, and you can <a href={at('parcels/complain/')}>complain by email</a>.</p>
+  <Side section="about" slot="side" />
+</Pcsrc>

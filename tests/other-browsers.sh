@@ -6,9 +6,10 @@
 cd "$(dirname "$0")/.." || exit 1
 if [ -z "$3" ]; then all=0; for wave in 1 2 3 4 5 6 7 8 9; do sh "tests/other-browsers.sh" "$1" "$2" $wave || all=1; done; exit $all; fi
 export BROWSER=$2; url=$1; out=$(mktemp -d); bad=0; n=0
-run() { n=$((n+1)); ( timeout 108 node "tests/$1.mjs" "$url" $2 > "$out/$n" 2>&1; echo "$2: ended with $?" >> "$out/$n" ) & }
+# A page check in Firefox takes about three seconds, and each part has about 200 to 400 pages.
+run() { n=$((n+1)); case $1 in smoke-pages) most=1500;; *) most=150;; esac; ( timeout $most node "tests/$1.mjs" "$url" $2 > "$out/$n" 2>&1; echo "$2: ended with $?" >> "$out/$n" ) & }
 case $3 in
-  1) for part in forms focus header parts; do run smoke $part; done ;;
+  1) for part in forms focus header menu parts; do run smoke $part; done ;;
   2) for share in 1/4 2/4 3/4 4/4; do run smoke-pages "narrow $share"; done ;;
   3) for share in 1/6 2/6 3/6; do run smoke-pages "alone $share"; done ;;
   4) for share in 1/8 2/8 3/8 4/8; do run smoke-pages "light $share"; done ;;

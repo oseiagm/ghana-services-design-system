@@ -1,0 +1,10 @@
+---
+import Fda from '../../../../layouts/Fda.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, links, stories } from '../../../../lib/fda';
+const list = [...stories].sort((a, b) => b.sort.localeCompare(a.sort));
+---
+<Fda title="News" lede="Notices and press releases from the FDA, newest first.">
+  <NavigationList items={list.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <p>See <a href={links.alerts}>more on the FDA website</a>.</p>
+</Fda>

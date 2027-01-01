@@ -1,0 +1,24 @@
+---
+import Fda from '../../../../layouts/Fda.astro';
+import { Notice, NavigationList, SideNavigation } from '@gsds/astro';
+import { at, beside, links, olderAlerts, recalls, stories } from '../../../../lib/fda';
+const alerts = stories.filter((s) => s.kind === 'alert').sort((a, b) => b.sort.localeCompare(a.sort));
+const rows = (r: (typeof recalls)[number]) => [['Type', r.type], ['Manufacturer', r.maker], ['Recalling firm', r.firm], ['Batch numbers', r.batches], ...(r.made ? [['Date made', r.made]] : []), ...(r.expires ? [['Expiry date', r.expires]] : [])];
+---
+<Fda title="Alerts and recalls" lede="Products the FDA has warned about or recalled. Check the batch number on your pack." trail={[{ label: 'Alerts', path: 'alerts/' }]}>
+  <Notice title="Using a product on this list and feeling unwell? Get medical help now" kind="danger"><p>Call 112, or go to a clinic or hospital, and tell the health worker what you used. Then <a href={at('report/')}>report it to the FDA</a>.</p></Notice>
+  <h2>Alerts</h2>
+  <NavigationList items={alerts.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <h2>Recalls</h2>
+  <p>This is the FDA’s table of product recalls, newest first. Dates are day, month and year. Make sure the batch number and the expiry date on your pack match before you act. <a href={links.recalls}>See the table on the FDA website</a>.</p>
+  <ul class="recalls">{recalls.map((r) => <li><h3>{r.product}</h3><p class="when">Issued {r.issued}</p><dl>{rows(r).map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></li>)}</ul>
+  <h2>Older alerts</h2>
+  <ul class="old">{olderAlerts.map((a) => <li><span>{a.when}</span> {a.title}</li>)}</ul>
+  <p><a href={links.alerts}>All alerts on the FDA website</a></p>
+  <SideNavigation slot="side" label="In this section" groups={beside('alerts', Astro.url.pathname)} />
+</Fda>
+<style>
+  ul.recalls.recalls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--gs-space-5); padding: 0; list-style: none; max-inline-size: none; } .recalls li { margin: 0; padding: var(--gs-space-5); border: 1px solid var(--gs-color-border); border-block-start: 4px solid var(--gs-color-block-green); } .recalls h3 { margin: 0; font-size: var(--gs-text-xl); } .when { margin: var(--gs-space-1) 0 var(--gs-space-3); color: var(--gs-color-text-muted); font-weight: 600; }
+  dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--gs-space-2) var(--gs-space-3); margin: 0; } dt { color: var(--gs-color-text-muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  ul.old.old { padding: 0; list-style: none; } .old li { padding-block: var(--gs-space-2); border-block-end: 1px solid var(--gs-color-border); } .old span { display: inline-block; min-inline-size: 9rem; font-weight: 600; }
+</style>

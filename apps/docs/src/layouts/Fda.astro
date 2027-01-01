@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Agency from './Agency.astro';
+import { agency } from '../lib/fda';
+import { agencyIn, also } from '../lib/fda-local';
+import type { Local } from '../lib/translated';
+/** Set lang on a page in Twi, Ewe or Hausa. */
+type Props = Omit<ComponentProps<typeof Agency>, 'agency'> & { lang?: Local };
+const { lang, ...rest } = Astro.props;
+---
+<Agency agency={lang ? agencyIn(lang) : { ...agency, also }} {...rest}><slot /><slot name="side" slot="side" /></Agency>

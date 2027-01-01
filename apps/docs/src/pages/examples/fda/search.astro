@@ -1,0 +1,6 @@
+---
+import Fda from '../../../layouts/Fda.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/fda';
+---
+<Fda title="Search" feedback={false}><SearchResults index={index} at={at} name="FDA" tryWords={'"recall" or "fees"'} /></Fda>

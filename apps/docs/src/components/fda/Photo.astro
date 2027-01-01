@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/fda/credits.json';
+interface Props { name: 'lab' | 'bench' | 'team' | 'building' | 'diapers' | 'omama' | 'galvus' | 'food' | 'shelf' | 'frozen'; sizes: string; eager?: boolean; alt?: string }
+const { name, sizes, eager, alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/fda/*.webp', { eager: true });
+const file = files[`../../assets/fda/${name}.webp`].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[400, 800, 1200, 1600].filter((w) => w <= file.width).concat(file.width < 800 ? [file.width] : [])} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} pictureAttributes={{ class: 'fda-picture' }} />
+<style is:global>.fda-picture { display: block; block-size: 100%; } .fda-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

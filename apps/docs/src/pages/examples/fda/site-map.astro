@@ -1,0 +1,7 @@
+---
+import Fda from '../../../layouts/Fda.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/fda';
+const groups = [...Object.values(sections), { title: 'Help', path: 'contact/', links: [{ label: 'Find an office', path: 'offices/' }, { label: 'Forms and documents', path: 'forms/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: [...stories].sort((a, b) => b.sort.localeCompare(a.sort)).map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Fda title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Fda>

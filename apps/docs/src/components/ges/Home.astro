@@ -1,0 +1,77 @@
+---
+// The home page, for every language. It starts from the path a child takes through school, as that is what most visits are about. News shows on the English page alone.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, NavigationList } from '@gsds/astro';
+import { stories } from '../../lib/ges';
+import { words, type Lang } from '../../lib/words';
+interface Props {
+  lang?: Lang; at: (path?: string) => string;
+  t: { h1: string; lede: string; go: string; more: string; path: { title: string; text: string; steps: string[][]; levels: string }; parents: { title: string; items: string[][] }; teachers: { title: string; items: string[][] }; ladder: { title: string; text: string; steps: string[][]; go: string; path: string }; news?: string; contact: string; visit?: string };
+  card: { phone: string; email: string; address: string };
+}
+const { lang = 'en', at, t, card } = Astro.props;
+const local = lang !== 'en', foot = words[lang].footer, bare = (w?: string) => w?.replace(/:$/, '');
+const labels = local ? { phone: bare(foot?.phone), email: bare(foot?.email), digitalAddress: foot?.digitalAddress, visit: t.visit } : { visit: 'Post' };
+const open = [3, 4];
+---
+<section class="hero"><div class="wrap">
+  <div class="words"><h1>{t.h1}</h1><p class="lede">{t.lede}</p><p class="site-go"><Button size="large" href={at(t.path.steps[4][2])} iconEnd="arrow-right">{t.go}</Button><a href={at(t.parents.items[0][1])}>{t.more}</a></p></div>
+  </div></section>
+
+<section class="path"><div class="wrap">
+  <div class="intro"><h2>{t.path.title}</h2><p>{t.path.text}</p></div>
+  <ol class="track">{t.path.steps.map(([title, note, path], i) => <li class:list={[open.includes(i) && 'key', i === open[1] && 'now']}>
+    <span class="num" aria-hidden="true">{i + 1}</span>
+    <h3>{i < 3 ? title : <a href={at(path)}>{title}</a>}</h3><p>{note}</p>
+  </li>)}</ol>
+  <p class="all"><a href={at(t.path.steps[0][2])}>{t.path.levels}<Icon name="arrow-right" /></a></p>
+</div></section>
+
+{!local && <div class="band"><Photo name="learners" sizes="100vw" /></div>}
+
+<section class="wrap groups">
+  <div class="panel for"><h2>{t.parents.title}</h2><ul>{t.parents.items.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul></div>
+  <div class="panel"><h2>{t.teachers.title}</h2><ul>{t.teachers.items.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul></div>
+</section>
+
+<section class="ladder"><div class="wrap">
+  <div class="intro"><h2>{t.ladder.title}</h2><p>{t.ladder.text}</p></div>
+  <ol>{t.ladder.steps.map(([title, note]) => <li><h3>{title}</h3><p>{note}</p></li>)}</ol>
+  <p class="site-go"><Button variant="secondary" href={at(t.ladder.path)} iconEnd="arrow-right">{t.ladder.go}</Button></p>
+</div></section>
+
+{!local && <section class="wrap part two">
+  <div class="picture"><Photo name="staff" sizes="(max-width: 56rem) 100vw, 50vw" /></div>
+  <div><h2>{t.news}</h2><NavigationList items={stories.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: s.when }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
+</section>}
+
+<section class="wrap part"><ContactDetails title={t.contact} level={2} {...card} words={labels} /></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .hero { background: var(--gs-color-surface); } .hero .wrap { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--gs-space-6); } .words { display: grid; justify-items: start; gap: var(--gs-space-5); max-inline-size: 52rem; } .hero h1 { max-inline-size: 18ch; } .path { background: var(--gs-color-surface); padding-block-start: var(--gs-space-6); }
+  .band + .groups { margin-block-start: var(--gs-space-8); } .band { block-size: clamp(14rem, 28vw, 26rem); overflow: hidden; } .band :global(picture), .band :global(img) { display: block; inline-size: 100%; block-size: 100%; } .band :global(img) { object-position: 50% 60%; }
+  .picture { aspect-ratio: 4 / 3; overflow: hidden; }
+  .path, .ladder, .part { padding-block: var(--gs-space-9); } .path .wrap { display: grid; gap: var(--gs-space-6); } .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
+  /* The path, from the first year to the senior high school, in one line. */
+  .track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gs-space-3); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+  .track li { position: relative; display: grid; align-content: start; gap: var(--gs-space-2); padding-block-start: var(--gs-space-8); padding-inline-end: var(--gs-space-3); }
+  .track li::before { content: ''; position: absolute; inset-block-start: 1.25rem; inset-inline: 0 calc(-1 * var(--gs-space-3)); block-size: 2px; background: var(--gs-color-border-strong, var(--gs-color-border)); } .track li:last-child::before { inset-inline-end: 0; }
+  .num { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; background: var(--gs-color-page); border: 2px solid var(--gs-color-action); color: var(--gs-color-action); font-weight: 700; font-variant-numeric: tabular-nums; z-index: 1; }
+  .track .key .num { background: var(--gs-color-block-gold); border-color: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .track .now .num { background: var(--gs-color-block-green); border-color: var(--gs-color-block-green); color: var(--gs-color-on-block); }
+  .track h3 { font-size: var(--gs-text-lg); line-height: 1.2; text-wrap: balance; } .track h3 a { color: var(--gs-color-text); text-decoration: none; } .track h3 a:hover { color: var(--gs-color-action); text-decoration: underline; } .track li p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .track h3 a::after { content: ''; position: absolute; inset: 0; }
+  .all a { display: inline-flex; align-items: center; gap: var(--gs-space-2); font-weight: 600; } .all :global(.gs-icon) { inline-size: 1.125rem; block-size: 1.125rem; }
+  .groups { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gs-space-5); padding-block-end: var(--gs-space-9); }
+  .panel { padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--gs-color-border); } .panel h2 { font-size: var(--gs-text-xl); margin-block-end: var(--gs-space-3); } .panel ul { margin: 0; padding: 0; list-style: none; }
+  .panel li { border-block-end: 1px solid var(--gs-color-border); } .panel li:last-child { border-block-end: 0; } .panel a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-3); color: var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 600; line-height: 1.25; text-decoration: none; } .panel a:hover { color: var(--gs-color-action); text-decoration: underline; } .panel :global(.gs-icon) { flex: none; color: var(--gs-color-action); }
+  .panel.for { background: var(--gs-color-block-green); border-color: transparent; color: var(--gs-color-on-block); } .panel.for li { border-color: rgb(255 255 255 / 0.3); } .panel.for a { color: inherit; } .panel.for a:hover { color: inherit; } .panel.for :global(.gs-icon) { color: inherit; }
+  .ladder { background: var(--gs-color-surface); } .ladder .wrap { display: grid; gap: var(--gs-space-6); } .ladder ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-4); margin: 0; padding: 0; list-style: none; counter-reset: rung; }
+  .ladder li { counter-increment: rung; position: relative; padding: var(--gs-space-4) var(--gs-space-4) var(--gs-space-4); background: var(--gs-color-page); border-block-start: 4px solid var(--gs-color-block-gold); } .ladder li::before { content: counter(rung); display: block; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); font-weight: 700; } .ladder li:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 50%; inset-inline-end: calc(-1 * var(--gs-space-4) - 1px); inline-size: var(--gs-space-4); block-size: 2px; background: var(--gs-color-text-muted); }
+  .ladder h3 { font-size: var(--gs-text-lg); } .ladder li p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .two .all { margin-block-start: var(--gs-space-4); }
+  @media (max-width: 62rem) { .band + .groups { margin-block-start: var(--gs-space-8); } .band { block-size: 14rem; } .two, .groups { grid-template-columns: minmax(0, 1fr); } .path, .ladder, .part { padding-block: var(--gs-space-8); } .ladder ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ladder li::after { display: none; } }
+  @media (max-width: 56rem) {
+    .track { grid-template-columns: minmax(0, 1fr); gap: 0; } .track li { padding: 0 0 var(--gs-space-5) 3.5rem; min-block-size: 3.5rem; } .track li::before { inset-block: 2.5rem 0; inset-inline: 1.2rem auto; inline-size: 2px; block-size: auto; } .track li:last-child::before { display: none; }
+  }
+  @media (max-width: 40rem) { .ladder ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

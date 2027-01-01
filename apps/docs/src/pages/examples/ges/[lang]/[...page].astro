@@ -1,0 +1,21 @@
+---
+// Every page in Twi, Ewe and Hausa. The words are in src/lib/ges-tw.ts, ges-ee.ts and ges-ha.ts.
+import Ges from '../../../../layouts/Ges.astro';
+import Home from '../../../../components/ges/Home.astro';
+import Blocks from '../../../../components/site/Blocks.astro';
+import CookieChoice from '../../../../components/site/CookieChoice.astro';
+import Accessibility from '../../../../components/site/Accessibility.astro';
+import { contact } from '../../../../lib/ges';
+import { atIn, card, facts, pageIn, pages, texts } from '../../../../lib/ges-local';
+import { local, type Local } from '../../../../lib/translated';
+export const getStaticPaths = () => local.flatMap((lang) => ['', ...pages].map((path) => ({ params: { lang, page: path.slice(0, -1) || undefined }, props: { lang, path } })));
+const { lang, path } = Astro.props as { lang: Local; path: string };
+const at = atIn(lang), page = path ? pageIn(lang, path) : undefined;
+const parts = page?.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : [])) ?? [];
+const quiet = ['cookies/', 'thanks/', 'contact/'].includes(path);
+---
+{page ? <Ges lang={lang} title={page.title} lede={page.lede} askCookies={path !== 'cookies/'} feedback={!quiet} toc={parts.length > 2 && !quiet ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  {path === 'cookies/' ? <CookieChoice name="gs-ges-cookies" lang={lang} />
+    : path === 'accessibility/' ? <Accessibility email={contact.email} phone={contact.phones[0]} lang={lang}><Blocks blocks={page.body} facts={facts} lang={lang} at={at} /></Accessibility>
+    : <Blocks blocks={page.body} facts={facts} lang={lang} at={at} contact={card()} />}
+</Ges> : <Ges lang={lang} title={texts[lang].home.h1} kind="home"><Home lang={lang} at={at} t={texts[lang].home} card={card()} /></Ges>}

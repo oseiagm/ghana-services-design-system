@@ -40,6 +40,7 @@ export const sections = {
   examples: { title: 'Example services', lede: 'Ghanaian public services, built with the design system.', items: [
     { label: 'National Identification Authority', path: '/examples/nia/', text: 'Get, replace or correct a Ghana Card. Also in Twi, Ewe and Hausa.' },
     { label: 'Electoral Commission', path: '/examples/ec/', text: 'Register to vote, fix your details, learn how to vote and see official results. Also in Twi, Ewe and Hausa.' },
+    { label: 'Ghana Education Service', path: '/examples/ges/', text: 'Schools, senior high placement, term dates, help for parents and how to report a problem. Also in Twi, Ewe and Hausa.' },
     { label: 'Ghana Revenue Authority', path: '/examples/gra/', text: 'What tax you owe, when it is due and how to pay, with customs too. Also in Twi, Ewe and Hausa.' },
     { label: 'Postal and Courier Services Regulatory Commission', path: '/examples/pcsrc/', text: 'Get help with a late, lost or damaged parcel, check a courier, or get a licence to deliver.' },
     { label: 'Cyber Security Authority', path: '/examples/csa/', text: 'Report a scam and see how each one works. Also in Twi, Ewe and Hausa.' },

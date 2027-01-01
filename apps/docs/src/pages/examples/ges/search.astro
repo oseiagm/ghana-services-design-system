@@ -1,0 +1,6 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/ges';
+---
+<Ges title="Search" feedback={false}><SearchResults index={index} at={at} name="GES" tryWords={'"placement" or "promotion"'} /></Ges>

@@ -1,0 +1,14 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import { Notice, SideNavigation } from '@gsds/astro';
+import { beside, contact, regions, tel } from '../../../lib/ges';
+---
+<Ges title="Regional offices" lede="GES has 16 regional directorates, one for each region. Each has a Regional Director, a phone number and an email address." trail={[{ label: 'Report a problem', path: 'report/' }]}>
+  <ul class="offices">{regions.map((r) => <li><h2>{r.name} Region</h2><p class="who">Director: {r.director}</p><p><a href={tel(r.phone)}>{r.phone}</a></p><p><a href={`mailto:${r.email}`}>{r.email}</a></p>{r.post && <p class="post">{r.post}</p>}</li>)}</ul>
+  <Notice title="Before you go"><p>Call first to check that the office can help, or call headquarters on <a href={tel(contact.phones[0])}>{contact.phones[0]}</a>. For a district office, ask your school.</p></Notice>
+  <SideNavigation slot="side" label="In this section" groups={beside('report', Astro.url.pathname)} />
+</Ges>
+<style>
+  ul.offices.offices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 var(--gs-space-7); padding: 0; list-style: none; max-inline-size: none; } .offices li { margin: 0; padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); }
+  .offices h2 { margin: 0 0 var(--gs-space-2); font-size: var(--gs-text-lg); } .offices p { margin: 0; overflow-wrap: anywhere; } .who { font-weight: 600; } .post { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+</style>

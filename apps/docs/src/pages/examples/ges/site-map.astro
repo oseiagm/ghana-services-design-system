@@ -1,0 +1,7 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/ges';
+const groups = [...Object.values(sections).map((s) => s.title === 'About GES' ? { ...s, links: [...s.links, { label: 'News', path: 'news/' }] } : s), { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Ges title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Ges>

@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/ges/credits.json';
+interface Props { name: 'hq' | 'learners' | 'staff' | 'kitchen' | 'training'; sizes: string; eager?: boolean; alt?: string }
+const { name, sizes, eager, alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/ges/*.webp', { eager: true });
+const file = files[`../../assets/ges/${name}.webp`].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[400, 800, 1200, 1600].filter((w) => w <= file.width).concat(file.width < 800 ? [file.width] : [])} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} pictureAttributes={{ class: 'ges-picture' }} />
+<style is:global>.ges-picture { display: block; block-size: 100%; } .ges-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

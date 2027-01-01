@@ -1,0 +1,20 @@
+---
+// The text pages in English. The words are in src/lib/ges-pages.ts.
+import Ges from '../../../layouts/Ges.astro';
+import Photo from '../../../components/ges/Photo.astro';
+import Blocks from '../../../components/site/Blocks.astro';
+import { Media, SideNavigation } from '@gsds/astro';
+import { at, beside, sections } from '../../../lib/ges';
+import { facts, pages, tables } from '../../../lib/ges-pages';
+export const getStaticPaths = () => Object.keys(pages).map((path) => ({ params: { page: path.slice(0, -1) }, props: { path } }));
+const { path } = Astro.props as { path: string };
+const page = pages[path], section = sections[page.section];
+const parts = page.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : []));
+const deep = path.split('/').length > 2;
+const trail = [...(section.path === path ? [] : [{ label: section.title, path: section.path }]), ...(deep ? [{ label: pages[path.split('/').slice(0, -2).join('/') + '/']?.title ?? '', path: path.split('/').slice(0, -2).join('/') + '/' }].filter((t) => t.label && t.path !== section.path) : [])];
+---
+<Ges title={page.title} lede={page.lede} trail={trail} toc={parts.length > 3 ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  {page.photo && <Media caption={page.photo.caption} credit="Picture: GES"><Photo name={page.photo.name as 'hq'} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <Blocks blocks={page.body} facts={facts} tables={tables} lang="en" at={at} />
+  <SideNavigation slot="side" label="In this section" groups={beside(page.section, Astro.url.pathname)} />
+</Ges>

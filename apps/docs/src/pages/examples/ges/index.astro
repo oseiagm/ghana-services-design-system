@@ -1,0 +1,17 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import Home from '../../../components/ges/Home.astro';
+import { at, contact } from '../../../lib/ges';
+const t = {
+  h1: 'Schools in Ghana, from kindergarten to senior high school', lede: 'Find out how a child moves on after the BECE, get help as a parent, and see who to tell when something is wrong at a school.', go: 'Senior high school placement', more: 'Help for parents',
+  path: { title: 'The path through school', text: 'Every child follows the same steps. The BECE and placement decide which senior high school, technical school or TVET institute comes next.', levels: 'About each level of school', steps: [
+    ['Kindergarten', 'The start of school', 'schools/'], ['Primary school', 'Learners move up each year', 'schools/'], ['Junior high school', 'Ends with the BECE exam', 'schools/'],
+    ['The BECE', '5 to 12 May 2027, set by WAEC', 'schools/dates/'], ['Placement', 'A computer places each candidate by merit', 'schools/placement/'], ['Senior high, technical or TVET', 'Check your place, then enrol', 'schools/placement/results/'],
+  ] },
+  parents: { title: 'For parents and guardians', items: [['Help for parents', 'parents/'], ['Choose 8 schools for senior high', 'schools/placement/choose/'], ['Free SHS and what a school may charge', 'parents/free-shs/'], ['Safety and bullying', 'parents/safety/'], ['Term dates and exams', 'schools/dates/']] },
+  teachers: { title: 'For teachers', items: [['Services for teachers', 'teachers/'], ['Promotion and ranks', 'teachers/promotion/'], ['Teaching jobs', 'teachers/jobs/'], ['Fake notices', 'report/fake-notices/']] },
+  ladder: { title: 'Something is wrong at a school?', text: 'Tell the school first. If that does not help, go one step up.', go: 'Report a problem at a school', path: 'report/', steps: [['The school head', 'Explain what happened and ask what will be done.'], ['The district education office', 'There are 261 of them.'], ['The regional directorate', '16 offices, with phone and email.'], ['GES headquarters', 'In Accra, by phone or email.']] },
+  news: 'News from GES', contact: 'Talk to GES',
+};
+---
+<Ges title="Ghana Education Service" kind="home"><Home at={at} t={t} card={{ phone: contact.phones[0], email: contact.email, address: contact.post }} /></Ges>

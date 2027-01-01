@@ -1,0 +1,9 @@
+---
+import Ges from '../../../../layouts/Ges.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, ges, stories } from '../../../../lib/ges';
+---
+<Ges title="News" lede="Announcements and stories from GES, in plain words.">
+  <NavigationList items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <p>See <a href={ges('articles.php')}>more articles on ges.gov.gh</a>.</p>
+</Ges>

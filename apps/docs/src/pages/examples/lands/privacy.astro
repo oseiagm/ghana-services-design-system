@@ -1,0 +1,15 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/lands';
+---
+<Lands title="Privacy" lede="You can use this website without telling us who you are.">
+  <h2>What we collect</h2>
+  <p>You do not need an account here. We do not use advertising cookies, and we do not follow you to other websites.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>Reports and applications</h2>
+  <p>This website never asks for your Ghana Card number, a password or a payment, and it does not take reports. To report a problem, use the phone number or email address on the page. Applications for a licence or a permit go to the agency, on its own website.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) protects information about you. To ask what the Ministry holds about you, email <a href={`mailto:${contact.email}?subject=Privacy`}>{contact.email}</a>. If you are not happy with the answer, you can complain to the Data Protection Commission.</p>
+</Lands>

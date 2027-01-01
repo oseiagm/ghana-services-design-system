@@ -1,0 +1,22 @@
+---
+// The text pages. The words are in src/lib/lands-pages.ts.
+import Lands from '../../../layouts/Lands.astro';
+import Blocks from '../../../components/lands/Blocks.astro';
+import Photo from '../../../components/lands/Photo.astro';
+import { Media, SideNavigation } from '@gsds/astro';
+import { at, beside, sections } from '../../../lib/lands';
+import { facts, pages } from '../../../lib/lands-pages';
+export const getStaticPaths = () => Object.keys(pages).map((path) => ({ params: { page: path.slice(0, -1) }, props: { path } }));
+const { path } = Astro.props as { path: string };
+const page = pages[path], section = sections[page.section];
+const parts = page.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : []));
+// A warning about danger stays first. The picture follows it.
+const warning = typeof page.body[0] === 'object' && 'notice' in page.body[0];
+const before = warning ? page.body.slice(0, 1) : [], after = warning ? page.body.slice(1) : page.body;
+---
+<Lands title={page.title} lede={page.lede} trail={section.path === path ? [] : [{ label: section.title, path: section.path }]} toc={parts.length > 3 ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  <Blocks blocks={before} facts={facts} lang="en" at={at} />
+  {page.photo && <Media caption={page.photo.caption} credit={page.photo.credit}><Photo name={page.photo.name} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <Blocks blocks={after} facts={facts} lang="en" at={at} />
+  <SideNavigation slot="side" label="In this section" groups={beside(page.section, Astro.url.pathname)} />
+</Lands>

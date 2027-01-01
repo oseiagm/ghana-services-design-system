@@ -1,0 +1,18 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { contact, forestryCommission, landsCommission, mineralsCommission, naimos, sites } from '../../../lib/lands';
+const mcRegional = ['Kumasi', 'Koforidua', 'Takoradi', 'Tamale'], mcDistrict = ['Akim Oda', 'Asankrangwa', 'Assin Fosu', 'Bibiani', 'Bolgatanga', 'Cape Coast', 'Dunkwa and Obuasi', 'Ho', 'Hohoe', 'Kenyasi', 'Konongo', 'Tarkwa', 'Wa'];
+const lcRegional = ['Greater Accra', 'Ashanti', 'Central', 'Eastern', 'Northern', 'Upper East', 'Upper West', 'Volta', 'Western', 'Western North', 'Brong Ahafo'];
+---
+<Lands title="Find an office" lede="The Ministry has one office. The Lands, Minerals and Forestry Commissions also have offices in the regions.">
+  <ContactDetails title="Ministry of Lands and Natural Resources" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <ContactDetails title="Lands Commission" level={2} phone={landsCommission.phone} hours={landsCommission.hours} email={landsCommission.email} address={landsCommission.address} />
+  <p>Regional Lands Commissions include: {lcRegional.join(', ')}. See <a href={sites.lands}>lc.gov.gh</a> for each one.</p>
+  <ContactDetails title="Minerals Commission" level={2} phone={mineralsCommission.phones[0]} address={`${mineralsCommission.address}. ${mineralsCommission.post}`} digitalAddress={mineralsCommission.digitalAddress} />
+  <p>A second number is {mineralsCommission.phones[1]}. Regional offices: {mcRegional.join(', ')}. District offices: {mcDistrict.join(', ')}. The <a href="https://www.mincom.gov.gh/contact-us/">Minerals Commission’s contact page</a> has the address of each.</p>
+  <ContactDetails title="Forestry Commission" level={2} phone={forestryCommission.phone} email={forestryCommission.email} address={forestryCommission.post} words={{ visit: 'Post' }} />
+  <p>The Forestry Commission’s Forest Services Division has regional and district offices. See <a href={sites.forestry}>fc.gov.gh</a>.</p>
+  <ContactDetails title="National Anti-Illegal Mining Operations Secretariat" level={2} phone={naimos.phone} email={naimos.emails[0]} address={naimos.address} digitalAddress={naimos.digitalAddress} />
+  <Notice title="Before you go"><p>Call first to check that the office can help you. Offices can move.</p></Notice>
+</Lands>

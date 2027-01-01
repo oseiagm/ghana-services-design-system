@@ -1,0 +1,12 @@
+{
+  "note": "Pictures and marks from mlnr.gov.gh, belonging to the Ministry of Lands and Natural Resources. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Ministry before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://mlnr.gov.gh/wp-content/themes/mlnr-theme/assets/images/Coat_of_arms_of_Ghana.png" },
+    "guards": { "alt": "Rows of Blue Water Guards in dark blue uniforms and boots stand on a green field, in front of long white buildings.", "from": "https://mlnr.gov.gh/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-18-at-11.33.29-AM-1.jpeg" },
+    "camp": { "alt": "A shelter of black plastic sheets and poles among trees, with a cooking pot, clothes and a yellow fuel can on the ground.", "from": "https://mlnr.gov.gh/wp-content/uploads/2026/08/17664f82-4069-4f2f-aab8-54a7ec6ee552.jpeg" },
+    "office": { "alt": "A tall building painted yellow and orange, with curved glass on the front and motorbikes parked outside.", "from": "https://mlnr.gov.gh/wp-content/uploads/2026/12/d5bd4000-ef45-49bd-9872-66b07673fa80-1.jpeg" },
+    "launch": { "alt": "Children in white Tree for Life T-shirts sit on the grass in front of a group of officials and chiefs, under a stage with a tree-planting banner.", "from": "https://mlnr.gov.gh/wp-content/uploads/2026/06/cf1b096f-9f4a-42ed-b8ea-855d7b4eabdf.jpg" },
+    "people": { "alt": "", "from": "https://mlnr.gov.gh/the-ministry/" }
+  }
+}

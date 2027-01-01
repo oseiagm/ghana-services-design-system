@@ -1,0 +1,14 @@
+---
+import Ppa from '../../../layouts/Ppa.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/ppa';
+const list = (items: string[]) => items.map((n, i) => ({ n, href: tel(n), join: i === 0 ? '' : i === items.length - 1 ? ' or ' : ', ' }));
+---
+<Ppa title="Contact" lede="Write, call or visit the head office in Accra.">
+  <ContactDetails title="Public Procurement Authority" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} />
+  <p>Other numbers: {list(contact.more).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}.</p>
+  <h2>Training</h2><p>Call {list(contact.training).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}, or write to <a href={`mailto:${contact.trainingEmail}`}>{contact.trainingEmail}</a>.</p>
+  <h2>Other offices</h2><p>PPA also has zonal offices in Kumasi and Takoradi. <a href={at('offices/')}>See the addresses</a>.</p>
+  <h2>A problem with a tender</h2><p>If you are a supplier, read <a href={at('complaints/')}>how to complain about a tender</a> first.</p>
+  <Notice title="Keep your details safe"><p>Do not send a password, a bank detail or a payment to anyone who says they act for PPA. Use only the addresses on this website.</p></Notice>
+</Ppa>

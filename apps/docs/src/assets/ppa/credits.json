@@ -1,0 +1,9 @@
+{
+  "note": "Pictures and the seal from ppa.gov.gh, belonging to the Public Procurement Authority. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Authority before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://www.ppa.gov.gh/logo.png" },
+    "office": { "alt": "A white sign for the Public Procurement Authority stands in front of a two-storey office building, with people and a car in the yard.", "from": "https://www.ppa.gov.gh/images/procurement/hero.png" },
+    "meeting": { "alt": "Officials sit around a long table in a meeting, with papers and bottles of water in front of them.", "from": "https://www.ppa.gov.gh/images/media/hero.jpg" }
+  }
+}

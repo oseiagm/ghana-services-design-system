@@ -1,0 +1,60 @@
+---
+// The home page. It starts from the two people who use PPA most: the firm that wants to sell, and the public body that has to buy by the rules.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, NavigationList } from '@gsds/astro';
+import { at, cedis, contact, lawNow, limits, services, stories } from '../../lib/ppa';
+const sell = [['Find open tenders', services.ghanepsTenders, true], ['See contracts that were awarded', services.ghanepsAwards, true], ['Register as a supplier', 'sell/register/'], ['Learn to use GHANEPS', 'sell/ghaneps/']] as const;
+const buy = [['Who can approve a purchase, and up to how much', 'rules/thresholds/'], ['The ways a public body may buy', 'rules/methods/'], ['Standard tender documents', 'documents/standard-tender/'], ['Training for procurement staff', 'training/']] as const;
+const href = (p: string, out?: boolean) => (out ? p : at(p));
+---
+<section class="intro"><div class="wrap">
+  <h1>Public money is spent by the rules</h1>
+  <p class="lede">The Public Procurement Authority makes sure that ministries, schools, hospitals and assemblies buy goods, works and services fairly and in the open.</p>
+  <p class="site-go"><Button size="large" href={services.ghanepsTenders} iconEnd="external">Find tenders</Button><Button size="large" variant="secondary" href={at('sell/register/')}>Register as a supplier</Button></p>
+</div></section>
+<div class="banner"><Photo name="office" sizes="100vw" eager alt="A white sign for the Public Procurement Authority stands in front of a two-storey office building." /></div>
+
+<section class="doors"><div class="wrap">
+  <div class="door"><h2>I want to sell to government</h2><ul>{sell.map(([label, path, out]) => <li><a href={href(path, out)}><span>{label}</span><Icon name={out ? 'external' : 'arrow-right'} /></a></li>)}</ul></div>
+  <div class="door"><h2>I work for a public body</h2><ul>{buy.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul></div>
+</div></section>
+
+<section class="limit"><div class="wrap">
+  <div class="big"><p class="fig">{cedis(limits.goods)}</p><p>The most that the head of a ministry, department or agency in Category A, B or C can approve for goods without a review committee. It was {cedis(limits.goodsBefore)} before February 2026.</p></div>
+  <div class="small"><p class="note">L.I. 2516, 2025. In force from 4 February 2026.</p>
+    <dl><div><dt>{cedis(limits.ictGoods)}</dt><dd>Goods above this go to international tender</dd></div><div><dt>{cedis(limits.ictWorks)}</dt><dd>Works above this go to international tender</dd></div></dl>
+    <p><a href={at('rules/thresholds/')}>All the money limits<Icon name="arrow-right" /></a></p></div>
+</div></section>
+
+<section class="wrap law"><h2>The law today</h2>
+  <ol>{lawNow.map((l) => <li><p class="year">{l.year}</p><h3>{l.name}</h3><p>{l.text}</p></li>)}</ol>
+  <p><a href={at('rules/law/')}>Read the law in force</a></p></section>
+
+<section class="complain"><div class="wrap">
+  <div><h2>Think a tender was unfair?</h2><p>You have 20 days from the day you found out to write to the head of the public body.</p><p><a href={at('complaints/')}>How to complain<Icon name="arrow-right" /></a></p></div>
+  <ol><li><strong>20 days</strong><span>Write to the head of the public body</span></li><li><strong>21 days</strong><span>The body must answer in writing</span></li><li><strong>21 days</strong><span>Ask PPA for a review if you get no answer, or you disagree</span></li></ol>
+</div></section>
+
+<section class="wrap news">
+  <div class="pic"><Photo name="meeting" sizes="(max-width: 56rem) 100vw, 40vw" /></div>
+  <div><h2>What has changed</h2><NavigationList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: s.when }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
+</section>
+
+<section class="wrap part"><ContactDetails title="Talk to PPA" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} /></section>
+
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .intro { padding-block: clamp(2.5rem, 6vw, 5rem) var(--gs-space-7); text-align: center; } .intro .wrap { display: grid; justify-items: center; gap: var(--gs-space-5); } .intro h1 { max-inline-size: 16ch; } .intro .lede { max-inline-size: 40rem; } .intro .site-go { justify-content: center; }
+  .banner { block-size: clamp(15rem, 40vw, 30rem); overflow: hidden; } .banner :global(img) { object-position: 70% 35%; }
+  .doors .wrap { display: grid; grid-template-columns: 1fr 1fr; } .door { padding: var(--gs-space-8) var(--gs-space-7) var(--gs-space-8) 0; } .door + .door { padding-inline: var(--gs-space-7) 0; border-inline-start: 1px solid var(--gs-color-border); }
+  .door ul { margin-block-start: var(--gs-space-4); padding: 0; list-style: none; } .door li { border-block-end: 1px solid var(--gs-color-border); } .door li:last-child { border-block-end: 0; }
+  .door a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-4); color: var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 600; text-decoration: none; } .door a:hover { color: var(--gs-color-action); text-decoration: underline; } .door :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+  .limit { background: var(--gs-color-block-green); color: var(--gs-color-on-block); padding-block: var(--gs-space-9); } .limit .wrap { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gs-space-8); align-items: end; }
+  .fig { font-size: clamp(3rem, 2rem + 6vw, 6.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; margin-block-end: var(--gs-space-4); } .big p:last-child { max-inline-size: 36rem; font-size: var(--gs-text-lg); }
+  .note { font-size: var(--gs-text-sm); opacity: 0.85; } .limit dl { display: grid; gap: var(--gs-space-4); margin-block: var(--gs-space-4); } .limit dt { font-size: var(--gs-text-2xl); font-weight: 700; line-height: 1.1; } .limit dd { margin: 0; } .limit :global(a) { color: inherit; font-weight: 700; } .limit :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .law { padding-block: var(--gs-space-9); } .law ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-5); margin-block: var(--gs-space-6); padding: 0; list-style: none; } .law li { padding-block-start: var(--gs-space-4); border-block-start: 3px solid var(--gs-color-block-green); } .law li:last-child { border-block-start-color: var(--gs-color-block-gold); } .year { font-size: var(--gs-text-2xl); font-weight: 700; letter-spacing: -0.02em; } .law h3 { font-size: var(--gs-text-lg); line-height: 1.25; margin-block: var(--gs-space-2); }
+  .complain { background: var(--gs-color-surface); padding-block: var(--gs-space-8); } .complain .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .complain ol { display: grid; gap: var(--gs-space-3); margin: 0; padding: 0; list-style: none; } .complain li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--gs-space-4); align-items: center; padding: var(--gs-space-4); background: var(--gs-color-page); box-shadow: var(--gs-shadow-card); } .complain strong { font-size: var(--gs-text-xl); } .complain :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .news { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gs-space-8); align-items: center; padding-block: var(--gs-space-9); } .pic { aspect-ratio: 4 / 3; overflow: hidden; } .all { margin-block-start: var(--gs-space-4); } .part { padding-block: 0 var(--gs-space-9); }
+  @media (max-width: 62rem) { .limit .wrap, .complain .wrap, .news { grid-template-columns: minmax(0, 1fr); } .law ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 48rem) { .doors .wrap { grid-template-columns: minmax(0, 1fr); } .door, .door + .door { padding: var(--gs-space-7) 0 var(--gs-space-3); border-inline-start: 0; } .door + .door { border-block-start: 1px solid var(--gs-color-border); } .law ol { grid-template-columns: minmax(0, 1fr); } .complain li { grid-template-columns: 5rem minmax(0, 1fr); } }
+</style>

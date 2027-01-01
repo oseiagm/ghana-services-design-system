@@ -1,0 +1,15 @@
+---
+import Ppa from '../../../../layouts/Ppa.astro';
+import { SideNavigation } from '@gsds/astro';
+import { at, beside, formerCeos, formerChairs, leaders } from '../../../../lib/ppa';
+---
+<Ppa title="Leadership" lede="The Chief Executive runs PPA from day to day. The Board sets its direction." trail={[{ label: 'About PPA', path: 'about/' }]}>
+  <ul class="site-rows now">
+    <li><h2>{leaders.ceo.name}</h2><p class="role">{leaders.ceo.role}</p><p>Runs the Secretariat and puts the decisions of the Board into action.</p></li>
+    <li><h2>{leaders.chair.name}</h2><p class="role">{leaders.chair.role}</p><p>The Board guides the work of the Authority and approves its policies.</p></li>
+  </ul>
+  <h2>Earlier chairs</h2><ul class="site-rows">{formerChairs.slice(1).map(([n, y]) => <li><strong>{n}</strong><span>{y}</span></li>)}</ul>
+  <h2>Earlier Chief Executives</h2><ul class="site-rows">{formerCeos.map(([n, y]) => <li><strong>{n}</strong><span>{y}</span></li>)}</ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Ppa>
+<style>.role { color: var(--gs-color-text-muted); font-weight: 600; } ul.now.now h2 { margin: 0; font-size: var(--gs-text-xl); }</style>

@@ -1,0 +1,9 @@
+---
+import Ppa from '../../../../layouts/Ppa.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, ppa, stories } from '../../../../lib/ppa';
+---
+<Ppa title="News" lede="Changes to the rules for public buying, in plain words.">
+  <NavigationList items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <p>See more on <a href={ppa('media/news')}>PPA’s news page</a>.</p>
+</Ppa>

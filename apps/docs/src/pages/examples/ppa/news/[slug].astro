@@ -1,0 +1,15 @@
+---
+import Ppa from '../../../../layouts/Ppa.astro';
+import { Button, NavigationList, Share } from '@gsds/astro';
+import { at, stories } from '../../../../lib/ppa';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof stories)[number] };
+---
+<Ppa title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when">{s.when}</p>
+  {s.body.map((b) => <p>{b}</p>)}
+  <p class="site-go"><Button variant="secondary" href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button><a href={s.source.href}>{s.source.label}</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side"><h2>More news</h2><NavigationList items={stories.filter((x) => x !== s).slice(0, 3).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`) }))} /></div>
+</Ppa>
+<style>.when { color: var(--gs-color-text-muted); } div > h2 { font-size: var(--gs-text-xl); }</style>

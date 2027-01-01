@@ -1,0 +1,6 @@
+---
+import Ppa from '../../../layouts/Ppa.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/ppa';
+---
+<Ppa title="Search" feedback={false}><SearchResults index={index} at={at} name="PPA" tryWords={'"tender" or "limit"'} /></Ppa>

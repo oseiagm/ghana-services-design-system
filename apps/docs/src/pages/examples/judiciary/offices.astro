@@ -1,0 +1,28 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import Photo from '../../../components/judiciary/Photo.astro';
+import { Notice, Media } from '@gsds/astro';
+import { at, contact, judiciary, registries, tel } from '../../../lib/judiciary';
+const divisions = ['Land', 'Criminal', 'Probate and administration', 'Divorce and matrimonial', 'Labour', 'Commercial', 'Financial and economic crime', 'General jurisdiction'];
+---
+<Judiciary title="Find a court" lede="Courts sit in every region. Accra has a large complex that holds all of its High Courts.">
+  <h2>Where the courts are</h2>
+  <ul>
+    <li>The <strong>Supreme Court</strong> sits in Accra only.</li>
+    <li>The <strong>Court of Appeal</strong> sits in Accra and Kumasi.</li>
+    <li>The <strong>High Court</strong> sits in the regional capitals.</li>
+    <li>The <strong>Circuit Court</strong> sits in the regional capitals and some district capitals.</li>
+    <li>The <strong>District Court</strong> sits in most districts.</li>
+  </ul>
+  <p><a href={at('courts/')}>Which court hears what</a>. To see the courts in your region, use the lists on judicial.gov.gh: <a href={judiciary('index.php/explore/courts-coverage-area')}>the area that each court covers</a>, and <a href={judiciary('index.php/explore/regional-court-codes')}>the court codes of each region</a>.</p>
+  <h2>Email a registry</h2>
+  <p>Each court has its own registry email address. The Judicial Service publishes <a href={judiciary('jsfiles/courtemails.pdf')}>the full list</a>, with the region, the court and the town. Three of them are:</p>
+  <ul>{registries.map((r) => <li>{r.court}: <a href={`mailto:${r.email}`}>{r.email}</a></li>)}</ul>
+  <h2>The Law Court Complex, Accra</h2>
+  <Media caption="The Law Court Complex in Accra." credit="Picture: Judicial Service of Ghana"><Photo name="complex" sizes="(max-width: 62rem) 100vw, 45rem" position="50% 40%" /></Media>
+  <p>The complex has 43 courtrooms, for all the High Courts in Accra. Its 4 registries are for land, human rights, commercial and general jurisdiction cases. It has 8 divisions:</p>
+  <ul class="divisions">{divisions.map((d) => <li>{d}</li>)}</ul>
+  <p>It also has a library, a business centre for copying and printing, two commissioners for oaths, a waiting room for children who come to court, a room for the ADR Secretariat and a video conference room. Call <a href={tel(contact.complexPhones[0])}>{contact.complexPhones[0]}</a>.</p>
+  <Notice title="Before you go"><p>Call the registry of your court first. Sittings can change, and a court may have moved. The <a href={at('courts/sittings/')}>page on sittings</a> explains cause lists.</p></Notice>
+</Judiciary>
+<style>ul.divisions.divisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 var(--gs-space-6); } </style>

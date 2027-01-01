@@ -1,0 +1,9 @@
+---
+import Judiciary from '../../../../layouts/Judiciary.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, judiciary, stories } from '../../../../lib/judiciary';
+---
+<Judiciary title="News" lede="What is new in the Judiciary, newest first.">
+  <NavigationList items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <p>See <a href={judiciary('index.php/publications/news-publications/js-latest-news')}>more news on judicial.gov.gh</a>.</p>
+</Judiciary>

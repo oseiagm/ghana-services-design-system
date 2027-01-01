@@ -1,0 +1,16 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import { Icon } from '@gsds/astro';
+import { at, directions, files, judiciary, reports } from '../../../lib/judiciary';
+const groups = [
+  { title: 'Court forms', items: [{ label: 'E-forms for the High Court and for domestic violence', href: judiciary('index.php/e-services/e-forms'), note: 'Probate, adoption, bonds, writs and protection orders' }, { label: 'Booking form for a virtual hearing', href: files.virtualForm, note: 'PDF' }, { label: 'Email addresses of the courts', href: files.courtEmails, note: 'PDF' }] },
+  { title: 'Rules and practice directions', items: [{ label: 'Supreme Court Rules', href: files.rules, note: 'PDF' }, ...directions.map((d) => ({ label: d.label, href: d.href, note: d.note ? `PDF, ${d.note}` : 'PDF' }))] },
+  { title: 'Conduct and openness', items: [{ label: 'Code of conduct for judges and magistrates', href: files.conduct, note: 'PDF' }, { label: 'Code of ethics for Judicial Service staff', href: files.ethics, note: 'PDF' }, { label: 'Right to Information manual', href: files.rti, note: 'PDF, 2026' }, { label: 'Anti-corruption action plan', href: files.plan, note: 'PDF' }] },
+  { title: 'Reports and numbers', items: reports.map((r) => ({ ...r, note: 'PDF' })) },
+];
+---
+<Judiciary title="Forms and documents" lede="Court forms, rules, practice directions and reports from the Judicial Service.">
+  <p>Court staff cannot fill in a form for you or say which one you need. <a href={at('help/legal-aid/')}>Free legal help</a> is there if you cannot pay a lawyer.</p>
+  {groups.map((g) => <><h2>{g.title}</h2><ul class="site-rows">{g.items.map((f) => <li class="file"><Icon name="download" /><div><a href={f.href}>{f.label}</a><p>{f.note}</p></div></li>)}</ul></>)}
+</Judiciary>
+<style>.file.file { display: flex; gap: var(--gs-space-3); } .file :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); } .file a { font-weight: 600; } .file p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

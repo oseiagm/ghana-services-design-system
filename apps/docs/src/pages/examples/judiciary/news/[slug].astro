@@ -1,0 +1,18 @@
+---
+import Judiciary from '../../../../layouts/Judiciary.astro';
+import Photo from '../../../../components/judiciary/Photo.astro';
+import { Button, Media, NavigationList, Share } from '@gsds/astro';
+import { at, stories } from '../../../../lib/judiciary';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof stories)[number] };
+const caption = { 'legal-year': 'Judges walk to the church service that opens the legal year.', court: 'The Supreme Court building in Accra.' } as Record<string, string>;
+---
+<Judiciary title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when">{s.when}</p>
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.photo && <Media caption={caption[s.photo]} credit="Picture: Judicial Service of Ghana"><Photo name={s.photo as 'court'} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <p class="site-go"><Button variant="secondary" href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button><a href={s.from}>Read the full story on judicial.gov.gh</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side"><h2>More news</h2><NavigationList items={stories.filter((x) => x !== s).slice(0, 3).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`) }))} /></div>
+</Judiciary>
+<style>.when { color: var(--gs-color-text-muted); } div > h2 { font-size: var(--gs-text-xl); }</style>

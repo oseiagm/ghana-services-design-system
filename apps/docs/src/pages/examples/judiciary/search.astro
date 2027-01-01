@@ -1,0 +1,6 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/judiciary';
+---
+<Judiciary title="Search" feedback={false}><SearchResults index={index} at={at} name="the Judiciary" tryWords={'"probate" or "fees"'} /></Judiciary>

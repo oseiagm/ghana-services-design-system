@@ -1,0 +1,6 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact, ejustice } from '../../../lib/judiciary';
+---
+<Judiciary title="Accessibility" lede="We want as many people as possible to be able to use this website."><Accessibility email={ejustice.email} phone={contact.complexPhones[0]}><p>The forms, rules and reports are PDF files from judicial.gov.gh. Some are scanned, which can be hard to use with a screen reader. Ask for another format.</p></Accessibility></Judiciary>

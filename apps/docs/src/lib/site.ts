@@ -58,6 +58,7 @@ export const sections = {
     { label: 'Ministry of Foreign Affairs', path: '/examples/foreign-affairs/', text: 'Passports, visas and help abroad, in five languages.' },
     { label: 'Ghana Tourism Authority', path: '/examples/tourism/', text: 'Places to visit and festivals. Also in French, German and Chinese.' },
     { label: 'Ministry of Health', path: '/examples/health/', text: 'Getting care and health programmes. Also in Twi, Ewe and Hausa.' },
+    { label: 'Judicial Service of Ghana', path: '/examples/judiciary/', text: 'Ghana’s courts. Find the right court, learn how a case works, see the fees, and get free legal help.' },
     { label: 'Ministry of Finance', path: '/examples/finance/', text: 'The national budget, explained with key figures.' },
     { label: 'Parliament of Ghana', path: '/examples/parliament/', text: 'How laws are made, who sits in Parliament, and how to take part.' },
     { label: 'Ghana Statistical Service', path: '/examples/statistics-service/', text: 'Prices, growth and population, with charts and tables.' },

@@ -2,6 +2,7 @@
 export const icons = {
   'arrow-left': 'M20 12H5M11 5l-7 7 7 7',
   'arrow-right': 'M4 12h15M13 5l7 7-7 7',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z',
   'chevron-down': 'M5 9l7 7 7-7',
   'chevron-right': 'M9 5l7 7-7 7',
   check: 'M4 12.5l5.5 5.5L20 7',
@@ -30,3 +31,5 @@ export const icons = {
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19',
   moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
 };
+/** Icons that point along the line of text. They turn round in Arabic and other languages that read from right to left. */
+export const turns = ['arrow-left', 'arrow-right', 'chevron-right', 'external', 'list'];

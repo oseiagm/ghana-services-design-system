@@ -1,11 +1,17 @@
 ---
+import Icon from './Icon.astro';
 interface Props {
   label?: string;
+  /** Puts the languages in a list that opens. Use it for three or more, or in a narrow place such as the top of a header. */
+  menu?: boolean;
   /** code is the language tag, such as en, tw, ee, gaa or dag. name is what speakers call it. */
   languages: { code: string; name: string; href: string; current?: boolean }[];
 }
-const { languages, label = 'Language' } = Astro.props;
+const { languages, label = 'Language', menu } = Astro.props;
+const now = languages.find((l) => l.current);
 ---
-<nav class="gs-languages" aria-label={label}>
-  <ul>{languages.map((l) => <li><a href={l.href} lang={l.code} hreflang={l.code} aria-current={l.current ? 'true' : undefined}>{l.name}</a></li>)}</ul>
+<nav class:list={['gs-languages', menu && 'gs-languages--menu']} aria-label={label}>
+  {menu
+    ? <details data-gs-menu><summary><Icon name="globe" /><span class="gs-visually-hidden">{label} </span>{now ? <span lang={now.code}>{now.name}</span> : label}<Icon name="chevron-down" /></summary><ul>{languages.map((l) => <li><a href={l.href} lang={l.code} hreflang={l.code} aria-current={l.current ? 'true' : undefined}>{l.name}{l.current && <Icon name="check" />}</a></li>)}</ul></details>
+    : <ul>{languages.map((l) => <li><a href={l.href} lang={l.code} hreflang={l.code} aria-current={l.current ? 'true' : undefined}>{l.name}</a></li>)}</ul>}
 </nav>

@@ -1,1 +1,1 @@
-export { icons } from '@gsds/core/icons';
+export { icons, turns } from '@gsds/core/icons';

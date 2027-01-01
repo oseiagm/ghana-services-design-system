@@ -1,16 +1,25 @@
 ---
 import Button from './Button.astro';
+const english = { label: 'Feedback', question: 'Was this page useful?', yes: 'Yes', no: 'No', problem: 'Report a problem with this page' };
 interface Props {
+  /** The built-in words, for a page in another language. Give only the ones to change. */
+  words?: Partial<typeof english>;
   /** Where the answer is sent. */
   action: string;
   question?: string;
   /** A page where people can report something that is wrong. */
   problemHref?: string;
+  /** Said in place of the question after people answer. Without it, they go to the page at action. */
+  thanks?: { title: string; text?: string };
+  /** As wide as the page, to sit on the footer with no space between them. */
+  wide?: boolean;
 }
-const { action, question = 'Was this page useful?', problemHref } = Astro.props;
+const { action, question, problemHref, thanks, wide, words } = Astro.props;
+const say = { ...english, ...words };
 ---
-<form class="gs-feedback" method="post" action={action} aria-label="Feedback">
-  <p>{question}</p>
-  <div class="gs-feedback__answers"><Button type="submit" name="useful" value="yes" variant="secondary">Yes</Button><Button type="submit" name="useful" value="no" variant="secondary">No</Button></div>
-  {problemHref && <a href={problemHref}>Report a problem with this page</a>}
+<form class={wide ? 'gs-feedback gs-feedback--wide' : 'gs-feedback'} method="post" action={action} aria-label={say.label} data-gs-feedback={thanks && ''}>
+  <p>{question ?? say.question}</p>
+  <div class="gs-feedback__answers"><Button type="submit" name="useful" value="yes" variant="secondary">{say.yes}</Button><Button type="submit" name="useful" value="no" variant="secondary">{say.no}</Button></div>
+  {problemHref && <a href={problemHref}>{say.problem}</a>}
+  {thanks && <div class="gs-feedback__thanks" tabindex="-1" hidden><p><strong>{thanks.title}</strong></p>{thanks.text && <p>{thanks.text}</p>}</div>}
 </form>

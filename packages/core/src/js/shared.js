@@ -77,3 +77,15 @@ export function onThreeShifts(go) {
   document.addEventListener('keyup', press);
   return () => { clearTimeout(timer); document.removeEventListener('keyup', press); };
 }
+
+/**
+ * Sends the answer to "Was this page useful?" without leaving the page. False means it may not have arrived.
+ * A page that wants to send the answer itself can cancel the "gs:feedback" event.
+ * @param {HTMLFormElement} form
+ * @param {HTMLElement | null} button The one that was pressed.
+ */
+export async function sendAnswer(form, button) {
+  const answer = button instanceof HTMLButtonElement ? button.value : '';
+  if (!form.dispatchEvent(new CustomEvent('gs:feedback', { bubbles: true, cancelable: true, detail: { answer } }))) return true;
+  try { return (await fetch(form.action, { method: 'POST', body: new URLSearchParams({ useful: answer }) })).ok; } catch { return false; }
+}

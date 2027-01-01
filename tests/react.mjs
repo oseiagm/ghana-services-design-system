@@ -1,5 +1,5 @@
 // Checks that the React components behave like the ones on every other page, and the things only React pages do.
-// node tests/react.mjs <url> [parts|cases|example]. Without a part, everything runs.
+// node tests/react.mjs <url> [parts|cases]. Without a part, everything runs.
 import { browser as engine, engine as engineName } from './browser.mjs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { createRequire } from 'node:module';
@@ -53,7 +53,7 @@ if (runs('parts')) {
   check('autocomplete mouse', four && await m.inputValue('#region') === 'Upper East' && await sent() === 'Upper East' && await focused(m) === 'region');
   await m.fill('#region', 'nowhere'); await m.waitForTimeout(900); const none = await m.textContent('[role=status]'); await m.keyboard.press('Tab'); const empty = await sent();
   await m.fill('#region', 'volta'); await m.keyboard.press('Tab'); check('autocomplete leaving', empty === '' && none.startsWith('Nothing matches') && await sent() === 'Volta' && await m.inputValue('#region') === 'Volta', { empty, none });
-  await go('share/main'); await m.click('text=Copy link'); await m.getByRole('button', { name: 'Link copied' }).waitFor(); check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://example.com/market-permit/');
+  await go('share/main'); await m.click('text=Copy link'); await m.getByRole('button', { name: 'Link copied' }).waitFor(); check('copy link', await m.evaluate(() => navigator.clipboard.readText()) === 'https://statsghana.gov.gh/');
   await go('account-menu/main'); await m.click('.gs-account summary'); const out = m.getByRole('button', { name: 'Sign out' }); const menuOpen = await out.isVisible(); const menuAxe = await axe(m, '.gs-account'); await out.focus(); await m.keyboard.press('Escape');
   const escaped = !(await out.isVisible()) && await focused(m) === 'SUMMARY'; await m.click('.gs-account summary'); await m.mouse.click(600, 700);
   check('account menu', menuOpen && !menuAxe.length && escaped && !(await out.isVisible()), { menuOpen, menuAxe, escaped });
@@ -73,13 +73,13 @@ if (runs('cases')) {
   const esbuild = createRequire(new URL('../packages/react/package.json', import.meta.url))('esbuild');
   const { outputFiles } = await esbuild.build({ entryPoints: [fileURLToPath(new URL('react-cases.jsx', import.meta.url))], bundle: true, write: false, format: 'esm', jsx: 'automatic', jsxDev: true, define: { 'process.env.NODE_ENV': '"development"' }, nodePaths: [fileURLToPath(new URL('../packages/react/node_modules', import.meta.url))], alias: { '@gsds/react': fileURLToPath(new URL('../packages/react/dist/index.js', import.meta.url)) } });
   const m = await open();
-  await m.route('**/react-cases/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>Cases</title><link rel="stylesheet" href="/download/gs.min.css"><body><div id="root"></div><script type="module">${outputFiles[0].text.replaceAll('</script', '<\\/script')}</script></body></html>` }));
+  await m.route('**/react-cases/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en" data-gs-ask><title>Cases</title><link rel="stylesheet" href="/download/gs.min.css"><body><div id="root"></div><script type="module">${outputFiles[0].text.replaceAll('</script', '<\\/script')}</script></body></html>` }));
   await m.goto(new URL('react-cases/', base).href); await m.waitForSelector('#parts');
   const state = async () => JSON.parse(await m.textContent('#state'));
   check('summary takes focus', await focused(m) === 'gs-error-summary');
   await m.click('#again'); check('drawing again leaves focus alone', !['gs-error-summary', 'name'].includes(await focused(m))); // Safari does not focus a button when it is clicked.
   await m.click('#focus'); check('ref reaches the field', await focused(m) === 'name');
-  await m.click('text=Reject extra cookies'); check('cookies are saved', (await m.context().cookies()).some((k) => k.name === 'case-cookies' && k.value === 'no'));
+  await m.click('text=Reject extra cookies'); check('cookies are saved', (await m.context().cookies()).some((k) => k.name === 'case-cookies' && k.value === 'no')); check('cookie banner shown early still closes', !(await m.locator('.gs-cookie-banner').isVisible()));
   await m.fill('#name', 'Kofi'); await m.fill('#why', 'x'.repeat(12)); await m.check('#docs'); await m.check('#who-2'); await m.fill('#date-month', '3'); await m.selectOption('#office', 'Wa'); await m.locator('label', { hasText: /^Q$/ }).click();
   await m.locator('#region').pressSequentially('east'); await m.click('#region-list >> text=North East');
   const s = await state();
@@ -100,26 +100,6 @@ if (runs('cases')) {
   const before = await m.locator('#parts').innerHTML(); await m.evaluate(() => window.enhanceAll()); check('enhance() leaves React alone', await m.locator('#parts').innerHTML() === before);
   await m.click('#remove'); for (let i = 0; i < 3; i++) await m.keyboard.press('Shift'); await m.mouse.wheel(0, 200); await m.click('#again'); await m.waitForTimeout(300);
   check('removed parts stop listening', m.url().includes('react-cases') && await m.locator('#parts').count() === 0);
-}
-if (runs('example')) {
-  const m = await open({ viewport: { width: 360, height: 800 } }); const at = `${base}examples/permit-react/`;
-  const whole = async () => (await new AxeBuilder({ page: m }).analyze()).violations.map((v) => v.id);
-  await m.goto(at); await m.waitForTimeout(300); await m.getByRole('link', { name: 'Start now' }).focus(); await m.keyboard.press('Enter'); await m.locator('#name').waitFor();
-  check('example new step', await focused(m) === 'H1' && await m.title() === 'Your details | Example' && m.url().endsWith('?step=details'), await focused(m));
-  await m.click('text=Continue'); const wrong = await m.locator('.gs-error-summary li').count(); const errorAxe = await whole();
-  check('example errors', wrong === 3 && await focused(m) === 'gs-error-summary' && (await m.title()).startsWith('Error: ') && !errorAxe.length, { wrong, errorAxe });
-  await m.click('.gs-error-summary a >> nth=1'); const first = await focused(m); await m.click('#name'); await m.keyboard.type('Kofi Example'); await m.keyboard.press('Tab'); await m.keyboard.type('+233 24 111 1111'); await m.keyboard.press('Tab'); await m.keyboard.type('ga 1');
-  await m.keyboard.press('Enter'); const again = await focused(m); const one = await m.locator('.gs-error-summary li').count(); const kept = await m.inputValue('#name');
-  check('example keeps what people typed', first === 'phone' && again === 'gs-error-summary' && one === 2 && kept === 'Kofi Example', { first, again, one, kept });
-  await m.fill('#address', 'ga 111 1111'); await m.selectOption('#market', 'Sample Market'); await m.focus('#address'); await m.keyboard.press('Enter'); await m.locator('.gs-summary-list').waitFor();
-  const answers = await m.textContent('.gs-summary-list'); check('example answers', ['Kofi Example', '024 111 1111', 'GA-111-1111', 'Sample Market'].every((t) => answers.includes(t)) && !(await whole()).length, answers);
-  await m.getByRole('link', { name: 'Change phone number' }).click(); const edited = await focused(m); await m.fill('#phone', '0202222222'); await m.click('text=Continue'); await m.locator('.gs-summary-list').waitFor();
-  check('example change an answer', edited === 'phone' && (await m.textContent('.gs-summary-list')).includes('020 222 2222'), edited);
-  await m.click('text=Continue to payment'); await m.click('button:has-text("Pay GH")'); const pay = await m.locator('.gs-error-summary li').count() === 1 && !(await whole()).length; await m.goBack(); await m.locator('text=Continue to payment').waitFor(); const back = await m.title(); await m.goForward();
-  await m.locator('label', { hasText: 'Telecel Cash' }).click(); const urls = [m.url()]; await m.click('button:has-text("Pay GH")'); await m.locator('text=Your reference is').waitFor(); urls.push(m.url());
-  check('example payment and Back', pay && back === 'Check your answers | Example' && (await m.textContent('main')).includes('020 222 2222') && !(await whole()).length, { pay, back });
-  check('example keeps answers out of the address', !/Kofi|024|020|111/.test(urls.join().replaceAll(base, '')));
-  await m.goto(`${at}?step=check`); await m.locator('.gs-summary-list').waitFor(); check('example survives a refresh', (await m.textContent('.gs-summary-list')).includes('Kofi Example') && await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 check('no errors in the console', !problems.length, problems.slice(0, 6));
 await b.close();

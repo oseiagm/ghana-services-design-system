@@ -1,0 +1,6 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/lands';
+---
+<Lands title="Search" feedback={false}><SearchResults index={index} at={at} name="the Ministry" tryWords={'"licence" or "timber"'} /></Lands>

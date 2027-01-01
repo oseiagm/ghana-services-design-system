@@ -1,0 +1,12 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact } from '../../../lib/lands';
+---
+<Lands title="Contact" lede="The Ministry’s office is open Monday to Friday, 8am to 5pm.">
+  <ContactDetails title="Ministry of Lands and Natural Resources" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <h2>Write</h2><p>Post goes to {contact.post}.</p>
+  <h2>For a permit, a licence or a land record</h2><p>The Ministry does not issue them. <a href={at('who/')}>Find the agency that does</a>.</p>
+  <h2>Something went wrong</h2><p><a href={at('about/complaints/')}>Make a complaint or send a petition</a>. To report illegal mining, illegal logging or a land problem, <a href={at('report/')}>go to the reporting page</a>.</p>
+  <Notice title="Keep your details safe"><p>Do not send your bank details or a code from your phone to anyone who says they work for the Ministry.</p></Notice>
+</Lands>

@@ -1,0 +1,7 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/lands';
+const groups = [...Object.values(sections), { title: 'More', links: [{ label: 'Documents', path: 'documents/' }, { label: 'Find an office', path: 'offices/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Lands title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Lands>

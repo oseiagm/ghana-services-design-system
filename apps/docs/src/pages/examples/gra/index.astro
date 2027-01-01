@@ -1,0 +1,13 @@
+---
+import Gra from '../../../layouts/Gra.astro';
+import Home from '../../../components/gra/Home.astro';
+import { at, contact, deadlines } from '../../../lib/gra';
+const t = {
+  h1: 'Know what you owe, and when', lede: 'File your return, pay your tax and get help, all in one place.', go: 'File and pay', account: 'Set up your online account',
+  due: { title: 'Dates to remember', items: deadlines.map((d) => [d.day, d.when, d.title, d.path]), more: 'All dates for the year' },
+  who: { title: 'Find your tax', items: [['I work for an employer', 'taxes/paye/'], ['I work for myself', 'taxes/self-employed/'], ['I run a company', 'taxes/company/'], ['I rent out a house or shop', 'taxes/rent/'], ['I drive a taxi, trotro or truck', 'taxes/vehicle/'], ['I am bringing goods into Ghana', 'customs/']] },
+  pay: { title: 'You pay nothing on the first GH₵ 588 a month', text: 'After that, the rate goes up in steps. You pay each rate only on the money inside that step. Above GH₵ 50,000 a month, the rate is 35%.', free: 'No tax', upTo: 'Up to', go: 'Work out the tax on your salary' },
+  safe: { title: 'Pay GRA, not a person', text: 'Use the portal, *222#, a bank or a GRA office, and always get a receipt. Not sure about an officer? Call [0800 900 110](tel:0800900110). It is free.', go: 'How to pay safely' }, contact: 'Talk to GRA',
+};
+---
+<Gra title="Ghana Revenue Authority" kind="home"><Home at={at} t={t} card={contact} /></Gra>

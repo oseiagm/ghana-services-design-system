@@ -1,0 +1,15 @@
+---
+import Gra from '../../../layouts/Gra.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/gra';
+const list = (items: string[], href: (n: string) => string) => items.map((n, i) => ({ n, href: href(n), join: i === 0 ? '' : i === items.length - 1 ? ' or ' : ', ' }));
+---
+<Gra title="Contact" lede="Calls to the main number are free.">
+  <ContactDetails title="Ghana Revenue Authority" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <h2>WhatsApp</h2><p>Send a message to {list(contact.whatsapp, (n) => `https://wa.me/233${n.replaceAll(' ', '').slice(1)}`).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}.</p>
+  <h2>Help with the portal</h2><p>Call the service desk on {list(contact.desk, tel).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}.</p>
+  <h2>Visit or write</h2><p><a href={at('offices/')}>Find the office nearest to you</a>. Post goes to {contact.post}.</p>
+  <h2>Something went wrong</h2><p><a href={at('help/complaint/')}>Make a complaint</a>, or <a href={at('help/pay-safely/')}>report someone who asked for a bribe</a>.</p>
+  <p>To tell us about a problem with a page on this website, email <a href={`mailto:${contact.care}?subject=Website`}>{contact.care}</a>.</p>
+  <Notice title="Keep your details safe"><p>Do not send your password, or a code from your phone, to anyone.</p></Notice>
+</Gra>

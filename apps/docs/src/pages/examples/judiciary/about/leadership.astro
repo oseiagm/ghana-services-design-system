@@ -1,0 +1,15 @@
+---
+import Judiciary from '../../../../layouts/Judiciary.astro';
+import { SideNavigation } from '@gsds/astro';
+import { actingChief, beside, judiciary, justices } from '../../../../lib/judiciary';
+const posts = [[`Justice ${actingChief}`, 'Acting Chief Justice', 'Leads the Judiciary and presides over the Supreme Court.'], ['Musah Ahmed', 'Judicial Secretary', 'Runs the Judicial Service, which supports the courts. Appointed on 8 October 2025.']];
+---
+<Judiciary title="Leadership" lede="The Acting Chief Justice leads the Judiciary. The Judicial Secretary runs the Judicial Service." trail={[{ label: 'About', path: 'about/' }]}>
+  <ul class="site-rows posts">{posts.map(([name, role, text]) => <li><h2>{name}</h2><p class="role">{role}</p><p>{text}</p></li>)}</ul>
+  <h2>Justices of the Supreme Court</h2>
+  <p>The Supreme Court has the Chief Justice and at least 9 other Justices. These are the Justices, in the order that the Judiciary lists them.</p>
+  <ol class="bench"><li>Justice {actingChief}, Acting Chief Justice</li>{justices.map((n) => <li>Justice {n}</li>)}</ol>
+  <p>The Judiciary also lists the Justices of the <a href={judiciary('index.php/justices-of-the-court-of-appeal')}>Court of Appeal</a> and the <a href={judiciary('index.php/justices-of-the-high-court')}>High Court</a>, and the Judges and Magistrates of the <a href={judiciary('index.php/circuit-court-judges')}>Circuit Courts</a> and <a href={judiciary('index.php/district-court-magistrates')}>District Courts</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Judiciary>
+<style>.role { color: var(--gs-color-text-muted); font-weight: 600; } ul.posts.posts h2 { font-size: var(--gs-text-xl); margin: 0; } ol.bench.bench { columns: 2 18rem; column-gap: var(--gs-space-7); padding-inline-start: 2.25rem; } .bench li { break-inside: avoid; padding-block: var(--gs-space-1); }</style>

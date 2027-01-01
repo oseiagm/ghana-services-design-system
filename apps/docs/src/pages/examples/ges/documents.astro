@@ -1,0 +1,11 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import { Icon, SideNavigation } from '@gsds/astro';
+import { beside, documents, ges } from '../../../lib/ges';
+---
+<Ges title="Documents" lede="Rules, guidelines and manuals. They are PDF files on ges.gov.gh, cssps.gov.gh and waecgh.org." trail={[{ label: 'About GES', path: 'about/' }]}>
+  {documents.map((g) => <><h2>{g.title}</h2><ul class="site-rows">{g.files.map((f) => <li class="file"><Icon name="download" /><div><a href={f.href}>{f.label}</a><p>{f.note}</p></div></li>)}</ul></>)}
+  <p>GES lists more on its <a href={ges('resources.php')}>resources page</a>. Some downloads there show a short advert first.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Ges>
+<style>.file.file { display: flex; gap: var(--gs-space-3); } .file :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); } .file a { font-weight: 600; } .file p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

@@ -1,0 +1,17 @@
+---
+import Ges from '../../../../layouts/Ges.astro';
+import Photo from '../../../../components/ges/Photo.astro';
+import { Button, Media, NavigationList, Share } from '@gsds/astro';
+import { at, ges, stories } from '../../../../lib/ges';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof stories)[number] & { photo?: 'kitchen' } };
+---
+<Ges title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when">{s.when}</p>
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.photo && <Media caption="Managers of GES look at a school kitchen." credit="Picture: GES"><Photo name={s.photo} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <p class="site-go"><Button variant="secondary" href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button><a href={ges(s.from)}>Read the full article on ges.gov.gh</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side"><h2>More news</h2><NavigationList items={stories.filter((x) => x !== s).slice(0, 3).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`) }))} /></div>
+</Ges>
+<style>.when { color: var(--gs-color-text-muted); } div > h2 { font-size: var(--gs-text-xl); }</style>

@@ -1,0 +1,13 @@
+{
+  "note": "Pictures and marks from ges.gov.gh, belonging to the Ghana Education Service. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Service before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://ges.gov.gh/assets/images/logo.png" },
+    "hq": { "alt": "The headquarters of the Ghana Education Service in Accra: a cream building with three floors and a blue sign, and cars parked at its foot.", "from": "https://ges.gov.gh/assets/uploads/sliders/692f1066cb0e8_1764692070.jpg" },
+    "learners": { "alt": "Rows of learners in white, green, yellow and blue sports clothes sit in a grandstand.", "from": "https://ges.gov.gh/assets/uploads/gallery/6a94839f4eb52_1788117919.jpeg" },
+    "staff": { "alt": "Staff of the Service stand in a large group on the steps of the Ghana Education Staff Development Institute.", "from": "https://ges.gov.gh/assets/uploads/gallery/69a492ec06e66_1772393196.jpeg" },
+    "kitchen": { "alt": "Several men and women stand in a large open school kitchen, with big cooking pots and a wheelbarrow on the floor.", "from": "https://ges.gov.gh/assets/uploads/tinymce/69ceb3fa041dd_1775154170.jpeg" },
+    "training": { "alt": "Staff sit at desks in a bright training room with blue curtains, facing a screen.", "from": "https://ges.gov.gh/assets/uploads/gallery/69a494d97db0f_1772393689.jpeg" },
+    "people": { "alt": "", "from": "https://ges.gov.gh/leadership.php" }
+  }
+}

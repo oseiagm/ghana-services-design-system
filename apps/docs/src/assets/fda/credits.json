@@ -1,0 +1,19 @@
+{
+  "note": "Pictures and marks from fdaghana.gov.gh, belonging to the Food and Drugs Authority. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Authority before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/06/FDA_logo.png" },
+    "mark-dark": { "alt": "", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/06/FDA_dark_logo.png" },
+    "lab": { "alt": "A woman in a hairnet and lab coat works at an instrument in a laboratory.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/12/fda-0159.webp" },
+    "bench": { "alt": "A man in blue safety goggles works with instruments at a laboratory bench.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/12/fda-0186-2.webp" },
+    "team": { "alt": "Two people in lab coats stand in a laboratory.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/12/fda-0137-3.webp" },
+    "building": { "alt": "The FDA head office building.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2023/12/FDA_building_2.jpg" },
+    "diapers": { "alt": "Workers lift white bales of diapers out of a shipping container.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2026/06/baled-diapers.png" },
+    "omama": { "alt": "Boxes, bottles and packs of medicines piled on a floor.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2026/06/OMAMA-HERBAL-1-768x475.png" },
+    "galvus": { "alt": "A box of Galvus Met tablets.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2024/01/galvus.png" },
+    "food": { "alt": "Gloved hands pack a takeaway salad into a box.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2024/01/high-angle-woman-with-gloves-packing-salad-takeaway-1.jpg" },
+    "shelf": { "alt": "Shelves of packaged goods in a supermarket.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2024/02/8.jpg" },
+    "frozen": { "alt": "Frozen meat and chicken feet in boxes.", "from": "https://fdaghana.gov.gh/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-19-at-10.30.36-768x576.jpeg" },
+    "people": { "alt": "", "from": "https://fdaghana.gov.gh/ (the Chief Executive Officer and Governing Board pages)" }
+  }
+}

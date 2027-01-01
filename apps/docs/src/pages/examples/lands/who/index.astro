@@ -1,0 +1,17 @@
+---
+import Lands from '../../../../layouts/Lands.astro';
+import { Icon, SideNavigation } from '@gsds/astro';
+import { at, beside, bodies, tasks } from '../../../../lib/lands';
+---
+<Lands title="Who does what" lede="Land, forests and minerals each have their own agency. Find the task you have, and who handles it.">
+  <ul class="tasks">{tasks.map((t) => <li><p class="by">{t.by}</p><h2><a href={at(t.path)}>{t.task}</a></h2><p>{t.text}</p></li>)}</ul>
+  <h2>The agencies’ own websites</h2>
+  <p>Fees and forms are on the agency’s own website. Use these addresses.</p>
+  <ul class="site-rows">{bodies.map((b) => <li><h3><a href={b.site}>{b.name}<Icon name="external" label=" (opens in a new page)" /></a></h3><p>{b.host}</p></li>)}</ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('who', Astro.url.pathname)} />
+</Lands>
+<style>
+  ul.tasks.tasks { margin: 0; padding: 0; list-style: none; border-block-start: 3px solid var(--gs-color-text); } .tasks li { display: grid; gap: var(--gs-space-1); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); margin: 0; }
+  .tasks h2 { margin: 0; font-size: var(--gs-text-xl); line-height: 1.25; } .tasks p { margin: 0; } .by { order: -1; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+  .site-rows :global(.gs-icon) { margin-inline-start: var(--gs-space-2); inline-size: 0.9em; block-size: 0.9em; }
+</style>

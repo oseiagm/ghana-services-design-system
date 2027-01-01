@@ -1,0 +1,9 @@
+---
+import Lands from '../../../../layouts/Lands.astro';
+import { NewsList } from '@gsds/astro';
+import { at, mlnr, stories } from '../../../../lib/lands';
+---
+<Lands title="News" lede="What is happening in land, forests and mining.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  <p>See <a href={mlnr('news/')}>more news on mlnr.gov.gh</a>.</p>
+</Lands>

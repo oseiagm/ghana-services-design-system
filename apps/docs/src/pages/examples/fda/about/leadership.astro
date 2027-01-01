@@ -1,0 +1,13 @@
+---
+import Fda from '../../../../layouts/Fda.astro';
+import { Image } from 'astro:assets';
+import { PersonCard, SideNavigation } from '@gsds/astro';
+import { beside, board, leaders } from '../../../../lib/fda';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/fda/people/*.webp', { eager: true });
+const photo = (name: string) => files[`../../../../assets/fda/people/${name}.webp`].default;
+---
+<Fda title="Leadership" lede="A Chief Executive Officer runs the FDA. A Governing Board guides it." trail={[{ label: 'About the FDA', path: 'about/' }]}>
+  {[['Chief Executive', leaders], ['Governing Board', board]].map(([title, people]) => <><h2>{title}</h2><div class:list={['people', people === leaders && 'one']}>{(people as typeof leaders).map((p) => <PersonCard name={p.name} role={p.role}><Image slot="photo" src={photo(p.photo)} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 14rem" /></PersonCard>)}</div></>)}
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Fda>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } .one { grid-template-columns: minmax(0, 14rem); } .people :global(img) { object-position: 50% 10%; }</style>

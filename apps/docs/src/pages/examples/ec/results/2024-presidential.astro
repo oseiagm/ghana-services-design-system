@@ -1,0 +1,23 @@
+---
+import Ec from '../../../../layouts/Ec.astro';
+import { Notice, SideNavigation, SummaryList, Table } from '@gsds/astro';
+import { beside, results } from '../../../../lib/ec';
+const elected = results.rows.find((row) => row[5] === 'Elected');
+---
+<Ec title="2024 presidential result" lede={`The Commission published this result on ${results.published}. It covers the election of 7 December 2024.`} trail={[{ label: 'Results', path: 'results/' }]}>
+  <Notice title="One constituency is missing" level={2}><p>{results.note} The candidates are in the order of the Commission's table. <a href={results.source}>See the Commission's own picture of the table</a>.</p></Notice>
+  <h2>Votes for each candidate</h2>
+  <Table id="table-votes" caption="2024 presidential election, 275 of 276 constituencies" columns={[{ label: 'Candidate and party' }, { label: 'Votes', number: true }, { label: 'Share', number: true }]} rows={results.rows.map(([, name, party, votes, share]) => [`${name}, ${party}`, votes, share])} />
+  <p>Share means the share of valid votes. The Commission's table marks {elected?.[1]} as elected.</p>
+  <h2>Totals</h2>
+  <SummaryList rows={[...results.totals, ...results.voters].map(([label, value]) => ({ label, value }))} />
+  <p>The Commission gave turnout as 63.97% of the registered voters in the 275 constituencies.</p>
+  <h2>About this table</h2>
+  <ul>
+    <li>It updates an announcement of 9 December 2024 that came from 267 of 276 constituencies.</li>
+    <li>The Commission said that the outcome of the election of 7 December 2024 remained unchanged.</li>
+    <li>Independent means a candidate with no party.</li>
+    <li>For the last candidate, the Commission gave no votes, and a share of 0.00%.</li>
+  </ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('results', Astro.url.pathname)} />
+</Ec>

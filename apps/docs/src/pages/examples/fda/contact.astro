@@ -1,0 +1,12 @@
+---
+import Fda from '../../../layouts/Fda.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/fda';
+---
+<Fda title="Contact" lede="Call the FDA, or write to it." feedback={false}>
+  <ContactDetails title="Food and Drugs Authority" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <h2>Hotline for reports</h2><p>Call <a href={tel(contact.hotline)}>{contact.hotline}</a> to report a product. The FDA keeps your details confidential.</p>
+  <h2>Side effects</h2><p>Write to <a href={`mailto:${contact.safety}`}>{contact.safety}</a> with questions about a suspected side effect. <a href={at('report/')}>How to report</a>.</p>
+  <h2>Visit or write</h2><p><a href={at('offices/')}>Find the office nearest to you</a>. Post goes to {contact.post}.</p>
+  <Notice title="If someone is in danger, get medical help now"><p>Call 112, or go to a clinic or hospital first. Report the product afterwards.</p></Notice>
+</Fda>

@@ -1,0 +1,18 @@
+---
+import Lands from '../../../../layouts/Lands.astro';
+import Photo from '../../../../components/lands/Photo.astro';
+import { Button, Media, NavigationList, Share } from '@gsds/astro';
+import { at, mlnr, stories } from '../../../../lib/lands';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof stories)[number] };
+const captions = { office: 'The Minerals Commission’s new regional office in Tamale.', launch: 'The launch of Tree for Life 2026 in Accra.', guards: 'Blue Water Guards on parade at Ezinlibo.' } as Record<string, string>;
+---
+<Lands title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when">{s.when}</p>
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.photo && <Media caption={captions[s.photo]} credit="Picture: Ministry of Lands and Natural Resources"><Photo name={s.photo as 'office'} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <p class="site-go"><Button variant="secondary" href={at(s.next.path)} iconEnd="arrow-right">{s.next.label}</Button><a href={mlnr(s.from)}>Read the full story on mlnr.gov.gh</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side"><h2>More news</h2><NavigationList items={stories.filter((x) => x !== s).slice(0, 3).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`) }))} /></div>
+</Lands>
+<style>.when { color: var(--gs-color-text-muted); } div > h2 { font-size: var(--gs-text-xl); }</style>

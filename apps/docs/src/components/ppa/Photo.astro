@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/ppa/credits.json';
+interface Props { name: 'office' | 'meeting'; sizes: string; eager?: boolean; alt?: string }
+const { name, sizes, eager, alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/ppa/*.webp', { eager: true });
+const file = files[`../../assets/ppa/${name}.webp`].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[400, 800, 1200, 1600].filter((w) => w <= file.width).concat(file.width < 800 ? [file.width] : [])} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} pictureAttributes={{ class: 'ppa-picture' }} />
+<style is:global>.ppa-picture { display: block; block-size: 100%; } .ppa-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

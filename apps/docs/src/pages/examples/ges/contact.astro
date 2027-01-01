@@ -1,0 +1,16 @@
+---
+import Ges from '../../../layouts/Ges.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, ges, social, tel } from '../../../lib/ges';
+const list = (items: string[]) => items.map((n, i) => ({ n, href: tel(n), join: i === 0 ? '' : i === items.length - 1 ? ' or ' : ', ' }));
+---
+<Ges title="Contact" lede="GES headquarters is in Accra. For a problem at a school, start with the school and your district office.">
+  <ContactDetails title="Ghana Education Service, headquarters" level={2} phone={contact.phones[0]} email={contact.email} address={contact.post} words={{ visit: 'Post' }} />
+  <h2>More numbers</h2><p>You can also call {list(contact.phones.slice(1)).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}.</p>
+  <h2>Write</h2><p>Post goes to {contact.post}. You can also send a message with <a href={contact.message}>the form on ges.gov.gh</a>.</p>
+  <h2>Your region or district</h2><p>Each region has its own office. <a href={at('offices/')}>Find your regional office</a>. For a district office, ask your school.</p>
+  <h2>Something is wrong at a school</h2><p><a href={at('report/')}>Report a problem at a school</a>, or <a href={at('report/fake-notices/')}>check a notice that may be fake</a>.</p>
+  <h2>Follow GES</h2><ul>{social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+  <p>To tell us about a problem with a page on this example website, write to <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a>.</p>
+  <Notice title="Keep your details safe"><p>Do not send your password, your BECE index number or a code from your phone to anyone in an email or a message.</p></Notice>
+</Ges>

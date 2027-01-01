@@ -1,0 +1,7 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/judiciary';
+const groups = [...Object.values(sections).map((s) => s.title === 'Courts' ? { ...s, links: [...s.links] } : s), { title: 'More', path: 'news/', links: [{ label: 'Forms and documents', path: 'forms/' }, { label: 'Contact', path: 'contact/' }, { label: 'News', path: 'news/' }, ...stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` }))] }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Judiciary title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Judiciary>

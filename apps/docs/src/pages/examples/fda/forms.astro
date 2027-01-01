@@ -1,0 +1,16 @@
+---
+import Fda from '../../../layouts/Fda.astro';
+import { Icon } from '@gsds/astro';
+import { links } from '../../../lib/fda';
+import { facts } from '../../../lib/fda-pages';
+const groups = [
+  { title: 'Report a problem', files: [{ label: 'Complaint form', href: links.complaint, note: 'About an unsafe, fake or wrongly labelled product.' }, { label: 'Adverse reaction reporting form', href: links.adrForm, note: 'For a side effect of a medicine or other health product. A PDF.' }, { label: 'Foodborne illness reporting form', href: links.foodForm, note: 'When food has made people ill. A PDF.' }] },
+  { title: 'Register a product', files: [{ label: 'Forms for products made in Ghana', href: facts.localForms, note: 'Application forms for each kind of product.' }, { label: 'Forms for imported products', href: facts.importForms, note: 'Application forms for each kind of product.' }, { label: 'Application form for locally manufactured food', href: facts.localFoodForm, note: 'For food made in Ghana.' }, { label: 'Forms for imported food', href: facts.importFoodForm, note: 'Includes the checklist of documents.' }] },
+  { title: 'License a business', files: [{ label: 'Application for a food hygiene permit', href: facts.hygieneForm, note: 'For places that sell cooked food.' }, { label: 'Form A: location of the food place', href: facts.locationForm, note: 'Goes with the hygiene permit application.' }, { label: 'Application for a street food vending permit', href: facts.streetForm, note: 'For street food sellers.' }] },
+  { title: 'Guidelines and rules', files: [{ label: 'FDA guidelines', href: links.guidelines, note: 'One for each kind of product and business.' }, { label: 'Guideline on licensing a food manufacturing facility', href: facts.factoryGuide, note: '' }, { label: 'Guideline on product recall', href: facts.recallGuide, note: 'A PDF.' }, { label: 'Fees and Charges Regulations, 2023', href: links.fees, note: 'A scanned copy of the law.' }, { label: 'Client Service Delivery Charter', href: links.charter, note: 'The times the FDA promises for each service.' }] },
+];
+---
+<Fda title="Forms and documents" lede="Download the form you need. Each one opens on the FDA’s own site.">
+  {groups.map((g) => <><h2>{g.title}</h2><ul class="site-rows">{g.files.map((f) => <li class="file"><Icon name="download" /><div><a href={f.href}>{f.label}</a>{f.note && <p>{f.note}</p>}</div></li>)}</ul></>)}
+</Fda>
+<style>.file.file { display: flex; gap: var(--gs-space-3); } .file :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); } .file a { font-weight: 600; } .file p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

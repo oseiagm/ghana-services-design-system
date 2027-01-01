@@ -1,0 +1,56 @@
+---
+// The home page, for every language. It starts with what people come to do, as a ballot paper. The result and the notices show on the English page alone.
+import { Button, ContactDetails, Icon } from '@gsds/astro';
+import { results, stories } from '../../lib/ec';
+import { words, type Lang } from '../../lib/words';
+interface Props {
+  lang?: Lang; at: (path?: string) => string;
+  t: { h1: string; lede: string; go: string; ballot: { title: string; items: string[][] }; open: { title: string; text: string; go: string }; day: { title: string; items: string[][] }; contact: string; visit?: string };
+  card: { phone: string; email: string; address: string };
+}
+const { lang = 'en', at, t, card } = Astro.props;
+const local = lang !== 'en', foot = words[lang].footer, bare = (w?: string) => w?.replace(/:$/, '');
+const labels = local ? { phone: bare(foot?.phone), email: bare(foot?.email), visit: t.visit } : { visit: 'Post' };
+const figures = [...results.totals, results.voters[3]];
+---
+<section class="front"><div class="wrap">
+  <div class="words"><h1>{t.h1}</h1><div><p class="lede">{t.lede}</p><p class="site-go"><Button size="large" href={at('register/')} iconEnd="arrow-right">{t.go}</Button></p></div></div>
+  <div class="ballot"><h2>{t.ballot.title}</h2><ul>{t.ballot.items.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul></div>
+</div></section>
+
+<section class="open"><div class="wrap"><div><h2>{t.open.title}</h2><p>{t.open.text}</p></div><p class="site-go"><Button variant="secondary" href={at(local ? '../offices/' : 'offices/')}>{t.open.go}</Button></p></div></section>
+
+<section class="day"><div class="wrap"><h2>{t.day.title}</h2>
+  <ol>{t.day.items.map(([title, text], i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  <p class="more"><a href={at('vote/')}>{local ? t.day.title : 'Read the steps in full'}<Icon name="arrow-right" /></a></p>
+</div></section>
+
+{!local && <section class="wrap part result">
+  <div class="intro"><h2>The 2024 presidential election</h2><p>The Commission published these totals on {results.published}. They count 275 of 276 constituencies.</p></div>
+  <dl class="figures">{figures.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  <p><a href={at('results/2024-presidential/')}>See the full table, with every candidate<Icon name="arrow-right" /></a></p>
+</section>}
+
+{!local && <section class="ledger"><div class="wrap"><h2>Notices from the Commission</h2>
+  <ol>{stories.map((s) => <li><p class="when">{s.when}</p><div><h3><a href={at(`news/${s.slug}/`)}>{s.title}</a></h3><p>{s.text}</p></div></li>)}</ol>
+  <p><a href={at('news/')}>All notices</a></p>
+</div></section>}
+
+<section class="wrap part"><ContactDetails title={t.contact} level={2} {...card} words={labels} /></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .front { background: var(--gs-color-surface); } .front .wrap { padding-block: clamp(2.5rem, 5vw, 5rem); } .words { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gs-space-5) var(--gs-space-8); align-items: end; } .words .site-go { margin-block-start: var(--gs-space-5); }
+  /* Ruled like a ballot paper, with one choice in each box. */
+  .ballot { margin-block-start: clamp(2rem, 4vw, 3.5rem); background: var(--gs-color-page); border: 2px solid var(--gs-color-text); } .ballot h2 { padding: var(--gs-space-4) var(--gs-space-5); border-block-end: 2px solid var(--gs-color-text); font-size: var(--gs-text-xl); }
+  .ballot ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; background: var(--gs-color-border); list-style: none; } .ballot li { background: var(--gs-color-page); }
+  .ballot a { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gs-space-4); block-size: 100%; min-block-size: 8rem; padding: var(--gs-space-5); color: var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 600; line-height: 1.3; text-decoration: none; } .ballot a:hover { background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .ballot a:hover :global(.gs-icon) { color: inherit; } .ballot :global(.gs-icon) { flex: none; color: var(--gs-color-action); }
+  .open { padding-block: var(--gs-space-7); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .open .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gs-space-5) var(--gs-space-8); } .open p { max-inline-size: 44rem; font-size: var(--gs-text-lg); } .open h2 { margin-block-end: var(--gs-space-2); }
+  .day { padding-block: var(--gs-space-9); background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .day ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gs-space-6); margin-block: var(--gs-space-7) var(--gs-space-6); padding: 0; list-style: none; }
+  .day li { display: grid; align-content: start; gap: var(--gs-space-2); padding-block-start: var(--gs-space-4); border-block-start: 3px solid currentColor; } .day .n { font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1; letter-spacing: -0.04em; } .day h3 { font-size: var(--gs-text-lg); line-height: 1.25; } .day :global(a) { color: inherit; font-weight: 700; } .day :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .part { padding-block: var(--gs-space-9); } .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gs-space-5) var(--gs-space-7); margin-block: var(--gs-space-6); } .figures div { padding-block-start: var(--gs-space-3); border-block-start: 3px solid var(--gs-color-block-green); } .figures dt { color: var(--gs-color-text-muted); } .figures dd { margin: 0; font-size: var(--gs-text-2xl); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .result :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .ledger { padding-block: var(--gs-space-8); background: var(--gs-color-surface); } .ledger ol { margin-block: var(--gs-space-5); padding: 0; list-style: none; } .ledger li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--gs-space-5); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .ledger .when { color: var(--gs-color-text-muted); font-weight: 600; } .ledger h3 { font-size: var(--gs-text-xl); }
+  @media (max-width: 62rem) { .words { grid-template-columns: minmax(0, 1fr); } .ballot ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .day ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .part, .day { padding-block: var(--gs-space-8); } }
+  @media (max-width: 40rem) { .ballot ul { grid-template-columns: minmax(0, 1fr); } .ballot a { align-items: center; min-block-size: 0; padding-block: var(--gs-space-4); } .day ol { grid-template-columns: minmax(0, 1fr); } .ledger li { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-1); } }
+</style>

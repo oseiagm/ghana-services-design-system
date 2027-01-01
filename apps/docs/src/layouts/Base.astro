@@ -1,5 +1,6 @@
 ---
 import okoh from '@gsds/font/okoh.woff2?url';
+import { SkipLink } from '@gsds/astro';
 import '../styles/docs.css';
 import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
@@ -45,7 +46,7 @@ const beside = place ? `${place.name}, ${place.region} Region` : 'the Independen
     <ThemeScript />
   </head>
   <body id="top">
-    <a class="skip" href="#main">Skip to main content</a>
+    <SkipLink />
     <Header />
     <main id="main" tabindex="-1" data-pagefind-body><slot /></main>
     <div class="dock"><a class="up" href="#top"><svg viewBox="0 0 24 24" role="img" aria-label="Back to top"><path d="M12 21.5V3M4.5 10.5 12 3l7.5 7.5" /></svg></a></div>
@@ -73,6 +74,4 @@ const beside = place ? `${place.name}, ${place.region} Region` : 'the Independen
   @media (max-width: 48rem) { .up { inset-block-end: 1rem; inset-inline-end: 1rem; inline-size: 3rem; block-size: 3rem; } .up svg { inline-size: 1.5rem; block-size: 1.5rem; } }
   @media print { .dock { display: none; } }
   main:focus { outline: none; box-shadow: none; }
-  .skip { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 20; padding: 0.75rem 1.25rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }
-  .skip:focus { inset-block-start: 1rem; }
 </style>

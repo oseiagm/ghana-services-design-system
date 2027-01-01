@@ -1,0 +1,9 @@
+{
+  "note": "Pictures from judicial.gov.gh, belonging to the Judicial Service of Ghana. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Judicial Service before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "court": { "alt": "The white front of the Supreme Court building in Accra, with three flags, a memorial in the garden and a red tiled roof.", "from": "https://judicial.gov.gh/images/slideshows/supremcourt.jpg" },
+    "complex": { "alt": "The Law Court Complex in Accra, a tall cream building with glass walls and the national coat of arms above the entrance.", "from": "https://judicial.gov.gh/images/slideshows/42courtcomplex.jpg" },
+    "legal-year": { "alt": "Judges in red robes and white wigs walk in a line down a street in Accra on the way to the church service that opens the legal year.", "from": "https://judicial.gov.gh/images/LYS_5.jpg" }
+  }
+}

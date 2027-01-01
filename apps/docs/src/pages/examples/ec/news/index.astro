@@ -1,0 +1,9 @@
+---
+import Ec from '../../../../layouts/Ec.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, ec, stories } from '../../../../lib/ec';
+---
+<Ec title="News and notices" lede="What the Commission has announced, in plain words. Each one has the date of the notice.">
+  <NavigationList items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />
+  <p>See <a href={ec('blog/')}>all press releases on ec.gov.gh</a>.</p>
+</Ec>

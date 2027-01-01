@@ -1,0 +1,74 @@
+---
+// The home page, for every language. People come to check a product, so the register comes first, and a warning sits above it for anyone who is unwell. The list of alerts shows on the English page alone.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, Notice } from '@gsds/astro';
+import { contact, links, stories, tel } from '../../lib/fda';
+import { words, type Lang } from '../../lib/words';
+interface Props {
+  lang?: Lang; at: (path?: string) => string;
+  t: {
+    h1: string; lede: string; go: string; note: string; alerts: string;
+    danger: { title: string; text: string; go: string };
+    ledger: { title: string; undated: string; more: string };
+    types: { title: string; time: string; items: string[][]; more: string };
+    report: { title: string; text: string; ways: string[][]; call: string; more: string };
+    biz: { title: string; steps: string[][]; more: string };
+    contact: string; visit?: string;
+  };
+  card: { phone: string; hours: string; email: string; address: string; digitalAddress: string };
+}
+const { lang = 'en', at, t, card } = Astro.props;
+const local = lang !== 'en', foot = words[lang].footer, only = (path: string) => at(local ? `../${path}` : path), bare = (w?: string) => w?.replace(/:$/, '');
+const labels = local ? { phone: bare(foot?.phone), email: bare(foot?.email), digitalAddress: foot?.digitalAddress, visit: t.visit } : undefined;
+const latest = stories.filter((s) => s.kind === 'alert').sort((a, b) => b.sort.localeCompare(a.sort)).slice(0, 5);
+const ways = [links.safetyWatch, links.complaint, tel(contact.hotline)];
+---
+<section class="top"><div class="wrap">
+  <h1>{t.h1}</h1><p class="lede">{t.lede}</p>
+  <div class="panels">
+    <div class="check"><p class="site-go"><Button size="large" href={at('check/')} iconEnd="arrow-right">{t.go}</Button>{!local && <a href={at('alerts/')}>{t.alerts}</a>}</p><p class="note">{t.note}</p></div>
+    <Notice title={t.danger.title} kind="danger" level={2}><p>{t.danger.text} <a href={at('report/')}>{t.danger.go}</a></p></Notice>
+  </div>
+</div><div class="strip"><Photo name="lab" alt="" sizes="100vw" eager /></div></section>
+
+{!local && <section class="wrap part ledger"><div class="head"><h2>{t.ledger.title}</h2><p><a href={at('alerts/')}>{t.ledger.more}</a></p></div>
+  <ol>{latest.map((s) => <li><p class="when">{s.sort === '0000' ? t.ledger.undated : s.when}</p><div><h3><a href={at(`news/${s.slug}/`)}>{s.title}</a></h3><p>{s.text}</p></div></li>)}</ol>
+</section>}
+
+<section class="tint"><div class="wrap"><h2>{t.types.title}</h2>
+  <ul class="types">{t.types.items.map(([name, text, time]) => <li><h3>{name}</h3><p>{text}</p><p class="time"><span>{t.types.time}</span><strong>{time}</strong></p></li>)}</ul>
+  <p><a href={only('times/')}>{t.types.more}<Icon name="arrow-right" /></a></p>
+</div></section>
+
+<section class="wrap part two">
+  <div class="picture"><Photo name="bench" alt="" sizes="(max-width: 62rem) 100vw, 45vw" /></div>
+  <div><h2>{t.report.title}</h2><p>{t.report.text}</p>
+    <ul class="ways">{t.report.ways.map(([title, text], i) => <li><a href={ways[i]}>{title}{i === 2 && <> <span class="num">{contact.hotline}</span></>}<Icon name={i === 2 ? 'arrow-right' : 'external'} /></a><p>{text}</p></li>)}</ul>
+    <p><a href={at('report/')}>{t.report.more}<Icon name="arrow-right" /></a></p></div>
+</section>
+
+<section class="tint biz"><div class="wrap"><h2>{t.biz.title}</h2>
+  <ol>{t.biz.steps.map(([title, time]) => <li><h3>{title}</h3><p>{time}</p></li>)}</ol>
+  <p><a href={only('register/')}>{t.biz.more}<Icon name="arrow-right" /></a></p>
+</div></section>
+
+<section class="wrap part two last"><ContactDetails title={t.contact} level={2} {...card} words={labels} /><div class="picture"><Photo name="building" alt="" sizes="(max-width: 62rem) 100vw, 45vw" /></div></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .top { padding-block-start: clamp(2rem, 4vw, 4rem); } .top h1 { max-inline-size: 18ch; } .top .lede { max-inline-size: 42rem; margin-block: var(--gs-space-4) 0; } .panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-6); align-items: start; margin-block: var(--gs-space-6); } .check { display: grid; gap: var(--gs-space-3); padding: var(--gs-space-6); background: var(--gs-color-surface); border-inline-start: 6px solid var(--gs-color-block-green); } .check p { margin: 0; } .note { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .strip { aspect-ratio: 16 / 5; overflow: hidden; margin-block-start: var(--gs-space-6); background: var(--gs-color-surface); }
+  .picture { aspect-ratio: 4 / 3; overflow: hidden; background: var(--gs-color-surface); }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-3) var(--gs-space-6); } .head p { margin: 0; }
+  /* Each alert sits in a ledger: the date first, because that is what people look for. */
+  .ledger ol { margin-block: var(--gs-space-4) 0; padding: 0; list-style: none; border-block-start: 2px solid var(--gs-color-text); } .ledger li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--gs-space-5); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); }
+  .when { margin: 0; font-size: var(--gs-text-lg); font-weight: 700; font-variant-numeric: tabular-nums; } .ledger h3 { font-size: var(--gs-text-xl); line-height: 1.25; } .ledger li div p { margin: var(--gs-space-1) 0 0; color: var(--gs-color-text-muted); }
+  .types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-5); margin-block: var(--gs-space-6); padding: 0; list-style: none; } .types li { display: grid; align-content: start; gap: var(--gs-space-3); padding-block-start: var(--gs-space-4); border-block-start: 4px solid var(--gs-color-block-green); } .types h3 { font-size: var(--gs-text-xl); } .types p { margin: 0; }
+  .time { display: grid; gap: 0; margin-block-start: var(--gs-space-2); } .time span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .time strong { font-size: var(--gs-text-xl); line-height: 1.2; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .two > div:not(.picture) { display: grid; gap: var(--gs-space-4); justify-items: start; }
+  .ways { display: grid; gap: var(--gs-space-3); margin: 0; padding: 0; list-style: none; inline-size: 100%; } .ways li { padding-block-end: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .ways a { display: inline-flex; align-items: center; gap: var(--gs-space-2); font-size: var(--gs-text-lg); font-weight: 600; } .ways p { margin: 0; color: var(--gs-color-text-muted); } .num { font-variant-numeric: tabular-nums; }
+  .two a :global(.gs-icon), .tint p a :global(.gs-icon) { inline-size: 1.125rem; block-size: 1.125rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .biz ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gs-space-6); margin-block: var(--gs-space-6); padding: 0; list-style: none; counter-reset: step; } .biz li { counter-increment: step; display: grid; align-content: start; gap: var(--gs-space-2); } .biz li::before { content: counter(step); font-size: 4rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--gs-color-action); } .biz h3 { font-size: var(--gs-text-xl); } .biz li p { margin: 0; }
+  .last { padding-block: var(--gs-space-9); }
+  @media (max-width: 62rem) { .panels, .two { grid-template-columns: minmax(0, 1fr); } .types { grid-template-columns: repeat(2, minmax(0, 1fr)); } .part, .tint { padding-block: var(--gs-space-8); } }
+  @media (max-width: 40rem) { .strip { aspect-ratio: 16 / 9; } .ledger li { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-2); } .types, .biz ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

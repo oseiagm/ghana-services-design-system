@@ -1,0 +1,20 @@
+---
+import Ges from '../../../../layouts/Ges.astro';
+import { Image } from 'astro:assets';
+import { PersonCard, SideNavigation } from '@gsds/astro';
+import { beside, ges, leaders } from '../../../../lib/ges';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/ges/people/*.webp', { eager: true });
+const photo = (name: string) => files[`../../../../assets/ges/people/${name}.webp`].default;
+---
+<Ges title="Leadership" lede="The Director-General runs GES, with two Deputy Directors-General. A Council guides them." trail={[{ label: 'About GES', path: 'about/' }]}>
+  <h2>Management</h2>
+  <div class="people">{leaders.map((p) => <PersonCard name={p.name} role={p.role}><Image slot="photo" src={photo(p.photo)} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 14rem" /></PersonCard>)}</div>
+  <ul class="site-rows about">{leaders.map((p) => <li><h3>{p.name}</h3><p>{p.about} <a href={ges(`leadership.php?view=details&id=${p.id}`)}>Read the full biography on ges.gov.gh</a>.</p></li>)}</ul>
+  <h2>The Council</h2>
+  <p>The Minister for Education, Hon. Haruna Iddrisu, inaugurated a 12-member Council on 2 December 2025. It is chaired by Prof. Mawutor Avoke, a former Vice-Chancellor of the University of Education, Winneba. The Director-General is a member.</p>
+  <p>The other members come from WAEC, the National Schools Inspectorate Authority, the National Teaching Council, the National Council for Curriculum and Assessment, the Ministry of Education, teacher associations, local government, faith groups and the non-teaching staff of GES, and there is one female educationist. <a href={ges('article.php?slug=ges-council-inaugurated')}>Read the full list on ges.gov.gh</a>.</p>
+  <h2>Earlier Directors-General</h2>
+  <p>GES lists the people who led it before on <a href={ges('leadership.php?category=former_director_general')}>its leadership page</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Ges>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } @media (min-width: 40rem) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .people :global(img) { object-position: 50% 15%; } .about { margin-block-start: var(--gs-space-6); } .about h3 { font-size: var(--gs-text-lg); } .about p { margin: 0; }</style>

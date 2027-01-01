@@ -1,0 +1,10 @@
+---
+import Lands from '../../../layouts/Lands.astro';
+import { Icon } from '@gsds/astro';
+import { documents, mlnr } from '../../../lib/lands';
+---
+<Lands title="Documents" lede="Policies, laws and reports that the Ministry publishes, as files you can read or save.">
+  {documents.map((g) => <><h2>{g.title}</h2><ul class="site-rows">{g.files.map((f) => <li class="file"><Icon name="download" /><div><a href={f.href}>{f.label}</a><p>{f.note}</p></div></li>)}</ul></>)}
+  <p>The Ministry has more on <a href={mlnr('resources/')}>its resources page on mlnr.gov.gh</a>. The Minerals Commission keeps its <a href="https://www.mincom.gov.gh/acts/">Acts</a> and <a href="https://www.mincom.gov.gh/regulations/">regulations</a> on its own website.</p>
+</Lands>
+<style>.file.file { display: flex; gap: var(--gs-space-3); } .file :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); } .file a { font-weight: 600; } .file p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

@@ -8,11 +8,11 @@ import { url } from '../../lib/url';
 const { title, lede, items } = sections.examples;
 // Grouped by what people come to do, so an agency can find one like its own.
 const groups = [
-  { title: 'Apply, register or renew', keys: ['nia', 'dvla', 'registrar', 'foreign-affairs'] },
-  { title: 'Stay well, stay safe or plan a trip', keys: ['health', 'interior', 'gmet', 'tourism'] },
-  { title: 'Report a problem or complain', keys: ['csa', 'pcsrc', 'nca', 'data-protection'] },
-  { title: 'Get online, learn or find a place to work', keys: ['gifec', 'aiti-kace', 'gdcl', 'gdnr'] },
-  { title: 'Follow money, laws, standards and facts', keys: ['finance', 'parliament', 'statistics-service', 'nita'] },
+  { title: 'Apply, register or renew', keys: ['nia', 'dvla', 'registrar', 'foreign-affairs', 'gra', 'ec'] },
+  { title: 'Stay well, stay safe or plan a trip', keys: ['health', 'fda', 'interior', 'gmet', 'tourism'] },
+  { title: 'Report a problem or complain', keys: ['csa', 'lands', 'pcsrc', 'nca', 'data-protection'] },
+  { title: 'Get online, learn or find a place to work', keys: ['ges', 'gifec', 'aiti-kace', 'gdcl', 'gdnr'] },
+  { title: 'Follow money, laws, standards and facts', keys: ['judiciary', 'finance', 'ppa', 'parliament', 'statistics-service', 'nita'] },
 ];
 // Pictures of each home page in light and dark, made by scripts/example-pictures.mjs.
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/examples/*.webp', { eager: true });

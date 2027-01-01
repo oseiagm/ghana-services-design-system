@@ -1,0 +1,51 @@
+---
+// The home page. It starts from the courts themselves: a photograph, the questions people bring, the steps of a case and the five courts.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, NavigationList } from '@gsds/astro';
+import { aid, at, contact, ladder, stories, tel } from '../../lib/judiciary';
+const ask = [['Find a court', 'offices/'], ['See the court fees', 'case/fees/'], ['File a case', 'case/file/'], ['Settle without a trial', 'case/adr/'], ['Divorce or probate', 'case/family/'], ['Make a complaint', 'help/complaints/']];
+const steps = [['Pick the court', 'Which court hears your kind of case.', 'courts/'], ['File your paper', 'At a registry, or on e-Justice.', 'case/file/'], ['Pay the fee', 'At a bank, with a pay-in slip.', 'case/fees/'], ['Be served', 'The other side is told, and you get a date.', 'case/'], ['Try to settle', 'A mediator can help you agree.', 'case/adr/'], ['The decision', 'A judgment, and maybe an appeal.', 'case/judgments/']];
+---
+<section class="view"><Photo name="court" sizes="100vw" eager position="50% 35%" /></section>
+<section class="intro"><div class="wrap">
+  <div class="head"><h1>Ghana’s courts, and how to use them</h1><p class="lede">Find the right court, learn how a case works, and see what it costs. This website explains the courts. It is not legal advice.</p></div>
+  <ul class="ask" aria-label="Start here">{ask.map(([label, path]) => <li><a href={at(path)}>{label}<Icon name="arrow-right" /></a></li>)}</ul>
+</div></section>
+
+<section class="wrap part"><h2>A case, step by step</h2>
+  <ol class="steps">{steps.map(([title, text, path], i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3><a href={at(path)}>{title}</a></h3><p>{text}</p></li>)}</ol>
+</section>
+
+<section class="tint"><div class="wrap"><div class="intro-text"><h2>Five courts, one above the other</h2><p>Most cases start in a lower court. Only an appeal moves a case up.</p></div>
+  <ol class="ladder">{ladder.map((c, i) => <li style={`--w:${58 + i * 10.5}%`}><a href={at(c.path)}><strong>{c.name}</strong><span>{c.text}</span></a></li>)}</ol>
+</div></section>
+
+<section class="wrap part two">
+  <div class="picture"><Photo name="complex" sizes="(max-width: 56rem) 100vw, 50vw" position="50% 40%" /></div>
+  <div><h2>The Law Court Complex in Accra</h2><p>All the High Courts of Accra are in one building, with 43 courtrooms. Some courts sit in two shifts, and some hold virtual hearings.</p>
+    <NavigationList items={[{ title: 'When the courts sit', href: at('courts/sittings/'), text: 'Cause lists, afternoon courts and virtual courts' }, { title: 'Find a court', href: at('offices/'), text: 'Where the courts are, and how to email a registry' }, { title: 'Forms and documents', href: at('forms/'), text: 'Court forms, rules and reports' }]} /></div>
+</section>
+
+<section class="aid"><div class="wrap">
+  <div class="intro-text"><h2>Cannot pay a lawyer?</h2><p>The Legal Aid Commission gives free legal advice, and a lawyer in court, to people who cannot pay. It is a separate body from the Judiciary. Call <a href={tel(aid.phone)}>{aid.phone}</a>, {aid.hours}.</p></div>
+  <p><Button variant="secondary" href={at('help/legal-aid/')} iconEnd="arrow-right">Free legal help</Button></p>
+</div></section>
+
+<section class="wrap part two rev">
+  <div><h2>News</h2><NavigationList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: s.when }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
+  <div class="complaint"><h2>Something went wrong at a court?</h2><p>Tell the Complaints Unit about court staff or how a court works. Call <a href={tel(contact.complaints)}>{contact.complaints}</a>.</p><p><a href={at('help/complaints/')}>How to make a complaint<Icon name="arrow-right" /></a></p></div>
+</section>
+
+<section class="wrap part talk"><ContactDetails title="Talk to the Judicial Service" level={2} phone={contact.phones[0]} address={contact.post} words={{ visit: 'Post' }} /></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .view { block-size: clamp(12rem, 26vw, 24rem); } .intro { background: var(--gs-color-surface); } .intro .wrap { display: grid; gap: var(--gs-space-6); padding-block: clamp(2rem, 4vw, 3.5rem); } .head { display: grid; gap: var(--gs-space-4); max-inline-size: 50rem; }
+  ul.ask.ask { display: flex; flex-wrap: wrap; gap: var(--gs-space-3); padding: 0; list-style: none; max-inline-size: none; } .ask a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); padding: var(--gs-space-2) var(--gs-space-4); background: var(--gs-color-page); border: 1px solid var(--gs-color-border); color: var(--gs-color-text); font-weight: 600; text-decoration: none; } .ask a:hover { border-color: var(--gs-color-action); color: var(--gs-color-action); } .ask :global(.gs-icon) { color: var(--gs-color-action); }
+  .part, .tint { padding-block: var(--gs-space-9); } .part.talk { padding-block-start: 0; } .tint { background: var(--gs-color-surface); } .intro-text { display: grid; gap: var(--gs-space-3); max-inline-size: 44rem; }
+  ol.steps.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-6); padding: 0; list-style: none; counter-reset: none; } .steps li { position: relative; display: grid; align-content: start; gap: var(--gs-space-2); padding-block-start: var(--gs-space-5); border-block-start: 4px solid var(--gs-color-block-green); } .steps li:first-child { border-color: var(--gs-color-block-gold); } .n { font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--gs-color-action); } .steps h3 { font-size: var(--gs-text-lg); line-height: 1.2; } .steps p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  ol.ladder.ladder { display: grid; gap: var(--gs-space-2); margin-block-start: var(--gs-space-6); padding: 0; list-style: none; } .ladder li { inline-size: var(--w); margin-inline: auto; } .ladder a { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--gs-space-4); align-items: center; padding: var(--gs-space-4) var(--gs-space-5); background: var(--gs-color-block-green); color: var(--gs-color-on-block); text-decoration: none; } .ladder li:first-child a { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .ladder a:hover { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .ladder li:first-child a:hover { filter: brightness(0.93); color: var(--gs-color-on-gold); } .ladder strong { font-size: var(--gs-text-lg); } .ladder span { font-size: var(--gs-text-sm); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .two > div:not(.picture) { display: grid; gap: var(--gs-space-4); align-content: start; } .picture { aspect-ratio: 4 / 3; overflow: hidden; } .all { margin-block-start: var(--gs-space-2); } .complaint { padding: var(--gs-space-6); border-inline-start: 6px solid var(--gs-color-block-gold); background: var(--gs-color-surface); } .complaint :global(.gs-icon) { margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .aid { padding-block: var(--gs-space-8); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .aid .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gs-space-5) var(--gs-space-8); } .aid :global(a:not(.gs-button)) { color: inherit; font-weight: 700; }
+  @media (max-width: 62rem) { .two { grid-template-columns: minmax(0, 1fr); } ol.steps.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .part, .tint { padding-block: var(--gs-space-8); } .ladder li { inline-size: 100%; } }
+  @media (max-width: 40rem) { ol.steps.steps { grid-template-columns: minmax(0, 1fr); } .ladder a { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-1); } .picture { aspect-ratio: 3 / 2; } }
+</style>

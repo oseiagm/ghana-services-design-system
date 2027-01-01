@@ -1,0 +1,9 @@
+---
+import Ppa from '../../../layouts/Ppa.astro';
+import { offices, tel } from '../../../lib/ppa';
+---
+<Ppa title="Offices" lede="The head office is in Accra. PPA has zonal offices in Kumasi and Takoradi.">
+  <ul class="places">{offices.map((o) => <li><h2>{o.name}</h2><p>{o.lines.map((l) => <>{l}<br /></>)}</p><p>{o.phones.map((p, i) => <>{i > 0 && ', '}<a href={tel(p)}>{p}</a></>)}{o.email && <><br /><a href={`mailto:${o.email}`}>{o.email}</a></>}</p></li>)}</ul>
+  <p>Open Monday to Friday, 8am to 5pm. Call before you go.</p>
+</Ppa>
+<style>ul.places.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); padding: 0; list-style: none; max-inline-size: none; } .places li { margin: 0; padding-block-start: var(--gs-space-4); border-block-start: 3px solid var(--gs-color-block-green); } .places h2 { margin-block: 0 var(--gs-space-3); font-size: var(--gs-text-xl); }</style>

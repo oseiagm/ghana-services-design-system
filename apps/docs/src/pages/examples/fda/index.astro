@@ -1,0 +1,16 @@
+---
+import Fda from '../../../layouts/Fda.astro';
+import Home from '../../../components/fda/Home.astro';
+import { at, contact } from '../../../lib/fda';
+const t = {
+  h1: 'Is it registered? Check before you buy or use it.', lede: 'Search the FDA register for a food, medicine, cosmetic or medical device. If a product looks fake, or has made someone unwell, tell the FDA.',
+  go: 'Check a product', note: 'The next page opens the FDA register.', alerts: 'Alerts and recalls',
+  danger: { title: 'Feeling unwell after using a product? Get medical help now', text: 'Call 112, or go to a clinic or hospital, and tell the health worker what you used. Then tell the FDA.', go: 'How to report' },
+  ledger: { title: 'Latest alerts', undated: '', more: 'All alerts and recalls' },
+  types: { title: 'What the FDA registers', time: 'A new product takes', items: [['Food', 'Packaged food and drink.', '30 working days'], ['Medicines', 'Human, veterinary and herbal medicines.', '3 to 6 months'], ['Cosmetics and household chemicals', 'Things you put on your body, or use to clean your home.', '1 to 6 months'], ['Medical devices', 'Equipment used to care for patients.', '6 months']], more: 'How long each service takes' },
+  report: { title: 'Something wrong with a product?', text: 'Tell the FDA. It keeps your details confidential.', ways: [['A medicine made someone unwell', 'Use Safety Watch, the FDA’s online reporting site.'], ['An unsafe or fake product', 'Fill in the FDA complaint form.'], ['Call the FDA hotline', 'Talk to the FDA about a product.']], call: 'Call', more: 'How to report' },
+  biz: { title: 'Selling or importing? Three steps', steps: [['Register the product', 'Food: 30 working days. Medicines: 3 to 6 months.'], ['License the place', 'New licence: 4 weeks. Food hygiene permit: 1 month.'], ['Get an import permit', 'Import permit: 1 day.']], more: 'How to register a product' },
+  contact: 'Contact the FDA',
+};
+---
+<Fda title="Food and Drugs Authority" kind="home"><Home at={at} t={t} card={contact} /></Fda>

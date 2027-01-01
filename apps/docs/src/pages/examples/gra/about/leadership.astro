@@ -1,0 +1,13 @@
+---
+import Gra from '../../../../layouts/Gra.astro';
+import { Image } from 'astro:assets';
+import { PersonCard, SideNavigation } from '@gsds/astro';
+import { beside, board, leaders } from '../../../../lib/gra';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/gra/people/*.webp', { eager: true });
+const photo = (name: string) => files[`../../../../assets/gra/people/${name}.webp`].default;
+---
+<Gra title="Leadership" lede="The Commissioner-General runs GRA, with three commissioners. The Board guides them." trail={[{ label: 'About GRA', path: 'about/' }]}>
+  {[['Commissioners', leaders], ['Board', board]].map(([title, people]) => <><h2>{title}</h2><div class:list={['people', people === leaders && 'four']}>{(people as typeof leaders).map((p) => <PersonCard name={p.name} role={p.role}><Image slot="photo" src={photo(p.photo)} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 14rem" /></PersonCard>)}</div></>)}
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Gra>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } @media (min-width: 40rem) { .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } } .people :global(img) { object-position: 50% 10%; }</style>

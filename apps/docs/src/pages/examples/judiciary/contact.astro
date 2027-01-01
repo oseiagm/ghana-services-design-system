@@ -1,0 +1,15 @@
+---
+import Judiciary from '../../../layouts/Judiciary.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, ejustice, tel } from '../../../lib/judiciary';
+const list = (items: string[]) => items.map((n, i) => ({ n, href: tel(n), join: i === 0 ? '' : i === items.length - 1 ? ' or ' : ', ' }));
+---
+<Judiciary title="Contact" lede="Phone numbers for the Judicial Service, the Law Court Complex, the Complaints Unit and the e-Justice help desk.">
+  <ContactDetails title="Judicial Service of Ghana" level={2} phone={contact.phones[0]} address={contact.post} words={{ visit: 'Post' }} />
+  <p>Other lines: {list(contact.phones.slice(1)).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}.</p>
+  <h2>Law Court Complex, Accra</h2><p>Call {list(contact.complexPhones).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}. The High Courts of Accra, the Court Manager’s Secretariat and the Complaints Unit are in this building.</p>
+  <h2>Complaints Unit</h2><p>Call <a href={tel(contact.complaints)}>{contact.complaints}</a>. <a href={at('help/complaints/')}>How to make a complaint</a>.</p>
+  <h2>e-Justice help desk</h2><p>Call {list(ejustice.phones).map((l) => <>{l.join}<a href={l.href}>{l.n}</a></>)}, or write to <a href={`mailto:${ejustice.email}`}>{ejustice.email}</a>.</p>
+  <h2>A court near you</h2><p><a href={at('offices/')}>Find a court</a>, and the email address of its registry.</p>
+  <Notice title="Keep your details safe"><p>Do not send your password to anyone, and do not put your case papers in an email to this help desk unless it asks for them.</p></Notice>
+</Judiciary>

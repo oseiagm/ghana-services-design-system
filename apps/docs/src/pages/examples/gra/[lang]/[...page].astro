@@ -1,0 +1,21 @@
+---
+// Every page in Twi, Ewe and Hausa. The words are in src/lib/gra-tw.ts, gra-ee.ts and gra-ha.ts.
+import Gra from '../../../../layouts/Gra.astro';
+import Home from '../../../../components/gra/Home.astro';
+import Blocks from '../../../../components/site/Blocks.astro';
+import CookieChoice from '../../../../components/site/CookieChoice.astro';
+import Accessibility from '../../../../components/site/Accessibility.astro';
+import { contact } from '../../../../lib/gra';
+import { atIn, card, facts, pageIn, pages, texts } from '../../../../lib/gra-local';
+import { local, type Local } from '../../../../lib/translated';
+export const getStaticPaths = () => local.flatMap((lang) => ['', ...pages].map((path) => ({ params: { lang, page: path.slice(0, -1) || undefined }, props: { lang, path } })));
+const { lang, path } = Astro.props as { lang: Local; path: string };
+const at = atIn(lang), page = path ? pageIn(lang, path) : undefined;
+const parts = page?.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : [])) ?? [];
+const quiet = ['cookies/', 'thanks/', 'contact/'].includes(path);
+---
+{page ? <Gra lang={lang} title={page.title} lede={page.lede} askCookies={path !== 'cookies/'} feedback={!quiet} toc={parts.length > 2 && !quiet ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  {path === 'cookies/' ? <CookieChoice name="gs-gra-cookies" lang={lang} />
+    : path === 'accessibility/' ? <Accessibility email={contact.email} phone={contact.phone} lang={lang}><Blocks blocks={page.body} facts={facts(lang)} lang={lang} at={at} /></Accessibility>
+    : <Blocks blocks={page.body} facts={facts(lang)} lang={lang} at={at} contact={card(lang)} />}
+</Gra> : <Gra lang={lang} title={texts[lang].home.h1} kind="home"><Home lang={lang} at={at} t={texts[lang].home} card={card(lang)} /></Gra>}

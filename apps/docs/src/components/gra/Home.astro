@@ -1,0 +1,55 @@
+---
+// The home page, for every language. The due dates lead, as that is what people come back for. News shows on the English page alone.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, NavigationList } from '@gsds/astro';
+import { bands, cedis, stories } from '../../lib/gra';
+import { rich } from '../../lib/agency';
+import { words, type Lang } from '../../lib/words';
+interface Props {
+  lang?: Lang; at: (path?: string) => string;
+  t: { h1: string; lede: string; go: string; account: string; due: { title: string; items: string[][]; more: string }; who: { title: string; items: string[][] }; pay: { title: string; text: string; free: string; upTo: string; go: string }; safe: { title: string; text: string; go: string }; contact: string; visit?: string };
+  card: { phone: string; hours: string; email: string; address: string; digitalAddress: string };
+}
+const { lang = 'en', at, t, card } = Astro.props;
+const local = lang !== 'en', foot = words[lang].footer, only = (path: string) => at(local ? `../${path}` : path), bare = (w?: string) => w?.replace(/:$/, '');
+const labels = local ? { phone: bare(foot?.phone), email: bare(foot?.email), digitalAddress: foot?.digitalAddress, visit: t.visit } : undefined;
+---
+<section class="hero"><div class="wrap">
+  <div class="words"><h1>{t.h1}</h1><p class="lede">{t.lede}</p><p class="site-go"><Button size="large" href={at('file/')} iconEnd="arrow-right">{t.go}</Button><a href={only('file/account/')}>{t.account}</a></p></div>
+  <div class="due"><h2>{t.due.title}</h2>
+    <ol>{t.due.items.map(([day, when, title, path]) => <li><p class:list={['day', /^\d+$/.test(day) || 'word']}>{day}</p><div><h3><a href={at(path)}>{title}</a></h3><p>{when}</p></div></li>)}</ol>
+    <p><a href={only('file/dates/')}>{t.due.more}</a></p></div>
+</div></section>
+
+<section class="wrap part who"><h2>{t.who.title}</h2><ul>{t.who.items.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul></section>
+
+<section class="tint"><div class="wrap">
+  <div class="intro"><h2>{t.pay.title}</h2><p>{t.pay.text}</p></div>
+  <ol class="bands">{bands.slice(0, 6).map((b, i) => <li style={`--h:${b.rate}`}><strong>{b.rate ? `${b.rate}%` : t.pay.free}</strong><span>{t.pay.upTo} {cedis(bands.slice(0, i + 1).reduce((n, x) => n + x.size, 0))}</span></li>)}</ol>
+  <p class="site-go"><Button variant="secondary" href={only('taxes/paye/')}>{t.pay.go}</Button></p>
+</div></section>
+
+{!local && <section class="wrap part two">
+  <div class="picture"><Photo name="crowd" sizes="(max-width: 56rem) 100vw, 50vw" /></div>
+  <div><h2>What has changed</h2><NavigationList items={stories.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: s.when }))} /><p class="all"><a href={at('news/')}>All news and notices</a></p></div>
+</section>}
+
+<section class="safe"><div class="wrap"><div class="intro"><h2>{t.safe.title}</h2><p set:html={rich(t.safe.text, at)} /></div><p><a href={at('help/pay-safely/')}>{t.safe.go}<Icon name="arrow-right" /></a></p></div></section>
+
+<section class="wrap part"><ContactDetails title={t.contact} level={2} {...card} words={labels} /></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .hero { background: var(--gs-color-surface); } .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; padding-block: clamp(2.5rem, 5vw, 5rem); } .words { display: grid; justify-items: start; gap: var(--gs-space-5); }
+  .due { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--gs-color-page); box-shadow: var(--gs-shadow-card); } .due h2 { font-size: var(--gs-text-xl); } .due ol { margin-block: var(--gs-space-3); padding: 0; list-style: none; }
+  .due li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--gs-space-4); align-items: center; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .due li:last-child { border-block-end: 0; } .due h3 { font-size: var(--gs-text-lg); line-height: 1.25; } .due li div p { color: var(--gs-color-text-muted); }
+  .day { font-size: clamp(2.75rem, 2rem + 2vw, 3.75rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; } .day.word { font-size: var(--gs-text-lg); letter-spacing: -0.02em; line-height: 1.1; }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); } .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
+  .who { display: grid; grid-template-columns: 1fr 3fr; gap: var(--gs-space-5) var(--gs-space-8); } .who h2 { padding-block-start: var(--gs-space-4); } .who ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gs-space-7); padding: 0; list-style: none; }
+  .who li { border-block-end: 1px solid var(--gs-color-border); } .who li:nth-last-child(-n + 2) { border-block-end: 0; } .who a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); block-size: 100%; padding-block: var(--gs-space-4); color: var(--gs-color-text); font-size: var(--gs-text-xl); font-weight: 600; line-height: 1.25; text-decoration: none; } .who a:hover { color: var(--gs-color-action); text-decoration: underline; } .who :global(.gs-icon) { flex: none; color: var(--gs-color-action); }
+  /* Each step is as high as its rate, so people can see how the tax grows. */
+  .bands { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gs-space-2); align-items: end; margin-block: var(--gs-space-6); padding: 0; list-style: none; } .bands li { display: grid; gap: var(--gs-space-2); } .bands strong { display: grid; align-items: end; min-block-size: calc(3rem + var(--h) * 0.35rem); padding: var(--gs-space-3); background: var(--gs-color-block-green); color: var(--gs-color-on-block); font-size: var(--gs-text-xl); line-height: 1.1; } .bands li:first-child strong { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-size: var(--gs-text-lg); } .bands span { white-space: nowrap; font-size: var(--gs-text-sm); font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .picture { aspect-ratio: 4 / 3; overflow: hidden; } .all { margin-block-start: var(--gs-space-4); }
+  .safe { padding-block: var(--gs-space-7); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .safe .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gs-space-5) var(--gs-space-8); } .safe :global(a) { color: inherit; font-weight: 700; } .safe :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  @media (max-width: 62rem) { .hero .wrap, .two, .who { grid-template-columns: minmax(0, 1fr); } .who h2 { padding-block-start: 0; } .part, .tint { padding-block: var(--gs-space-8); } }
+  @media (max-width: 40rem) { .who ul { grid-template-columns: minmax(0, 1fr); } .who li:nth-last-child(2) { border-block-end: 1px solid var(--gs-color-border); } .due li { grid-template-columns: 5rem minmax(0, 1fr); } .bands { grid-template-columns: minmax(0, 1fr); gap: 2px; } .bands li { grid-template-columns: minmax(6rem, calc(6rem + var(--h) * 0.2rem)) 1fr; align-items: center; gap: var(--gs-space-3); } .bands strong { min-block-size: 0; } }
+</style>

@@ -1,0 +1,11 @@
+{
+  "note": "Pictures and marks from gra.gov.gh, belonging to the Ghana Revenue Authority. They are here only to show the example. They are not covered by this repository's licence. Permission is not confirmed. Ask the Authority before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://gra.gov.gh/wp-content/uploads/2020/09/GRA_primary-logo_72dpi_RGB.png" },
+    "crowd": { "alt": "Taxpayers sit under canopies at the launch of the new tax system in Kaneshie.", "from": "https://gra.gov.gh/news/wp-content/uploads/2026/04/ITAS-Kaneshie-TSC.webp" },
+    "launch": { "alt": "Three people clap at a table during the launch of the new tax system.", "from": "https://gra.gov.gh/news/wp-content/uploads/2026/04/ITAS-Launch-2026.webp" },
+    "port": { "alt": "Customs officers stand beside open containers at a port.", "from": "https://gra.gov.gh/wp-content/uploads/2020/09/customs-2.jpg" },
+    "people": { "alt": "", "from": "https://gra.gov.gh/about-us/" }
+  }
+}

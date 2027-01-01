@@ -1,0 +1,88 @@
+---
+// The home page. People come to find out which body handles what, so the bodies lead. Reporting a problem comes second, as it is the next most common reason.
+import Photo from './Photo.astro';
+import { Button, ContactDetails, Icon, NewsList, Search } from '@gsds/astro';
+import { at, bodies, contact, forestryCommission, landsCommission, naimos, stories, tasks, tel, documents } from '../../lib/lands';
+const news = stories.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }));
+const reports = [
+  { what: 'Illegal mining', who: 'NAIMOS', phone: naimos.phone, path: 'report/illegal-mining/' },
+  { what: 'Illegal logging', who: 'Forestry Commission', phone: forestryCommission.phone, path: 'report/illegal-logging/' },
+  { what: 'A land problem', who: 'Lands Commission', phone: landsCommission.phone, path: 'report/land-problems/' },
+];
+const papers = documents.flatMap((g) => g.files).filter((f) => /Minerals and Mining|National Land|Timber|charter/.test(f.label));
+---
+<section class="hero">
+  <div class="say"><div class="inner">
+    <h1>Land, forests and minerals: who looks after what</h1>
+    <p class="lede">Most services do not come from the Ministry. They come from its agencies. Find the right one, with its own website, and report a problem to the right place.</p>
+    <Search id="home-find" label="What do you need?" action={at('search/')} />
+    <p class="site-go"><Button size="large" href={at('who/')} iconEnd="arrow-right">Who does what</Button><a href={at('report/')}>Report a problem</a></p>
+  </div></div>
+  <div class="pic"><Photo name="guards" eager sizes="(max-width: 62rem) 100vw, 45vw" /></div>
+</section>
+
+<section class="wrap bodies">
+  <div class="lead"><h2>Three bodies do most of the work</h2><p>Each one has its own office, its own fees and its own website. Go to the right one first.</p><p><a href={at('who/')}>See all {tasks.length} tasks, and who handles each<Icon name="arrow-right" /></a></p></div>
+  <ol>{bodies.map((b) => <li>
+    <div class="name"><h3><a href={at(b.path)}>{b.name}</a></h3><p>{b.text}</p></div>
+    <ul class="chips">{b.tasks.map((t) => <li>{t}</li>)}</ul>
+    <p class="site"><a href={b.site}>{b.host}<Icon name="external" label=" (opens the agency’s own website)" /></a></p>
+  </li>)}</ol>
+</section>
+
+<section class="report"><div class="wrap">
+  <div class="lead"><h2>See something wrong?</h2><p>Tell the body that can act on it.</p></div>
+  <ul class="ways">{reports.map((r) => <li><a class="what" href={at(r.path)}><strong>{r.what}</strong><span>Tell {r.who === 'NAIMOS' ? r.who : 'the ' + r.who}</span><Icon name="arrow-right" /></a><a class="num" href={tel(r.phone)}>{r.phone}</a></li>)}</ul>
+  <div class="call"><p class="num112">112</p><p><strong>In danger?</strong> Call 112 first.</p></div>
+</div></section>
+
+<section class="trees"><div class="wrap">
+  <div class="picture"><Photo name="launch" sizes="(max-width: 62rem) 100vw, 50vw" /></div>
+  <div class="facts">
+    <h2>Tree for Life</h2>
+    <dl>
+      <div><dt>Trees planted in 2025</dt><dd>31 million</dd></div>
+      <div><dt>Seedlings planted by the end of November 2026</dt><dd>29.3 million</dd></div>
+      <div><dt>Target for 2026</dt><dd>30 million</dd></div>
+    </dl>
+    <p class="site-go"><Button variant="secondary" href={at('programmes/tree-for-life/')}>About Tree for Life</Button></p>
+  </div>
+</div></section>
+
+<section class="wrap news">
+  <div class="lead"><h2>News</h2><p><a href={at('news/')}>All news<Icon name="arrow-right" /></a></p></div>
+  <NewsList items={news} />
+</section>
+
+<section class="docs"><div class="wrap">
+  <div><h2>Policies, laws and reports</h2><ul>{papers.map((f) => <li><a href={f.href}><Icon name="download" /><span>{f.label}</span><small>{f.note}</small></a></li>)}</ul><p><a href={at('documents/')}>All documents<Icon name="arrow-right" /></a></p></div>
+  <ContactDetails title="Contact the Ministry" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+</div></section>
+
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  /* The words sit on a deep green block. The picture runs to the edge of the page. */
+  .hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
+  .say { display: grid; align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); padding-inline: max(var(--gs-gutter, 1.5rem), calc((100vw - var(--gs-page)) / 2)) clamp(1.5rem, 4vw, 4rem); } .inner { display: grid; justify-items: start; gap: var(--gs-space-5); max-inline-size: 40rem; inline-size: 100%; }
+  .inner .lede { max-inline-size: 34rem; } .inner :global(.gs-search) { inline-size: 100%; max-inline-size: 32rem; } .inner :global(.gs-label) { color: inherit; font-weight: 600; } .inner :global(a:not(.gs-button)) { color: inherit; font-weight: 600; } .inner :global(.site-go) { margin-block-start: var(--gs-space-2); }
+  .pic { min-block-size: 22rem; } .pic :global(.lands-picture) { block-size: 100%; } .pic :global(img) { object-position: 35% 50%; }
+  .bodies { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--gs-space-6) var(--gs-space-9); padding-block: var(--gs-space-9); } .bodies .lead { display: grid; align-content: start; gap: var(--gs-space-4); } .bodies .lead > p:last-child :global(.gs-icon) { margin-inline-start: var(--gs-space-2); vertical-align: middle; }
+  .bodies > ol { margin: 0; padding: 0; list-style: none; border-block-start: 3px solid var(--gs-color-text); } .bodies > ol > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gs-space-3) var(--gs-space-6); padding-block: var(--gs-space-6); border-block-end: 1px solid var(--gs-color-border); }
+  .name h3 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; } .name h3 a { color: var(--gs-color-text); text-decoration: none; } .name h3 a:hover { color: var(--gs-color-action); text-decoration: underline; } .name p { margin-block-start: var(--gs-space-3); max-inline-size: 34rem; color: var(--gs-color-text-muted); }
+  ul.chips.chips { display: flex; flex-wrap: wrap; align-content: start; gap: var(--gs-space-1) var(--gs-space-5); margin: 0; padding: 0; list-style: none; } ul.chips.chips li { margin: 0; padding: 0; font-size: var(--gs-text-sm); }
+  .site { grid-column: 2; align-self: end; margin: 0; } .site :global(.gs-icon) { margin-inline-start: var(--gs-space-2); inline-size: 1em; block-size: 1em; vertical-align: -0.1em; }
+  .report { background: var(--gs-color-surface); padding-block: var(--gs-space-9); } .report .wrap { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: var(--gs-space-6) var(--gs-space-8); align-items: start; } .report .lead { display: grid; gap: var(--gs-space-3); }
+  ul.ways.ways { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--gs-color-border-strong); } .ways li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gs-space-2) var(--gs-space-5); align-items: center; padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border-strong); }
+  .what { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gs-space-3); color: var(--gs-color-text); text-decoration: none; } .what strong { font-size: var(--gs-text-xl); } .what span { grid-column: 1; color: var(--gs-color-text-muted); } .what :global(.gs-icon) { grid-area: 1 / 2 / span 2; align-self: center; color: var(--gs-color-action); } .what:hover strong { color: var(--gs-color-action); text-decoration: underline; }
+  .num { font-size: var(--gs-text-lg); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .call { display: grid; justify-items: start; gap: var(--gs-space-1); padding: var(--gs-space-5); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .call p { margin: 0; } .num112 { font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .trees { padding-block: var(--gs-space-9); } .trees .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: center; } .picture { aspect-ratio: 16 / 10; overflow: hidden; } .facts { display: grid; gap: var(--gs-space-5); justify-items: start; }
+  .facts dl { display: grid; gap: 0; inline-size: 100%; margin: 0; } .facts dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gs-space-4); align-items: baseline; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .facts dt { color: var(--gs-color-text-muted); } .facts dd { margin: 0; font-size: var(--gs-text-2xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .news { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--gs-space-6) var(--gs-space-9); padding-block: var(--gs-space-9); border-block-start: 1px solid var(--gs-color-border); } .news .lead { display: grid; align-content: start; gap: var(--gs-space-3); } .news :global(.gs-icon), .docs :global(.gs-icon) { vertical-align: middle; } .lead :global(.gs-icon) { margin-inline-start: var(--gs-space-2); }
+  .docs { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .docs .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gs-space-8); align-items: start; } .docs ul { margin: var(--gs-space-4) 0; padding: 0; list-style: none; } .docs li { border-block-end: 1px solid var(--gs-color-border); } .docs li a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gs-space-3); padding-block: var(--gs-space-3); } .docs li :global(.gs-icon) { grid-row: 1 / span 2; margin-block-start: 0.2em; color: var(--gs-color-action); } .docs p :global(.gs-icon) { margin-inline-start: var(--gs-space-2); } .docs small { color: var(--gs-color-text-muted); }
+  @media (max-width: 62rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); } .pic { order: -1; min-block-size: 0; aspect-ratio: 16 / 9; } .say { padding-inline: var(--gs-gutter, 1rem); }
+    .bodies, .news, .trees .wrap, .docs .wrap { grid-template-columns: minmax(0, 1fr); } .bodies, .news, .report, .trees, .docs { padding-block: var(--gs-space-8); } .report .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 40rem) { .bodies > ol > li { grid-template-columns: minmax(0, 1fr); } .site { grid-column: 1; } .ways li { grid-template-columns: minmax(0, 1fr); } .facts dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-1); } }
+</style>

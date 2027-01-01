@@ -1,0 +1,20 @@
+---
+import Fda from '../../../../layouts/Fda.astro';
+import Photo from '../../../../components/fda/Photo.astro';
+import { Button, Media, NavigationList, Notice, Share } from '@gsds/astro';
+import { at, fda, stories } from '../../../../lib/fda';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof stories)[number] };
+const more = [...stories].sort((a, b) => b.sort.localeCompare(a.sort)).filter((x) => x !== s).slice(0, 4);
+const bullets = s.body.filter((b) => b.startsWith('• ')), text = s.body.filter((b) => !b.startsWith('• '));
+---
+<Fda title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p class="when">{s.when}</p>
+  {s.kind === 'alert' && <Notice title="Unwell after using a product? Get medical help now" kind="danger" level={2}><p>Call 112, or go to a clinic or hospital. Then <a href={at('report/')}>report it to the FDA</a>.</p></Notice>}
+  {text.map((b, i) => <><p>{b}</p>{i === text.findIndex((t) => t.endsWith('like this:')) && <ul>{bullets.map((l) => <li>{l.slice(2)}</li>)}</ul>}</>)}
+  {s.photo && <Media caption={s.photo.caption} credit="Picture: FDA"><Photo name={s.photo.name} alt={s.photo.alt} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
+  <p class="site-go"><Button variant="secondary" href={at('alerts/')} iconEnd="arrow-right">Alerts and recalls</Button><a href={fda(s.from)}>Read the full notice from the FDA</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side"><h2>More news</h2><NavigationList items={more.map((x) => ({ title: x.title, href: at(`news/${x.slug}/`) }))} /></div>
+</Fda>
+<style>.when { color: var(--gs-color-text-muted); } div > h2 { font-size: var(--gs-text-xl); }</style>

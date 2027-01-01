@@ -1,0 +1,7 @@
+---
+import Ppa from '../../../layouts/Ppa.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/ppa';
+const groups = [...Object.values(sections), { title: 'Help', links: [{ label: 'Offices', path: 'offices/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Ppa title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Ppa>

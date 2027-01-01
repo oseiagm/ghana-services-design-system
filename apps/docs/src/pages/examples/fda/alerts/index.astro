@@ -5,7 +5,7 @@ import { at, beside, links, olderAlerts, recalls, stories } from '../../../../li
 const alerts = stories.filter((s) => s.kind === 'alert').sort((a, b) => b.sort.localeCompare(a.sort));
 const rows = (r: (typeof recalls)[number]) => [['Type', r.type], ['Manufacturer', r.maker], ['Recalling firm', r.firm], ['Batch numbers', r.batches], ...(r.made ? [['Date made', r.made]] : []), ...(r.expires ? [['Expiry date', r.expires]] : [])];
 ---
-<Fda title="Alerts and recalls" lede="Products the FDA has warned about or recalled. Check the batch number on your pack." trail={[{ label: 'Alerts', path: 'alerts/' }]}>
+<Fda title="Alerts and recalls" lede="Products the FDA has warned about or recalled. Check the batch number on your pack.">
   <Notice title="Using a product on this list and feeling unwell? Get medical help now" kind="danger"><p>Call 112, or go to a clinic or hospital, and tell the health worker what you used. Then <a href={at('report/')}>report it to the FDA</a>.</p></Notice>
   <h2>Alerts</h2>
   <NavigationList items={alerts.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: `${s.when}. ${s.text}` }))} />

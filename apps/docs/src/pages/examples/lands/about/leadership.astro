@@ -10,10 +10,9 @@ const photo = (name: string) => files[`../../../../assets/lands/people/${name}.w
   <h2>Ministers</h2>
   <div class="people">{leaders.map((p) => <div class="person"><PersonCard name={p.name} role={p.role}><Image slot="photo" src={photo(p.photo)} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 14rem" /></PersonCard><p>{p.text}</p></div>)}</div>
   <h2>Senior staff</h2>
-  <div class="people">{staff.map((p) => <div class="person"><PersonCard name={p.name} role={p.role} /><p>{p.text}</p></div>)}</div>
+  <ul class="site-rows">{staff.map((p) => <li><h3>{p.name}</h3><p class="role">{p.role}</p><p>{p.text}</p></li>)}</ul>
   <h2>Heads of the agencies</h2>
-  <p>These are the people named as heads in the Ministry’s news in 2026.</p>
   <SummaryList rows={heads.map((h) => ({ label: h.role, value: h.name }))} />
   <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
 </Lands>
-<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } .person { display: grid; align-content: start; gap: var(--gs-space-2); } .person p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .people :global(img) { object-position: 50% 10%; }</style>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } .person { display: grid; align-content: start; gap: var(--gs-space-2); } .person p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .role { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .people :global(img) { object-position: 50% 10%; }</style>

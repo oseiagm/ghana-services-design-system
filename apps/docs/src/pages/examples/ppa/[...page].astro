@@ -2,7 +2,8 @@
 // The text pages. The words are in src/lib/ppa-pages.ts.
 import Ppa from '../../../layouts/Ppa.astro';
 import Blocks from '../../../components/site/Blocks.astro';
-import { SideNavigation } from '@gsds/astro';
+import Photo from '../../../components/ppa/Photo.astro';
+import { Media, SideNavigation } from '@gsds/astro';
 import { at, beside, sections } from '../../../lib/ppa';
 import { facts, pages, tables } from '../../../lib/ppa-pages';
 export const getStaticPaths = () => Object.keys(pages).map((path) => ({ params: { page: path.slice(0, -1) }, props: { path } }));
@@ -11,6 +12,7 @@ const page = pages[path], section = sections[page.section];
 const parts = page.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : []));
 ---
 <Ppa title={page.title} lede={page.lede} trail={section.path === path ? [] : [{ label: section.title, path: section.path }]} toc={parts.length > 3 ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  {page.photo && <Media caption={page.photo.caption} credit="Picture: PPA"><Photo name={page.photo.name} sizes="(max-width: 62rem) 100vw, 45rem" /></Media>}
   <Blocks blocks={page.body} facts={facts} tables={tables} lang="en" at={at} />
   <SideNavigation slot="side" label="In this section" groups={beside(page.section, Astro.url.pathname)} />
 </Ppa>

@@ -4,10 +4,10 @@ import type { Lang } from './words';
 export const local = ['tw', 'ee', 'ha'] as const;
 export type Local = (typeof local)[number];
 /** What a page can hold. A plain string is a paragraph, and can have [links](path) and {facts}. */
-export type Block = string | { h: string } | { list: string[] } | { steps: string[][] } | { rows: string[][] } | { rowsOf: string[][] } | { notice: string; text: string; kind?: string } | { go: string; href: string; large?: boolean } | { table: string; caption: string; columns: string[]; labels: string[] } | { contact: string; visit: string };
+export type Block = string | { h: string } | { list: string[] } | { steps: string[][] } | { rows: string[][] } | { rowsOf: string[][] } | { links: string[][] } | { files: string[][] } | { notice: string; text: string; kind?: string } | { go: string; href: string; large?: boolean } | { table: string; caption: string; columns: string[]; labels: string[] } | { contact: string; visit: string };
 export interface Words { title: string; lede: string; body: Block[] }
-/** Puts the facts into a text. An unknown name stops the build. */
-export const fill = (text: string, facts: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k) => { if (!(k in facts)) throw new Error(`There is no fact called ${k}`); return facts[k]; });
+/** Puts the facts into a text, and keeps each price on one line. An unknown name stops the build. */
+export const fill = (text: string, facts: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k) => { if (!(k in facts)) throw new Error(`There is no fact called ${k}`); return facts[k]; }).replace(/(GH₵|US\$) (?=\d)/g, '$1\u00a0');
 /** The facts, links and numbers in a text. They have to be the same in every language. */
 const fixed = (text: string) => [...(text.match(/\{\w+\}|\]\([^)]*\)/g) ?? []), ...(text.replace(/\{\w+\}|\]\([^)]*\)/g, '').match(/\d+/g) ?? [])].sort().join(' ');
 const compare = (a: unknown, b: unknown, where: string): void => {

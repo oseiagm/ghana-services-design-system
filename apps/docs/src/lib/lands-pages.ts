@@ -60,12 +60,10 @@ export const pages: Record<string, Page> = {
     { h: 'Ghana Boundary Commission' }, 'It marks and looks after Ghana’s borders on land and at sea, and works with neighbouring countries on border matters.',
     { h: 'Ghana Integrated Aluminium Development Corporation' }, 'It holds the Government’s share in the aluminium industry. Website: [giadec.com]({giadecSite}).',
     { h: 'Ghana Integrated Iron and Steel Development Corporation' }, 'It holds the Government’s share in the iron and steel industry. Website: [giisdec.com]({giisdecSite}).',
-    { h: 'Two programmes that work with the Ministry' }, 'The National Anti-Illegal Mining Operations Secretariat leads the work against galamsey. [Report illegal mining](report/illegal-mining/). The Responsible Cooperative Mining and Skills Development Programme helps small-scale miners to work lawfully. [Read about it](programmes/responsible-mining/).'] },
+    { h: 'Two programmes that work with the Ministry' }, 'The National Anti-Illegal Mining Operations Secretariat leads the work against galamsey. [Report illegal mining](report/illegal-mining/). The Responsible Cooperative Mining and Skills Development Programme helps small-scale miners to work lawfully. [Responsible mining](programmes/responsible-mining/).'] },
   'report/': { section: 'report', title: 'Report a problem', lede: 'Choose the problem. Each one goes to the body that can act on it.', body: [
     { notice: 'In danger? Call 112.', text: 'Call 112 first if anyone’s life is in danger. Do not go near a mining site or face people yourself.', kind: 'danger' },
-    { h: 'Illegal mining' }, 'Illegal mining is called galamsey. Tell the National Anti-Illegal Mining Operations Secretariat. [How to report it](report/illegal-mining/).',
-    { h: 'Illegal logging' }, 'Tell the Forestry Commission, which looks after forest reserves. [How to report it](report/illegal-logging/).',
-    { h: 'Land problems' }, 'Land sold twice, land taken over or land in dispute are matters for the Lands Commission. [Where to go](report/land-problems/).',
+    { links: [['Illegal mining (galamsey)', 'report/illegal-mining/', 'Tell the National Anti-Illegal Mining Operations Secretariat.'], ['Illegal logging', 'report/illegal-logging/', 'Tell the Forestry Commission, which looks after forest reserves.'], ['Land problems', 'report/land-problems/', 'Tell the Lands Commission about land that is sold twice, taken over or in dispute.']] },
     { h: 'A problem with the Ministry itself' }, 'If a Ministry service went wrong, [make a complaint](about/complaints/).'] },
   'report/illegal-mining/': { section: 'report', title: 'Report illegal mining', lede: 'Illegal mining is called galamsey. The National Anti-Illegal Mining Operations Secretariat, or NAIMOS, leads the work against it.', photo: { name: 'camp', caption: 'A shelter left in a forest where people had been mining.', credit: 'Picture: Ministry of Lands and Natural Resources' }, body: [
     { notice: 'In danger? Call 112.', text: 'Call 112 first if anyone’s life is in danger. Do not go near a mining site or face people yourself.', kind: 'danger' },
@@ -89,9 +87,7 @@ export const pages: Record<string, Page> = {
     { h: 'Stool land' }, 'The Office of the Administrator of Stool Lands works with traditional authorities on stool land. By November 2026 there were 131 Customary Land Secretariats, which help to run customary land. Ask your district assembly or traditional council where yours is.',
     { h: 'Compensation' }, 'For land or mining compensation, you can petition the Minister. [How to send a petition](about/complaints/).'] },
   'learn/': { section: 'learn', title: 'Learn', lede: 'Plain facts about Ghana’s land, forests and minerals.', body: [
-    { h: 'Land' }, 'Who owns land, who registers it and what the law says. [Land](learn/land/).',
-    { h: 'Forests' }, 'What forest reserves are, and why trees matter to Ghana. [Forests](learn/forests/).',
-    { h: 'Minerals' }, 'Which laws cover mining, and who may mine. [Minerals](learn/minerals/).'] },
+    { links: [['Land', 'learn/land/', 'Who owns land, who registers it and what the law says.'], ['Forests', 'learn/forests/', 'What forest reserves are, and why trees matter to Ghana.'], ['Minerals', 'learn/minerals/', 'Which laws cover mining, and who may mine.']] }] },
   'learn/land/': { section: 'learn', title: 'Land', lede: 'The Lands Commission keeps the land records. The Office of the Administrator of Stool Lands looks after the money from stool land.', body: [
     { h: 'Who looks after land' }, 'Public land and land vested in the President are managed by the Lands Commission for the Government. The Lands Commission was set up by the 1992 Constitution and the Lands Commission Act, 2008 (Act 767). Stool lands are the concern of the Office of the Administrator of Stool Lands, which collects the rents and royalties and shares them.',
     { h: 'The law' }, 'The Land Act, 2020 (Act 1036) joined about 13 separate land laws into one. In October 2026 proposed rules for the Act were before Parliament.',
@@ -110,13 +106,13 @@ export const pages: Record<string, Page> = {
     { h: 'Geology' }, 'The Ghana Geological Survey Authority makes the national geological maps. In November 2026 seven new legislative instruments for geological work came into force. [The other agencies](who/other-agencies/).',
     { h: 'Aluminium, iron and steel' }, 'Two state corporations work to build integrated aluminium, and iron and steel industries in Ghana. The President has said that Ghana plans to end the export of raw minerals by 2030.'] },
   'programmes/': { section: 'programmes', title: 'Programmes', lede: 'The Ministry runs programmes to plant trees, clean rivers and help small-scale miners to work lawfully.', body: [
-    { h: 'Tree for Life' }, 'The national tree-planting drive. [Read more](programmes/tree-for-life/).',
-    { h: 'Blue Water Guards' }, 'Guards trained by the Navy to patrol rivers and streams. [Read more](programmes/blue-water-guards/).',
-    { h: 'Responsible mining' }, 'Mining cooperatives and training for small-scale miners. [Read more](programmes/responsible-mining/).',
-    { h: 'National Alternative Employment and Livelihood Programme' }, 'It helps people who were illegal miners, and others hurt by the clean-up of mining, to find other work. It began on 25 October 2021 for five years.',
-    { h: 'Ghana Forest Investment Programme' }, 'A programme in the Western and Brong-Ahafo regions to tackle the causes of forest loss. Ghana was one of 8 pilot countries chosen in 2010, and it has US$ 50 million.',
-    { h: 'Ghana Land Restoration and Small-Scale Mining Project' }, 'A joint project of the World Bank and the Government of Ghana. It restores damaged land in the northern savannah and the Pra River Basin, and helps small-scale mining to become lawful.',
-    { h: 'Cocoa and Forests Initiative' }, 'Signed in November 2017. Its main promise is that no more forest land will be turned into cocoa farms. The Ministry chairs it.'] },
+    { links: [['Tree for Life', 'programmes/tree-for-life/', 'The national tree-planting drive.'], ['Blue Water Guards', 'programmes/blue-water-guards/', 'Guards trained by the Navy to patrol rivers and streams.'], ['Responsible mining', 'programmes/responsible-mining/', 'Mining cooperatives and training for small-scale miners.']] },
+    { h: 'Other programmes' }, { rowsOf: [
+      ['National Alternative Employment and Livelihood Programme', 'Began on 25 October 2021, for five years', 'It helps people who were illegal miners, and others hurt by the clean-up of mining, to find other work.'],
+      ['Ghana Forest Investment Programme', 'Western and Brong-Ahafo, US$ 50 million', 'It tackles the causes of forest loss. Ghana was one of 8 pilot countries chosen in 2010.'],
+      ['Ghana Land Restoration and Small-Scale Mining Project', 'Northern savannah and the Pra River Basin', 'A joint project of the World Bank and the Government of Ghana. It restores damaged land, and helps small-scale mining to become lawful.'],
+      ['Cocoa and Forests Initiative', 'Signed in November 2017', 'Its main promise is that no more forest land will be turned into cocoa farms. The Ministry chairs it.'],
+    ] }] },
   'programmes/tree-for-life/': { section: 'programmes', title: 'Tree for Life', lede: 'Tree for Life is the national drive to plant trees on land that has lost them. The target for 2026 is 30 million seedlings.', photo: { name: 'launch', caption: 'Children, officials and chiefs at the launch of Tree for Life 2026 in Accra, on 5 June.', credit: 'Picture: Ministry of Lands and Natural Resources' }, body: [
     { rows: [['Led by', 'The Ministry and the Forestry Commission'], ['2025', 'More than 31 million trees planted'], ['2026 target', '30 million seedlings'], ['Planted by the end of November 2026', '29.3 million seedlings']] },
     { h: 'What it aims to do' }, { list: ['Bring back forests on land that illegal mining and farming have damaged', 'Clean rivers and protect the land around them', 'Give people work, in farming among trees, beekeeping, fish farming and tourism', 'Plant trees in towns and cities', 'Teach children to grow trees'] },
@@ -128,7 +124,7 @@ export const pages: Record<string, Page> = {
     { rows: [['Started', 'March 2025'], ['Trained by', 'The Navy'], ['Trained and deployed', '2,071 guards, in four groups'], ['The latest group', '452 guards, who finished in May 2026']] },
     { h: 'What the guards do' }, { list: ['Patrol rivers and streams on a regular round', 'Watch for illegal mining', 'Find illegal mining sites and report them', 'Help to teach communities'] },
     { h: 'Does it work?' }, 'The Minister said in May 2026 that almost every district with guards has seen better water.',
-    { h: 'Report what you see' }, 'If you see illegal mining in a river, tell NAIMOS. [How to report it](report/illegal-mining/).'] },
+    { h: 'Report what you see' }, 'If you see illegal mining in a river, tell NAIMOS. [How to report illegal mining](report/illegal-mining/).'] },
   'programmes/responsible-mining/': { section: 'programmes', title: 'Responsible mining', lede: 'The Ministry is helping small-scale miners to join cooperatives, get training and work with a licence.', body: [
     { h: 'The programme' }, 'The Responsible Cooperative Mining and Skills Development Programme, or rCOMSDEP, is the Government’s main programme to reform small-scale mining. It supports mining cooperatives owned by local people. Members get training and lawful mining rights. They can also use shared plants that recover minerals with modern methods and treat water.',
     { h: 'Where cooperatives have started' }, 'In late 2026 the Ministry launched cooperatives in several places, including Bole and the Eastern Region. To find out how to join one, ask the Ministry on {phone}.',
@@ -148,6 +144,6 @@ export const pages: Record<string, Page> = {
     { h: 'Complaints about an agency' }, 'For a service from the Lands Commission, Minerals Commission or Forestry Commission, start with that agency. [Who does what](who/).',
     { go: 'Read the client service charter', href: '{charter}' }] },
   'about/right-to-information/': { section: 'about', title: 'Right to information', lede: 'The Right to Information Act, 2019 (Act 989) gives you the right to ask public bodies for information.', body: [
-    { h: 'How to ask' }, 'Fill in the request form. Send it to {email}, or hand it in at the front desk of the Ministry. Ask the Ministry’s Right to Information office if you need help. Phone: [0200 242 801](tel:0200242801) or [0240 413 789](tel:0240413789).',
+    { h: 'How to ask' }, 'Fill in the request form on [the Ministry’s right to information page](https://mlnr.gov.gh/about/right-to-information-rti/). Send it to {email}, or hand it in at the front desk of the Ministry. Ask the Ministry’s Right to Information office if you need help. Phone: [0200 242 801](tel:0200242801) or [0240 413 789](tel:0240413789).',
     { h: 'The Ministry’s manual' }, 'The manual explains how the Ministry deals with requests.', { go: 'Read the 2026 Right to Information manual', href: '{rtiManual}' }] },
 };

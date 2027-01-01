@@ -45,13 +45,13 @@ const open = [3, 4];
   <div><h2>{t.news}</h2><NavigationList items={stories.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), text: s.when }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
 </section>}
 
-<section class="wrap part"><ContactDetails title={t.contact} level={2} {...card} words={labels} /></section>
+<section class="wrap part talk"><ContactDetails title={t.contact} level={2} {...card} words={labels} /></section>
 <style>
   h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
   .hero { background: var(--gs-color-surface); } .hero .wrap { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--gs-space-6); } .words { display: grid; justify-items: start; gap: var(--gs-space-5); max-inline-size: 52rem; } .hero h1 { max-inline-size: 18ch; } .path { background: var(--gs-color-surface); padding-block-start: var(--gs-space-6); }
   .band + .groups { margin-block-start: var(--gs-space-8); } .band { block-size: clamp(14rem, 28vw, 26rem); overflow: hidden; } .band :global(picture), .band :global(img) { display: block; inline-size: 100%; block-size: 100%; } .band :global(img) { object-position: 50% 60%; }
   .picture { aspect-ratio: 4 / 3; overflow: hidden; }
-  .path, .ladder, .part { padding-block: var(--gs-space-9); } .path .wrap { display: grid; gap: var(--gs-space-6); } .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
+  .path, .ladder, .part { padding-block: var(--gs-space-9); } .part.talk { padding-block-start: 0; } .path .wrap { display: grid; gap: var(--gs-space-6); } .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
   /* The path, from the first year to the senior high school, in one line. */
   .track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gs-space-3); margin: 0; padding: 0; list-style: none; counter-reset: none; }
   .track li { position: relative; display: grid; align-content: start; gap: var(--gs-space-2); padding-block-start: var(--gs-space-8); padding-inline-end: var(--gs-space-3); }

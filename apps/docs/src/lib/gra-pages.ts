@@ -11,7 +11,7 @@ export const facts: Record<string, string> = {
 /** Rows for the tables, without their first column. */
 export const tables: Record<string, { rows: string[][]; number?: boolean }> = {
   vat: { number: true, rows: [['15%', 'GH₵ 150'], ['2.5%', 'GH₵ 25'], ['2.5%', 'GH₵ 25'], ['20%', 'GH₵ 200']] },
-  reliefs: { number: true, rows: [['GH₵ 1,200'], ['GH₵ 600 for each child'], ['GH₵ 1,500'], ['GH₵ 1,000 for each relative'], ['GH₵ 2,000'], ['25% of your pay or business income']] },
+  reliefs: { rows: [['GH₵ 1,200'], ['GH₵ 600 for each child'], ['GH₵ 1,500'], ['GH₵ 1,000 for each relative'], ['GH₵ 2,000'], ['25% of your pay or business income']] },
   company: { number: true, rows: [['25%'], ['22%'], ['8%'], ['35%'], ['18.5%'], ['12.5%']] },
   vehicles: { number: true, rows: [['GH₵ 12', 'GH₵ 48'], ['GH₵ 16', 'GH₵ 64'], ['GH₵ 20', 'GH₵ 80'], ['GH₵ 22', 'GH₵ 88'], ['GH₵ 30', 'GH₵ 120'], ['GH₵ 80', 'GH₵ 320'], ['GH₵ 35', 'GH₵ 140'], ['GH₵ 120', 'GH₵ 480'], ['GH₵ 80', 'GH₵ 320'], ['GH₵ 200', 'GH₵ 800']] },
   withholding: { number: true, rows: [['3%'], ['5%'], ['7.5%'], ['10%'], ['20%'], ['8%'], ['15%']] },
@@ -131,7 +131,7 @@ export const pages: Record<string, Page> = {
     { h: 'What to put in your letter' }, { list: ['Your name and your Ghana Card number or TIN', 'The date of the decision, and the tax it is about', 'What you think the right amount is, and how you got it', 'Copies of your proof. Keep the originals'] },
     { h: 'Get help' }, 'You can ask an accountant, a tax adviser or a lawyer to do this for you. Or call {free}.'] },
   'help/complaint/': { section: 'help', title: 'Make a complaint', lede: 'Tell GRA about slow, rude or poor service. A senior officer who was not involved looks into it.', body: [
-    { h: 'How to complain' }, { rowsOf: [['Call', 'Free', 'Call {free}.'], ['Email', 'Customer Experience Unit', 'Write to {care}.'], ['Visit', 'Any GRA office', 'Ask for the person in charge.']].map((r) => r.map((t) => t.replace('{free}', contact.phone).replace('{care}', contact.care))) }, 'By post, write to the Customer Experience Unit, {post}.',
+    { h: 'How to complain' }, { rowsOf: [['Call', 'Free', 'Call {free}.'], ['Email', 'Customer Experience Unit', 'Write to {care}.'], ['Visit', 'Any GRA office', 'Ask for the person in charge.']] }, 'By post, write to the Customer Experience Unit, {post}.',
     { h: 'What happens next' }, { steps: [['You get a ticket', 'Use it to follow your complaint.'], ['An officer contacts you', 'This takes 3 to 5 working days. They may check who you are.'], ['You get an answer', 'The time depends on the problem.']] },
     { h: 'If you are not happy with the answer' }, 'Send your complaint to the Commissioner-General. You can appeal that decision within 30 days. After 60 days without a good answer, you can go to the Independent Tax Appeals Board.'] },
   'help/rights/': { section: 'help', title: 'Your rights', lede: 'GRA has to treat you fairly. In return, it expects you to be honest and on time.', body: [

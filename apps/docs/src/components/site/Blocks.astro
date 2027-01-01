@@ -1,6 +1,6 @@
 ---
 // The body of a translated page. See src/lib/translated.ts.
-import { Button, ContactDetails, Notice, StepList, SummaryList, Table } from '@gsds/astro';
+import { Button, ContactDetails, Icon, NavigationList, Notice, StepList, Table } from '@gsds/astro';
 import { fill, html, type Block } from '../../lib/translated';
 import { words, type Lang } from '../../lib/words';
 interface Props {
@@ -12,17 +12,19 @@ interface Props {
 const { blocks, facts, lang, at, tables = {}, contact } = Astro.props;
 const put = html(facts, at), say = words[lang], plain = (t: string) => fill(t, facts);
 const labels = { phone: say.footer?.phone.replace(/:$/, ''), email: say.footer?.email.replace(/:$/, ''), digitalAddress: say.footer?.digitalAddress };
-const join = (b: Extract<Block, { table: string }>) => { const t = tables[b.table]; if (!t || t.rows.length !== b.labels.length) throw new Error(`The table ${b.table} needs ${t?.rows.length} labels`); return t.rows.map((r, i) => [plain(b.labels[i]), ...r]); };
+const join = (b: Extract<Block, { table: string }>) => { const t = tables[b.table]; if (!t || t.rows.length !== b.labels.length) throw new Error(`The table ${b.table} needs ${t?.rows.length} labels`); return t.rows.map((r, i) => [plain(b.labels[i]), ...r.map(plain)]); };
 let n = 0;
 ---
 {blocks.map((b) => typeof b === 'string' ? <p set:html={put(b)} />
   : 'h' in b ? <h2 id={`part-${++n}`}>{b.h}</h2>
   : 'list' in b ? <ul>{b.list.map((l) => <li set:html={put(l)} />)}</ul>
   : 'steps' in b ? <StepList>{b.steps.map(([title, text]) => <li><h3>{title}</h3><p set:html={put(text)} /></li>)}</StepList>
-  : 'rows' in b ? <SummaryList rows={b.rows.map(([label, value]) => ({ label, value: plain(value) }))} />
-  : 'rowsOf' in b ? <ul class="site-rows">{b.rowsOf.map(([title, where, text]) => <li><h3>{title}</h3><p class="where">{where}</p><p>{text}</p></li>)}</ul>
+  : 'rows' in b ? <dl class="gs-summary-list">{b.rows.map(([label, value]) => <div><dt>{label}</dt><dd set:html={put(value)} /></div>)}</dl>
+  : 'rowsOf' in b ? <ul class="site-rows">{b.rowsOf.map(([title, where, text]) => <li><h3>{title}</h3><p class="where">{where}</p><p set:html={put(text)} /></li>)}</ul>
+  : 'links' in b ? <NavigationList items={b.links.map(([title, path, text]) => ({ title, href: at(path), text }))} />
+  : 'files' in b ? <ul class="site-rows">{b.files.map(([title, href, note]) => <li class="file"><Icon name="download" /><div><a href={/^\{/.test(href) ? plain(href) : at(href)}>{title}</a><p>{note}</p></div></li>)}</ul>
   : 'notice' in b ? <Notice title={b.notice} kind={b.kind as 'danger'} level={2}><p set:html={put(b.text)} /></Notice>
   : 'go' in b ? <p class="site-go"><Button size={b.large ? 'large' : undefined} href={/^\{/.test(b.href) || /^tel:/.test(b.href) ? plain(b.href) : at(b.href)} iconEnd={/^\{/.test(b.href) ? 'external' : undefined}>{b.go}</Button></p>
   : 'table' in b ? <Table id={`table-${b.table}`} caption={b.caption} columns={b.columns.map((label, i) => ({ label, number: (i > 0 && tables[b.table]?.number) || undefined }))} rows={join(b)} />
   : <ContactDetails title={b.contact} {...contact} words={{ ...labels, visit: b.visit }} />)}
-<style>.where { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>
+<style>.where, .file p { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .file.file { display: flex; gap: var(--gs-space-3); } .file :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); } .file a { font-weight: 600; } .file p { margin: 0; }</style>

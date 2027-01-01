@@ -1,0 +1,7 @@
+---
+import Ec from '../../../layouts/Ec.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, sections, site, stories } from '../../../lib/ec';
+const groups = [...Object.values(sections), { title: 'Help', path: 'offices/', links: [{ label: 'Find an office', path: 'offices/' }, { label: 'Forms and lists', path: 'forms/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'News and notices', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Ec title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Ec>

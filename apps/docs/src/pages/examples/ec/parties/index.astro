@@ -1,0 +1,17 @@
+---
+import Ec from '../../../../layouts/Ec.astro';
+import { Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, results } from '../../../../lib/ec';
+---
+<Ec title="Political parties" lede="The Commission regulates all political parties in Ghana. Every group that wants to be a party has to register with it." trail={[]}>
+  <Notice title="Which parties are registered today?" level={2}><p>The Commission keeps the register. <a href={at('contact/')}>Ask the Commission</a> for the list.</p></Notice>
+  <h2>Parties in the 2024 presidential election</h2>
+  <p>These parties had a candidate in the presidential election of 7 December 2024. They are listed in alphabetical order, by the initials that the Commission used in <a href={at('results/2024-presidential/')}>its result</a>. Four other candidates stood as independents, with no party.</p>
+  <ul class="initials">{[...results.parties].sort().map((p) => <li>{p}</li>)}</ul>
+  <h2>Choosing a party</h2>
+  <p>You do not have to join a party. In a general election you can vote for a candidate of any party. Local elections are not contested by parties.</p>
+  <h2>Starting a party</h2>
+  <p>Read <a href={at('parties/register/')}>what the application asks for</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('parties', Astro.url.pathname)} />
+</Ec>
+<style>ul.initials.initials { display: flex; flex-wrap: wrap; gap: var(--gs-space-3); padding: 0; list-style: none; max-inline-size: none; } .initials li { margin: 0; padding: var(--gs-space-2) var(--gs-space-5); border: 2px solid var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 700; letter-spacing: 0.04em; }</style>

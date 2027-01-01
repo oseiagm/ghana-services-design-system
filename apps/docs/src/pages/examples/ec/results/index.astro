@@ -1,0 +1,23 @@
+---
+import Ec from '../../../../layouts/Ec.astro';
+import { Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, ec, regions } from '../../../../lib/ec';
+---
+<Ec title="Election results" lede="Results as the Electoral Commission announced them." trail={[]}>
+  <h2>2024 presidential election</h2>
+  <p>The result of 7 December 2024, with every candidate and the turnout. <a href={at('results/2024-presidential/')}>See the table</a>.</p>
+  <h2>2024 results by region</h2>
+  <p>The Commission publishes the presidential summary result of each region as a picture. Each link opens the picture on ec.gov.gh.</p>
+  <ul class="regions">{regions.map((r) => <li><a href={r.href}>{r.name} Region</a></li>)}</ul>
+  <p>The results of each constituency are on the <a href={ec('2024-election-results/')}>2024 results page</a>, and on a page for each region, such as the <a href={regions[6].page}>Greater Accra Region</a>.</p>
+  <h2>Earlier results</h2>
+  <ul>
+    <li><a href={ec('2020-presidential-election-results/')}>2020 presidential results</a></li>
+    <li><a href={ec('results-summary-sheets/')}>2020 presidential results summary sheets by region</a></li>
+    <li><a href={ec('2020-presidential-election-results/2020-parliamentary-results/')}>2020 parliamentary results</a></li>
+    <li><a href={ec('constituency-summary-sheet/')}>2020 results by constituency</a></li>
+  </ul>
+  <Notice title="Newer results" level={2}><p>For by-elections and other news since January 2025, see the <a href={ec('blog/')}>press releases of the Commission</a>.</p></Notice>
+  <SideNavigation slot="side" label="In this section" groups={beside('results', Astro.url.pathname)} />
+</Ec>
+<style>ul.regions.regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 0 var(--gs-space-6); padding: 0; list-style: none; max-inline-size: none; } .regions li { margin: 0; border-block-end: 1px solid var(--gs-color-border); } .regions a { display: block; padding-block: var(--gs-space-3); }</style>

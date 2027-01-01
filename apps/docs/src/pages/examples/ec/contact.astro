@@ -1,0 +1,16 @@
+---
+import Ec from '../../../layouts/Ec.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { at, contact, ec } from '../../../lib/ec';
+---
+<Ec title="Contact" lede="Call, write, or go to your district office.">
+  <ContactDetails title="Electoral Commission of Ghana" level={2} phone={contact.phone} email={contact.email} address={contact.post} words={{ visit: 'Post' }} />
+  <h2>Fraud, threats or anything suspicious</h2>
+  <p>Call the hotline on <a href={contact.hotlineHref}>{contact.hotline}</a>, or contact your regional office. You can also tell an official of the Commission, who writes your report down and passes it to a senior officer if needed.</p>
+  <h2>Visit</h2>
+  <p><a href={at('offices/')}>Find an office</a>. Your district office deals with your voter details.</p>
+  <h2>Frequently asked questions</h2>
+  <p>The Commission answers common questions on <a href={ec('contact-us/')}>its contact page</a>.</p>
+  <p>To tell us about a problem with a page on this website, email <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a>.</p>
+  <Notice title="Keep your details safe"><p>Do not send your voter ID number, your Ghana Card number or any money to anyone who says they are from the Commission.</p></Notice>
+</Ec>

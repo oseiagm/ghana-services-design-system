@@ -1,0 +1,16 @@
+---
+// The text pages in English. The words are in src/lib/ec-pages.ts.
+import Ec from '../../../layouts/Ec.astro';
+import Blocks from '../../../components/site/Blocks.astro';
+import { SideNavigation } from '@gsds/astro';
+import { at, beside, sections } from '../../../lib/ec';
+import { facts, pages } from '../../../lib/ec-pages';
+export const getStaticPaths = () => Object.keys(pages).map((path) => ({ params: { page: path.slice(0, -1) }, props: { path } }));
+const { path } = Astro.props as { path: string };
+const page = pages[path], section = sections[page.section];
+const parts = page.body.flatMap((b) => (typeof b === 'object' && 'h' in b ? [b.h] : []));
+---
+<Ec title={page.title} lede={page.lede} trail={section.path === path ? [] : [{ label: section.title, path: section.path }]} toc={parts.length > 3 ? parts.map((label, i) => ({ id: `part-${i + 1}`, label })) : []}>
+  <Blocks blocks={page.body} facts={facts} lang="en" at={at} />
+  <SideNavigation slot="side" label="In this section" groups={beside(page.section, Astro.url.pathname)} />
+</Ec>

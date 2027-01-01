@@ -1,0 +1,21 @@
+---
+import Ec from '../../../../layouts/Ec.astro';
+import { Notice, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, beside } from '../../../../lib/ec';
+---
+<Ec title="Leadership" lede="Seven members lead the Commission. The President appoints them on the advice of the Council of State." trail={[{ label: 'About the Commission', path: 'about/' }]}>
+  <Notice title="Two new deputy chairpersons" level={2}><p>On 12 October 2026 the President swore in Dr Joseph Kwaku Asamoah and Mrs Emelia Afi Agbenyo. <a href="https://gna.org.gh/2026/10/mahama-swears-in-two-new-deputy-chairpersons-of-ec/">Read the report from the Ghana News Agency</a>. For the other members, <a href={at('contact/')}>ask the Commission</a>.</p></Notice>
+  <h2>The seven members</h2>
+  <SummaryList rows={[{ label: 'Chairperson', value: 'One member, who is the chief executive of the Commission.' }, { label: 'Deputy chairpersons', value: 'Two members. They look after three broad parts of the work: finance, administration and electoral services.' }, { label: 'Other members', value: 'Four members, who share in making policy and managing the Commission.' }]} />
+  <h2>How they are chosen</h2>
+  <p>Article 43 of the 1992 Constitution says that the Commission has a chairperson, two deputy chairpersons and four other members. The President appoints them on the advice of the Council of State (Article 70 (2)).</p>
+  <p>A person can be a member only if they could stand for election as a Member of Parliament. If a member dies or cannot do the work, the President appoints a qualified person, again on the advice of the Council of State.</p>
+  <h2>How the Commission works</h2>
+  <ul>
+    <li>The seven members together make policy and manage the Commission.</li>
+    <li>They meet at least once every 2 months, which is at least 6 times a year.</li>
+    <li>They can set up committees. A member of the Commission chairs each one, and the Commission does not have to follow what a committee decides.</li>
+    <li>The chairperson and the two deputy chairpersons work at the head office in Accra.</li>
+  </ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Ec>

@@ -1,0 +1,38 @@
+// The Electoral Commission website in Asante Twi. A first draft: a fluent speaker has to check it before it is published.
+export const tw = {
+  menu: { title: 'Electoral Commission', register: 'Kyerɛw wo din', fix: 'Siesie wo ho nsɛm', vote: 'Sɛdeɛ wobɛto aba', contact: 'Frɛ yɛn', english: 'Wɔ Borɔfo mu', results: 'Abatoɔ mu nkonimdie', parties: 'Amanyɔkuo', offices: 'Ɔfese', news: 'Nsɛm foforɔ', privacy: 'Wo ho nsɛm', cookies: 'Cookie', access: 'Obiara betumi de adi dwuma' },
+  home: {
+    h1: 'Kyerɛw wo din, hwɛ wo ho nsɛm, na to aba', lede: 'Wo district ɔfese bɛboa wo wɔ wo ho nsɛm ho. Sɛ wopɛ sɛ woto aba a, kɔ polling station a wokyerɛɛ wo din wɔ hɔ.', go: 'Kyerɛw wo din',
+    ballot: { title: 'Deɛn na wopɛ sɛ woyɛ?', items: [['Mepɛ sɛ mekyerɛw me din na matumi ato aba', 'register/'], ['Mepɛ sɛ mehwɛ anaa mesiesie me ho nsɛm', 'register/fix/'], ['Me voter ID card ayera (wɔ Borɔfo mu)', '../register/replace/'], ['Mepɛ sɛ mehunu sɛdeɛ wɔto aba', 'vote/'], ['Mepɛ sɛ mehwɛ abatoɔ mu nkonimdie (wɔ Borɔfo mu)', '../results/'], ['Mepɛ sɛ mehwɛ amanyɔkuo (wɔ Borɔfo mu)', '../parties/']] },
+    open: { title: 'Seesei wɔrekyerɛw din anaa?', text: 'Ansa na wɔbɛhyɛ aseɛ biara no, Commission no bɔ nna no ho dawuro. Wo district ɔfese bɛtumi aka akyerɛ wo sɛ wɔabue nnɛ anaa.', go: 'Hwehwɛ ɔfese (wɔ Borɔfo mu)' },
+    day: { title: 'Abatoɔ da no', items: [['Fa wo kaad kɔ', 'Fa wo voter ID card kɔ polling station a wokyerɛɛ wo din wɔ hɔ.'], ['Ma wɔnhwɛ wo din', 'Ɔdwumayɛni bi hwehwɛ wo din wɔ din a wɔakyerɛw no mu.'], ['Gye wo ballot paper', 'Hwɛ sɛ biribiara nni so, na stamp no wɔ so.'], ['Fa wo kokurobetie hyɛ so', 'Yɛ no wɔ booth no mu, na mma obiara nhunu.'], ['Fa to adaka no mu, na kɔ', 'Wobɛtumi asan aba 5pm abɛhwɛ sɛdeɛ wɔkan aba no.']] },
+    contact: 'Ne Electoral Commission nkasa', visit: 'Krataa',
+  },
+  pages: {
+    'register/': { title: 'Kyerɛw wo din na woatumi ato aba', lede: 'Wo ara na wobɛkɔ baabi a wɔkyerɛw din, wɔ mpɔtam a wopɛ sɛ woto aba wɔ hɔ. Fa Ghana Card anaa passport kɔ.', body: [
+      { notice: 'Seesei wɔrekyerɛw din anaa?', text: 'Ansa na wɔbɛhyɛ aseɛ biara no, Commission no bɔ nna no ho dawuro. Bisa wo district ɔfese sɛ wɔabue seesei anaa. [Hwehwɛ ɔfese (wɔ Borɔfo mu)](../offices/).', kind: 'warning' },
+      { rows: [['Deɛ wohia', 'Ghana Card anaa passport, anaa guarantee form'], ['Baabi a wobɛkɔ', 'Baabi a wɔkyerɛw din wɔ wo mpɔtam'], ['Obi bɛtumi akɔ ama wo?', 'Dabi. Ɛsɛ sɛ wo ara wokɔ']] },
+      { h: 'Anammɔn 4' }, { steps: [['Kyerɛ wo ID', 'Kyerɛ Ghana Card anaa passport. Sɛ wonni biara a, fa guarantee form a nnipa mmienu a wɔakyerɛw wɔn din dada de wɔn nsa ahyɛ aseɛ kɔ.'], ['Ma wo ho nsɛm', 'Registration officer no bisa wo din, wo mfeɛ, sɛ woyɛ ɔbarima anaa ɔbaa, ne baabi a wote. Ɔkyerɛw gu Form 1A so.'], ['Ma wɔntwa wo mfonini, na wɔnnye wo nsatea ahyɛnsodeɛ', 'Fa form no ma data entry clerk no. Ɔno na ɔbɛyɛ yei.'], ['Gye wo kaad ne risiiti', 'Ɔdwumayɛni no de voter ID card ne risiiti bɛma wo.']] },
+      { h: 'Baabi a wokyerɛw wo din no, ɛhɔ na wobɛto aba' }, 'Wobɛtumi akyerɛw wo din wɔ baabi baako pɛ. Wɔde wo bɛto polling station baako so. Paw mpɔtam a wotaa tena hɔ.',
+      { go: 'Wɔn a wɔbɛtumi akyerɛw wɔn din (wɔ Borɔfo mu)', href: '../register/who/' }] },
+    'register/fix/': { title: 'Siesie wo ho nsɛm', lede: 'Wobɛtumi asrɛ sɛ wɔnsesa din, wɔmfa din a ɛnni mu nka ho, anaa wɔnsiesie mfomsoɔ. Woyɛ yei wɔ exhibition no mu, berɛ a wɔde din no nyinaa to hɔ ma nkurɔfoɔ hwɛ.', body: [
+      { notice: 'Nna', text: 'Abatoɔ biara wɔ n\'ankasa exhibition nna. Bisa wo district ɔfese deɛ ɛdi hɔ no. [Hwehwɛ ɔfese (wɔ Borɔfo mu)](../offices/).', kind: 'warning' },
+      { h: 'Deɛ wobɛtumi asrɛ' }, { list: ['Sɛ wɔmfa din a wɔagya nka ho', 'Sɛ wɔnyi obi a wawu din mfiri mu', 'Sɛ wɔnsesa voter ID card a asɛe', 'Sɛ wɔnsesa din', 'Sɛ wɔnsiesie registration centre code a ɛnyɛ nokorɛ', 'Sɛ wɔnsiesie mfomsoɔ a ɛwɔ wo ho nsɛm mu'] },
+      { h: 'Deɛ wobɛyɛ' }, { steps: [['Kɔ wo exhibition centre', 'Ɛyɛ polling station a wokyerɛɛ wo din wɔ hɔ no.'], ['Ka deɛ wopɛ sɛ wɔsesa', 'Ɔdwumayɛni bi kyerɛw gu exhibition form ne provisional register no so.'], ['Kɔ district ɔfese', 'Sɛ wopɛ sɛ wɔsesa biribi te sɛ din anaa mfonini a, ɛsɛ sɛ wokɔ district ɔfese. Wɔhwɛ wo nsatea ahyɛnsodeɛ, na afei wɔasesa no wɔ national register no mu.']] },
+      { h: 'Hwan na ɔsi gyinaeɛ' }, 'District Registration Review Officer na ɔsi gyinaeɛ wɔ asɛm biara ho. Commission no di so wɔ nnafua 14 mu. Sɛ wompene so a, wobɛtumi akɔ High Court.'] },
+    'vote/': { title: 'Sɛdeɛ wobɛto aba', lede: 'Fa wo voter ID card kɔ wo polling station. To aba ma ɔmanpanin, ne Mmarahyɛbadwani. Wobɛtumi asan aba 5pm abɛhwɛ sɛdeɛ wɔkan aba no.', body: [
+      { h: 'Abatoɔ da no' }, { steps: [['Gyina santen no mu', 'Fa wo voter ID card kɔ wo polling station. Twɛn kɔsi sɛ ɛbɛduru wo so.'], ['Ma wɔnhwɛ wo din', 'Polling assistant no hwehwɛ wo din wɔ din a wɔakyerɛw no mu.'], ['Ma wɔnhwɛ sɛ ɛyɛ wo', 'Verification officer no de afidie hwɛ sɛ woakyerɛw wo din.'], ['Gye presidential ballot paper no', 'Ɛno na wode bɛpaw ɔmanpanin. Hwɛ sɛ biribiara nni so, na stamp no wɔ so.'], ['Hyɛ so wɔ booth no mu', 'Fa wo kokurobetie hyɛ onipa a wopɛ no nkyɛn. Mia so yie.'], ['Fa to presidential box no mu', 'Hwɛ sɛ ɛyɛ adaka no ankasa.'], ['Gye parliamentary ballot paper no', 'Ɛno na wode bɛpaw Mmarahyɛbadwani. Kɔ polling assistant a ɔdi hɔ no nkyɛn.'], ['Hyɛ so, na fa to parliamentary box no mu', 'Yɛ no wɔ parliamentary booth no mu. Sɛ wode to adaka foforɔ mu a, wɔrengye ntom.'], ['Firi polling station hɔ', 'Wobɛtumi asan aba 5pm abɛhwɛ sɛdeɛ wɔkan aba no.']] },
+      { h: 'Wɔn a wɔbɛtumi ato aba' }, 'Ghanani biara a wadi mfeɛ 18 anaa deɛ ɛboro saa, n\'adwene mu da hɔ, na wakyerɛw ne din. Polling station a wokyerɛɛ wo din wɔ hɔ no nko ara na wobɛtumi ato aba.',
+      { h: 'Sɛ worentumi nkɔ a' }, { list: ['[Ma obi nto aba mma wo, proxy (wɔ Borɔfo mu)](../vote/proxy/)', '[Special voting, ma wɔn a wɔyɛ adwuma abatoɔ da no (wɔ Borɔfo mu)](../vote/special/)', '[Sesa baabi a wobɛto aba (wɔ Borɔfo mu)](../register/move/)', '[Mmoa ma wɔn a wɔadi dɛm (wɔ Borɔfo mu)](../vote/help/)'] }] },
+    'contact/': { title: 'Frɛ yɛn', lede: 'Frɛ Electoral Commission, kyerɛw kɔma wɔn, anaa kɔ wo district ɔfese.', body: [
+      { contact: 'Electoral Commission of Ghana', visit: 'Krataa' }, { h: 'Nsisie anaa ahunahuna' }, 'Frɛ {hotline}.',
+      { h: 'Kɔ ɔfese' }, '[Hwehwɛ ɔfese (wɔ Borɔfo mu)](../offices/).'] },
+    'cookies/': { title: 'Cookie', lede: 'Cookie yɛ fael ketewa a wɛbsaet de sie wo fon anaa kɔmputa so.', body: [] },
+    'privacy/': { title: 'Wo ho nsɛm', lede: 'Wobɛtumi de wɛbsaet yi adi dwuma a wonka onipa ko a woyɛ.', body: [
+      { h: 'Deɛ yɛgye' }, 'Account ho nhia wo wɔ ha. Yɛmfa cookie nkyerɛ wo dawurobɔ, na yɛnni w\'akyi nkɔ wɛbsaet foforɔ so.', { rows: [['Sɛ woka sɛ kratafa bi aboa wo anaa', '"Aane" anaa "Dabi" nko ara'], ['Sɛ wopaw cookie', 'Wo mmuaeɛ no, na ɛda wo ara wo fon anaa kɔmputa so']] }, 'Hwɛ [cookie a yɛde di dwuma](cookies/).',
+      { h: 'Wo voter ID' }, 'Wɛbsaet yi mmisa wo voter ID nɔma, Ghana Card nɔma anaa sika da.',
+      { h: 'Wo hokwan' }, 'Data Protection Act, 2012 (Act 843) bɔ wo ho nsɛm ho ban. Sɛ wopɛ sɛ wobisa deɛ Commission no wɔ fa wo ho a, kyerɛw kɔ {email}. Sɛ mmuaeɛ no nsɔ w\'ani a, wobɛtumi aka akyerɛ Data Protection Commission.'] },
+    'accessibility/': { title: '', lede: '', body: ['Form ne nkrataa no yɛ fael a ɛfiri ec.gov.gh. Ebi yɛ den ma screen reader. Bisa yɛn sɛ wohia no ɔkwan foforɔ so a.'] },
+    'thanks/': { title: '', lede: '', body: [{ go: 'San kɔ fie', href: '' }] },
+  },
+};

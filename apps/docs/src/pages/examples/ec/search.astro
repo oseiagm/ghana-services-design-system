@@ -1,0 +1,6 @@
+---
+import Ec from '../../../layouts/Ec.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/ec';
+---
+<Ec title="Search" feedback={false}><SearchResults index={index} at={at} name="the Commission" tryWords={'"proxy" or "results"'} /></Ec>

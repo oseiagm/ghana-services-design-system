@@ -1,0 +1,12 @@
+---
+import Ec from '../../../layouts/Ec.astro';
+import Home from '../../../components/ec/Home.astro';
+import { at, contact } from '../../../lib/ec';
+const t = {
+  h1: 'Register, check your details and vote', lede: 'Your district office can help with your voter details. To vote, go to the polling station where you registered.', go: 'Register to vote',
+  ballot: { title: 'What do you want to do?', items: [['I want to register to vote', 'register/'], ['I want to check or fix my details', 'register/fix/'], ['I lost my voter ID card', 'register/replace/'], ['I want to know how to vote', 'vote/'], ['I want to see election results', 'results/'], ['I want to look up political parties', 'parties/']] },
+  open: { title: 'Is registration open now?', text: 'The Commission announces the dates before each exercise. Your district office can tell you if it is open today.', go: 'Find an office' },
+  day: { title: 'On election day', items: [['Bring your card', 'Take your voter ID card to the polling station where you registered.'], ['Have your name checked', 'An official looks for your name on the list.'], ['Take your ballot paper', 'Check that it has no marks and has the stamp.'], ['Mark it with your thumbprint', 'Do it in the booth, in secret.'], ['Put it in the box, then leave', 'You can come back at 5pm for the count.']] }, contact: 'Contact the Commission',
+};
+---
+<Ec title="Electoral Commission of Ghana" kind="home"><Home at={at} t={t} card={{ phone: contact.phone, email: contact.email, address: contact.post }} /></Ec>

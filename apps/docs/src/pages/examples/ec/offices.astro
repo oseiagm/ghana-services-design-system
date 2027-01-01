@@ -1,0 +1,16 @@
+---
+import Ec from '../../../layouts/Ec.astro';
+import { Notice } from '@gsds/astro';
+import { contact, ec, lists } from '../../../lib/ec';
+---
+<Ec title="Find an office" lede="The Commission has a head office in Accra, 16 regional offices and 266 district offices. Your district office deals with your voter details.">
+  <h2>Your district office</h2>
+  <p>This list is from the voter registration of 2024. Use it to find the office in your district, and call first to check that it has not moved.</p>
+  <ul class="site-rows"><li class="file"><div><a href={lists[2].href}>{lists[2].label}</a><p>{lists[2].note}. It gives the location and the GPS address of each office.</p></div></li></ul>
+  <h2>Regional offices</h2>
+  <p>Each of the 16 regions has one. Call <a href={contact.phoneHref}>{contact.phone}</a> to ask where yours is.</p>
+  <h2>Head office</h2>
+  <p>The head office is in Accra. Post goes to {contact.post}. See <a href={ec('contact-us/')}>the contact page of the Commission</a>.</p>
+  <Notice title="Before you go" level={2}><p>Call <a href={contact.phoneHref}>{contact.phone}</a> to ask which office can help you, and when it is open.</p></Notice>
+</Ec>
+<style>.file.file { display: flex; gap: var(--gs-space-3); } .file a { font-weight: 600; } .file p { margin: 0; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

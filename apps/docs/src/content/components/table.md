@@ -26,6 +26,7 @@ access:
     - "Do not use a table for layout."
 tokens: [text, border, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Text in the column after a column of numbers now has more space before it." }
   - { date: 2027-01-01, text: "The last row no longer has a line below it." }
   - { date: 2027-01-01, text: "Now works in languages that read from right to left." }
   - { date: 2026-12-27, text: "Added a React version." }

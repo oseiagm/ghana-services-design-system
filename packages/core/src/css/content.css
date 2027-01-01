@@ -20,7 +20,7 @@
 .gs-table caption { padding-block-end: var(--gs-space-3); font-size: var(--gs-text-lg); font-weight: 700; text-align: start; }
 .gs-table :is(th, td) { padding-block: 0.75rem; padding-inline: 0 1rem; border-block-end: 1px solid var(--gs-color-border); text-align: start; vertical-align: top; } .gs-table > :last-child > tr:last-child > :is(th, td) { border-block-end: 0; }
 .gs-table thead th { border-block-end: 2px solid var(--gs-color-text); vertical-align: bottom; } .gs-table tbody th { font-weight: 600; }
-.gs-table [data-number] { padding-inline: 1rem 0; text-align: end; white-space: nowrap; }
+.gs-table [data-number] { padding-inline: 1rem 0; text-align: end; white-space: nowrap; } .gs-table [data-number] + :not([data-number]) { padding-inline-start: 1.5rem; }
 
 /* Lines only separate rows. Nothing has a line on top, and the last row has none below. Things side by side have space between them. */
 .gs-accordion > details { border-block-end: 1px solid var(--gs-color-border); } .gs-accordion > details:last-child { border-block-end: 0; }

@@ -1,0 +1,34 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Accordion, AccordionItem, Button, StepList, Tabs } from '@gsds/astro';
+import { at, categories, contact, portal } from '../../../../lib/nita';
+---
+<Nita title="Get certified as an IT professional" lede="Register with NITA to provide IT services to government and the private sector." trail={[{ label: 'Services', path: 'services/' }]} toc={[{ id: 'categories', label: 'Categories and documents' }, { id: 'apply', label: 'How to apply' }, { id: 'benefits', label: 'What you get' }, { id: 'fees', label: 'Fees and waiting times' }, { id: 'questions', label: 'Questions' }]}>
+  <p>There are four categories. Choose the one that matches the certificates you have.</p>
+  <p class="site-go"><Button size="large" href={portal.professionals} iconEnd="external">Apply on the NITA portal</Button><a href={at('services/what-you-need/')}>Make a list of what you need</a></p>
+  <h2 id="categories">Categories and documents</h2>
+  <Tabs label="Categories of IT professional" tabs={categories.map((c) => ({ id: c.id, label: c.label }))}>
+    {categories.map((c) => <Fragment slot={c.id}><h3>{c.label}</h3><p>{c.hint}. You need to upload:</p><ul class="needs">{c.needs.map((n) => <li>{n}</li>)}</ul></Fragment>)}
+  </Tabs>
+  <h2 id="apply">How to apply</h2>
+  <StepList>
+    <li><h3>Create an account</h3><p>Go to the <a href={portal.main}>NITA regulatory portal</a> and sign up.</p></li>
+    <li><h3>Fill in the form</h3><p>Upload clear copies of your documents.</p></li>
+    <li><h3>Pay your invoice</h3><p>You are sent to Ghana.Gov to pay. See <a href={at('help/paying/')}>how to pay</a>.</p></li>
+    <li><h3>Wait to hear from NITA</h3><p>NITA contacts you and issues your certificate.</p></li>
+  </StepList>
+  <h2 id="benefits">What you get</h2>
+  <ul><li>Free training organised by NITA.</li><li>A place in meetings where NITA asks for comments and reviews.</li><li>A better chance of finding work.</li><li>Trust from government bodies and the companies that serve them.</li></ul>
+  <h2 id="fees">Fees and waiting times</h2>
+  <p>The portal shows an application fee and a yearly renewal fee for each category. Check the amount there before you pay.</p>
+  <p>Need to know how long checks take, how long a certificate lasts or how to renew it? Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <h2 id="questions">Questions</h2>
+  <Accordion>
+    <AccordionItem title="Which law covers this?"><p>The portal points to the National Information Technology Agency Act, 2008 (Act 771). Section 2 is about regulating IT. Section 3(1) is about licences, registers and fees.</p></AccordionItem>
+    <AccordionItem title="What if the portal is not working?"><p>Email <a href={`mailto:${contact.support}`}>{contact.support}</a> or call <a href="tel:+233302661777">{contact.supportPhone}</a>.</p></AccordionItem>
+    <AccordionItem title="Who do I ask about a payment?"><p>Email <a href={`mailto:${contact.payments}`}>{contact.payments}</a> with your invoice number.</p></AccordionItem>
+  </Accordion>
+  <More section="services" slot="side" />
+</Nita>
+<style>.needs { margin-block-start: var(--gs-space-3); padding-inline-start: 1.25rem; } .needs li + li { margin-block-start: var(--gs-space-2); } h3 + p { margin-block-start: var(--gs-space-2); }</style>

@@ -1,0 +1,19 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { Table } from '@gsds/astro';
+import { advisers, agencies, at, divisions, partners } from '../../../../lib/finance';
+const rows = (list: [string, string?][]) => list.map(([name, head]) => [name, head ?? 'Ask the ministry']);
+---
+<Finance title="Divisions and agencies" lede="Who does what in the ministry, and the public bodies it works with." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Divisions and offices</h2>
+  <Table id="divisions" caption="Divisions and their directors" columns={[{ label: 'Division' }, { label: 'Director' }]} rows={rows(divisions)} />
+  <h2>Advice and checks</h2>
+  <Table id="advisers" caption="Advisory offices and their directors" columns={[{ label: 'Office' }, { label: 'Director' }]} rows={rows(advisers)} />
+  <h2>Agencies under the ministry</h2>
+  <ul>{agencies.map((a) => <li>{a.href ? <a href={a.href}>{a.title}</a> : a.title}</li>)}</ul>
+  <h2>Bodies we work with</h2>
+  <ul>{partners.map((a) => <li><a href={a.href}>{a.title}</a></li>)}</ul>
+  <p>Not sure who to ask? <a href={at('contact/')}>Contact the ministry</a>, and we will send your question to the right place.</p>
+  <More section="about" slot="side" />
+</Finance>

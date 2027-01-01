@@ -1,0 +1,14 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import Side from '../../../../components/dvla/Side.astro';
+import { Timeline } from '@gsds/astro';
+---
+<Dvla title="History" lede="From a division of a ministry to an authority of its own." trail={[{ label: 'About', path: 'about/' }]}>
+  <Timeline label="History of DVLA" events={[
+    { title: 'Part of a ministry', date: 'Before 1999', text: 'DVLA was the Vehicle Examination and Licensing Division of the Ministry of Roads and Transport.', state: 'done' },
+    { title: 'An authority of its own', date: '1999', text: 'Parliament set up DVLA with the Driver and Vehicle Licensing Authority Act, 1999 (Act 569).', state: 'done' },
+    { title: 'A wider job', date: '2004', text: 'The Road Traffic Act, 2004 added to what DVLA does.', state: 'done' },
+    { title: 'A new office in the west', date: 'December 2026', text: 'DVLA opened an office in Jomoro.', state: 'done' },
+  ]} />
+  <Side section="about" slot="side" />
+</Dvla>

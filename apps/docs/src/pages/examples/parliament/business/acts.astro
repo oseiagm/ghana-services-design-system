@@ -1,0 +1,14 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { SideNavigation } from '@gsds/astro';
+import acts from '../../../../assets/parliament/acts.json';
+import { at, beside, business, file, size } from '../../../../lib/parliament';
+---
+<Parliament title="Acts" lede="An Act is a law that Parliament has passed. You can read or download these." trail={[{ label: 'Business', path: 'business/' }]}>
+  <p>This list has {acts.length} laws, in the order of the alphabet. It does not have every Act, and later laws have changed or replaced some of them. Ask a lawyer if you need to know what the law says now.</p>
+  <ul class="site-rows">{acts.map((a) => <li><h2><a href={file(a.file)}>{a.title}</a></h2><p class="small">PDF, {size(a.kb)}</p></li>)}</ul>
+  <h2>If the Act you need is not here</h2>
+  <p>Look in <a href="https://library.parliament.gh/">the Library of Parliament</a>, or <a href={at('contact/')}>ask Parliament</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(business, Astro.url.pathname)} />
+</Parliament>
+<style>.small { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

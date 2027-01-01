@@ -1,0 +1,6 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/parliament';
+---
+<Parliament title="Search" feedback={false}><SearchResults index={index} at={at} name="Parliament" tryWords={'"petition" or "budget"'} /></Parliament>

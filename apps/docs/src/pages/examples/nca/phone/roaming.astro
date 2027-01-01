@@ -1,0 +1,17 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Details, Table } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+---
+<Nca title="Use your phone in West Africa" lede="Ghana and some of its neighbours have agreed to end roaming charges." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'where', label: 'Where it works' }, { id: 'get', label: 'What you get' }, { id: 'problem', label: 'If you are charged too much' }]}>
+  <h2 id="where">Where it works</h2>
+  <Table id="where-table" caption="Roaming without extra charges" columns={[{ label: 'Country' }, { label: 'Status' }]} rows={[['Benin', 'Works now'], ['Côte d’Ivoire', 'Works now'], ['The Gambia', 'Works now'], ['Togo', 'Works now'], ['Burkina Faso', 'Agreed in November 2025. No start date yet'], ['Liberia', 'Agreed in April 2026. No start date yet'], ['Sierra Leone', 'Agreed in April 2026. No start date yet']]} />
+  <h2 id="get">What you get</h2>
+  <ul><li>Calls and texts that you receive are free for 30 days in a row.</li><li>When you call or text, you pay the local price of the country you are in.</li><li>You keep your SIM. You do not have to sign up or dial anything.</li><li>Your network must text you the prices when you arrive.</li></ul>
+  <p>It works for customers of MTN, Telecel and AT, prepaid or postpaid.</p>
+  <Details summary="What if I stay longer than 30 days?"><p>After 30 days, you pay international prices for the calls you receive. Spend at least 7 days back in Ghana, and the free days start again.</p></Details>
+  <h2 id="problem">If you are charged too much</h2>
+  <p>Complain to your network in Ghana first. If it does not put it right, <a href={at('complaints/')}>tell NCA</a>.</p>
+  <More section="phone" slot="side" />
+</Nca>

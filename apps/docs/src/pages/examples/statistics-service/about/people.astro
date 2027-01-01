@@ -1,0 +1,15 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import Side from '../../../../components/statistics/Side.astro';
+import { PersonCard } from '@gsds/astro';
+const top = [['Dr. Alhassan Iddrisu', 'Government Statistician'], ['Omar Seidu', 'Deputy Government Statistician, Social and Population Statistics'], ['Francis Bright Mensah', 'Deputy Government Statistician, Economic Statistics and Data Science']];
+const directors = [['Mark Abuabu-Dadzie', 'Director, Digital Services and Technology'], ['Kwadwo Asante Mensah', 'Director, Administration'], ['Abena Osei-Akoto', 'Director, Survey and Census Organisation'], ['Emmanuel Cobbinah', 'Director, Internal and External Cooperation'], ['Dr. Johnson Owusu Kagya', 'Director, Business, Industry and Trade'], ['Godwin Odei Gyebi', 'Director, Demography'], ['Timothy Afful', 'Director, Finance'], ['David Bessah', 'Acting Director, Communication and Dissemination'], ['Dr. Lucy Twumwaah Afriyie', 'Acting Director, Methods and Standards'], ['Dr. Kobina Abaka Ansah', 'Acting Director, Programme Monitoring and Evaluation'], ['Isaac Odoom', 'Acting Director, Human Resource'], ['Asante Ansah Asare', 'Head, Internal Audit'], ['Mabruk Fuseini', 'Head, Procurement']];
+const board = [['Dr. Anthony Yaw Baah', 'Chair'], ['Dr. Alhassan Iddrisu', 'Member, and Government Statistician'], ['Dr. Paul Kwame Butakor', 'Member'], ['Dr. Philomena Efua Nyarko', 'Member'], ['Dr. Zakari Mumuni', 'Member'], ['Nelly Mireku', 'Member'], ['Prof. Mariama Awumbila', 'Member'], ['Kwadwo Asante', 'Secretary']];
+---
+<Statistics title="People" lede="The Government Statistician, directors and Board." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Leadership</h2><div class="people">{top.map(([name, role]) => <PersonCard name={name} role={role} />)}</div>
+  <h2>Directors and heads</h2><div class="people">{directors.map(([name, role]) => <PersonCard name={name} role={role} />)}</div>
+  <h2>Board</h2><div class="people">{board.map(([name, role]) => <PersonCard name={name} role={role} />)}</div>
+  <Side section="about" slot="side" />
+</Statistics>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--gs-space-5); margin-block-start: var(--gs-space-5); } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); } }</style>

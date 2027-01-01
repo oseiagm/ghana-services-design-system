@@ -1,0 +1,6 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/interior';
+---
+<Interior title="Search" feedback={false}><SearchResults index={index} at={at} name="the Ministry" tryWords={'"citizen" or "licence"'} /></Interior>

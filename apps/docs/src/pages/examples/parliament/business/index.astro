@@ -1,0 +1,25 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Button, NavigationList, Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, bills, business, file, papers } from '../../../../lib/parliament';
+const bill = (title: string) => bills.find((b) => b.title === title);
+// From the Order Paper for the last sitting.
+const final = ['Companies (Amendment) Bill, 2026', 'Public Financial Management (Amendment) Bill, 2026', 'Intestate Succession Bill, 2025', 'Economic and Organised Crime Office Bill, 2025', 'Public Procurement (Amendment) Bill, 2026', 'Criminal Offences (Amendment) Bill, 2026', 'Constitution of the Republic of Ghana (Amendment) Bill, 2025', 'Appropriation Bill, 2026', 'Stamp Duty Bill, 2026'];
+---
+<Parliament title="Before the House" lede="What Members were asked to decide at the last planned sitting, on Friday 18 December 2026.">
+  <Notice title="The House is not sitting now"><p>It has adjourned without a date for its next sitting. Each new sitting has an Order Paper, which is its agenda.</p></Notice>
+  <h2>Bills in their last stages</h2>
+  <p>These bills were listed for their Third Reading, the last vote in the House.</p>
+  <ul>{final.map((t) => { const b = bill(t); return <li>{b ? <a href={file(b.file)}>{t}</a> : t}</li>; })}</ul>
+  <p>See <a href={at('business/how-a-law-is-made/')}>what each stage means</a>.</p>
+  <h2>Public money for 2027</h2>
+  <ul><li>The budget for General Government Services</li><li>How to share the District Assemblies Common Fund</li></ul>
+  <h2>Agreements</h2>
+  <ul><li>Medical equipment for seven hospitals, to improve care for mothers and babies</li><li>A new bridge across the Volta River, in the Eastern Corridor Project (Phase II)</li><li>Two offshore patrol vessels for the Ghana Navy</li><li>Sharing tax information with other countries</li></ul>
+  <h2>Reports from committees</h2>
+  <ul><li>The Finance Committee, on petroleum funds in 2025</li><li>The Committee on Public Administration and State Interests, on public private partnership projects in 2024</li><li>The Committee on Works and Housing and the Committee on Energy, on the accounts of public bodies</li><li>A special committee, on what happened at a hearing of the Appointments Committee</li></ul>
+  <p class="site-go"><Button href={file(papers.OP[0].file)} icon="download">Get the full Order Paper (PDF)</Button><a href={at('business/papers/')}>Other papers</a></p>
+  <h2>More about the work of the House</h2>
+  <NavigationList items={business.slice(1).map((b) => ({ title: b.label, text: b.text, href: at(b.path) }))} />
+  <SideNavigation slot="side" label="In this section" items={beside(business, Astro.url.pathname)} />
+</Parliament>

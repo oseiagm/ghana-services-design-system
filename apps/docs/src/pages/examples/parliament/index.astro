@@ -1,0 +1,71 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import { Picture } from 'astro:assets';
+import mace from '../../../assets/parliament/mace.webp';
+import chamber from '../../../assets/parliament/chamber.webp';
+import awards from '../../../assets/parliament/media-awards.webp';
+import { Button, NewsList, Search } from '@gsds/astro';
+import { at, count, day, file, live, members, papers, size, stages, stories } from '../../../lib/parliament';
+// One dot for each seat, in nine rows that curve round the floor of the House. The numbers beside it say the same in words.
+const rows = 9, inner = 190, gap = 36, radii = Array.from({ length: rows }, (_, i) => inner + i * gap), all = radii.reduce((a, b) => a + b, 0);
+const sizes = radii.map((r) => Math.round((members.length * r) / all)); sizes[rows - 1] += members.length - sizes.reduce((a, b) => a + b, 0);
+const spots = radii.flatMap((r, i) => Array.from({ length: sizes[i] }, (_, n) => { const a = Math.PI * (1 - n / (sizes[i] - 1)); return { a, x: 500 + r * Math.cos(a), y: 500 - r * Math.sin(a) }; })).sort((p, q) => q.a - p.a || p.y - q.y);
+const groups = ['NDC', 'Independent', 'NPP'].map((party) => ({ party, n: count(party) }));
+const order = groups.flatMap((g) => Array<string>(g.n).fill(g.party));
+const latest = [{ kind: 'Order Paper', what: 'The agenda', p: papers.OP[0], date: '2026-12-18' }, { kind: 'Votes and Proceedings', what: 'What was decided', p: papers.VP[0], date: '2026-12-17' }, { kind: 'Hansard', what: 'Every word that was said', p: papers.HS[0], date: '2026-12-08' }];
+const [lead, ...rest] = stories;
+---
+<Parliament title="Home" kind="home">
+  <section class="hero">
+    <div class="say"><h1>Who speaks for you in Parliament?</h1><p>Type the name of your constituency or your MP.</p>
+      <Search id="mp" label="Constituency or MP" action={at('members/')} /><p><a href={at('members/')}>See all {members.length} Members</a></p></div>
+    <div class="mace"><Picture src={mace} alt="The golden mace of Parliament, with an eagle at the top" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 920]} sizes="(max-width: 56rem) 100vw, 42vw" quality={76} loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="wrap house">
+    <div class="agenda"><p class="state">The House is not sitting now. It has not set a date for its next sitting.</p><h2>Last before the House</h2><p>On Friday 18 December 2026, these were on the Order Paper.</p>
+      <ul class="site-rows">
+        <li><h3>The 2027 budget</h3><p>Money for General Government Services, and how to share the District Assemblies Common Fund</p></li>
+        <li><h3>Equipment for seven hospitals</h3><p>Agreements to pay for medical equipment for mothers and babies</p></li>
+        <li><h3>A new bridge across the Volta</h3><p>An agreement for the Eastern Corridor Project, Phase II</p></li>
+        <li><h3>Final stages of bills</h3><p>They include bills on inheritance, companies, criminal offences and public procurement</p></li>
+      </ul><p class="site-go"><Button href={at('business/')}>See what was before the House</Button></p></div>
+    <div class="record"><h2>Read the record</h2><ul>{latest.map((l) => <li><a href={file(l.p.file)}>{l.kind}</a><span>{l.what}</span><span>{day(l.date)}, PDF, {size(l.p.kb)}</span></li>)}</ul><p><a href={at('business/papers/')}>Earlier papers</a></p></div>
+  </section>
+
+  <section class="seats"><div class="wrap">
+    <div class="floor"><svg viewBox="0 0 1000 520" aria-hidden="true">{spots.map((s, i) => <circle class={order[i].toLowerCase()} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r="10.5" />)}</svg><p class="total"><strong>{members.length}</strong> seats</p></div>
+    <div class="key"><h2>The Ninth Parliament</h2><dl>{groups.map((g) => <div><dt><svg viewBox="0 0 26 26" aria-hidden="true"><circle class={g.party.toLowerCase()} cx="13" cy="13" r="10.5" /></svg>{g.party}</dt><dd>{g.n}</dd></div>)}</dl><p>Each dot is one seat. It does not show where a Member sits.</p><p><a href={at('members/leadership/')}>Who leads the House</a></p></div>
+  </div></section>
+
+  <section class="wrap path"><div class="top"><h2>How a bill becomes law</h2><p>Every new law goes through the same steps. At the committee, you can have your say.</p></div>
+    <ol>{stages.slice(1, 7).map((s) => <li class:list={{ you: s.title === 'Committee' }}><h3>{s.title}</h3><p>{s.short}</p></li>)}</ol>
+    <p class="site-go"><Button href={at('business/how-a-law-is-made/')}>See every step</Button><a href={at('take-part/memoranda/')}>Give your view on a bill</a></p></section>
+
+  <section class="visit">
+    <div class="image"><Picture src={chamber} alt="The chamber of Parliament, with curved rows of desks and people watching from the gallery above" formats={['avif']} fallbackFormat="webp" widths={[480, 706]} sizes="(max-width: 56rem) 100vw, 50vw" quality={80} /></div>
+    <div class="words"><h2>Come and watch</h2><p>The public gallery is usually open from Tuesday to Friday, when the House sits. Bring a form of identification. You do not need to book.</p><p class="site-go"><Button href={at('visit/')}>Plan your visit</Button></p><p>Or watch on <a href={live.youtube}>YouTube</a> or <a href={live.facebook}>Facebook</a>.</p></div>
+  </section>
+
+  <section class="wrap news"><h2>News</h2><div>
+    <article><Picture src={awards} alt="President John Dramani Mahama and the Speaker on a stage, holding a framed citation" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 56rem) 100vw, 50vw" quality={72} /><p>{day(lead.date)}</p><h3><a href={at(`news/${lead.slug}/`)}>{lead.title}</a></h3><p>{lead.text}</p></article>
+    <div class="more"><NewsList items={rest.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date }))} /><p><a href={at('news/')}>All news</a></p></div>
+  </div></section>
+</Parliament>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 42%; background: var(--gs-color-block-red); color: var(--gs-color-on-block); }
+  .say { display: grid; align-content: center; gap: var(--gs-space-4); padding: var(--gs-space-9) clamp(1.5rem, 5vw, 5rem) var(--gs-space-9) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } h1 { max-inline-size: 13ch; margin-block-end: var(--gs-space-3); font-size: var(--gs-text-display); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  .say > p { font-size: var(--gs-text-lg); } .say a { color: inherit; font-weight: 600; } .say :global(.gs-search) { max-inline-size: 34rem; } .say :global(.gs-button) { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); }
+  .mace { position: relative; min-block-size: 34rem; } .mace :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 12%; }
+  .house { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; gap: var(--gs-space-8) var(--gs-space-9); padding-block: var(--gs-space-9); } .agenda { display: grid; gap: var(--gs-space-4); } .state { padding-inline-start: var(--gs-space-4); border-inline-start: 6px solid var(--gs-color-block-gold); font-weight: 600; } .agenda h2 { margin-block-start: var(--gs-space-4); }
+  .record { display: grid; gap: var(--gs-space-4); padding: var(--gs-space-6); background: var(--gs-color-surface); } .record h2 { font-size: var(--gs-text-xl); } .record ul { padding: 0; list-style: none; } .record li { display: grid; gap: var(--gs-space-1); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .record li:last-child { border-block-end: 0; } .record li a { font-size: var(--gs-text-lg); font-weight: 600; } .record span:last-child { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .seats { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .seats > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: var(--gs-space-7) var(--gs-space-9); } .floor { position: relative; } .floor svg { display: block; inline-size: 100%; } circle { stroke: var(--gs-color-text); stroke-width: 3; fill: none; } .ndc { fill: var(--gs-color-text); } .independent { fill: var(--gs-color-block-gold); }
+  .total { position: absolute; inset-inline: 0; inset-block-end: 0; text-align: center; line-height: 1.2; } .total strong { display: block; font-size: clamp(1.75rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; } .key { display: grid; gap: var(--gs-space-4); } .key dl { margin: 0; } .key dl > div { display: flex; justify-content: space-between; align-items: center; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); font-size: var(--gs-text-lg); } .key dl > div:last-child { border-block-end: 0; } .key dt { display: flex; align-items: center; gap: var(--gs-space-3); } .key dt svg { inline-size: 1.25rem; } .key dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .path { display: grid; gap: var(--gs-space-7); padding-block: var(--gs-space-9); } .top { display: grid; gap: var(--gs-space-3); max-inline-size: 50rem; } .path ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; list-style: none; } .path li { position: relative; display: grid; align-content: start; gap: var(--gs-space-2); padding: var(--gs-space-6) var(--gs-space-4) 0 0; border-block-start: 4px solid var(--gs-color-text); } .path li::before { content: ''; position: absolute; inset-block-start: -0.75rem; inline-size: 1.25rem; block-size: 1.25rem; border: 4px solid var(--gs-color-text); border-radius: 50%; background: var(--gs-color-page); } .path li.you::before { background: var(--gs-color-block-gold); } .path h3 { font-size: var(--gs-text-lg); line-height: 1.25; }
+  .visit { display: grid; grid-template-columns: 1fr 1fr; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .image { min-block-size: 26rem; position: relative; } .image :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; } .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-4); padding: var(--gs-space-8) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) var(--gs-space-8) clamp(1.5rem, 5vw, 4rem); } .words a:not(:global(.gs-button)) { color: inherit; } .words :global(.gs-button) { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); }
+  .news { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-9); } .news > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-8); align-items: start; } article { display: grid; gap: var(--gs-space-2); } article :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-block-end: var(--gs-space-3); } article > p:first-of-type { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } article h3 { font-size: var(--gs-text-xl); line-height: 1.25; } .more { display: grid; gap: var(--gs-space-5); }
+  @media (max-width: 62rem) { .path ol { grid-template-columns: minmax(0, 1fr); } .path li { padding: 0 0 var(--gs-space-5) var(--gs-space-6); border-block-start: 0; border-inline-start: 4px solid var(--gs-color-text); } .path li:last-child { padding-block-end: 0; } .path li::before { inset-block-start: 0.1rem; inset-inline-start: -0.75rem; } }
+  @media (max-width: 56rem) { .hero, .house, .seats > div, .visit, .news > div { grid-template-columns: minmax(0, 1fr); } .say { padding: var(--gs-space-7) var(--gs-gutter); } .mace { min-block-size: 0; aspect-ratio: 4 / 3; } .image { min-block-size: 0; aspect-ratio: 5 / 3; } .words { padding-inline: var(--gs-gutter); } .house, .seats, .path, .news { padding-block: var(--gs-space-8); } .record { padding: var(--gs-space-5); } }
+  @media (forced-colors: active) { .ndc { fill: CanvasText; } circle { stroke: CanvasText; } }
+</style>

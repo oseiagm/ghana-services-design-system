@@ -1,0 +1,27 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { FileDownload, SideNavigation, SummaryList } from '@gsds/astro';
+import { at, docs, lines, organisations, portal, tel } from '../../../../lib/data-protection';
+const line = lines[4]!;
+---
+<DataProtection title="Supervisors and training" lede="A data protection supervisor checks that an organisation follows the Act. Many people call this a data protection officer, or DPO." trail={[{ label: 'Organisations', path: 'organisations/' }]} toc={[{ id: 'who', label: 'Who needs one' }, { id: 'course', label: 'The supervisor course' }, { id: 'staff', label: 'Training for your staff' }, { id: 'public', label: 'Free sessions' }]}>
+  <h2 id="who">Who needs one</h2>
+  <p>Medium and large organisations must choose a supervisor. Small ones do not have to, but we advise them to get help from a certified supervisor. Every government department must have one.</p>
+  <p>The supervisor can be someone who already works for you. They must be trained and certified.</p>
+  <h2 id="course">The supervisor course</h2>
+  <p>The Certified Data Protection Supervisor course is open to everyone. It is useful for people who work with records, IT, customers or rules.</p>
+  <SummaryList rows={[{ label: 'Length', value: '5 working days' }, { label: 'Where', value: 'In a classroom or online' }, { label: 'What it covers', value: 'The Act, the eight principles, the rights of people, keeping data safe, breaches, and checking your own organisation' }, { label: 'At the end', value: 'An exam set by the Commission. You get a certificate if you pass' }]} />
+  <p>Approved institutions teach the course. We do the registration, exams and certificates. In the 2025 guide, the institutions are:</p>
+  <ul><li>Information Governance Solutions Africa</li><li>WTS Nobisfields</li><li>E-Crime Bureau</li><li>DESKS Multi-Tech Consulting</li></ul>
+  <p><a href={`${portal}verify-institution`}>Check that an institution is still approved</a></p>
+  <p>To book, call <a href={tel(line.phone)}>{line.phone}</a> or email <a href={`mailto:${line.email}`}>{line.email}</a>. See <a href={at('organisations/fees/')}>the fees</a>.</p>
+  <FileDownload title={docs.supervisor.title} href={docs.supervisor.href} type="PDF" size={docs.supervisor.size} pages={docs.supervisor.pages} />
+  <h2 id="staff">Training for your staff</h2>
+  <p>We can train your staff at your office or online. There are separate sessions for directors, managers and other staff.</p>
+  <ul><li>For 10 to 20 people: GH₵ 750.00 each</li><li>For 21 people or more: GH₵ 400.00 each</li></ul>
+  <p>You provide the room. Outside Accra, you also pay for the travel and stay of our trainers. Ask us to confirm the price, because this guide is from 2025.</p>
+  <FileDownload title={docs.awareness.title} href={docs.awareness.href} type="PDF" size={docs.awareness.size} pages={docs.awareness.pages} />
+  <h2 id="public">Free sessions</h2>
+  <p>We also run free sessions for the public and small businesses, online and in communities. Call to ask about the next one.</p>
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/supervisors/' }))} />
+</DataProtection>

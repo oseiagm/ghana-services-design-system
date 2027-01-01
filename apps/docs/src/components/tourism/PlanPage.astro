@@ -1,0 +1,19 @@
+---
+// The pages about planning a trip, and the list of them.
+import Tourism from '../../layouts/Tourism.astro';
+import Blocks from './Blocks.astro';
+import Figure from './Figure.astro';
+import Side from './Side.astro';
+import { NavigationList } from '@gsds/astro';
+import { plan } from '../../lib/tourism';
+import { atIn, wordsIn, type Tongue, type Words } from '../../lib/tourism-words';
+interface Props { page?: keyof Words['plan']; lang?: Tongue }
+const { page = 'index', lang = 'en' } = Astro.props;
+const t = wordsIn(lang).plan, at = atIn(lang), now = t[page];
+const list = lang === 'en' ? plan.map((p) => ({ title: p.label, text: p.text, href: at(p.path) })) : (['before-you-travel', 'money', 'while-you-are-here', 'where-to-stay'] as const).map((k) => ({ title: t[k].title, text: t[k].text, href: at(`plan/${k}/`) }));
+---
+<Tourism lang={lang} title={now.title} lede={now.lede} trail={page === 'index' ? [] : [{ label: t.index.title, path: 'plan/' }]}>
+  {page === 'index' && <><Figure lang={lang} name="jamestown" /><NavigationList items={list} /></>}
+  <Blocks lang={lang} blocks={now.blocks} />
+  <Side lang={lang} section="plan" slot="side" />
+</Tourism>

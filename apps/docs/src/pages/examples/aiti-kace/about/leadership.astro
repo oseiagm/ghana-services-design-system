@@ -1,0 +1,13 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { PersonCard } from '@gsds/astro';
+import { at, board, managers } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="Board and managers" lede="The board sets the direction. The Director-General and the managers run the Centre." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Managers</h2><div class="people">{managers.map(([name, role]) => <PersonCard name={name} role={role} />)}</div>
+  <h2>Board</h2><p>The Minister inaugurated the board on 31 July 2025.</p><div class="people">{board.map(([name, role]) => <PersonCard name={name} role={role} />)}</div>
+  <p><a href={at('news/new-board/')}>Read about the new board</a></p>
+  <Side section="about" slot="side" />
+</AitiKace>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-4) var(--gs-space-6); margin-block: var(--gs-space-4) var(--gs-space-6); } .people > :global(*) { margin: 0; }</style>

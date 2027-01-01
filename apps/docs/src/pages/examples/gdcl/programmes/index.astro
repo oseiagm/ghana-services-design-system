@@ -1,0 +1,16 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Notice } from '@gsds/astro';
+import { at, programmes } from '../../../../lib/gdcl';
+const shots = ['certificate', 'electronics', 'design', 'green'] as const;
+---
+<Gdcl title="Programmes" lede="Learn a skill, or get help to start a business.">
+  <Notice title="No programme is open right now"><p>We announce new ones on our social media pages and in <a href={at('news/')}>our news</a>. You can also <a href={at('contact/')}>ask us</a> about the next one.</p></Notice>
+  <ul class="cards">{programmes.slice(1).map((p, i) => <li><div class="pic"><Shot name={shots[i]!} quiet sizes="(max-width: 40rem) 100vw, 24rem" /></div><h2><a href={at(p.path)}>{p.label}</a></h2><p>{p.text}</p></li>)}</ul>
+</Gdcl>
+<style>
+  :global(.prose.text:has(.cards)) { max-inline-size: none; }
+  :global(.prose) > .cards.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-7) var(--gs-space-6); margin-block-start: var(--gs-space-7); padding: 0; list-style: none; } .cards.cards > li { display: grid; align-content: start; gap: var(--gs-space-2); margin: 0; } .cards h2 { margin: 0; font-size: var(--gs-text-lg); } .cards p { margin: 0; } .pic { aspect-ratio: 3 / 2; margin-block-end: var(--gs-space-2); }
+  @media (max-width: 62rem) { :global(.prose) > .cards.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 34rem) { :global(.prose) > .cards.cards { grid-template-columns: minmax(0, 1fr); } }
+</style>

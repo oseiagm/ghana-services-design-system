@@ -1,0 +1,16 @@
+---
+// The ways to send a complaint to NCA.
+import { Icon } from '@gsds/astro';
+import { contact, free, portal, tel } from '../../lib/nca';
+---
+<dl class="reach">
+  <div><dt>Call free</dt><dd><a href={tel(free)}>{free}</a></dd></div>
+  <div><dt>Online</dt><dd><a href={portal}>complaints.nca.org.gh<Icon name="external" /></a></dd></div>
+  <div><dt>Email</dt><dd><a href={`mailto:${contact.complaints}`}>{contact.complaints}</a></dd></div>
+</dl>
+<style>
+  .reach { display: grid; margin: 0; } .reach div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: baseline; gap: var(--gs-space-4); padding-block: var(--gs-space-2); border-block-end: 1px solid var(--gs-color-border); } .reach div:last-child { border-block-end: 0; } dd { margin: 0; overflow-wrap: anywhere; }
+  :global(.prose) > .reach { margin-block-start: var(--gs-space-4); }
+  .reach a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); font-weight: 600; } .reach a :global(.gs-icon) { flex: none; inline-size: 1.125rem; block-size: 1.125rem; } .reach div:first-child a { font-size: var(--gs-text-2xl); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 24rem) { .reach div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>

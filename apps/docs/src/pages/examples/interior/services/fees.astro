@@ -1,0 +1,22 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, groups, services } from '../../../../lib/interior';
+const paid = services.filter((s) => s.fees);
+const origin = services.filter((s) => ['naturalisation', 'registration', 'register-a-child'].includes(s.slug));
+const rest = (id: string) => paid.filter((s) => s.group === id && !origin.includes(s));
+---
+<Interior title="Fees" lede="What you pay for citizenship, permits and licences. Fees are set by law." trail={[{ label: 'Services', path: 'services/' }]}>
+  <h2>Becoming a citizen</h2>
+  <p>The fee depends on the country you are from. Where it is in US dollars, you pay the same value in cedis.</p>
+  <Table id="origin" caption="Citizenship fees" columns={[{ label: 'Service' }, { label: 'ECOWAS countries' }, { label: 'Other Africans, and the diaspora' }, { label: 'Everyone else' }]} rows={origin.map((s) => [s.label, ...s.fees!.map((f) => f[1].split(', paid')[0])])} />
+  <p>ECOWAS is the Economic Community of West African States.</p>
+  {groups.filter((g) => rest(g.id).length).map((g) => <><h2>{g.id === 'citizenship' ? 'Other citizenship services' : g.title}</h2><Table id={`fees-${g.id}`} caption={`Fees: ${g.title}`} columns={[{ label: 'Service' }, { label: 'What for' }, { label: 'Fee' }]} rows={rest(g.id).flatMap((s) => s.fees!.map((f) => [s.label, f[0], f[1]]))} /></>)}
+  <h2>Services that are not on this page</h2>
+  <p>For right of abode, indefinite residence and work permits, ask the Ghana Immigration Service at <a href="tel:+233302224445">+233&nbsp;302&nbsp;224&nbsp;445</a>. For a private security licence, call <a href="tel:+233303956558">+233&nbsp;303&nbsp;956&nbsp;558</a>.</p>
+  <Notice kind="warning" title="Pay only what is due"><p>Ask for a receipt each time. If someone asks you for more, <a href={at('complaints/')}>tell the Ministry</a>.</p></Notice>
+  <h2>The law</h2>
+  <p>These fees come from the Fees and Charges (Miscellaneous Provisions) (Amendment) Regulations, 2025 (L.I. 2512). You can find it in <a href="https://mint.gov.gh/documents">the Ministry's documents</a>.</p>
+  <More section="services" slot="side" />
+</Interior>

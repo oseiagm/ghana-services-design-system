@@ -1,0 +1,20 @@
+---
+// The seasons of the year as bars on twelve months. Each row also says its months in words.
+import { months, year } from '../../lib/gmet';
+/** The words in another language, in the same order as the English. */
+interface Props { words?: { months: string[]; year: { name: string; when: string }[] } }
+const { words } = Astro.props;
+/** A season that passes the new year needs two bars. */
+const bars = (from: number, to: number) => (from <= to ? [[from, to]] : [[1, to], [from, 12]]);
+---
+<div class="year">
+  <p class="months" aria-hidden="true"><span></span><span class="names">{(words?.months ?? months).map((m) => <span>{m[0]}<span class="rest">{m.slice(1, 3)}</span></span>)}</span></p>
+  <dl>{year.map((s, i) => <div><dt>{words?.year[i]!.name ?? s.name}</dt><dd><span class="track" aria-hidden="true">{bars(s.from, s.to).map(([a, b]) => <span class={s.kind} style={`grid-column:${a} / ${b! + 1}`}></span>)}</span><span class="when">{words?.year[i]!.when ?? s.when}</span></dd></div>)}</dl>
+</div>
+<style>
+  .year { display: grid; gap: var(--gs-space-2); } .months, dl > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--gs-space-5); } .names, .track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); } .names { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .names > span { padding-inline-start: 0.25rem; }
+  dl { margin: 0; } dl > div { align-items: center; padding-block: var(--gs-space-3); } dl > div + div { border-block-start: 1px solid var(--gs-color-border); } dt { font-weight: 600; line-height: 1.25; } dd { display: grid; gap: var(--gs-space-1); margin: 0; } .when { font-size: var(--gs-text-sm); }
+  .track { block-size: 1.25rem; background: repeating-linear-gradient(to right, var(--gs-color-border) 0 1px, transparent 1px calc(100% / 12)); } .track > span { grid-row: 1; margin-inline-end: 1px; border-radius: 4px; } .rain { background: var(--gs-color-info); } .dust { background: var(--gs-color-block-gold); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35); }
+  @media (max-width: 40rem) { .months, dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-2); } .months > span:first-child, .rest { display: none; } .names > span { padding: 0; text-align: center; } }
+  @media (forced-colors: active) { .track > span { background: CanvasText; } }
+</style>

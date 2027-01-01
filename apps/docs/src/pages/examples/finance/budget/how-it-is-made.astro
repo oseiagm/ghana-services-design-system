@@ -1,0 +1,31 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { Callout, StepList, Timeline } from '@gsds/astro';
+import { at, contact, file } from '../../../../lib/finance';
+---
+<Finance title="How the budget is made" lede="It takes months of work, and you can send your ideas." trail={[{ label: 'The 2027 budget', path: 'budget/' }]}>
+  <h2>The four stages</h2>
+  <StepList>
+    <li><h3>Plan</h3><p>The ministry forecasts how the economy will do, and sets the targets. It sends rules and spending limits to every public body.</p></li>
+    <li><h3>Draft</h3><p>Ministries, agencies and assemblies work out what they can collect and what they need to spend.</p></li>
+    <li><h3>Review</h3><p>The ministry checks each request and holds a hearing with each ministry. Then it puts the final budget together.</p></li>
+    <li><h3>Approve</h3><p>The Minister presents the budget to Parliament. Committees study it, and Parliament votes. An Appropriation Act gives permission to spend.</p></li>
+  </StepList>
+  <h2>The year of the 2027 budget</h2>
+  <Timeline label="Dates for the 2027 budget" events={[
+    { title: 'Rules sent to public bodies', date: '31 August 2026', text: 'The Budget Preparation Guidelines set the limits for 2027 to 2030.', state: 'done' },
+    { title: 'Hearings with ministries', date: '10 to 18 September 2026', text: 'Each ministry explained its plans at the Ministry of Finance.', state: 'done' },
+    { title: 'Hearings for assemblies', date: '5 to 16 October 2026', text: 'These took place in each region.', state: 'done' },
+    { title: 'Assembly budgets due', date: '5 November 2026', text: 'Each General Assembly had to approve its own budget first.', state: 'done' },
+    { title: 'Budget presented to Parliament', date: '12 November 2026', state: 'done' },
+    { title: 'The budget year begins', date: '1 January 2027', text: 'It runs until 31 December 2027.', state: 'now' },
+    { title: 'Mid-year review', date: 'By 31 July 2027', text: 'The Minister must tell Parliament how the budget is doing.', state: 'next' },
+  ]} />
+  <h2 id="ideas">Send your ideas</h2>
+  <p>The ministry asks for ideas before it writes each budget. For the 2026 budget it asked in August 2025, and people had until 29 August to reply.</p>
+  <p>Anyone can take part, including businesses, professional bodies, faith groups and civil society. Watch the <a href={at('news/')}>news page</a> in August, or ask at <a href={`mailto:${contact.ideas}`}>{contact.ideas}</a>.</p>
+  <Callout title="The law behind it"><p>Article 179 of the 1992 Constitution says that a budget must go to Parliament. The Public Financial Management Act, 2016 (Act 921) sets the rules for making and checking it.</p></Callout>
+  <p>You can read the <a href={file('news/2027-2030-Budget-Preparation-Guidelines.pdf')}>2027 to 2030 guidelines (PDF, 11.7 MB, 74 pages)</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>

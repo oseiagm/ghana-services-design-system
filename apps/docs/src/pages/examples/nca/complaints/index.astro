@@ -1,0 +1,30 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Reach from '../../../../components/nca/Reach.astro';
+import { Callout, StepList } from '@gsds/astro';
+import { at, contact, networks, portal, tel } from '../../../../lib/nca';
+---
+<Nca title="How to complain" lede="About a phone, internet, TV or radio provider. It is free." toc={[{ id: 'provider', label: 'Tell your provider' }, { id: 'nca', label: 'Tell NCA' }, { id: 'after', label: 'What happens next' }, { id: 'others', label: 'Problems others deal with' }]}>
+  <Callout title="Start with your provider"><p>We can only take your complaint after your provider has had the chance to put it right. That is the law.</p></Callout>
+  <h2 id="provider">1. Tell your provider</h2>
+  <p>Say what went wrong and what you want them to do. Every provider must have a complaint form. Ask for a complaint number, and write down the date.</p>
+  <div class="gs-table-scroll" role="region" aria-labelledby="networks" tabindex="0"><table class="gs-table"><caption id="networks">Where the mobile networks take complaints</caption><thead><tr><th scope="col">Network</th><th scope="col">Email</th></tr></thead><tbody>{networks.map((n) => <tr><th scope="row">{n.name}</th><td><a href={`mailto:${n.email}`}>{n.email}</a></td></tr>)}</tbody></table></div>
+  <p>For any other provider, use the contact on your bill or contract.</p>
+  <h2 id="nca">2. Tell NCA</h2>
+  <p>Do this if your provider does not answer, or if you do not agree with the answer.</p>
+  <Reach />
+  <p>You can also go to <a href={at('offices/')}>one of our offices</a>, call the hotline on <a href={tel(contact.hotline)}>{contact.hotline}</a>, or write to {contact.post}. Sign your letter and keep it to two pages.</p>
+  <h3>What to send us</h3>
+  <ul><li>your name, address, phone number and email</li><li>the name of your provider</li><li>what happened, and when</li><li>the date you first complained, and the complaint number</li><li>copies of anything that helps, such as bills, your contract or pictures of messages</li></ul>
+  <h2 id="after">What happens next</h2>
+  <StepList><li><h3>We send it to your provider</h3><p>They must answer us. We look into it ourselves as well.</p></li><li><h3>We tell you the result</h3><p>If it is settled within 48 hours, we call or email you. If it takes longer, we write to you.</p></li><li><h3>If you still disagree</h3><p>You can ask for a mediator, and then go to the Dispute Resolution Committee. <a href={at('complaints/disputes/')}>See how that works</a>.</p></li></StepList>
+  <p>If you complained online, use your complaint number to <a href={portal}>follow your complaint on the portal</a>. You can also ask us there to call you back.</p>
+  <h2 id="others">Problems others deal with</h2>
+  <ul class="site-rows">
+    <li><h3><a href="https://www.bog.gov.gh/">Mobile money</a></h3><p>Complain to your mobile money company first, then to the Bank of Ghana.</p></li>
+    <li><h3>Fraud</h3><p>Report it to the Criminal Investigation Department at any police station.</p></li>
+    <li><h3><a href="https://www.csa.gov.gh/">Online scams and threats</a></h3><p>Tell the Cyber Security Authority. Call or text <a href="tel:292">292</a>.</p></li>
+  </ul>
+  <More section="complaints" slot="side" />
+</Nca>

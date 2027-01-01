@@ -1,0 +1,16 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import { Filters, NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/gifec';
+---
+<Gifec title="News" lede="What is new at GIFEC, newest first.">
+  <div data-filter hidden><Filters id="kind" legend="Show only" options={['Network', 'Learning', 'Schools', 'GIFEC'].map((k) => ({ value: k, label: k === 'Network' ? 'Phone signal' : k === 'GIFEC' ? 'About GIFEC' : k }))} /></div>
+  <p role="status" class="count" data-count>{stories.length} stories</p>
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind, text: s.text }))} />
+</Gifec>
+<style>.count { font-weight: 600; } :global(.gs-news-list > li[hidden]) { display: none; }</style>
+<script>
+  import { filterList } from '../../../../lib/filter-list';
+  document.querySelectorAll<HTMLElement>('.gs-news-list > li').forEach((li) => { li.dataset.kind = li.querySelector('.gs-news-list__about span')!.textContent!; });
+  filterList('stories', 'story');
+</script>

@@ -1,0 +1,33 @@
+---
+import { Accordion, AccordionItem } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, contact, tel } from '../../../../lib/nia';
+---
+<Nia title="Questions and answers" lede="Short answers to what people ask most.">
+  <h2>Registering</h2>
+  <Accordion>
+    <AccordionItem title="Do I have to get a Ghana Card?"><p>It is not a crime to have no card. But you need one to open a bank account, get a passport, register a SIM card and much more. <a href={at('card/')}>See what you need it for</a>.</p></AccordionItem>
+    <AccordionItem title="Can someone register for me?"><p>No. Everyone has to come in person, because staff take your fingerprints, an eye scan and a photo.</p></AccordionItem>
+    <AccordionItem title="Can I use a passport that has run out?"><p>No. Your passport must still be valid. You can use your birth certificate instead, or <a href={at('first-card/vouching/')}>ask someone to speak for you</a>.</p></AccordionItem>
+    <AccordionItem title="I was born in Ghana, but my parents are not Ghanaian. Can I get the card for citizens?"><p>No, not if none of your parents or grandparents is or was Ghanaian. If you live in Ghana, you can get <a href={at('non-citizens/')}>a non-citizen card</a>.</p></AccordionItem>
+    <AccordionItem title="Is the digital address really needed?"><p>Yes, if you live in Ghana. If you live abroad, you give your street address and postcode.</p></AccordionItem>
+  </Accordion>
+  <h2>Your card</h2>
+  <Accordion>
+    <AccordionItem title="How long is a card valid?"><p>A card for a Ghanaian is valid for ten years. <a href={at('change/renew/')}>Renew your card</a>. A non-citizen card is renewed every year.</p></AccordionItem>
+    <AccordionItem title="Why do I pay for a mistake that staff made?"><p>You get a printout before your card is made, and you sign that it is right. After that, a new card costs money. So read it well.</p></AccordionItem>
+    <AccordionItem title="Can I change my date of birth?"><p>Not at the moment. <a href={at('change/name-or-date-of-birth/')}>Read why</a>.</p></AccordionItem>
+    <AccordionItem title="Is my marriage certificate enough to change my name?"><p>No. Your new name must be in the Ghana Gazette first. <a href={at('change/name-or-date-of-birth/')}>How to change your name</a>.</p></AccordionItem>
+    <AccordionItem title="Does the Ghana Card replace my other cards?"><p>Not by itself. Each organisation decides if it still needs its own card.</p></AccordionItem>
+  </Accordion>
+  <h2>Privacy and safety</h2>
+  <Accordion>
+    <AccordionItem title="May a bank copy my card?"><p>No. Since 9 June 2026 it must check your fingerprint or face instead. <a href={at('card/checks/')}>Know your rights</a>.</p></AccordionItem>
+    <AccordionItem title="Who can see my details?"><p>Only organisations that NIA has approved, and only the details they need. The law protects the register.</p></AccordionItem>
+    <AccordionItem title="I think someone registered as a Ghanaian, but is not. What can I do?"><p>Tell an officer at a district office. You fill in a form, and a committee interviews that person. You can also tell the police.</p></AccordionItem>
+  </Accordion>
+  <h2>Still need help?</h2>
+  <p>Call <a href={tel(contact.phone)}>{contact.phone}</a> or <a href={at('contact/')}>see all ways to contact us</a>.</p>
+  <Side section="help" slot="side" />
+</Nia>

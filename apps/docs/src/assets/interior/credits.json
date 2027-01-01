@@ -1,0 +1,9 @@
+{
+  "note": "The lists come from mint.gov.gh. This repository's licence does not cover them.",
+  "taken": "2027-01-01",
+  "lists": {
+    "registers.json": ["https://mint.gov.gh/private-security-organisations-in-good-standing", "https://mint.gov.gh/auctioneers-in-good-standing"],
+    "ministers.json": "https://mint.gov.gh/the-ministry/past-ministers",
+    "boards.json": "https://mint.gov.gh/boards-and-councils"
+  }
+}

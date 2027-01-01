@@ -1,0 +1,23 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import Shot from '../../../../components/pcsrc/Shot.astro';
+import { Accordion, AccordionItem, Media } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="What we do" lede="We make sure that post and courier services in Ghana are safe, fair and open to everyone.">
+  <p>Parliament set us up in 2003. We report to the Minister for Communication, Digital Technology and Innovations.</p>
+  <h2>Our job</h2>
+  <ul><li>Give licences to couriers, and check that they follow the rules</li><li>Set standards for service, and watch how well they are met</li><li>Protect basic postal services, and keep their prices fair</li><li>Look into complaints, and settle disputes</li><li>Advise the government on post and courier services</li></ul>
+  <h2>What we want to see</h2>
+  <p>A lively postal and courier industry, where customers get value for money and more choice, and where companies try new ideas.</p>
+  <Media><Shot name="stand" /></Media>
+  <h2>Who we work with</h2>
+  <Accordion>
+    <AccordionItem title="In Ghana"><ul><li>The Ministry of Communication, Digital Technology and Innovations</li><li>Ghana Post</li><li>The Ghana Police Service, on checks</li><li>The National Identification Authority, on the online system</li></ul></AccordionItem>
+    <AccordionItem title="In other countries"><ul><li>Universal Postal Union</li><li>Pan African Postal Union</li><li>West African Postal Conference</li><li>AfCFTA Hub, for trade in Africa</li></ul></AccordionItem>
+  </Accordion>
+  <h2>What we do not do</h2>
+  <p>We do not deliver parcels, and we cannot track one for you. Ask the courier or <a href={at('sending/post-office/')}>Ghana Post</a>.</p>
+  <Side section="about" slot="side" />
+</Pcsrc>

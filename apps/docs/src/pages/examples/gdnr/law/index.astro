@@ -1,0 +1,19 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { Notice } from '@gsds/astro';
+import { at } from '../../../../lib/gdnr';
+---
+<Gdnr title="The law" lede="The Electronic Transactions Act, 2008 (Act 772) set up the Registry. Sections 63 to 81 are about us.">
+  <p><a href="https://nca.org.gh/wp-content/uploads/2023/03/Electronic_Transactions_Act_no_772_2008.pdf">Read the Act (PDF, 395 KB)</a></p>
+  <h2>What the Act says we do</h2>
+  <ul><li>run .gh, in line with good practice in other countries</li><li>license registries and registrars</li><li>publish guidelines on how to register a name, and on the public record of names</li><li>tell people how a domain name can help them</li><li>settle disputes about licences and service</li></ul>
+  <h2>When it starts</h2>
+  <p>We become responsible for .gh on a date that the Minister sets in the Gazette. See <a href={at('about/who-runs-gh/')}>who runs .gh today</a>.</p>
+  <h2>What is not allowed</h2>
+  <p>After that date, nobody else may run .gh outside the Act. A court can fine them up to 500 penalty units, send them to prison for up to 3 years, or both.</p>
+  <h2>How we are kept in check</h2>
+  <p>We do not make a profit. The Auditor-General checks our accounts each year. The Minister then sends our annual report to Parliament.</p>
+  <Notice title="This is a summary" level={2}><p>Use the Act itself for legal decisions.</p></Notice>
+  <Side section="law" slot="side" />
+</Gdnr>

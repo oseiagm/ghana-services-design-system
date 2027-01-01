@@ -1,0 +1,19 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { KeyFigures, Table } from '@gsds/astro';
+import { at, contact, licensed } from '../../../../lib/tourism';
+const whole = (v: number) => v.toLocaleString('en-GB');
+---
+<Tourism title="Tourism in numbers" lede="Visitors, income and licensed businesses." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>January to September 2026</h2>
+  <KeyFigures figures={[{ value: '1,117,120', label: 'visitors from other countries', note: 'Up 19% on the same months of 2025' }, { value: '1,255,110', label: 'visits to tourist sites', note: 'At 55 sites' }]} />
+  <h2>2024 and 2025</h2>
+  <Table id="years" caption="Tourism in the last two full years" columns={[{ label: 'Figure' }, { label: '2024', number: true }, { label: '2025', number: true }]} rows={[['Visitors from other countries', '1,288,804', '1,306,962'], ['Money that visitors spent', '$4.83 billion', '$4.34 billion'], ['Licensed businesses', '6,702', '7,109']]} />
+  <p>In 2025, 31% of visitors came for business, more than for any other reason. Eighteen cruise ships brought 5,488 passengers. People made more than 1.79 million visits to 55 tourist sites.</p>
+  <BarChart title="Licensed businesses by kind" note="Businesses on the licence portal on 1 January 2027" level={2} show={whole} bars={licensed.map(([label, value]) => ({ label, value }))} />
+  <h2>Where the figures come from</h2>
+  <p>The yearly figures are from the 2025 Tourism Report. The 2026 figures were announced on 18 December 2026. For a copy of the report, email <a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={at('about/ask-for-information/')}>ask for information</a>.</p>
+  <Side section="about" slot="side" />
+</Tourism>

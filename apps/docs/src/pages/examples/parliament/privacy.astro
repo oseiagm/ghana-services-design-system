@@ -1,0 +1,25 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at } from '../../../lib/parliament';
+---
+<Parliament title="Privacy" lede="What Parliament does with your personal data, under the Data Protection Act, 2012 (Act 843)." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'use', label: 'How we use it' }, { id: 'share', label: 'Who we share it with' }, { id: 'keep', label: 'How long we keep it' }, { id: 'rights', label: 'Your rights' }]}>
+  <p>The Parliamentary Service is responsible for your data on this website.</p>
+  <h2 id="collect">What we collect</h2>
+  <p>We get your data when you ask for a visit, sign up for emails or events, answer a survey, or write to us. It may include:</p>
+  <ul><li>your name, email address and phone number</li><li>your constituency and the country you live in</li><li>your national ID, if a visit needs it</li><li>your IP address, and how you use the website and our emails</li></ul>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="use">How we use it</h2>
+  <ul><li>To give you what you asked for, such as a visit</li><li>To run events and training</li><li>To tell you what Parliament is doing</li><li>To make the website safer and better</li><li>To follow the law</li></ul>
+  <p>If we use your data because you agreed, you can change your mind at any time.</p>
+  <h2 id="share">Who we share it with</h2>
+  <p>We share it with our staff, and with companies that run our website, email and events for us. We also share it when the law says we must. We never sell it, or give it to anyone for advertising.</p>
+  <p>Some data may be kept outside Ghana. It is protected there too.</p>
+  <h2 id="keep">How long we keep it</h2>
+  <p>We usually keep data from events, training and newsletters for 12 months. Then we delete it or remove your name from it.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>You can ask us to:</p>
+  <ul><li>show you the data we have about you, or give you a copy</li><li>correct it</li><li>delete it, if the law allows</li><li>stop or limit how we use it</li></ul>
+  <ContactDetails title="Data Protection Officer" level={3} phone="025 640 7930" email="dataprotection@parliament.gh" address="Administration Block, Parliament House, Accra" />
+  <p>If you are not happy with our answer, complain to the Data Protection Commission, Third Floor, Information Services Department, Accra (GA-076-8230).</p>
+</Parliament>

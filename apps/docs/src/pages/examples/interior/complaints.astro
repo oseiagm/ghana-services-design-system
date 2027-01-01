@@ -1,0 +1,14 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import { Button, StepList } from '@gsds/astro';
+import { contact } from '../../../lib/interior';
+---
+<Interior title="Make a complaint" lede="Tell us about a service that went wrong, or about how an officer behaved. You do not have to give your name.">
+  <h2>What you can complain about</h2>
+  <ul><li>A service that was late, wrong or refused without a reason</li><li>An officer who was rude or unfair</li><li>Someone who asked you for money that is not on the list of fees</li></ul>
+  <h2>How to complain</h2>
+  <StepList><li><h3>Write down what happened</h3><p>Say when and where it was, who was there, and what you would like to happen.</p></li><li><h3>Send it to the Ministry</h3><p>Use the online form, send an email or bring a letter.</p></li><li><h3>Keep your reference code</h3><p>The online form gives you one. Use it to follow your complaint.</p></li></StepList>
+  <p class="site-go"><Button size="large" href="https://mint.gov.gh/open-government/complaints" iconEnd="external">Complain online</Button><a href={`mailto:${contact.email}?subject=Complaint`}>Email {contact.email}</a></p>
+  <h2>If you do not give your name</h2>
+  <p>The Ministry does not try to find out who you are. It cannot contact you either, so keep your reference code.</p>
+</Interior>

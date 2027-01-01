@@ -1,0 +1,9 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, help, services, shared, site, standards, stories } from '../../../lib/nita';
+const groups = [{ title: 'Services', path: 'services/', links: [...services, ...shared] }, { title: 'Standards and law', path: 'standards/', links: standards.map((s) => ({ label: s.title, path: `standards/${s.slug}/` })) }, { title: 'Help', path: 'help/', links: [...help.slice(1), { label: 'Contact', path: 'contact/' }] }, { title: 'About', path: 'about/', links: about.slice(1) }, { title: 'News and events', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', path: '', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Nita title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap groups={groups} at={at} />
+</Nita>

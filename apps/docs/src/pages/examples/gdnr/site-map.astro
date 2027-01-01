@@ -1,0 +1,7 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, groups, law, site, stories } from '../../../lib/gdnr';
+const maps = [{ title: 'Get a name', links: groups.get }, { title: 'Keep a name', links: groups.keep }, { title: 'Help', links: [...groups.work, { label: 'Contact', path: 'contact/' }, { label: 'Search', path: 'search/' }] }, { title: 'Law', links: law }, { title: 'About', links: about }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'About this website', links: site.slice(0, 3) }];
+---
+<Gdnr title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></Gdnr>

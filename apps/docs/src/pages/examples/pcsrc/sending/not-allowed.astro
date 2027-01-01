@@ -1,0 +1,15 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Callout } from '@gsds/astro';
+import { at, banned } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="What you cannot send" lede="The law bans these from the post. A courier that finds one can open the parcel and destroy it." trail={[{ label: 'Sending', path: 'sending/' }]}>
+  <ul class="site-rows">{banned.map((b) => <li><h2>{b.title}</h2><p>{b.text}</p></li>)}</ul>
+  <Callout title="What you can send by courier"><p>Cash, cheques, gold, silver, jewels and other valuable things. Ask the courier if it covers them in full.</p></Callout>
+  <h2>Sending abroad</h2>
+  <p>Every country has its own list. Ask the courier what the country will not let in, and what papers it wants.</p>
+  <h2>Do not hide what is inside</h2>
+  <p>It is an offence to lie about what is in a parcel. See <a href={at('law/offences/')}>the most a court can give</a>.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

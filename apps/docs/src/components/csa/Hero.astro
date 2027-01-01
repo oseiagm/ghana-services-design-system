@@ -1,0 +1,24 @@
+---
+// The top of the home page: the number to call, and what to do first.
+import { Icon } from '@gsds/astro';
+import { report, tel } from '../../lib/csa';
+interface Props { title: string; say: string; form: string; first: { title: string; /** The main words of each step, then the rest. */ list: string[][] } }
+const { title, say, form, first } = Astro.props;
+---
+<section class="hero"><div class="wrap">
+  <div class="call">
+    <h1>{title}</h1>
+    <p class="say">{say}</p>
+    <p class="number"><a href={tel(report.short)}>{report.short}</a></p>
+    <ul><li><a href={report.chat}>WhatsApp {report.whatsapp}</a></li><li><a href={`mailto:${report.email}`}>{report.email}</a></li><li><a href={report.form}>{form}<Icon name="external" /></a></li></ul>
+  </div>
+  <div class="first"><h2>{first.title}</h2><ol>{first.list.map(([main, rest]) => <li><strong>{main}</strong>{rest && ` ${rest}`}</li>)}</ol></div>
+</div></section>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; } h1:not(:lang(en)) { font-size: var(--gs-text-3xl); line-height: 1.12; }
+  .hero { --gs-color-focus-ring: currentColor; background: var(--gs-color-block-red); color: var(--gs-color-on-block); } .hero a { color: inherit; } .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gs-space-8) var(--gs-space-9); align-items: center; padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+  .call { display: grid; justify-items: start; } .say { margin-block-start: var(--gs-space-5); font-size: var(--gs-text-xl); } .number { line-height: 1; } .number a { display: inline-block; margin-inline-start: -0.06em; font-size: clamp(6.5rem, 4rem + 11vw, 13rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; text-decoration: none; } .number a:hover { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.06em; }
+  .call ul { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-6); margin: var(--gs-space-3) 0 0; padding: 0; list-style: none; } .call li a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); font-weight: 600; } .call :global(.gs-icon) { inline-size: 1.125rem; block-size: 1.125rem; }
+  .first { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--gs-color-page); color: var(--gs-color-text); } .first h2 { font-size: var(--gs-text-xl); } .first ol { display: grid; gap: var(--gs-space-4); margin: var(--gs-space-4) 0 0; padding-inline-start: 1.5em; } .first li::marker { font-weight: 700; } .first li { padding-inline-start: var(--gs-space-2); }
+  @media (max-width: 56rem) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-6); } .first { margin-inline: calc(-1 * var(--gs-gutter)); margin-block-end: calc(-1 * clamp(2.25rem, 5vw, 4.5rem)); padding-inline: var(--gs-gutter); } }
+</style>

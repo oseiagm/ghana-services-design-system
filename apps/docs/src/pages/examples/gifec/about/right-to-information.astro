@@ -1,0 +1,22 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { ContactDetails, StepList } from '@gsds/astro';
+import { contact } from '../../../../lib/gifec';
+---
+<Gifec title="Right to information" lede="You can ask for information that GIFEC holds. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Write your request</h3><p>Say what you want to know, and for which dates. You do not have to say why.</p></li>
+    <li><h3>Say how you want the answer</h3><p>You can ask for a paper or an electronic copy. Add your name and how to reach you.</p></li>
+    <li><h3>Send it to the Information Officer</h3><p>Email it, post it or take it to the head office. Keep a copy.</p></li>
+  </StepList>
+  <p>If you cannot write, you can ask in person. An officer will write it down for you.</p>
+  <h2>When you get an answer</h2>
+  <p>GIFEC must decide within 14 days. It can take longer if there is a lot to look through, but it must tell you.</p>
+  <h2>If the answer is no</h2>
+  <ol><li>Ask the Administrator to look at it again.</li><li>If you are still not happy, take it to the Right to Information Commission.</li></ol>
+  <ContactDetails title="Information Officer, GIFEC" level={2} phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digital} />
+  <p>GIFEC has not published the officer's name or a request form.</p>
+  <More section="about" slot="side" />
+</Gifec>

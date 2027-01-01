@@ -1,0 +1,22 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Accordion, AccordionItem, Button, SideNavigation, StepList } from '@gsds/astro';
+import { at, licences, portal } from '../../../../lib/csa';
+---
+<Csa title="Licences for companies" lede="For anyone who is paid to give a cybersecurity service in Ghana." trail={[{ label: 'Who needs a licence', path: 'licences/' }]} toc={[{ id: 'need', label: 'What you need' }, { id: 'apply', label: 'How to apply' }, { id: 'keep', label: 'Keep your licence' }, { id: 'questions', label: 'Common questions' }]}>
+  <h2 id="need">What you need</h2>
+  <ul><li>A registered business</li><li>A tax clearance certificate</li><li>A description of your services, and how you carry them out</li><li>Staff who have <a href={at('licences/accreditation/#professionals')}>accreditation</a></li><li>Insurance for losses that your work may cause, or proof that you will get it</li></ul>
+  <p>The portal shows the full list after you register.</p>
+  <h2 id="apply">How to apply</h2>
+  <StepList><li><h3>Register on the portal</h3><p>Make an account for your company.</p></li><li><h3>Fill in the form and add your papers</h3><p>The Authority confirms that it has your application within 14 days.</p></li><li><h3>Wait for the decision</h3><p>It comes within 30 days of a complete application, by email or on the portal. You can follow it there.</p></li></StepList>
+  <p class="site-go"><Button size="large" href={portal} iconEnd="external">Apply on the portal</Button></p>
+  <h2 id="keep">Keep your licence</h2>
+  <ul><li>It lasts two years. Apply to renew it at least one month before it ends.</li><li>You cannot give it to another company. This is a crime.</li><li>The Authority can stop it for up to six months if you renew late or break a condition.</li><li>It can take the licence away for good, for example if you got it by fraud or no longer meet the rules.</li></ul>
+  <h2 id="questions">Common questions</h2>
+  <Accordion>
+    <AccordionItem title="Can a company from another country apply?"><p>Yes. Register your company in Ghana, and follow the same steps. If you do not want to set up here, you must work with a Ghanaian-owned company that has a licence. Show proof of this before you start.</p></AccordionItem>
+    <AccordionItem title="What if the answer is no?"><p>The Authority tells you the reason in writing within 28 days. You then have 28 days to ask its Board to look again. After that you can ask the Minister, and then a court.</p></AccordionItem>
+    <AccordionItem title="Is there a penalty for working without a licence?"><p>Yes. The law sets it at the cost of the damage you caused, plus the money you made. There are also fines for companies that do not follow a directive.</p></AccordionItem>
+  </Accordion>
+  <SideNavigation slot="side" label="Licences" items={licences.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'licences/companies/' }))} />
+</Csa>

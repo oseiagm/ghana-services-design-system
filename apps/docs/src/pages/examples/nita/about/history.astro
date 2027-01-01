@@ -1,0 +1,15 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Timeline } from '@gsds/astro';
+---
+<Nita title="History" lede="How a national policy on technology led to NITA." trail={[{ label: 'About', path: 'about/' }]}>
+  <Timeline label="How NITA came about" events={[
+    { title: 'A ministry for communications', date: '2001', text: 'The Ministry of Communications and Digitalization was created. It asked people across Ghana how technology could help the economy grow: public bodies, companies, universities, civil society and political parties.', state: 'done' },
+    { title: 'A national ICT policy', date: '2003', text: 'Ghana adopted the ICT for Accelerated Development (ICT4AD) policy. It has 14 themes that cover technology and national development.', state: 'done' },
+    { title: 'The Ghana ICT Directorate', date: 'Before December 2008', text: 'The Directorate (GICTeD) led government ICT policy, standards and security, and oversaw electronic government programmes.', state: 'done' },
+    { title: 'NITA is set up', date: 'December 2008', text: 'Parliament passed the National Information Technology Agency Act, 2008 (Act 771). NITA took over from the Directorate, with the power to regulate ICT.', state: 'done' },
+    { title: 'New laws proposed', date: 'October 2025', text: 'NITA asked for comments on three Bills. One would turn NITA from an Agency into an Authority.', state: 'done' },
+  ]} />
+  <More section="about" slot="side" />
+</Nita>

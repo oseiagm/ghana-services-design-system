@@ -1,0 +1,15 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Notice } from '@gsds/astro';
+import { at } from '../../../../lib/interior';
+---
+<Interior title="Floods" lede="Most people who are safe indoors should stay there until the water goes down." trail={[{ label: 'Stay safe', path: 'safety/' }]}>
+  <Notice kind="danger" title="If you are in danger now"><p>Call <a href="tel:112">112</a> for NADMO, or <a href="tel:192">192</a> for the Fire Service.</p></Notice>
+  <h2>What to do</h2>
+  <ul><li>If you are at home, stay at home.</li><li>If you are at work or in another safe place, stay there until things get better.</li><li>Do not drive or walk through flooded roads, bridges or waterways.</li><li>If your home is likely to flood, move to higher ground if it is safe to go.</li></ul>
+  <h2>Who can help</h2>
+  <ul><li>NADMO: <a href="tel:112">112</a></li><li>Ghana National Fire Service: <a href="tel:192">192</a></li><li>Ghana Police Service: <a href="tel:18555">18555</a> or <a href="tel:112">112</a></li></ul>
+  <p>This is the advice the Ministry gave when parts of Ghana flooded on 29 June 2026. See <a href={at('safety/')}>all emergency numbers</a>.</p>
+  <More section="safety" slot="side" />
+</Interior>

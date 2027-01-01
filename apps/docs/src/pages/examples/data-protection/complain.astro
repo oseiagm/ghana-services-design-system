@@ -1,0 +1,31 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import { Button, FileDownload, StepList } from '@gsds/astro';
+import { at, contact, docs, portal, tel } from '../../../lib/data-protection';
+---
+<DataProtection title="Complain" lede="Do this when an organisation loses, shares or misuses your data, or ignores your rights. It is free." toc={[{ id: 'first', label: 'What to do' }, { id: 'tell', label: 'Ways to tell us' }, { id: 'ready', label: 'What we will ask' }, { id: 'then', label: 'What we can do' }]}>
+  <h2 id="first">What to do</h2>
+  <StepList>
+    <li><h3>Tell the organisation</h3><p>Call, write or visit. Say what is wrong and what you want. Write down the date and any reference number.</p></li>
+    <li><h3>Tell us, if it is not fixed</h3><p>Come to us if nothing changes, if it keeps happening, or if you are not happy with the answer.</p></li>
+  </StepList>
+  <h2 id="tell">Ways to tell us</h2>
+  <ul class="ways">
+    <li><h3>Call</h3><p><a class="big" href={tel(contact.phone)}>{contact.phone}</a></p></li>
+    <li><h3>Email</h3><p><a class="big" href={`mailto:${contact.email}?subject=Complaint`}>{contact.email}</a></p></li>
+    <li><h3>Online</h3><p>You do not need an account. You can leave out your name, but then we cannot reply to you.</p><p><Button variant="secondary" href={`${portal}whistleblower`} iconEnd="external">Complain on app.dpc.gov.gh</Button></p></li>
+    <li><h3>On paper</h3><p>Print the form and bring it to <a href={at('contact/')}>our office in Accra</a>.</p><FileDownload title={docs.complaint.title} href={docs.complaint.href} type="PDF" size={docs.complaint.size} pages={docs.complaint.pages} /></li>
+  </ul>
+  <h2 id="ready">What we will ask</h2>
+  <ul><li>The name of the organisation, and how to reach it</li><li>What happened, and when</li><li>Who you have already told</li><li>What you want: a correction, your data deleted, an explanation or something else</li><li>Copies of letters, emails or messages, if you have them</li></ul>
+  <h2 id="then">What we can do</h2>
+  <p>We look into the complaint and decide what is fair. If the organisation broke the law, we can order it to:</p>
+  <ul><li>show you your data</li><li>correct, block or delete it</li><li>stop using it, or stop sending you adverts</li></ul>
+  <p>We do not publish how long a complaint takes. Ask when you call.</p>
+  <h3>If you were harmed</h3>
+  <p>The law also gives you a right to compensation from the organisation. This is in section 43 of <a href={at('law/')}>the Act</a>.</p>
+</DataProtection>
+<style>
+  .ways.ways.ways { padding: 0; list-style: none; } .ways.ways li { display: grid; gap: var(--gs-space-2); margin: 0; padding-block: var(--gs-space-4); border-block-start: 1px solid var(--gs-color-border); } .ways h3 { margin: 0; font-size: var(--gs-text-base); } .ways p { margin: 0; } .big { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-size: var(--gs-text-xl); font-weight: 600; overflow-wrap: anywhere; }
+  @media (min-width: 40rem) { .ways.ways li { grid-template-columns: 8rem minmax(0, 1fr); } .ways li > :global(:not(h3)) { grid-column: 2; } .ways h3 { grid-row: 1; padding-block-start: 0.1em; } .ways li:has(.big) { align-items: center; } }
+</style>

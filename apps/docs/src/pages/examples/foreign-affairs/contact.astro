@@ -1,0 +1,19 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, contact, media, passportHelp, tel, visaHelp } from '../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Contact" lede="Choose what you need help with, so you reach the right people first." feedback={false}>
+  <div class="ways">
+    <section><h2>Your passport</h2><p><a href={tel(passportHelp.phone)}>{passportHelp.phone}</a><br /><a href={`mailto:${passportHelp.email}`}>{passportHelp.email}</a></p><p>{passportHelp.hours}. Emails get an answer within 24 hours.</p></section>
+    <section><h2>Your eVisa</h2><p><a href={tel(visaHelp.phone)}>{visaHelp.phone}</a><br /><a href={`mailto:${visaHelp.email}`}>{visaHelp.email}</a></p><p>{visaHelp.hours}. Give your reference number.</p></section>
+    <section><h2>A Ghanaian abroad</h2><p><a href={tel(contact.phone)}>{contact.phone}</a><br /><a href={`mailto:${contact.email}`}>{contact.email}</a></p><p>You can also call <a href={at('missions/')}>the nearest embassy</a>.</p></section>
+    <section><h2>News and media</h2><p><a href={tel(media.phone)}>{media.phone}</a><br /><a href={`mailto:${media.email}`}>{media.email}</a></p><p>For journalists, and questions about notices.</p></section>
+  </div>
+  <ContactDetails title="Visit or write to the Ministry" phone={contact.phone} hours={contact.hours} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digitalAddress} />
+  <h2>Report fraud</h2>
+  <p>Tell us if someone asks for extra money, or says they can get you a passport or a visa faster. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say what happened, where and when.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${media.email}`}>{media.email}</a>. Say which page you were on.</p>
+</ForeignAffairs>
+<style>.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-end: var(--gs-space-8); } section { display: grid; align-content: start; gap: var(--gs-space-2); } section h2 { margin: 0; font-size: var(--gs-text-lg); } section p { margin: 0; overflow-wrap: anywhere; }</style>

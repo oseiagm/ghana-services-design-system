@@ -1,0 +1,12 @@
+---
+// A list of files to download. People pay for data, so the size always shows.
+import { Icon } from '@gsds/astro';
+import { orc, type Paper } from '../../../lib/registrar';
+interface Props { papers: Paper[] }
+---
+<ul class="papers">{Astro.props.papers.map((p) => <li><Icon name="download" /><div><a href={orc(p.file)}>{p.title}</a><span>{[p.note, p.file.split('.').pop()!.toUpperCase(), p.size].filter(Boolean).join(', ')}</span></div></li>)}</ul>
+<style>
+  ul.papers.papers { margin-block-start: var(--gs-space-4); padding: 0; list-style: none; max-inline-size: none; }
+  .papers > li { display: flex; gap: var(--gs-space-3); margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .papers > li:last-child { border-block-end: 0; } .papers li :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2em; color: var(--gs-color-action); }
+  .papers div { display: grid; gap: 0.125rem; min-inline-size: 0; } .papers a { font-weight: 600; } .papers span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); overflow-wrap: anywhere; }
+</style>

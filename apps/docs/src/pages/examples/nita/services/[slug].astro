@@ -1,0 +1,17 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, ContactDetails, StepList, SummaryList } from '@gsds/astro';
+import { contact, shared, type Shared } from '../../../../lib/nita';
+export const getStaticPaths = () => shared.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Shared };
+---
+<Nita title={s.title} lede={s.lede} trail={[{ label: 'Services', path: 'services/' }]}>
+  <SummaryList rows={[{ label: 'Who it is for', value: s.who }, { label: 'How to get it', value: s.open ? 'Sign in with your government account' : 'Contact NITA' }, { label: 'Cost', value: 'Contact NITA to find out' }]} />
+  {s.parts.map((p) => <><h2>{p.title}</h2>{p.text && <p>{p.text}</p>}{p.list && <ul>{p.list.map((l) => <li>{l}</li>)}</ul>}{p.steps && <StepList>{p.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</StepList>}</>)}
+  {s.open && <p class="site-go"><Button size="large" href={s.open.href} iconEnd="external">{s.open.label}</Button></p>}
+  <h2>Ask about {s.label}</h2>
+  <p>{s.ask}</p>
+  <ContactDetails title="Contact NITA" level={3} phone={contact.phone} hours={contact.hours} email={contact.email} />
+  <More section="services" slot="side" />
+</Nita>

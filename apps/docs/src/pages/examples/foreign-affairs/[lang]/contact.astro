@@ -1,0 +1,19 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { ContactDetails } from '@gsds/astro';
+import { contact, media, passportHelp, tel, visaHelp } from '../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, say, html, hours, own, details } = inLanguage[lang], c = t.contact;
+const ways = [{ title: c.visa, text: c.visaText, ...visaHelp }, { title: c.abroad, text: c.abroadText, ...contact }, { title: c.passport, text: c.passportText, ...passportHelp }, { title: c.press, text: c.pressText, ...media }];
+---
+<ForeignAffairs lang={lang} title={s.contact} lede={say(c.lede)} feedback={false}>
+  <div class="ways">{ways.map((w) => <section><h2>{say(w.title)}</h2><p><a href={tel(w.phone)}>{w.phone}</a><br /><a href={`mailto:${w.email}`}>{w.email}</a></p><p set:html={html(w.text)} /></section>)}</div>
+  <ContactDetails title={say(c.visit)} phone={contact.phone} hours={hours(contact.hours)} email={contact.email} address={own(`${contact.address}. ${contact.post}`)} digitalAddress={contact.digitalAddress} words={details} />
+  <h2>{say(c.fraud)}</h2>
+  <p set:html={html(c.fraudText)} />
+  <h2>{say(c.site)}</h2>
+  <p set:html={html(c.siteText)} />
+</ForeignAffairs>
+<style>.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-end: var(--gs-space-8); } section { display: grid; align-content: start; gap: var(--gs-space-2); } section h2 { margin: 0; font-size: var(--gs-text-lg); } section p { margin: 0; overflow-wrap: anywhere; }</style>

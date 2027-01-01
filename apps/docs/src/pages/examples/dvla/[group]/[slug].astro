@@ -1,0 +1,24 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import Side from '../../../../components/dvla/Side.astro';
+import { Button, Callout, Notice, StepList } from '@gsds/astro';
+import { at, groups, online, services, type Service } from '../../../../lib/dvla';
+export const getStaticPaths = () => services.map((s) => ({ params: { group: s.group, slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const toc = [...(s.who ? [{ id: 'who', label: 'Who can apply' }] : []), { id: 'bring', label: 'What to bring' }, { id: 'steps', label: 'What to do' }, { id: 'cost', label: 'What it costs' }];
+const eyes = s.steps.some((x) => x.includes('eye test')), test = s.steps.some((x) => x.includes('testing station')) || s.slug === 'roadworthy-certificate';
+---
+<Dvla title={s.title} lede={s.text} trail={[{ label: groups[s.group].title, path: `${s.group}/` }]} toc={toc}>
+  {s.online && <p class="site-go"><Button size="large" href={online} iconEnd="external">Start online</Button><a href={at('offices/')}>Find an office</a></p>}
+  {s.who && <><h2 id="who">Who can apply</h2><ul>{s.who.map((w) => <li>{w}</li>)}</ul></>}
+  <h2 id="bring">What to bring</h2>
+  <ul>{s.bring.map((b) => <li>{b}</li>)}</ul>
+  <h2 id="steps">What to do</h2>
+  <StepList>{s.steps.map((x) => <li><p>{x}</p></li>)}</StepList>
+  {s.result && <Callout title="What you get" level={3}><p>{s.result}</p></Callout>}
+  {(eyes || test) && <p>{eyes && <>You can <a href={at('find/eye-centres/')}>find an approved eye centre</a>.</>} {test && <>You can <a href={at('find/testing-stations/')}>find a testing station</a>.</>}</p>}
+  <h2 id="cost">What it costs</h2>
+  <p>{s.fee ? `${s.fee}.` : 'Your invoice shows the fee.'} <a href={at('fees/')}>See all fees</a>.</p>
+  {s.note && <Notice title="Good to know" level={3}><p>{s.note}</p></Notice>}
+  <Side section={s.group} slot="side" />
+</Dvla>

@@ -1,0 +1,23 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { AccordionItem, Accordion, SideNavigation } from '@gsds/astro';
+import { advice, at } from '../../../../lib/csa';
+---
+<Csa title="Advice for businesses" lede="Protect your staff, your website and the customers who trust you." trail={[{ label: 'Advice', path: 'advice/' }]} toc={[{ id: 'staff', label: 'Your staff' }, { id: 'website', label: 'Your website' }, { id: 'name', label: 'Your name' }, { id: 'meetings', label: 'Online meetings' }, { id: 'help', label: 'Hiring help' }]}>
+  <h2 id="staff">Your staff</h2>
+  <ul><li>Teach them to spot false emails. This is how most attackers get in.</li><li>Let people see only what they need for their work.</li><li>Ask for a second step at sign-in, such as a code.</li><li>Install updates quickly, and keep copies of important data.</li></ul>
+  <h2 id="website">Your website</h2>
+  <p>Attackers change websites to spread a message, to harm visitors, or to hide another attack. You can lose data, customers and your place in search results.</p>
+  <Accordion>
+    <AccordionItem title="Before it happens"><ul><li>Keep the software up to date, and close ports that you do not use.</li><li>Use HTTPS.</li><li>Have the website tested by a licensed company.</li><li>Use a tool that tells you when a page changes.</li><li>Decide who does what if the website is attacked. Prepare a page that you can show while you repair it.</li></ul></AccordionItem>
+    <AccordionItem title="For developers"><ul><li>Use parameterised statements against SQL injection.</li><li>Check all input, in the browser and on the server, to stop cross-site scripting.</li><li>Do not show details of your system in error messages.</li><li>Avoid file uploads by users where you can.</li></ul></AccordionItem>
+    <AccordionItem title="If it has happened"><p>Report it to CERT-GH within 24 hours. Then repair the website with your plan, and tell your customers what you are doing.</p><p><a href={at('report/organisations/')}>How to report an attack</a></p></AccordionItem>
+  </Accordion>
+  <h2 id="name">Your name</h2>
+  <p>Criminals put false phone numbers for real companies on Google Maps and in search results. Search for your own business often. If you find a false entry, report it to Google and to us on <a href="tel:292">292</a>.</p>
+  <h2 id="meetings">Online meetings</h2>
+  <ul><li>Set a password, or let guests in one by one from a waiting room.</li><li>Keep the meeting software up to date.</li></ul>
+  <h2 id="help">Hiring help</h2>
+  <p>Use only companies that the Authority has licensed. <a href={at('licences/check/')}>Check a company</a></p>
+  <SideNavigation slot="side" label="Advice" items={advice.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'advice/businesses/' }))} />
+</Csa>

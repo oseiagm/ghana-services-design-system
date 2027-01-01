@@ -1,0 +1,19 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, fees } from '../../../lib/dvla';
+const money = [{ label: 'Service' }, { label: 'Fee', number: true }];
+---
+<Dvla title="Fees" lede="What licences, roadworthy certificates and changes cost." toc={[{ id: 'licence-fees', label: 'Licences' }, { id: 'road-fees', label: 'Roadworthy certificates' }, { id: 'record-fees', label: 'Vehicle records' }, { id: 'pay', label: 'How to pay' }]}>
+  <Notice title="Your invoice has the final price"><p>We checked these fees on 1 January 2027. They can change, and some services are not in the tables. Ask for an invoice before you pay.</p></Notice>
+  <h2 id="licence-fees">Licences</h2>
+  <Table id="t1" caption="Driver's licences" columns={money} rows={fees.licences} />
+  <h2 id="road-fees">Roadworthy certificates</h2>
+  <Table id="t2" caption="By type of vehicle" columns={[{ label: 'Vehicle' }, { label: 'Fee', number: true }]} rows={fees.roadworthy} />
+  <h2 id="record-fees">Vehicle records</h2>
+  <p>The price depends on the service you choose. Regular is the standard service. Premium services let you choose a time and place that suit you.</p>
+  <Table id="t3" caption="By type of service" columns={['Service', 'Regular', 'Premium', 'Premium Ultra', 'Premium Mobile'].map((label, i) => ({ label, number: i > 0 }))} rows={fees.vehicles} />
+  <h2 id="pay">How to pay</h2>
+  <p>Get an invoice first, online or at a DVLA office. Pay only the amount on it, and keep your receipt.</p>
+  <p>If someone asks you to pay without an invoice, <a href={at('contact/#complain')}>tell us</a>.</p>
+</Dvla>

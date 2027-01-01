@@ -1,0 +1,23 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { FileDownload, SideNavigation, StepList } from '@gsds/astro';
+import { at, docs, organisations } from '../../../../lib/data-protection';
+---
+<DataProtection title="Check the risks first" lede="A data protection impact assessment helps you to find risks to people before you start something new." trail={[{ label: 'Organisations', path: 'organisations/' }]}>
+  <h2>When to do one</h2>
+  <ul><li>You plan a new use of data that could put people at risk, such as health data or data about many people.</li><li>You bring in new technology, such as AI or a system that recognises faces.</li><li>You change a system, a supplier or a way of working, and it affects personal data.</li><li>You want to use data for a new reason.</li><li>A computer will judge people or make decisions about them.</li></ul>
+  <h2>How to do it</h2>
+  <StepList>
+    <li><h3>Decide if you need one</h3><p>Ask if the plan could harm people or break their trust.</p></li>
+    <li><h3>Describe your plan</h3><p>Write down what data you will use, about whom, why, who will get it, and how long you will keep it.</p></li>
+    <li><h3>Find the risks</h3><p>Think of leaks, lost data, theft of identity and unfair treatment.</p></li>
+    <li><h3>Make each risk smaller</h3><p>Lock data with encryption, limit who can see it, train staff and set dates to delete it.</p></li>
+    <li><h3>Talk to us if the risk is still high</h3><p>Do this before you start. Email <a href="mailto:impactassessment@dataprotection.org.gh">impactassessment@dataprotection.org.gh</a>.</p></li>
+    <li><h3>Write it all down</h3><p>Keep a record of the risks, what you decided and why.</p></li>
+    <li><h3>Look at it again</h3><p>Check from time to time that nothing has changed.</p></li>
+  </StepList>
+  <p>We can also do the assessment with you. There is <a href={at('organisations/fees/')}>a daily fee</a>.</p>
+  <FileDownload title={docs.impact.title} href={docs.impact.href} type="PDF" size={docs.impact.size} pages={docs.impact.pages} />
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/impact-assessment/' }))} />
+</DataProtection>
+<style>a[href^="mailto:"] { overflow-wrap: anywhere; }</style>

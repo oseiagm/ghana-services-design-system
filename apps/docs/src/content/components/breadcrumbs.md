@@ -23,7 +23,7 @@ access:
     - "If a page has two sets, give each its own label."
     - "Use the same names as the page headings."
 words:
-  - { good: "Home, Permits, Market stall permit", bad: "Back, Up, Current", why: "Use the names of the pages." }
+  - { good: "Home, Vehicles, Register a vehicle", bad: "Back, Up, Current", why: "Use the names of the pages." }
 tokens: [action, action-hover, text, focus, focus-band, text-muted]
 changes:
   - { date: 2026-12-27, text: "Added a React version." }

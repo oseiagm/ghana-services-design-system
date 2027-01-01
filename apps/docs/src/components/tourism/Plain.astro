@@ -1,0 +1,17 @@
+---
+// Cookies, privacy, accessibility and thanks.
+import Tourism from '../../layouts/Tourism.astro';
+import Accessibility from '../site/Accessibility.astro';
+import CookieChoice from '../site/CookieChoice.astro';
+import Blocks from './Blocks.astro';
+import { contact } from '../../lib/tourism';
+import { atIn, cookieTitle, fill, wordsIn, type Tongue } from '../../lib/tourism-words';
+import { words } from '../../lib/words';
+interface Props { page: 'cookies' | 'privacy' | 'accessibility' | 'thanks'; lang?: Tongue }
+const { page, lang = 'en' } = Astro.props;
+const t = wordsIn(lang), say = words[lang];
+---
+{page === 'cookies' ? <Tourism lang={lang} title={cookieTitle[lang]} lede={t.cookies} askCookies={false} feedback={false}><CookieChoice lang={lang} name="gs-tourism-cookies" /></Tourism>
+  : page === 'privacy' ? <Tourism lang={lang} title={t.privacy.title} lede={t.privacy.lede}><Blocks lang={lang} blocks={t.privacy.blocks} /></Tourism>
+  : page === 'accessibility' ? <Tourism lang={lang} title={say.access.title} lede={say.access.lede}><Accessibility lang={lang} email={contact.email} phone={contact.phone}><p>{fill(t.access)}</p></Accessibility></Tourism>
+  : <Tourism lang={lang} title={say.thanks.title} lede={say.thanks.text} feedback={false}><p><a href={atIn(lang)()}>{t.thanks}</a></p></Tourism>}

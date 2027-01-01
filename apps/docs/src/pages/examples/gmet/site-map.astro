@@ -1,0 +1,8 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { at, legal, news, sections } from '../../../lib/gmet';
+---
+<Gmet title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[...Object.values(sections).map((s) => ({ title: s.title, links: s.items })), { title: 'News', path: 'news/', links: news.map((n) => ({ label: n.title, path: `news/${n.slug}/` })) }, { title: 'This website', links: [{ label: 'Contact', path: 'contact/' }, { label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</Gmet>

@@ -1,0 +1,15 @@
+---
+import Tourism from '../../../layouts/Tourism.astro';
+import { Button, Callout } from '@gsds/astro';
+import { at, contact, portal, tel } from '../../../lib/tourism';
+---
+<Tourism title="Check a licence" lede="See if a hotel, restaurant or tour company has a licence. It is free, and you do not need an account.">
+  <h2>How to check</h2>
+  <ol><li>Open the licence portal.</li><li>Type the name of the business in the search box on the first page.</li><li>Compare the name and the place with the business you want to use.</li></ol>
+  <p class="site-go"><Button href={portal} iconEnd="external">Search for a business</Button></p>
+  <Callout title="At the door" level={2}><p>A licensed business can show you its licence. If you do not see it, ask.</p></Callout>
+  <h2>If a business has no licence</h2>
+  <p>It may not have been checked for safety and hygiene. Tell the Authority its name and where it is. Call <a href={tel(contact.centre[0])}>{contact.centre[0]}</a> or <a href={at('contact/')}>contact us another way</a>.</p>
+  <h2>Is it your business?</h2>
+  <p>If you have a licence but your business does not show up, sign in to the portal and claim it, or <a href={at('offices/')}>ask your regional office</a>.</p>
+</Tourism>

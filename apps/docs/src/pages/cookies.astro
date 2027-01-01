@@ -11,7 +11,7 @@ import { url } from '../lib/url';
     <p>Nothing in this first list is sent to us, and none of it is used to follow you.</p>
     <Table id="kept" caption="What is kept, and when" columns={[{ label: 'Name' }, { label: 'What it does' }, { label: 'Lasts' }]} rows={[
       ['gs-theme', 'Remembers light or dark mode, if you choose one', 'Until you clear it'],
-      ['gs-example-permit', 'Keeps your answers in the example application', 'Until you close the tab'],
+      ['gs-nita-complaint', 'Keeps your answers in the NITA example form', 'Until you close the tab'],
       ['gs-example-cookies', 'Remembers your answer to the example cookie banner', '6 months'],
     ]} />
     <p>Only the last one is a cookie. The others use your browser's own storage.</p>
@@ -25,7 +25,7 @@ import { url } from '../lib/url';
       ['__cf_ob', 'Helps the check, using details of your visit such as the page and your scrolling', 'Until you close the browser'],
     ]} />
     <h2>Building a service?</h2>
-    <p>If yours uses cookies it does not need, use the <a href={url('/components/cookie-banner/')}>cookie banner</a>. You can <a href={url('/examples/agency/')}>see it working on the example agency</a>.</p>
+    <p>If yours uses cookies it does not need, use the <a href={url('/components/cookie-banner/')}>cookie banner</a>. You can <a href={url('/examples/nita/')}>see it working on the NITA example</a>.</p>
   </div></div>
 </Base>
 <style>.page { padding-block-start: var(--gs-space-8); }</style>

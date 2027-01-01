@@ -1,0 +1,6 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/aiti-kace';
+---
+<AitiKace title="Search" feedback={false}><SearchResults index={index} at={at} name="the Centre" tryWords={'"Excel" or "fees"'} /></AitiKace>

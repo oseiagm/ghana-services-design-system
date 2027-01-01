@@ -1,0 +1,10 @@
+{
+  "note": "Pictures from dpc.gov.gh, belonging to the Data Protection Commission. They are here only to show the example. They are not covered by this repository's licence. Ask the Commission before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://dpc.gov.gh/agencies/dpc/icons/icon-512.png", "changed": "The white background was taken away." },
+    "campaign": { "alt": "People stand in a row on a stage and clap, in front of a large blue sign. Guests sit and watch.", "from": "https://dpc.gov.gh/news-notices/dpc-launches-public-awareness-campaign/" },
+    "privacy-week": { "alt": "Officials stand behind a wooden lectern in front of a blue wall with the coat of arms of Ghana.", "from": "https://dpc.gov.gh/news-notices/your-data-your-identity-data-protection-week-2026/" },
+    "vehicles": { "alt": "Two people shake hands in front of a white pickup with the name of the Commission on its door.", "from": "https://dpc.gov.gh/news-notices/dpc-acquires-new-vehicles-regional-enforcement-operations/" }
+  }
+}

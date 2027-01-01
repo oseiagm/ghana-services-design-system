@@ -1,0 +1,8 @@
+---
+import Health from '../../../layouts/Health.astro';
+import { Button } from '@gsds/astro';
+import { at } from '../../../lib/health';
+---
+<Health title="Thank you" lede="Answers like yours help to make this website better." feedback={false}>
+  <p class="site-go"><Button href={at()}>Back to the home page</Button></p>
+</Health>

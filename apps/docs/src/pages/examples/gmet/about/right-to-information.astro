@@ -1,0 +1,23 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { FileDownload, StepList } from '@gsds/astro';
+import { at, contact, files } from '../../../../lib/gmet';
+---
+<Gmet title="Right to information" lede="You can ask for information that we hold. The law gives you that right." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'ask', label: 'How to ask' }, { id: 'answer', label: 'When you get an answer' }, { id: 'fees', label: 'Fees' }, { id: 'data', label: 'Weather data is different' }]}>
+  <p>The law is the Right to Information Act, 2019 (Act 989).</p>
+  <h2 id="ask">How to ask</h2>
+  <StepList>
+    <li><h3>Write your request</h3><p>Say what information you want, and how you want to get it, such as a copy or a look at the file.</p></li>
+    <li><h3>Add your details</h3><p>Give your name and how we can reach you.</p></li>
+    <li><h3>Send it to us</h3><p>Address it to the Information Officer, Benjamin Fiifi Essuman. Bring it to {contact.address}, or call <a href="tel:0203313398">020 331 3398</a>.</p></li>
+  </StepList>
+  <h2 id="answer">When you get an answer</h2>
+  <p>We must decide within 14 working days.</p>
+  <h2 id="fees">Fees</h2>
+  <p>You pay only if we have to translate the information, write out a recording, or change its format. You pay nothing for your own personal information. People who are poor, and people with disabilities, do not pay.</p>
+  <h2 id="data">Weather data is different</h2>
+  <p>The law sets fees for past weather data. The Right to Information Commission confirmed in 2026 that we can charge them. To get data, use <a href={at('data/')}>the data request</a>.</p>
+  <FileDownload title="Right to Information Manual, 2025" href={files.rti} type="PDF" size="772 KB" />
+  <Aside slot="side" section="about" />
+</Gmet>

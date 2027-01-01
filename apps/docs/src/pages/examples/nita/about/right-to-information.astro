@@ -1,0 +1,22 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, StepList, SummaryList } from '@gsds/astro';
+import { contact } from '../../../../lib/nita';
+---
+<Nita title="Right to information" lede="You have a right to ask NITA for information it holds, under the Right to Information Act, 2019 (Act 989)." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Get the request form</h3><p>It is in Appendix A of NITA's Right to Information Manual 2025. The manual also lists the information NITA holds.</p></li>
+    <li><h3>Send it to NITA</h3><p>Give it to the Information Unit or the Registry.</p></li>
+    <li><h3>Get a decision</h3><p>NITA must tell you by the 14th working day after you apply. If it says no, it must give the reason.</p></li>
+  </StepList>
+  <p class="site-go"><Button icon="mail" href={`mailto:${contact.email}?subject=Right%20to%20information%20form`}>Ask for the manual and form</Button></p>
+  <h2>What it costs</h2>
+  <p>Reading the manual is free. You pay only if you want the information:</p>
+  <ul><li>in another language</li><li>written out as a transcript</li><li>copied or changed into another format.</li></ul>
+  <p>Ask the Information Unit how much it will be before you apply.</p>
+  <h2>Information Unit</h2>
+  <SummaryList rows={[{ label: 'Information Officer', value: 'Zaliatu Abdallah' }, { label: 'Phone', value: '0249955300' }, { label: 'Email', value: contact.email }, { label: 'Post', value: 'PMB Ministries, Accra' }]} />
+  <More section="about" slot="side" />
+</Nita>

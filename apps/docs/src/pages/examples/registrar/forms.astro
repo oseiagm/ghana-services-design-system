@@ -1,0 +1,12 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import Papers from './_Papers.astro';
+import { at, contact, forms } from '../../../lib/registrar';
+---
+<Registrar title="Forms" lede="Download a form, fill it in and take it to any office. Write in capital letters." toc={forms.map((f) => ({ id: f.id, label: f.title }))}>
+  <p>Files marked ZIP hold several forms, and open best on a computer. You can also get forms from the bank inside each office.</p>
+  {forms.map((f) => <><h2 id={f.id}>{f.title}</h2>{f.id === 'again' && <p>Only for businesses registered before 5 December 2011. <a href={at('run/re-register/')}>See what you need</a>.</p>}<Papers papers={f.papers} /></>)}
+  <h2>Forms you cannot download</h2>
+  <p>Ask an office for these, or email <a href={`mailto:${contact.email}`}>{contact.email}</a>:</p>
+  <ul><li>registration, changes and annual returns for professional bodies</li><li>changes to a partnership</li></ul>
+</Registrar>

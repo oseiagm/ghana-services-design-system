@@ -1,0 +1,15 @@
+---
+import Health from '../../../layouts/Health.astro';
+import { ContactDetails, Notice, Table } from '@gsds/astro';
+import { ambulance, at, contact, fund, ghs, nhis, tel, training } from '../../../lib/health';
+---
+<Health title="Contact" lede="For questions about your own health, go to your nearest clinic. For anything about the ministry, get in touch.">
+  <Notice kind="danger" title="In an emergency, call 112"><p>It is free, day and night, from any network.</p></Notice>
+  <ContactDetails title="Ministry of Health" level={2} phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digital} />
+  <p>The office is closed on public holidays. Post goes to {contact.post}. <a href={contact.map}>Open the map</a>.</p>
+  <h2>Help with a service</h2>
+  <p>The Client Service Unit helps people who visit or write to the ministry. It answers within 5 working days. Email <a href={`mailto:${contact.clients}`}>{contact.clients}</a> or call {contact.clientPhones.map((p, i) => <>{i > 0 && ' or '}<a href={tel(p)}>{p}</a></>)}.</p>
+  <p>Something went wrong? <a href={at('complaint/')}>Make a complaint</a>.</p>
+  <h2>Who can help faster</h2>
+  <Table id="others" caption="Other numbers" columns={[{ label: 'For' }, { label: 'Who' }, { label: 'Phone' }]} rows={[['Clinics, hospitals and public health', 'Ghana Health Service', ghs.phone], ['Health insurance cards', 'NHIS', nhis.phone], ['Help with cancer treatment', 'Ghana Medical Trust Fund', fund.phone], ['Applying to train', 'Admission portal', training.phones[0]], ['Ambulance questions, not emergencies', 'National Ambulance Service', ambulance.phones[0]]]} />
+</Health>

@@ -1,0 +1,22 @@
+---
+// The next start dates, soonest first. The script takes out the ones that have passed.
+import { at, course, money, starts, title, weekday } from '../../lib/aiti-kace';
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', timeZone: 'UTC' }), month = (d: string) => new Date(d).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+---
+<ol class="starts" data-starts>{starts.map((s) => <li data-date={s.date}>
+  <p class="date"><time datetime={s.date}><strong>{day(s.date)}</strong> {month(s.date)}</time><span>{weekday(s.date)}</span></p>
+  <p class="what"><a href={at(`courses/${s.course}/`)}>{title(course(s.course))}</a><span>{[s.what, s.length].filter(Boolean).join(', ')}</span></p>
+  <p class="fee">{money(s.fee)}</p></li>)}</ol>
+<p class="plan">Planned dates and fees. Call us to confirm them before you pay.</p>
+<p class="none" data-none hidden>The next dates are not out yet. <a href={at('contact/')}>Ask us when your course starts</a>.</p>
+<style>
+  .starts { margin: 0; padding: 0; list-style: none; } li { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } li:last-child { border-block-end: 0; } li:nth-child(n + 7) { display: none; }
+  p { display: grid; margin: 0; } span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } strong { font-size: var(--gs-text-xl); line-height: 1.1; } a { font-weight: 600; text-decoration: none; } a::after { content: ''; position: absolute; inset: 0; } li:hover a { text-decoration: underline; } .fee { font-variant-numeric: tabular-nums; white-space: nowrap; } .none[hidden] { display: none; } .none { display: block; } .none a { text-decoration: underline; } .none a::after { content: none; }
+  .plan { margin-block-start: var(--gs-space-4); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  @media (max-width: 30rem) { li { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--gs-space-1) var(--gs-space-3); } .fee { grid-column: 2; } }
+</style>
+<script>
+  const list = document.querySelector<HTMLElement>('[data-starts]')!, today = new Date().toLocaleDateString('en-CA');
+  list.querySelectorAll<HTMLElement>('[data-date]').forEach((li) => { if (li.dataset.date! < today) li.remove(); });
+  if (!list.children.length) { list.hidden = true; document.querySelector<HTMLElement>('.plan')!.hidden = true; document.querySelector<HTMLElement>('[data-none]')!.hidden = false; }
+</script>

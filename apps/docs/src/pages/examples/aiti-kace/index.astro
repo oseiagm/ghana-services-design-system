@@ -1,0 +1,43 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import Photo from '../../../components/aiti-kace/Photo.astro';
+import Starts from '../../../components/aiti-kace/Starts.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, coders, organisations, stories, subjects, times } from '../../../lib/aiti-kace';
+const work = [organisations[1]!, organisations[2]!, organisations[3]!, organisations[4]!, organisations[5]!];
+---
+<AitiKace title="Learn a digital skill" kind="home">
+  <section class="find"><div class="wrap"><h1>What do you want to learn?</h1>
+    <form action={at('courses/')}>
+      <p class="line"><label for="subject">I want to learn about</label> <span class="pick"><select id="subject" name="subject"><option value="">anything</option>{Object.entries(subjects).map(([v, l]) => <option value={v}>{l}</option>)}</select></span></p>
+      <p class="line"><label for="when">and I can come</label> <span class="pick"><select id="when" name="when"><option value="">any time</option>{Object.entries(times).map(([v, l]) => <option value={v}>{l}</option>)}</select></span></p>
+      <Button type="submit" iconEnd="arrow-right">Show courses</Button>
+    </form></div></section>
+
+  <section class="next" aria-labelledby="next"><div class="photo"><Photo name="desktop" eager position="60% 30%" sizes="(max-width: 56rem) 100vw, 46vw" /></div>
+    <div class="list"><div class="top"><h2 id="next">Starting soon</h2><a href={at('dates/')}>All dates and fees</a></div><Starts /></div></section>
+
+  <section class="wrap funded"><div><h2>Help to learn for less</h2><p>Some programmes are paid for by our partners. Each one has its own rules on who can join.</p></div>
+    <ul><li><a href={coders}><span>One Million Coders</span><Icon name="external" /></a><p>Coding and digital skills. You register on the programme's own website.</p></li><li><a href={at('programmes/dare/')}><span>DARE</span><Icon name="arrow-right" /></a><p>For young women aged 15 to 35 in rural Ghana.</p></li></ul></section>
+
+  <section class="team"><div class="wrap"><div class="say"><h2>For your organisation</h2><p>We train staff, test software and give advice. You can also hire our auditorium.</p></div>
+    <ul>{work.map((o) => <li><a href={at(o.path)}>{o.label}<Icon name="arrow-right" /></a></li>)}</ul></div></section>
+
+  <section class="wrap news" aria-labelledby="news"><div><h2 id="news">News</h2><p><a href={at('news/')}>All news</a></p></div><NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} /></section>
+</AitiKace>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } ul { margin: 0; padding: 0; list-style: none; }
+  .find { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .find .wrap { padding-block: clamp(2.5rem, 5vw, 4.5rem); } h1 { font-size: var(--gs-text-3xl); line-height: 1.1; letter-spacing: -0.02em; }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-4); margin-block-start: var(--gs-space-5); } .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--gs-space-2) var(--gs-space-3); margin: 0; font-size: clamp(1.25rem, 1.75vw, 1.375rem); max-inline-size: 100%; }
+  .pick { position: relative; display: inline-grid; max-inline-size: 100%; } .pick::after { content: ''; position: absolute; inset-block-start: 50%; inset-inline-end: 0.875rem; inline-size: 0.5rem; block-size: 0.5rem; border: solid var(--gs-color-block-gold); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  select { appearance: none; max-inline-size: 100%; min-block-size: 3rem; padding: 0.25rem 2.5rem 0.25rem 0.75rem; border: 0; border-block-end: 3px solid var(--gs-color-block-gold); border-radius: var(--gs-radius-field) var(--gs-radius-field) 0 0; background: rgb(255 255 255 / 0.1); color: inherit; font: inherit; font-weight: 700; cursor: pointer; } select:hover { background: rgb(255 255 255 / 0.18); } option { background: var(--gs-color-background, Canvas); color: var(--gs-color-text); font-size: 1rem; font-weight: 400; } select:focus-visible { outline: 3px solid var(--gs-color-block-gold); outline-offset: 3px; }
+  .find :global(.gs-button) { min-block-size: 3rem; --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); } .find :global(.gs-button:focus-visible) { outline-color: var(--gs-color-block-gold); }
+  .next { display: grid; grid-template-columns: max(40vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)) minmax(0, 1fr); } .photo { position: relative; min-block-size: 30rem; } .photo :global(.kace-photo) { position: absolute; inset: 0; } .list { display: grid; align-content: center; padding-block: var(--gs-space-8); padding-inline: clamp(1.5rem, 4vw, 4rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--gs-space-2) var(--gs-space-5); margin-block-end: var(--gs-space-3); padding-block-end: var(--gs-space-3); border-block-end: 2px solid var(--gs-color-text); } .top > a { font-weight: 600; }
+  .funded, .news { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-5) var(--gs-space-7); padding-block: var(--gs-space-9); } .funded > div, .news > div { display: grid; align-content: start; gap: var(--gs-space-3); } .funded > div p { max-inline-size: 34ch; }
+  .funded ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-5) var(--gs-space-7); } .funded li a { display: flex; align-items: center; gap: var(--gs-space-3); margin-block-end: var(--gs-space-2); font-size: var(--gs-text-lg); font-weight: 700; text-decoration: none; } .funded li a:hover span { text-decoration: underline; }
+  .team { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .team .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-5) var(--gs-space-7); } .say { display: grid; align-content: start; gap: var(--gs-space-3); } .say p { max-inline-size: 34ch; }
+  .team li a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); font-size: var(--gs-text-lg); font-weight: 600; text-decoration: none; } .team li:last-child a { border-block-end: 0; } .team li a:hover { text-decoration: underline; } .team li :global(.gs-icon) { transition: translate var(--gs-duration-base) var(--gs-ease); } .team li a:hover :global(.gs-icon) { translate: 0.25rem 0; }
+  @media (max-width: 56rem) { .next { grid-template-columns: minmax(0, 1fr); } .photo { min-block-size: 0; aspect-ratio: 16 / 10; } .list { padding-inline: var(--gs-gutter); padding-block: var(--gs-space-7); } .funded, .news, .team .wrap { grid-template-columns: minmax(0, 1fr); } .funded, .news, .team { padding-block: var(--gs-space-8); } .funded > div p, .say p { max-inline-size: none; } }
+  @media (max-width: 40rem) { form, .line { display: grid; justify-items: stretch; inline-size: 100%; } .line { gap: var(--gs-space-1); } .pick { display: grid; } .funded ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

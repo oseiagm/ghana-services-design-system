@@ -1,0 +1,30 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import Docs from '../_Docs.astro';
+import BarChart from '../../../../components/site/BarChart.astro';
+import { KeyFigures, Table } from '@gsds/astro';
+import { at, dataDocs, economy } from '../../../../lib/finance';
+---
+<Finance title="The economy in numbers" lede="Prices are rising more slowly, loans cost less and the economy is growing.">
+  <KeyFigures figures={[{ value: '5.5%', label: 'inflation', note: 'October 2026' }, { value: '6.2%', label: 'economic growth', note: 'January to June 2026' }, { value: '47.5%', label: 'debt, compared with the size of the economy', note: 'End of October 2026' }]} />
+  <h2>Prices</h2>
+  <p>Inflation shows how much prices rose in a year. When it falls, prices still go up, but more slowly.</p>
+  <BarChart title="Inflation" note="Percent, over 12 months" bars={[{ label: 'December 2022', value: 54.1 }, { label: 'December 2024', value: 23.8 }, { label: 'December 2025', value: 5.4 }, { label: 'October 2026', value: 5.5 }]} />
+  <h2>The cost of borrowing</h2>
+  <p>When these rates fall, loans cost people and businesses less. Savers who buy Treasury bills also earn less.</p>
+  <Table id="rates" caption="Interest rates, before and now" columns={[{ label: 'Rate' }, { label: 'Before', number: true }, { label: 'Now', number: true }]} rows={[['Bank of Ghana policy rate (September 2025 and 2026)', '21.5%', '14.0%'], ['Average bank loan (October 2025 and 2026)', '22.2%', '15.94%'], ['91-day Treasury bill (December 2025 and November 2026)', '11.09%', '4.56%'], ['182-day Treasury bill (same dates)', '12.52%', '6.20%'], ['364-day Treasury bill (same dates)', '12.94%', '9.48%']]} />
+  <h2>Growth</h2>
+  <p>The economy grew by 5.8% in 2024 and by 6.0% in 2025. In the first half of 2026 it grew by 6.2%. The target for the whole of 2026 was 4.8%.</p>
+  <h2>Foreign money held in reserve</h2>
+  <p>Ghana held US$ 12.7 billion at the end of September 2026. That is enough to pay for 4.5 months of imports. The target for 2027 is at least six months.</p>
+  <h2>Credit ratings</h2>
+  <p>A credit rating shows how likely lenders think it is that a country will pay them back.</p>
+  <ul><li><strong>Fitch:</strong> raised Ghana to B, with a positive outlook, in May 2026.</li><li><strong>S&amp;P:</strong> kept its B-/B rating, with a stable outlook, in September 2026.</li><li><strong>Moody's:</strong> raised Ghana from Caa1 to B3 in October 2026.</li></ul>
+  <h2>Get the data</h2>
+  <p>Monthly figures for what government collects, spends and borrows.</p>
+  <Docs docs={dataDocs} />
+  <h2>More on debt</h2>
+  <ul class="site-rows">{economy.slice(1).map((e) => <li><h3><a href={at(e.path)}>{e.label}</a></h3><p>{e.text}</p></li>)}</ul>
+  <More section="economy" slot="side" />
+</Finance>

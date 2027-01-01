@@ -1,0 +1,27 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Accordion, AccordionItem, Notice } from '@gsds/astro';
+import { at, changes, paper } from '../../../../lib/registrar';
+---
+<Registrar title="Change your details" lede="Tell the Registrar when something changes, so that banks, partners and the public see the right details." trail={[{ label: 'Run a business', path: 'run/' }]}>
+  <Notice title="You have 28 days"><p>The law gives you 28 days to report a new director, secretary or address, and any change to a business name or partnership.</p></Notice>
+  <h2>Companies</h2>
+  <p>What has changed?</p>
+  <Accordion>{changes.map((c) => <AccordionItem title={c.label}>
+    <p><strong>Fee: {c.fee}</strong></p><p>Send:</p><ul>{c.steps.map((s) => <li>{s}</li>)}</ul>
+    {c.id === 'auditor' && <p>An auditor can stay for 6 years. After that the company has to choose another one.</p>}
+    {c.forms.length > 0 && <Papers papers={c.forms.map(paper)} />}
+  </AccordionItem>)}</Accordion>
+  <h2 id="name">Business names</h2>
+  <p>Use Form D. It costs GH₵ 70.00 to change your details, and GH₵ 75.00 to change the owner or the name.</p>
+  <Papers papers={['FORM-D-Change-of-Particulars.pdf', 'Form-D-Change-of-Owner.pdf'].map(paper)} />
+  <h2 id="partnership">Partnerships</h2>
+  <p>All the partners sign the form that reports the change. You cannot download this form, so ask for it at <a href={at('offices/')}>an office</a>.</p>
+  <h2 id="external">External companies</h2>
+  <p>Filing a change costs US$ 290, paid in cedis.</p>
+  <Papers papers={['FORM-22.pdf', 'FORM-23.pdf'].map(paper)} />
+  <p>Need it done quickly? <a href={at('fast-service/')}>Use the fast service</a>.</p>
+  <More section="run" slot="side" />
+</Registrar>

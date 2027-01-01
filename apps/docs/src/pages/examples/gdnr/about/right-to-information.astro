@@ -1,0 +1,16 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { ContactDetails, StepList, SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../../lib/gdnr';
+---
+<Gdnr title="Right to information" lede="You can ask us for information that we hold. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <SummaryList rows={[{ label: 'Who can ask', value: 'Anyone' }, { label: 'Reply', value: 'Within 14 days' }]} />
+  <h2>How to ask</h2>
+  <StepList><li><h3>Write down what you want</h3><p>Describe the information, and the dates it covers.</p></li><li><h3>Say how you want it</h3><p>For example, a copy, an email, or a visit to read it.</p></li><li><h3>Send it to us</h3><p>Give your name and a way to reach you.</p></li></StepList>
+  <p>Some information cannot be shared. We have to tell you why.</p>
+  <h2>Who owns a .gh name?</h2>
+  <p>You do not need to ask us. <a href={at('owner/')}>Search the public record</a>.</p>
+  <ContactDetails title="Where to send it" email={contact.email} phone={contact.phone} hours={contact.hours} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <Side section="about" slot="side" />
+</Gdnr>

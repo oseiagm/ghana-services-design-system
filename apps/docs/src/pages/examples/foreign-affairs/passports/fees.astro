@@ -1,0 +1,19 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Notice, Table } from '@gsds/astro';
+import { at, fees } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Passport fees" lede="What a passport costs in Ghana, and how long it takes." trail={[{ label: 'Passports', path: 'passports/' }]}>
+  <Table id="fees" caption="Passport fees in Ghana" columns={[{ label: 'Service and time' }, { label: '32 pages', number: true }, { label: '48 pages', number: true }]} rows={fees} />
+  <p>These fees started on 13 November 2025.</p>
+  <h2>Which one to choose</h2>
+  <p>The regular service is enough for most people. A passport with 48 pages is better if you travel often.</p>
+  <p>The premium service is for urgent journeys. You can use it only in Ghana. <a href={at('passports/centres/')}>See the passport centres</a>.</p>
+  <h2>How to pay</h2>
+  <p>You pay through Ghana.gov when you apply, with mobile money, a card or a bank transfer. Delivery in Ghana is included.</p>
+  <Notice title="You cannot get the fee back" level={2}><p>Check your form before you pay. Never pay a person who says they can make it faster.</p></Notice>
+  <h2>If you apply abroad</h2>
+  <p>Each mission sets its own fee, and most do not offer a faster service. <a href={at('missions/')}>Ask the mission</a> before you apply.</p>
+  <Side section="passports" slot="side" />
+</ForeignAffairs>

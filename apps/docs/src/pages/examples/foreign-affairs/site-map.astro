@@ -1,0 +1,8 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, legal, menuOf, news, visitPages } from '../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[{ title: 'Passports', path: 'passports/', links: menuOf('passports') }, { title: 'Documents', path: 'documents/', links: menuOf('documents') }, { title: 'Visit Ghana', path: 'visit/', links: visitPages.slice(1) }, { title: 'Help abroad', path: 'abroad/', links: [{ label: 'Find an embassy', path: 'missions/' }, ...menuOf('abroad')] }, { title: 'News', path: 'news/', links: news.map((n) => ({ label: n.title, path: `news/${n.slug}/` })) }, { title: 'About', path: 'about/', links: [about[1], { label: 'Contact', path: 'contact/' }] }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</ForeignAffairs>

@@ -1,0 +1,17 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { type Local } from '../../../../lib/csa';
+import { inLanguage, paths } from '../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, html } = inLanguage(lang);
+const p = t.privacy;
+---
+<Csa lang={lang} title={p.title} lede={p.lede}>
+  <h2>{p.collect}</h2>
+  {p.collectText.map((l) => <p set:html={html(l)} />)}
+  <h2>{p.report}</h2>
+  <p>{p.reportText}</p>
+  <h2>{p.rights}</h2>
+  <p set:html={html(p.rightsText)} />
+</Csa>

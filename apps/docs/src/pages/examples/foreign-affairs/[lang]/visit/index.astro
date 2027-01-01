@@ -1,0 +1,20 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import { Button, Notice, SideNavigation } from '@gsds/astro';
+import { visaPortal } from '../../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, at, say, html, visitPages } = inLanguage[lang], v = t.visit;
+---
+<ForeignAffairs lang={lang} title={s.visit} lede={say(v.lede)}>
+  <p>{say(v.depends)}</p>
+  <p class="site-go"><Button size="large" href={visaPortal} iconEnd="external">{say(v.check)}</Button></p>
+  <h2>{say(v.waysTitle)}</h2>
+  <dl class="ways">{v.ways.map((w) => <div><dt>{say(w.title)}</dt><dd set:html={html(w.text)} /></div>)}</dl>
+  <h2>{say(v.everyone)}</h2>
+  <ul>{v.bring.map((b) => <li>{say(b)}</li>)}</ul>
+  <Notice title={say(t.entry.title)} level={2}><p>{say(t.entry.text)}</p></Notice>
+  <SideNavigation slot="side" label={s.section} groups={[{ title: s.visit, items: visitPages.map((p) => ({ label: p.label, href: at(p.path), current: Astro.url.pathname === at(p.path) })) }]} />
+</ForeignAffairs>
+<style>.ways { margin: var(--gs-space-5) 0 0; } .ways > div { padding: var(--gs-space-4) var(--gs-space-5); border-inline-start: 6px solid var(--gs-color-block-red); } .ways > div:nth-child(2) { border-color: var(--gs-color-block-gold); } .ways > div:nth-child(3) { border-color: var(--gs-color-block-green); } dt { font-size: var(--gs-text-lg); font-weight: 600; } dd { margin: var(--gs-space-2) 0 0; }</style>

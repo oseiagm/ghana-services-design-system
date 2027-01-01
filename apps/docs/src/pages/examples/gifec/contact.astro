@@ -1,0 +1,24 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import More from '../../../components/gifec/More.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, coders, contact, nca } from '../../../lib/gifec';
+---
+<Gifec title="Contact" lede="Call, email or visit the head office in Accra." feedback={false}>
+  <ContactDetails title="Head office" level={2} phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digital} />
+  <p>GIFEC does not publish its opening hours. Call before you travel.</p>
+  <h2>Go straight to the right place</h2>
+  <ul class="site-rows">
+    <li><h3><a href={at('network/')}>Your community has no network</a></h3><p>What to tell GIFEC, and who else can help.</p></li>
+    <li><h3><a href={nca}>Your network is bad, or your bill is wrong</a></h3><p>Ask your phone company first. Then complain to the National Communications Authority.</p></li>
+    <li><h3><a href={at('learn/one-million-coders/')}>You need help with One Million Coders</a></h3><p>Email {coders.email} or call {coders.phone}.</p></li>
+    <li><h3><a href={at('help/')}>You want support for a school or group</a></h3><p>How to ask, and what to put in your letter.</p></li>
+  </ul>
+  <h2>Regional offices</h2>
+  <p>GIFEC has regional offices, such as the one at the Jasikan ICT centre in the Oti Region. Call the head office for the one near you.</p>
+  <h2>Jobs</h2>
+  <p>There are no open jobs at the moment. GIFEC puts new ones on its website. Do not pay anyone who offers you a job here.</p>
+  <h2>Report a problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a>. Say which page it was and what went wrong.</p>
+  <More section="contact" slot="side" />
+</Gifec>

@@ -1,0 +1,18 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Button, Notice } from '@gsds/astro';
+import { at, lookup } from '../../../lib/gdnr';
+---
+<Gdnr title="Find out who owns a name" lede="The record of every .gh name is public. It is called WHOIS." trail={[{ label: 'Keep a name', path: 'expiry/' }]}>
+  <p class="site-go"><Button size="large" href={lookup} iconEnd="external">Search the registry</Button></p>
+  <p>The search is on nic.gh, the website of the current .gh registry. Type the whole name, such as example.com.gh.</p>
+  <h2>What you can see</h2>
+  <ul><li>if someone has the name</li><li>which registrar they used</li><li>when the name was registered, and when it expires</li><li>contact details, if the owner agreed to show them</li></ul>
+  <h2>If you need to reach the owner</h2>
+  <p>Contact the registrar in the record. It may pass on your message. It can also act if someone misuses the name.</p>
+  <Notice kind="danger" title="Is the website trying to cheat people?" level={2}><p>Report it to the Cyber Security Authority. Call or text <a href="tel:292">292</a>.</p></Notice>
+  <h2>Is it your name or trade mark?</h2>
+  <p>You can <a href={at('disputes/')}>start a dispute</a>.</p>
+  <Side section="keep" slot="side" />
+</Gdnr>

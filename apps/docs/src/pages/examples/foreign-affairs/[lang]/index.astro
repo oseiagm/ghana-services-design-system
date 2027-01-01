@@ -1,0 +1,20 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Home from '../../../../components/foreign-affairs/Home.astro';
+import { countries, evisa } from '../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, at, say, country } = inLanguage[lang];
+const { coming, abroad, here: home, embassy } = t.home;
+const to = (label: string, path: string) => ({ label: say(label), href: at(path) });
+const list = countries.map((c) => ({ value: c, label: country(c) })).sort((a, b) => a.label.localeCompare(b.label, lang));
+---
+<ForeignAffairs lang={lang} title={say(t.home.title)} kind="home">
+  <Home ask={say(t.home.ask)} intro={say(t.home.intro)} places={[
+    { title: say(coming.title), links: [to(coming.check, 'visit/'), to(coming.evisa, 'visit/evisa/'), to(coming.other, 'visit/other-visas/')] },
+    { title: say(abroad.title), links: [to(abroad.find, 'missions/'), to(abroad.home, 'documents/travel-certificate/'), to(abroad.help, 'abroad/')] },
+    { title: say(home.title), links: [to(home.contact, 'contact/'), to(home.passports, '../passports/'), to(home.legalise, '../documents/legalise/')] },
+  ]} embassy={{ alt: say(embassy.alt), title: say(embassy.title), text: say(embassy.text), action: at('missions/'), label: say(embassy.label), placeholder: say(embassy.placeholder), countries: list, button: say(embassy.button) }}
+  big={{ number: String(evisa.hours), title: say(t.home.big.title), text: say(t.home.big.text), link: to(coming.evisa, 'visit/evisa/') }} />
+</ForeignAffairs>

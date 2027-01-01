@@ -1,0 +1,61 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import Photo from '../../../components/gifec/Photo.astro';
+import { Button, ContactDetails, Icon, NewsList } from '@gsds/astro';
+import { at, contact, regions, say, stories, total } from '../../../lib/gifec';
+const doors = [
+  { photo: 'field', position: '40% 35%', title: 'We have no network', text: 'Tell us about a community with no phone signal.', path: 'network/' },
+  { photo: 'class', position: '40% 50%', title: 'I need a computer', text: 'Find a community ICT centre in your region.', path: 'centres/' },
+  { photo: 'girls', position: '68% 50%', title: 'I want to learn', text: 'Free digital training, from first steps to coding.', path: 'learn/' },
+];
+const order = [['Phone service', 'in rural areas'], ['Places to get online', 'in every district'], ['Other projects', 'that the Minister puts first']];
+const lead = stories.find((s) => s.slug === 'sekyere-afram-plains')!;
+const rest = stories.filter((s) => s !== lead).slice(0, 4);
+---
+<Gifec title="Ghana Investment Fund for Electronic Communications" kind="home">
+  <section class="open">
+    <div class="wrap top"><h1>Every community, connected</h1><p class="lede">GIFEC brings phone signal, internet and digital skills to places in Ghana that have little or none.</p></div>
+    <ul class="doors">{doors.map((d, i) => <li><div class="photo"><Photo name={d.photo} position={d.position} eager={i === 0} sizes="(max-width: 48rem) 100vw, 34vw" /></div><div class="door"><h2><a href={at(d.path)}>{d.title}</a></h2><p>{d.text}</p><Icon name="arrow-right" /></div></li>)}</ul>
+  </section>
+
+  <section class="wrap part near">
+    <div class="intro"><h2>{total} ICT centres, in all 16 regions</h2><p>Use a computer, go online or join a class. Choose your region to see the towns.</p><p class="site-go"><Button href={at('centres/')} iconEnd="arrow-right">Search by town</Button></p></div>
+    <ul class="regions">{regions.map((r) => <li><a href={at(`centres/#${r.id}`)}><span>{r.name}</span><strong>{r.centres.length}<span class="gs-visually-hidden"> centres</span></strong></a></li>)}</ul>
+  </section>
+
+  <section class="first"><div class="wrap">
+    <div class="intro"><h2>Rural areas come first</h2><p>Phone companies build where they can earn money. The law tells us to pay for the places they leave out, in this order.</p><p class="site-go"><Button href={at('about/fund/')}>How the money is spent</Button></p></div>
+    <ol>{order.map(([a, b]) => <li><p><strong>{a}</strong> {b}</p></li>)}</ol>
+  </div></section>
+
+  <section class="wrap part news">
+    <h2>News</h2>
+    <article><Photo name="nkwantakese" position="50% 100%" sizes="(max-width: 56rem) 100vw, 34rem" /><p class="when"><time datetime={stories.find((s) => s.slug === 'nkwantakese-centre')!.date}>{say('2026-10-13')}</time></p><h3><a href={at('news/nkwantakese-centre/')}>30 laptops promised to the Nkwantakese centre</a></h3><p>The chief asked for more people to hear about the centre and use it.</p></article>
+    <div><NewsList items={rest.filter((s) => s.slug !== 'nkwantakese-centre').slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
+  </section>
+
+  <section class="tint"><div class="wrap two">
+    <div><h2>Do you speak for a school or a community?</h2><p>Chiefs, schools, hospitals and student groups have all asked GIFEC for support. Here is how to ask, and what to put in your letter.</p><p class="site-go"><Button variant="secondary" href={at('help/')} iconEnd="arrow-right">Ask for help</Button></p></div>
+    <ContactDetails title="Call, email or visit" level={2} phone={contact.phone} email={contact.email} address={contact.address} digitalAddress={contact.digital} />
+  </div></section>
+</Gifec>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .top { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: var(--gs-space-5) var(--gs-space-8); padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); } .top h1 { max-inline-size: 12ch; }
+  /* Three photos across the whole window. Each one is a way in. */
+  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 0; list-style: none; } .doors li { position: relative; display: grid; grid-template-rows: auto 1fr; }
+  .photo { aspect-ratio: 3 / 2; overflow: hidden; } .photo :global(img) { transition: scale 600ms var(--gs-ease); } .doors li:hover .photo :global(img) { scale: 1.03; } @media (prefers-reduced-motion: reduce) { .photo :global(img) { transition: none; } .doors li:hover .photo :global(img) { scale: 1; } }
+  .door { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: var(--gs-space-2) var(--gs-space-4); padding: var(--gs-space-5) var(--gs-gutter) var(--gs-space-6); background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .door h2 { font-size: clamp(var(--gs-text-xl), 2.1vw, var(--gs-text-2xl)); } .door a { color: inherit; text-decoration: none; } .door a::after { position: absolute; inset: 0; content: ''; } .doors li:hover a { text-decoration: underline; text-underline-offset: 0.15em; } .door p { grid-column: 1; } .door :global(.gs-icon) { grid-area: 1 / 2; align-self: center; inline-size: 1.75rem; block-size: 1.75rem; transition: translate var(--gs-duration-base) var(--gs-ease); } .doors li:hover .door :global(.gs-icon) { translate: 0.25rem 0; }
+  .door a:focus-visible { outline: none; box-shadow: none; background: none; color: inherit; } .door a:focus-visible::after { outline: 4px solid var(--gs-color-block-gold); outline-offset: -4px; }
+  .part, .tint, .first { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); } .intro { display: grid; align-content: start; gap: var(--gs-space-4); }
+  .near { display: grid; grid-template-columns: 2fr 5fr; gap: var(--gs-space-6) var(--gs-space-9); }
+  .regions { columns: 2; column-gap: var(--gs-space-8); padding: 0; list-style: none; } .regions li { break-inside: avoid; border-block-end: 1px solid var(--gs-color-border); } .regions li:last-child { border-block-end: 0; } @media (min-width: 30.01rem) { .regions li:nth-child(8) { border-block-end: 0; } } .regions a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gs-space-4); padding-block: var(--gs-space-3); color: var(--gs-color-text); font-size: var(--gs-text-lg); font-weight: 600; text-decoration: none; } .regions a:hover { color: var(--gs-color-action); text-decoration: underline; } .regions strong { color: var(--gs-color-action); font-variant-numeric: tabular-nums; }
+  .first { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .first > .wrap { display: grid; grid-template-columns: 2fr 5fr; gap: var(--gs-space-6) var(--gs-space-9); } .first :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-block-gold); --_hover: var(--gs-color-block-deep); } .first :global(.gs-button:hover) { --_fg: var(--gs-color-on-block); }
+  .first ol { display: grid; padding: 0; list-style: none; counter-reset: turn; } .first li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; counter-increment: turn; padding-block: var(--gs-space-4); border-block-end: 1px solid currentColor; font-size: var(--gs-text-lg); } .first li:last-child { border-block-end: 0; } .first li::before { content: counter(turn); font-size: var(--gs-text-3xl); font-weight: 700; line-height: 1; } .first li strong { font-size: var(--gs-text-xl); }
+  .news { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .news > h2 { grid-column: 1 / -1; } article { display: grid; gap: var(--gs-space-3); } article :global(.gifec-picture) { aspect-ratio: 3 / 2; } article h3 { font-size: var(--gs-text-xl); line-height: 1.2; } article h3 a:not(:hover) { text-decoration: none; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .all { margin-block-start: var(--gs-space-5); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-9); align-items: start; } .two > div:first-child { display: grid; gap: var(--gs-space-4); }
+  @media (min-width: 48.01rem) { .door { padding-inline: clamp(1.25rem, 2.4vw, 3rem); } .doors li:first-child .door { padding-inline-start: max(var(--gs-gutter), min((100vw - var(--gs-page)) / 2, 4rem)); } }
+  @media (max-width: 62rem) { .near, .first > .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) { .top, .doors, .news, .two { grid-template-columns: minmax(0, 1fr); } .doors { gap: 0; } .part, .tint, .first { padding-block: var(--gs-space-8); } .news > h2 { grid-column: 1; } }
+  @media (max-width: 30rem) { .regions { columns: 1; } .regions a { padding-block: var(--gs-space-2); } }
+</style>

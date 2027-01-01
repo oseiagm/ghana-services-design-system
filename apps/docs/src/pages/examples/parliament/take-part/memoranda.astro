@@ -1,0 +1,23 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Notice, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, contact, part } from '../../../../lib/parliament';
+---
+<Parliament title="Give your view on a bill" lede="A committee can ask the public what they think of a bill. What you write is called a memorandum." trail={[{ label: 'Take part', path: 'take-part/' }]}>
+  <Notice title="No open requests"><p>The last request was for the Security and Intelligence Agencies Bill, 2025. It closed on 23 October 2025.</p></Notice>
+  <h2>How it works</h2>
+  <StepList>
+    <li><h3>Read the bill</h3><p>Every bill is in <a href={at('business/bills/')}>the list of bills</a>. Start with the memorandum at the front, which says what the bill is for.</p></li>
+    <li><h3>Look for the request</h3><p>The committee says which bill it is studying, where to send your views and the last day to send them.</p></li>
+    <li><h3>Write your memorandum</h3><p>Say who you are. Name the clause you mean, say what is wrong with it, and give the words you would use instead.</p></li>
+    <li><h3>Send it in time</h3><p>Send it by email or by post to the address in the request.</p></li>
+  </StepList>
+  <h2>Where to send it by post</h2>
+  <p class="post">The Assistant Deputy Clerk<br />Parliamentary Committees<br />Second Floor, Administration Block<br />Parliament House<br />Accra</p>
+  <h2>If there is no request for your bill</h2>
+  <p>You can still tell your MP what you think, or ask Parliament which committee has the bill. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>, or <a href={at('members/')}>find your MP</a>.</p>
+  <h2>People the President nominates</h2>
+  <p>The Appointments Committee also asks for views on people who have been nominated, such as Ministers. See <a href={at('committees/appointments/')}>what the committee does</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(part, Astro.url.pathname)} />
+</Parliament>
+<style>.post { padding-inline-start: var(--gs-space-4); border-inline-start: 4px solid var(--gs-color-border-control); }</style>

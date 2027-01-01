@@ -1,0 +1,15 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, say, html } = inLanguage[lang], p = t.privacy;
+---
+<ForeignAffairs lang={lang} title={s.privacy} lede={say(p.lede)}>
+  <h2>{say(p.collect)}</h2>
+  {p.collectText.map((x) => <p set:html={html(x)} />)}
+  <h2>{say(p.apply)}</h2>
+  <p>{say(p.applyText)}</p>
+  <h2>{say(p.rights)}</h2>
+  <p set:html={html(p.rightsText)} />
+</ForeignAffairs>

@@ -1,0 +1,18 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import Pic from '../../../../components/data-protection/Pic.astro';
+import { Media, SideNavigation } from '@gsds/astro';
+import { about, at } from '../../../../lib/data-protection';
+---
+<DataProtection title="What we do" lede="The Data Protection Commission protects the privacy of people in Ghana. We make sure that organisations use personal data in a fair and safe way." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Our work</h2>
+  <ul><li>We keep the register of organisations that use personal data.</li><li>We check that they follow the law, and act when they do not.</li><li>We look into complaints from the public.</li><li>We teach people their rights, and organisations their duties.</li><li>We train and certify data protection supervisors.</li><li>We work with data protection offices in other countries.</li></ul>
+  <Media caption="The opening of Data Protection Week, January 2026"><Pic name="privacy-week" sizes="(max-width: 48rem) 100vw, 44rem" /></Media>
+  <h2>How we started</h2>
+  <p>The Data Protection Act, 2012 (Act 843) set up the Commission. The Act came into force on 16 October 2012. We are an independent body, and we report to the Minister for Communication, Digital Technology and Innovations.</p>
+  <h2>Our values</h2>
+  <ul><li>Transparency</li><li>Innovation</li><li>Integrity</li><li>Empowerment</li><li>Trust</li><li>Transformation</li></ul>
+  <h2>Our aim</h2>
+  <p>We want to be a world-class regulator of personal data, in Ghana and beyond.</p>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/' }))} />
+</DataProtection>

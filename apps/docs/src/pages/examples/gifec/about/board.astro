@@ -1,0 +1,18 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { Table } from '@gsds/astro';
+import { at, board } from '../../../../lib/gifec';
+---
+<Gifec title="Board of Trustees" lede="Ten trustees manage the fund. The President appoints them." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="gs-table-scroll" role="region" aria-labelledby="board" tabindex="0"><table class="gs-table"><caption id="board">Members sworn in, August 2025</caption><thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead><tbody>{board.map(([n, r]) => <tr><th scope="row">{n}</th><td>{r || 'Member'}</td></tr>)}</tbody></table></div>
+  <h2>What the Board does</h2>
+  <ul><li>collects the money that is owed to the fund</li><li>decides how it is given out, and pays it</li><li>checks that it is well used</li><li>keeps the accounts</li></ul>
+  <h2>Who sits on it</h2>
+  <p>The law asks for a chairperson, the Administrator and people from these bodies:</p>
+  <Table id="seats" caption="Seats on the Board" columns={[{ label: 'From' }, { label: 'Seats', number: true }]} rows={[['The phone and internet industry, which elects them', '5'], ['National Communications Authority', '1'], ['Parliamentary committee on communications', '1'], ['Ministry of Communications', '1']]} />
+  <p>Trustees serve for up to four years, and for two terms at most. They must meet at least once every two months.</p>
+  <p>A trustee who has a personal interest in a matter must say so in writing, and cannot take part in the decision.</p>
+  <p>This is in sections 34 to 38 of <a href={at('about/law/')}>Act 775</a>.</p>
+  <More section="about" slot="side" />
+</Gifec>

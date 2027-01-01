@@ -1,0 +1,21 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { ContactDetails, FileDownload, StepList, SummaryList } from '@gsds/astro';
+import { contact, files } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Right to information" lede="You can ask us for information that we hold. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <SummaryList rows={[{ label: 'Who can ask', value: 'Anyone' }, { label: 'Reply', value: 'Within 14 days. We may ask for 7 more' }, { label: 'Cost', value: 'You pay for copies, such as GH₵ 0.27 for a photocopied A4 page' }]} />
+  <h2>How to ask</h2>
+  <StepList><li><h3>Write down what you want</h3><p>Use the form below, or write a letter. Describe the information and the dates it covers.</p></li><li><h3>Say how you want it</h3><p>For example, a copy, an email, or a visit to read it.</p></li><li><h3>Tell us who you are</h3><p>Give your name and address, and sign it. We also need to see an ID, such as a Ghana Card, a passport, a driver's licence or a voter's ID.</p></li><li><h3>Send it to our Information Officer</h3><p>Use email, post, or bring it to our office.</p></li></StepList>
+  <p>If you cannot write, tell us in person or by phone, and we will write it down.</p>
+  <h2>If we do not have it</h2>
+  <p>We pass your request to the office that does, within 10 days, and tell you. Some information cannot be shared. We have to tell you why.</p>
+  <h2>If what we hold about you is wrong</h2>
+  <p>Write to us, and ask us to correct it.</p>
+  <h2>Documents</h2>
+  <div class="docs"><FileDownload {...files.rti} /><FileDownload {...files.manual} /></div>
+  <ContactDetails title="Where to send it" email={contact.email} phone={contact.hotline} address={`${contact.address}. ${contact.post}`} />
+  <Side section="about" slot="side" />
+</Pcsrc>
+<style>.docs { display: grid; gap: var(--gs-space-3); margin-block: var(--gs-space-4) var(--gs-space-6); } :global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

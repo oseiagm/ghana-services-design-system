@@ -1,0 +1,55 @@
+---
+// Every mission, with a way to choose a country or a part of the world. The data is the same in every language.
+import { Accordion, AccordionItem, Select } from '@gsds/astro';
+import { missions, regions, tel } from '../../lib/foreign-affairs';
+import { inLanguage, type Translated } from '../../lib/foreign-affairs-in';
+interface Props { lang?: Translated }
+const { lang } = Astro.props;
+const same = (text: string) => text;
+const say = lang ? inLanguage[lang] : { country: same, region: same, kind: same, city: same, hours: same, use: same };
+const t = lang ? inLanguage[lang].t.missions : { country: 'Country', everyCountry: 'All countries', region: 'Part of the world', every: 'All', site: 'Website', of: ' of the mission in {city}', one: '{n} mission', many: '{n} missions' };
+const comma = lang ? inLanguage[lang].t.hours.comma : ', ';
+const byName = (a: string, b: string) => say.country(a).localeCompare(say.country(b), lang ?? 'en');
+const all = [...new Set(missions.map((m) => m.country))].sort(byName);
+const inRegion = (r: string) => all.filter((c) => missions.some((m) => m.region === r && m.country === c));
+---
+<form data-find hidden><Select id="country" label={t.country} placeholder={t.everyCountry} options={all.map((c) => ({ value: c, label: say.country(c) }))} /><Select id="region" label={t.region} placeholder={t.every} options={regions.map((r) => ({ value: r, label: say.region(r) }))} /></form>
+<p role="status" class="count" data-count data-one={t.one} data-many={t.many}>{t.many.replace('{n}', String(missions.length))}</p>
+{regions.map((r) => <section data-region={r}><h2>{say.region(r)}</h2><Accordion>{inRegion(r).map((c) => <div data-country={c}><AccordionItem title={say.country(c)}>{missions.filter((m) => m.country === c && m.region === r).map((m) => <div class="mission">
+  <h3>{say.kind(m.kind)}{comma}{say.city(m.city)}</h3>
+  {m.address && <p><bdi>{m.address}</bdi></p>}
+  {m.phones && <p>{m.phones.map((p, i) => <>{i > 0 && <br />}<a href={tel(p.number)}>{p.number}</a>{p.use && ` (${say.use(p.use)})`}</>)}</p>}
+  {m.emails && <p>{m.emails.map((e, i) => <>{i > 0 && <br />}<a href={`mailto:${e}`}>{e}</a></>)}</p>}
+  {m.hours && <p>{say.hours(m.hours)}</p>}
+  {m.site && <p><a href={m.site}>{t.site}<span class="gs-visually-hidden">{t.of.replace('{city}', say.city(m.city))}</span></a></p>}
+</div>)}</AccordionItem></div>)}</Accordion></section>)}
+<style>
+  form:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-5); max-inline-size: 38rem; } .count { font-weight: 600; } section { margin-block-start: var(--gs-space-7); } section > :global(.gs-accordion) { margin-block-start: var(--gs-space-3); } [hidden] { display: none; }
+  /* A wrapper for each country, so the line under a closed one is set here. */
+  [data-country] { border-block-end: 1px solid var(--gs-color-border); } [data-country]:last-of-type { border-block-end: 0; }
+  .mission { display: grid; gap: var(--gs-space-2); } .mission + .mission { margin-block-start: var(--gs-space-5); padding-block-start: var(--gs-space-5); border-block-start: 1px solid var(--gs-color-border); } .mission h3 { font-size: var(--gs-text-md); } .mission > * { margin: 0; overflow-wrap: anywhere; }
+</style>
+<script>
+  // Shows one country or one part of the world. Without scripts every mission shows.
+  const form = document.querySelector<HTMLFormElement>('[data-find]')!;
+  const country = form.querySelector<HTMLSelectElement>('#country')!, region = form.querySelector<HTMLSelectElement>('#region')!;
+  const show = () => {
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-region]').forEach((part) => {
+      let some = false;
+      part.querySelectorAll<HTMLElement>('[data-country]').forEach((c) => {
+        const on = country.value ? c.dataset.country === country.value : !region.value || part.dataset.region === region.value;
+        c.hidden = !on; if (on) { some = true; n += c.querySelectorAll('.mission').length; }
+        c.querySelector('details')!.open = !!country.value && on;
+      });
+      part.hidden = !some;
+    });
+    const count = document.querySelector<HTMLElement>('[data-count]')!;
+    count.textContent = (n === 1 ? count.dataset.one! : count.dataset.many!).replace('{n}', String(n));
+  };
+  // The home page sends the country in the address.
+  const asked = new URLSearchParams(location.search).get('country');
+  if (asked && [...country.options].some((o) => o.value === asked)) country.value = asked;
+  form.hidden = false; form.addEventListener('submit', (event) => event.preventDefault());
+  country.addEventListener('change', () => { region.value = ''; show(); }); region.addEventListener('change', () => { country.value = ''; show(); }); show();
+</script>

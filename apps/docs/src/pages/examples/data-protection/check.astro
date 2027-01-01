@@ -1,0 +1,17 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import { Button } from '@gsds/astro';
+import { at, contact, portal } from '../../../lib/data-protection';
+---
+<DataProtection title="Check an organisation" lede="Every organisation that uses personal data must be on our register. Anyone can look, and it is free.">
+  <h2>Search the register</h2>
+  <p>Look for the name of the organisation. You can also check a registration certificate or the Privacy Seal that we give to registered organisations.</p>
+  <p class="site-go"><Button href={`${portal}check-register`} iconEnd="external">Search on app.dpc.gov.gh</Button></p>
+  <h2>If you cannot find it</h2>
+  <ul><li>Try another spelling, or the full legal name.</li><li>Ask the organisation for its certificate.</li><li>If it is not registered, <a href={at('complain/')}>tell us</a>. It is a crime to use personal data without being registered.</li></ul>
+  <p>Being on the register does not prove that an organisation always handles data well. You still have <a href={at('your-rights/')}>all your rights</a>.</p>
+  <h2>Ask us for a full check</h2>
+  <p>A company may need a formal check before it signs a contract. Email <a href={`mailto:${contact.email}`}>{contact.email}</a> with the name of the organisation and why you need the check. There is <a href={at('organisations/fees/')}>a fee</a>.</p>
+  <h2>Check a trainer or a supervisor</h2>
+  <ul><li><a href={`${portal}verify-institution`}>Check a training institution</a></li><li><a href={`${portal}verify-certificate`}>Check the certificate of a data protection supervisor</a></li></ul>
+</DataProtection>

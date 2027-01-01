@@ -1,0 +1,11 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import Docs from '../_Docs.astro';
+import { at, contact, documents } from '../../../../lib/finance';
+---
+<Finance title="Budget documents" lede="Statements, speeches, Acts and short versions for citizens." trail={[{ label: 'The 2027 budget', path: 'budget/' }]} toc={[...documents.map((d) => ({ id: d.id, label: d.title })), { id: 'older', label: 'Older budgets' }]}>
+  <p>New to this? Start with <a href={at('budget/')}>the 2027 budget in plain words</a>.</p>
+  {documents.map((d) => <><h2 id={d.id}>{d.title}</h2>{d.text && <p>{d.text}</p>}<Docs docs={d.docs} /></>)}
+  <h2 id="older">Older budgets</h2>
+  <p>Ask for an older budget, or for a paper copy, at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Finance>

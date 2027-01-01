@@ -1,0 +1,19 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { at, board, contact } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Who leads us" lede="A board of seven oversees our work. The Executive Secretary runs it from day to day." trail={[{ label: 'About', path: 'about/' }]}>
+  <section><h2>Cosmas Mweyang Anpengnuo</h2><p class="role">Acting Executive Secretary</p><p>Leads the staff, and is also on the board.</p></section>
+  <section><h2>Bishop Noble Francis Afotey Odai</h2><p class="role">Chair of the board</p><p>Has chaired the board since August 2025.</p></section>
+  <h2>Other members of the board</h2>
+  <ul>{board.map((b) => <li>{b}</li>)}</ul>
+  <p>The board took office in August 2025. <a href={at('news/new-board/')}>Read about the new board</a>. It must meet at least once every two months.</p>
+  <h2>Departments</h2>
+  <ul class="site-rows">
+    <li><h3>Licensing and Regulation</h3><p>Licences, visits and checks.</p></li><li><h3>Public Relations and Consumer Affairs</h3><p>Complaints, news and the press.</p></li><li><h3>Right to Information</h3><p>Requests for information that we hold.</p></li><li><h3>Administration, Accounts and Internal Audit</h3><p>Staff, money and checks on how we spend it.</p></li>
+  </ul>
+  <p>To reach any of them, email <a href={`mailto:${contact.email}`}>{contact.email}</a> and name the department.</p>
+  <Side section="about" slot="side" />
+</Pcsrc>
+<style>section { display: grid; gap: var(--gs-space-2); } section + section { margin-block-start: var(--gs-space-6); } section > * { margin: 0; } .role { font-weight: 600; } .site-rows p { margin: 0; }</style>

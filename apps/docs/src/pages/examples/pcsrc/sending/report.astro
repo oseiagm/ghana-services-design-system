@@ -1,0 +1,18 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button } from '@gsds/astro';
+import { contact, letter, tel } from '../../../../lib/pcsrc';
+const mail = letter('Courier without a licence', ['Name of the courier or the company', 'Number plate', 'Phone number or web page they use', 'Where and when you saw them', 'What happened']);
+---
+<Pcsrc title="Report an unlicensed courier" lede="Tell us about a rider or a company that delivers without a licence." trail={[{ label: 'Sending', path: 'sending/' }]}>
+  <h2>What helps us</h2>
+  <ul><li>The name of the rider or the company</li><li>The number plate</li><li>The phone number, app or web page they use</li><li>Where and when you saw them</li></ul>
+  <p>Send what you know. Do not put yourself in danger to find out more.</p>
+  <h2>How to tell us</h2>
+  <p class="site-go"><Button href={mail} icon="mail">Write an email</Button><a href={tel(contact.hotline)}>{contact.hotline}</a></p>
+  <p>The phone line is open {contact.hours}.</p>
+  <h2>Did they take your parcel or your money?</h2>
+  <p>Go to the police first. Then tell us.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

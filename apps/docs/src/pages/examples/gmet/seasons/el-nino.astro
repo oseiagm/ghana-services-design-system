@@ -1,0 +1,20 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { FileDownload, Table } from '@gsds/astro';
+import { at, files } from '../../../../lib/gmet';
+---
+<Gmet title="El Niño" lede="A very strong El Niño is under way. It could change Ghana’s weather in 2027." trail={[{ label: 'Seasons', path: 'seasons/' }]} toc={[{ id: 'what', label: 'What it is' }, { id: 'long', label: 'How long it may last' }, { id: 'ghana', label: 'What it means for Ghana' }, { id: 'do', label: 'What to do' }]}>
+  <p>This page uses our advice from October 2026.</p>
+  <h2 id="what">What it is</h2>
+  <p>El Niño is a warming of the Pacific Ocean. It happens every few years, and it changes the weather in many parts of the world. Recent ones were in 1982, 1997, 2015 and 2023.</p>
+  <h2 id="long">How long it may last</h2>
+  <Table id="chance" caption="The chance of El Niño" columns={[{ label: 'When' }, { label: 'What' }, { label: 'Chance', number: true }]} rows={[['November 2026 to January 2027', 'It is very strong', '96%'], ['March to May 2027', 'It is still there', '85%'], ['April to June 2027', 'It is still there', '45%']]} />
+  <h2 id="ghana">What it means for Ghana</h2>
+  <p>El Niño makes some kinds of weather more likely. It does not decide our weather by itself. The rainy seasons of 2027 could still go either way.</p>
+  <ul><li>The harmattan is expected to be drier and dustier than usual in many areas.</li><li>The most heat stress is expected from February to April 2027, above all in the north.</li><li>Water could run short. Crops, animals and fishing on the Volta Lake could suffer.</li></ul>
+  <h2 id="do">What to do</h2>
+  <ul><li>Save water.</li><li>Do not burn the bush.</li><li>Follow advice for <a href={at('prepare/harmattan/')}>harmattan</a> and <a href={at('prepare/heat/')}>heat</a>.</li><li>If you farm, wait for our 2027 seasonal forecast before you plan. Choose crops that grow fast or need less water.</li></ul>
+  <FileDownload title="El Niño brief, October 2026" href={files.elNino} type="PDF" size="7.0 MB" />
+  <Aside slot="side" section="seasons" />
+</Gmet>

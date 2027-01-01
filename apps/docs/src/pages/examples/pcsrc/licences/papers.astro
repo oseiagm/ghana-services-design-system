@@ -1,0 +1,24 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Accordion, AccordionItem, FileDownload } from '@gsds/astro';
+import { contact, files, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Papers you need" lede="It depends on how you work. Open the one that fits you." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <Accordion>
+    <AccordionItem title="A rider on your own" open><ul><li>Ghana Card</li><li>Rider's licence from the DVLA</li><li>The registration number, type and owner of the bike</li><li>Insurance</li><li>The area you work in</li></ul></AccordionItem>
+    <AccordionItem title="A business with one owner"><ul><li>Certificate of Registration</li><li>Form A</li></ul></AccordionItem>
+    <AccordionItem title="A partnership"><ul><li>Partnership Certificate</li><li>Partnership Agreement</li><li>Form A</li></ul></AccordionItem>
+    <AccordionItem title="A company"><ul><li>Certificate of Incorporation</li><li>Certificate to Commence Business</li><li>Regulations or Constitution</li><li>Form 3 and Form 4</li></ul></AccordionItem>
+  </Accordion>
+  <h2>Every business also needs</h2>
+  <ul><li>An AfCFTA number, for trade with other African countries</li><li>A business plan</li><li>A compensation policy, which says what customers get if a parcel is late, lost or damaged</li><li>A SSNIT clearance certificate</li></ul>
+  <h2>Get your copies certified</h2>
+  <p>A Commissioner for Oaths must certify the copies of your business papers.</p>
+  <h2>Where the papers come from</h2>
+  <p>The Office of the Registrar of Companies gives out certificates and forms for businesses. If you have an older company, some of these papers may have new names. Call <a href={tel(contact.hotline)}>{contact.hotline}</a> to check what we accept.</p>
+  <h2>Forms</h2>
+  <div class="forms"><FileDownload {...files.company} /><FileDownload {...files.bike} /></div>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>.forms { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-4); }</style>

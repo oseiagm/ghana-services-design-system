@@ -1,0 +1,13 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, groups, safety, services, site, stories, tools } from '../../../lib/interior';
+const maps = [
+  ...groups.map((g) => ({ title: g.title, path: `services/#${g.id}`, links: services.filter((s) => s.group === g.id).map((s) => ({ label: s.label, path: `services/${s.slug}/` })) })),
+  { title: 'Fees and checks', links: tools }, { title: 'Stay safe', path: 'safety/', links: [...safety, { label: 'Public holidays', path: 'holidays/' }] }, { title: 'About', path: 'about/', links: about },
+  { title: 'News and notices', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) },
+  { title: 'Contact and help', links: [{ label: 'Contact the Ministry', path: 'contact/' }, { label: 'Make a complaint', path: 'complaints/' }, { label: 'Right to information', path: 'right-to-information/' }] },
+  { title: 'About this website', links: site.slice(0, 4) },
+];
+---
+<Interior title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></Interior>

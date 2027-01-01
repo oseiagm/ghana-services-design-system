@@ -1,0 +1,8 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/gmet';
+---
+<Gmet title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>Our forecast bulletins are PDF files, and some show the weather only as a picture. They may not work well with a screen reader. Call us if you need help with them.</p></Accessibility>
+</Gmet>

@@ -1,0 +1,16 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Tag } from '@gsds/astro';
+import { at, endings } from '../../../lib/gdnr';
+---
+<Gdnr title="Endings" lede="The ending tells people who you are. Six are for people, businesses and organisations. Three are only for certain institutions." trail={[{ label: 'Get a name', path: 'get/' }]}>
+  <ul class="list">{endings.map((e) => <li id={e.id}><h2>{e.name}</h2><div><p class="who">{e.who}{e.closed && <Tag kind="warning">Only for institutions</Tag>}</p><p>{e.text}</p><p>Like this: <strong>{e.sample}</strong></p><p><a href={e.id === 'gov' ? at('government/') : e.id === 'mil' ? at('registrars/#mil') : at(`check/?ending=${e.id}`)}>{e.id === 'gov' ? 'How to get a .gov.gh name' : e.id === 'mil' ? 'Who registers .mil.gh names' : `Check a ${e.name} name`}</a></p></div></li>)}</ul>
+  <h2>Names with an older ending</h2>
+  <p>A few other endings exist from the past. Names that use them are still valid. Ask a registrar about those, and about names that are kept back.</p>
+  <Side section="get" slot="side" />
+</Gdnr>
+<style>
+  .list.list { margin: 0; padding: 0; list-style: none; } .list > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gs-space-3) var(--gs-space-6); margin: 0; padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); scroll-margin-block-start: var(--gs-space-5); } .list > li:last-child { border-block-end: 0; } .list > li:first-child { padding-block-start: 0; } .list > li:target h2 { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); }
+  .list h2 { justify-self: start; align-self: start; margin: 0; font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.045em; } .list div { display: grid; gap: var(--gs-space-2); } .list p { margin: 0; } .who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-3); font-size: var(--gs-text-lg); font-weight: 600; } @media (max-width: 40rem) { .list > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,8 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import { day, news } from '../../../lib/statistics';
+---
+<Statistics title="News" lede="What we have found out, and what we are working on.">
+  {news.map((n) => <article><h2 id={n.id}>{n.title}</h2><p class="when"><time datetime={n.date}>{day(n.date)}</time></p>{n.text.map((t) => <p>{t}</p>)}</article>)}
+</Statistics>
+<style>article { display: grid; gap: var(--gs-space-3); padding-block: var(--gs-space-6); border-block-end: 1px solid var(--gs-color-border); } article:last-of-type { border-block-end: 0; } article:first-child { padding-block-start: 0; } .prose article h2 { margin: 0; font-size: var(--gs-text-xl); } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

@@ -1,0 +1,15 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { at, heads, leaders } from '../../../../lib/gdcl';
+---
+<Gdcl title="Who leads us" lede="A chief executive, a deputy and seven heads of department run our work. A board oversees it." trail={[{ label: 'About', path: 'about/' }]}>
+  {leaders.map((l) => <section><h2>{l.name}</h2><p class="role">{l.role}</p>{l.text.map((t) => <p>{t}</p>)}</section>)}
+  <h2>Heads of department</h2>
+  <ul class="site-rows">{heads.map((h) => <li><h3>{h.name}</h3><p class="role">{h.role}</p><p>{h.text}</p></li>)}</ul>
+  <h2>The board</h2>
+  <p>John Kwabena Bless Oti chairs the board. He is the Member of Parliament for Nkwanta North. The board took office in August 2025. <a href={at('news/new-board/')}>Read about the new board</a>.</p>
+  <p><a href={at('contact/')}>Ask us</a> for the names of the other members.</p>
+  <Side section="about" slot="side" />
+</Gdcl>
+<style>section { display: grid; gap: var(--gs-space-3); } section + section { margin-block-start: var(--gs-space-7); } section > * { margin: 0; } .role { margin: 0; font-weight: 600; } section .role { margin-block-start: calc(-1 * var(--gs-space-2)); } .site-rows p { margin: 0; }</style>

@@ -1,0 +1,19 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, business, stages } from '../../../../lib/parliament';
+---
+<Parliament title="How a law is made" lede="A bill is a law that has been proposed. It becomes an Act when Parliament passes it and the President agrees to it." trail={[{ label: 'Business', path: 'business/' }]} toc={[{ id: 'steps', label: 'The steps' }, { id: 'refuses', label: 'If the President refuses' }, { id: 'urgent', label: 'Urgent bills' }, { id: 'private', label: 'Private Members\u2019 Bills' }]}>
+  <h2 id="steps">The steps</h2>
+  <StepList>{stages.map((s) => <li><h3>{s.title}</h3>{s.text.map((t) => <p>{t}</p>)}</li>)}</StepList>
+  <Callout title="You can take part"><p>The best time to give your view is when a bill is at a committee. <a href={at('take-part/memoranda/')}>See how to write to a committee</a>.</p></Callout>
+  <h2 id="refuses">If the President refuses</h2>
+  <p>Within 14 days, the President must tell the Speaker which parts Parliament should look at again, or that the bill is with the Council of State.</p>
+  <p>The committee then has 14 days to report back to the House. If at least two-thirds of all Members vote for the bill again, the President must agree to it within 30 days.</p>
+  <h2 id="urgent">Urgent bills</h2>
+  <p>A bill can come to the House without 14 days' notice if its sponsor says it is urgent. A committee checks if that is true. If it is, the bill can go through every stage in one day.</p>
+  <h2 id="private">Private Members' Bills</h2>
+  <p>Any Member can bring a bill, not only Ministers. The Member writes to the Clerk to say what the law should do and how. If the Speaker approves, the Parliamentary Draftsperson helps to write it. A Member can bring up to two in each session.</p>
+  <p>You can <a href={at('members/')}>ask your MP</a> to bring a bill about something that matters to you.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(business, Astro.url.pathname)} />
+</Parliament>

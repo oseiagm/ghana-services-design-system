@@ -1,0 +1,31 @@
+---
+// One place: what it is, what to do there, and how to get there.
+import Tourism from '../../layouts/Tourism.astro';
+import Cards from './Cards.astro';
+import Figure from './Figure.astro';
+import { Callout, Share, SummaryList, Table } from '@gsds/astro';
+import { place, type open } from '../../lib/tourism';
+import { hoursIn, placeIn, say, wordsIn, type Tongue } from '../../lib/tourism-words';
+interface Props { p: (typeof open)[number]; lang?: Tongue }
+const { p, lang = 'en' } = Astro.props;
+const words = wordsIn(lang), t = words.place, here = placeIn(lang, p), g = here.page!, { hours, phone, fees } = p.page;
+const facts = [{ label: words.places.region, value: here.where }, { label: t.called, value: here.called }, { label: t.open, value: hours && hoursIn(lang, hours) }, { label: t.season, value: g.season }].filter((r): r is { label: string; value: string } => !!r.value);
+const toc = [...(g.parts ?? []).map((x, i) => ({ id: `part-${i + 1}`, label: x.title })), g.todo && { id: 'do', label: t.todo }, { id: 'visit', label: t.before }, fees && { id: 'fees', label: t.fees }, { id: 'there', label: t.there }, g.stay && { id: 'stay', label: t.stay }].filter((x): x is { id: string; label: string } => !!x);
+---
+<Tourism lang={lang} title={here.name} lede={here.text} trail={[{ label: words.places.label, path: 'places/' }]} toc={toc}>
+  <Figure lang={lang} name={p.photo} />
+  {g.intro.map((x) => <p>{x}</p>)}
+  {g.parts?.map((x, i) => <><h2 id={`part-${i + 1}`}>{x.title}</h2>{x.text.map((y) => <p>{y}</p>)}</>)}
+  {g.todo && <><h2 id="do">{t.todo}</h2><ul>{g.todo.map((x) => <li>{x}</li>)}</ul></>}
+  <h2 id="visit">{t.before}</h2>
+  <SummaryList rows={facts} />
+  {phone && <p set:html={say(lang, t.call, { phones: phone.map((n) => `[${n}](tel:${n})`).join(t.or) })} />}
+  {g.know && <Callout title={t.know} level={3}><p>{g.know}</p></Callout>}
+  {fees && <><h2 id="fees">{t.fees}</h2><Table id="entrance" caption={t.caption} columns={fees.columns.map((c, i) => ({ label: words.fees[c], number: i > 0 || undefined }))} rows={fees.rows.map(([who, ...rest]) => [words.fees[who], ...rest])} /><p>{t.change}</p></>}
+  <h2 id="there">{t.there}</h2><p>{g.there}</p>
+  {g.stay && <><h2 id="stay">{t.stay}</h2><p>{g.stay}</p></>}
+  {lang === 'en' && <div class="share"><Share title={p.name} url={Astro.url.href} /></div>}
+  <h2>{t.near}</h2>
+  <Cards lang={lang} places={p.page.near.map(place)} level={3} />
+</Tourism>
+<style>.share { margin-block: var(--gs-space-7); }</style>

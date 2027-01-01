@@ -1,0 +1,18 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Media, NewsList, Share } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/gdcl';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+---
+<Gdcl title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p><time datetime={s.date}>{say(s.date)}</time></p>
+  {s.photo && <Media><Shot name={s.photo} /></Media>}
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.next && <p><a href={at(s.next.path)}>{s.next.label}</a></p>}
+  <p><a href={s.from}>Read the full story on {s.at}</a></p>
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).slice(0, 4).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date }))} /></div>
+</Gdcl>
+<style>.more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

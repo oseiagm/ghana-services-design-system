@@ -1,0 +1,9 @@
+{
+  "owner": "Ghana Statistical Service",
+  "site": "https://statsghana.gov.gh/",
+  "read": "2027-01-01",
+  "licence": "Statistics: Creative Commons Attribution 4.0. The mark belongs to the Ghana Statistical Service.",
+  "files": {
+    "mark-on-dark.png": "https://statsghana.gov.gh/images/gss-logo.png (without the white background, and with lighter colours)"
+  }
+}

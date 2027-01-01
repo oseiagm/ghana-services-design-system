@@ -1,0 +1,18 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import { Callout, NavigationList, Tile } from '@gsds/astro';
+import { at, services, shared } from '../../../../lib/nita';
+const icons = ['user', 'work', 'grid', 'check'] as const;
+const gov = ['document', 'upload', 'home', 'work'] as const;
+---
+<Nita title="Services" lede="Get certified, check a certificate, or use the technology NITA runs for government.">
+  <h2 id="certification">Certification</h2>
+  <p>For people and companies that work in IT, and anyone who hires them.</p>
+  <ul class="gs-tiles">{services.slice(0, 4).map((s, i) => <li><Tile icon={icons[i]} title={s.label} href={at(s.path)}><p>{s.text}</p></Tile></li>)}</ul>
+  <p><a href={at('services/what-you-need/')}>See what you need to apply</a></p>
+  <h2 id="government">For government</h2>
+  <p>For ministries, departments, agencies and assemblies.</p>
+  <NavigationList items={shared.map((s, i) => ({ icon: gov[i], title: s.label, href: at(s.path), text: s.text }))} />
+  <Callout title="What it costs"><p>Certification has an application fee and a yearly renewal fee. The regulatory portal shows the amount before you pay.</p></Callout>
+</Nita>
+<style>:global(.prose.text) { max-inline-size: none; }</style>

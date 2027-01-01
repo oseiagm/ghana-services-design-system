@@ -1,0 +1,18 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import { NewsList, Share } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/aiti-kace';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+---
+<AitiKace title={s.title} trail={[{ label: 'News', path: 'news/' }]}>
+  <p>Published <time datetime={s.date}>{say(s.date)}</time></p>
+  {s.picture && <Photo name={s.picture} eager ratio="16 / 9" position="50% 35%" />}
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.link && <p><a href={at(s.link[1])}>{s.link[0]}</a></p>}
+  {s.from && <p><a href={s.from}>Read the full story on gi-kace.gov.gh</a></p>}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).slice(0, 4).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date }))} /></div>
+</AitiKace>
+<style>.more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

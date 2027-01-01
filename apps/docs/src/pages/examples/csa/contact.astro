@@ -1,0 +1,23 @@
+---
+import Csa from '../../../layouts/Csa.astro';
+import { Notice, OfficeLocation } from '@gsds/astro';
+import { at, contact, report, tel } from '../../../lib/csa';
+---
+<Csa title="Contact" lede="Call, write or visit the office in Accra.">
+  <Notice kind="danger" title="Has something just happened?"><p>Call or text <a href={tel(report.short)}>{report.short}</a>, day and night. <a href={at('report/')}>See other ways to report</a>.</p></Notice>
+  <h2 id="call">Call</h2>
+  <ul class="site-rows">
+    <li><h3>General questions</h3><p class="phones">{contact.phones.map((p) => <a href={tel(p)}>{p}</a>)}</p></li>
+    <li><h3>Licences and accreditation</h3><p class="phones"><a href={tel(contact.compliancePhone)}>{contact.compliancePhone}</a></p></li>
+  </ul>
+  <h2 id="write">Write</h2>
+  <ul class="site-rows">
+    <li><h3>General questions, or a problem with this website</h3><p class="phones"><a href={`mailto:${contact.email}`}>{contact.email}</a></p></li>
+    <li><h3>Licences and accreditation</h3><p class="phones"><a href={`mailto:${contact.compliance}`}>{contact.compliance}</a></p></li>
+    <li><h3>An incident</h3><p class="phones"><a href={`mailto:${report.email}`}>{report.email}</a></p></li>
+  </ul>
+  <h2 id="visit">Visit</h2>
+  <OfficeLocation name="Cyber Security Authority" address={contact.address} digitalAddress={contact.digital} />
+  <p>Call before you come, to check that the right person is there.</p>
+</Csa>
+<style>.phones { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .phones a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; overflow-wrap: anywhere; }</style>

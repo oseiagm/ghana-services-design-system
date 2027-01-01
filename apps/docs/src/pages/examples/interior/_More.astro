@@ -1,0 +1,13 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, at, groups, safety, services, tools } from '../../../lib/interior';
+interface Props { section: 'services' | 'safety' | 'about' }
+const { section } = Astro.props;
+const here = Astro.url.pathname;
+const link = (i: { label: string; path: string }) => ({ label: i.label, href: at(i.path), current: here === at(i.path) });
+const sets = section === 'services'
+  ? [...groups.map((g) => ({ title: g.title, items: services.filter((s) => s.group === g.id).map((s) => link({ label: s.label, path: `services/${s.slug}/` })) })), { title: 'Fees and checks', items: tools.map(link) }]
+  : [];
+---
+{section === 'services' ? <SideNavigation label="Services" groups={sets} /> : <SideNavigation label="In this section" items={{ safety, about }[section].map(link)} />}

@@ -1,0 +1,20 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { KeyFigures, Media, Timeline } from '@gsds/astro';
+import { at } from '../../../../lib/gdcl';
+---
+<Gdcl title="The Accra Digital Centre" lede="Offices, desks, labs and meeting rooms for technology, in twelve buildings on Ring Road West.">
+  <Media caption="The Ghana Tech Lab, one of two hubs at the Centre"><Shot name="green" eager /></Media>
+  <h2>What is here</h2>
+  <ul><li><a href={at('space/offices/')}>Offices</a> for technology and outsourcing companies</li><li><a href={at('space/shared/')}>Shared desks and small suites</a> for start-ups</li><li><a href={at('rooms/')}>An event centre, training rooms and a board room</a></li><li><a href={at('centre/hubs/')}>The Ghana Tech Lab and the Ghana Innovation Hub</a></li><li>Shops and places to relax</li><li>Printing, copying and courier services</li></ul>
+  <h2>From warehouses to offices</h2>
+  <p>The buildings were warehouses of the Public Works Department. They stood in a city where good offices cost a lot. The ministry in charge of communications rebuilt them, with money from the World Bank and the Rockefeller Foundation, to create jobs for young people.</p>
+  <KeyFigures figures={[{ value: '12', label: 'buildings' }, { value: '735 m²', label: 'in each one' }, { value: '8,820 m²', label: 'in all' }]} />
+  <Timeline label="The Centre over the years" events={[{ title: 'The project starts', date: '2011', text: 'The World Bank and the Rockefeller Foundation support it.', state: 'done' }, { title: 'The Centre opens', date: '2017', text: 'Ghana Digital Centres is set up in the same year to run it.', state: 'done' }, { title: 'The two hubs begin training', date: '2018', state: 'done' }, { title: 'A new ICT hub goes up', date: '2025', text: 'It was about a third built in July 2025.', state: 'now' }]} />
+  <p><a href={at('about/progress/')}>See what we are building</a></p>
+  <p class="from">The sizes are from the World Bank Group's Digital Economy for Ghana Diagnostic Report, 2019 (CC BY 3.0 IGO).</p>
+  <Side section="centre" slot="side" />
+</Gdcl>
+<style>.from { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

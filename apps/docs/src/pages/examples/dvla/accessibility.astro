@@ -1,0 +1,8 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/dvla';
+---
+<Dvla title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The online portal is a separate website. It may not work as well with a screen reader or a keyboard. Visit an office if you need help with it.</p></Accessibility>
+</Dvla>

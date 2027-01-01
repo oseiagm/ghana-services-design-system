@@ -1,0 +1,21 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { FileDownload } from '@gsds/astro';
+import { at } from '../../../../lib/gdnr';
+const from = 'https://nic.gh/documents/';
+---
+<Gdnr title="Rules of the registry" lede="The current .gh registry publishes three policies. They are part of the contract when you register a name." trail={[{ label: 'Law', path: 'law/' }]}>
+  <h2>Registering a name</h2>
+  <p>Which names are allowed, who can use each ending, and what papers you need. In short: <a href={at('rules/')}>what a name can have in it</a>.</p>
+  <FileDownload title="Domain Name Policy" href={`${from}GH_Registration_Domain_Name_Policy.pdf`} type="PDF" size="47 KB" />
+  <h2>From start to end</h2>
+  <p>How long you can have a name, and what happens when it expires. In short: <a href={at('expiry/')}>when a name expires</a>. The file also holds a newer draft with fewer days. This website uses the part that is in force.</p>
+  <FileDownload title="Domain Name Life Cycle" href={`${from}GH_Registry_Domain_Name_Life_Cycle.pdf`} type="PDF" size="912 KB" />
+  <h2>Settling a dispute</h2>
+  <p>What happens when two people want the same name. In short: <a href={at('disputes/')}>disputes</a>.</p>
+  <FileDownload title="Domain Name Dispute Resolution Policy" href={`${from}GH_Registry_Domain_Name_Dispute_Resolution_Policy.pdf`} type="PDF" size="26 KB" />
+  <h2>Our own rules</h2>
+  <p>We have not published rules of our own yet. We will review the .gh rules with <a href={at('about/community/')}>the internet community</a>.</p>
+  <Side section="law" slot="side" />
+</Gdnr>

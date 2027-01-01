@@ -1,0 +1,15 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { at } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="IT support and audits" lede="Help for ministries, departments, agencies and other public bodies." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <h2>Support</h2><p>We help you to set up and run applications, servers, storage and networks.</p>
+  <h2>System audits</h2><p>We check your IT systems, then advise you on a design that will last.</p>
+  <h2>New software</h2><p>We build software and platforms with open source tools such as Java, Python and JavaScript. Our Bolgatanga centre can also connect systems that do not talk to each other.</p>
+  <h2>Artificial intelligence</h2><p>We look for the AI method that fits your problem, and help you to put it to work.</p>
+  <p><a href={at('research/projects/')}>See what we have built</a></p>
+  <Ask title="Ask for support or an audit" subject="IT support or an audit" />
+  <Side section="organisations" slot="side" />
+</AitiKace>

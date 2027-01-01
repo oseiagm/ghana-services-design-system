@@ -1,0 +1,8 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/parliament';
+---
+<Parliament title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>Bills, Acts and the papers of the House are PDF files. Many are scans, which a screen reader may not be able to read. Ask us if you need one in another format.</p></Accessibility>
+</Parliament>

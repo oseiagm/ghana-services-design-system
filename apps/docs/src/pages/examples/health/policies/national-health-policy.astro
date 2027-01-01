@@ -1,0 +1,20 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { FileDownload } from '@gsds/astro';
+import { at, docs } from '../../../../lib/health';
+const policy = docs[0];
+const aims = [['Strong care', 'Clinics and hospitals that keep working, even in a crisis.'], ['Healthy lives', 'Help people to choose a healthy way of life.'], ['Healthy places', 'Clean, safe surroundings to live and work in.'], ['A better living', 'Improve how people live and what they earn, because both affect health.'], ['Money for health', 'Find ways to pay for health care that last.']];
+---
+<Health title="The National Health Policy" lede="Health is not only the work of hospitals. This policy asks every part of government to help people stay well." trail={[{ label: 'Policies', path: 'policies/' }]}>
+  <h2>The goal</h2>
+  <p>To promote, restore and maintain good health for all people living in Ghana.</p>
+  <h2>Five aims</h2>
+  <ul class="site-rows">{aims.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  <h2>Care for everyone</h2>
+  <p>Ghana wants universal health coverage. That means everyone gets good care in time, even if they cannot pay when they need it.</p>
+  <h2>What guides the work</h2>
+  <ul><li>Every sector works together, not only the health sector.</li><li>Government works with charities, faith groups, companies and other partners.</li><li>Decisions are made close to people, in districts and communities.</li><li>People with greater needs get more help.</li><li>People take part in planning, and hear back from those who serve them.</li></ul>
+  <h2>Read the full policy</h2>
+  <FileDownload title={policy.title} href={policy.href} type="PDF" size={policy.size} pages={policy.pages} />
+  <p><a href={at('policies/')}>All policies and documents</a></p>
+</Health>

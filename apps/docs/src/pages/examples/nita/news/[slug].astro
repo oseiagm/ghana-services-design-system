@@ -1,0 +1,19 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Media, NewsList, Notice, Share, Tag } from '@gsds/astro';
+import { at, stories, type Story } from '../../../../lib/nita';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+const day = new Date(s.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const more = stories.filter((x) => x !== s).sort((a, b) => Number(b.kind === s.kind) - Number(a.kind === s.kind)).slice(0, 3);
+---
+<Nita title={s.title} trail={[{ label: 'News and events', path: 'news/' }]}>
+  <p class="about"><Tag>{s.kind}</Tag><span>Published <time datetime={s.date}>{day}</time></span></p>
+  {s.closed && <Notice title={s.kind === 'Event' ? 'This event is over' : 'Closed'}><p>{s.closed}</p></Notice>}
+  {s.picture && <div class:list={{ poster: s.picture === 'ict-week' }}><Media credit="Picture: NITA"><Picture name={s.picture} eager sizes="(max-width: 62rem) 100vw, 45rem" /></Media></div>}
+  {s.body.map((b) => typeof b === 'string' ? <p>{b}</p> : 'title' in b ? <h2>{b.title}</h2> : <ul>{b.list.map((l) => <li>{l}</li>)}</ul>)}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More from NITA</h2><NewsList items={more.map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date, kind: m.kind }))} /></div>
+</Nita>
+<style>.about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); } .poster { max-inline-size: 20rem; } .more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

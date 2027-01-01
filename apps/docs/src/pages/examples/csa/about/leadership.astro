@@ -1,0 +1,21 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Pic from '../../../../components/csa/Pic.astro';
+import { SideNavigation } from '@gsds/astro';
+import { about, at } from '../../../../lib/csa';
+const units = [['CERT-GH', 'Takes reports and responds to attacks.'], ['Critical Information Infrastructure Protection', 'Works with the owners of critical systems.'], ['Child Online Protection', 'Protects children, and supports those who were harmed.'], ['Capacity Building and Awareness Creation', 'Teaches the public, businesses and government.'], ['Law Enforcement Liaison', 'Works with the police and the Attorney-General on cases.'], ['Legal and Compliance', 'Gives licences, and makes sure that the rules are followed.'], ['Information Technology', "Runs the Authority's own systems."], ['Administration', 'Looks after staff and buying.'], ['Finance', 'Manages the money and the Cybersecurity Fund.'], ['Internal Audit', 'Checks how the Authority is run.']];
+---
+<Csa title="Leadership" lede="The people who lead the Authority, and the units that do the work." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'dg', label: 'Director-General' }, { id: 'directors', label: 'Directors' }, { id: 'board', label: 'The Board' }, { id: 'units', label: 'Our units' }]}>
+  <h2 id="dg">Director-General</h2>
+  <div class="dg"><Pic name="director-general" sizes="(max-width: 40rem) 100vw, 24rem" /><div><h3>Divine Selase Agbeti</h3><p>Took over from Dr. Albert Antwi-Boasiako, the first Director-General, in March 2025.</p><p>The Director-General runs the Authority from day to day, and sits on the Board.</p></div></div>
+  <h2 id="directors">Directors</h2>
+  <ul class="site-rows"><li><h3>Alexander Oppong</h3><p>Capacity Building and Awareness Creation</p></li><li><h3>Mercy Araba Kertson</h3><p>Administration</p></li></ul>
+  <h2 id="board">The Board</h2>
+  <p>The law says who sits on the Board. The President appoints them.</p>
+  <ul><li>The ministers for communications, the interior, national security and defence</li><li>The Director-General</li><li>Three people from the cybersecurity industry</li><li>Three other people, of whom at least two are women</li></ul>
+  <p>The President names the minister in charge of cybersecurity as the chairperson.</p>
+  <h2 id="units">Our units</h2>
+  <ul class="site-rows">{units.map(([n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/leadership/' }))} />
+</Csa>
+<style>.dg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gs-space-6); align-items: center; } .dg :global(img) { display: block; inline-size: 100%; block-size: auto; } @media (max-width: 40rem) { .dg { grid-template-columns: minmax(0, 1fr); } }</style>

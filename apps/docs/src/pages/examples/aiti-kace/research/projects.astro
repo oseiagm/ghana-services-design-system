@@ -1,0 +1,14 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import { Filters, Tag } from '@gsds/astro';
+import { projects } from '../../../../lib/aiti-kace';
+const kinds = { Made: 'success', 'In progress': 'info', Planned: 'neutral' } as const;
+---
+<AitiKace title="What we have built" lede="Software and devices from our research department." trail={[{ label: 'Research', path: 'research/' }]}>
+  <div data-filter hidden><Filters id="state" legend="Show only" options={Object.keys(kinds).map((k) => ({ value: k, label: k }))} /></div>
+  <p role="status" class="count" data-count>{projects.length} projects</p>
+  <ul class="site-rows list">{projects.map((p) => <li data-kind={p.state}><div><h2>{p.name}</h2>{p.text && <p>{p.text}</p>}</div><p><Tag kind={kinds[p.state]}>{p.state}</Tag></p></li>)}</ul>
+  <p>This is how we listed them in June 2026. Some have a name only, because we have not published more.</p>
+</AitiKace>
+<style>:global(.prose.text) { max-inline-size: none; } .count { font-weight: 600; } .list > li { grid-template-columns: minmax(0, 1fr) 8rem; align-items: start; gap: var(--gs-space-2) var(--gs-space-6); } .list > li[hidden] { display: none; } .list p { margin: 0; max-inline-size: 64ch; } @media (max-width: 40rem) { .list > li { grid-template-columns: minmax(0, 1fr); } }</style>
+<script>import { filterList } from '../../../../lib/filter-list'; filterList('projects', 'project');</script>

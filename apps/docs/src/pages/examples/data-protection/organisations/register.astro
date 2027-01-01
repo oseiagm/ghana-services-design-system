@@ -1,0 +1,33 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Button, FileDownload, SideNavigation, StepList } from '@gsds/astro';
+import { at, docs, lines, organisations, portal, tel } from '../../../../lib/data-protection';
+const help = lines[1]!, arrears = lines[3]!;
+---
+<DataProtection title="Register or renew" lede="You must register before you collect or use personal data. Registration lasts two years." trail={[{ label: 'Organisations', path: 'organisations/' }]} toc={[{ id: 'need', label: 'What you need' }, { id: 'register', label: 'Register' }, { id: 'renew', label: 'Renew' }, { id: 'certificate', label: 'Your certificate' }, { id: 'changes', label: 'If something changes' }, { id: 'help', label: 'Get help' }]}>
+  <h2 id="need">What you need</h2>
+  <ul><li>Your business registration certificate, name and address</li><li>Your turnover for the year</li><li>What personal data you use, about whom, and about how many people</li><li>Why you use it, and if any of it is very personal, such as health data</li><li>Who you share it with, and any other countries you send it to</li><li>How you keep it safe</li></ul>
+  <h2 id="register">Register</h2>
+  <StepList>
+    <li><h3>Make an account</h3><p>Go to our registration website and fill in the details of your organisation.</p></li>
+    <li><h3>Send your application</h3><p>Answer the questions about the data you use.</p></li>
+    <li><h3>Pay the fee</h3><p>It depends on your size and type of work. <a href={at('organisations/fees/')}>See the fees</a>.</p></li>
+    <li><h3>Get your certificate</h3><p>When we approve your application, you get a certificate and a Privacy Seal. We do not publish how long this takes.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={`${portal}register`} iconEnd="external">Register on app.dpc.gov.gh</Button></p>
+  <p>If we refuse, we tell you why in writing within 14 days. You can apply again, or ask the High Court to review the decision.</p>
+  <h2 id="renew">Renew</h2>
+  <p>Renew before your registration runs out. You need:</p>
+  <ul><li>a compliance report. Ask us for the form to fill in</li><li>any changes, such as the number of people whose data you hold</li><li>the name of a new data protection supervisor, if you have one</li></ul>
+  <p class="site-go"><Button variant="secondary" href={`${portal}login`} iconEnd="external">Renew on app.dpc.gov.gh</Button></p>
+  <p>If your registration has already run out, sign in to start it again. Call the registration line if you need help.</p>
+  <h2 id="certificate">Your certificate</h2>
+  <p>To collect a paper certificate, bring a national identity card. If you collect it for an organisation, also bring a signed letter from it, with your full name and ID number.</p>
+  <p>For an electronic copy, or to replace a lost one, email <a href="mailto:certificate@dataprotection.org.gh">certificate@dataprotection.org.gh</a>. There is a fee for a new paper copy.</p>
+  <h2 id="changes">If something changes</h2>
+  <p>Tell us within 14 days if any of the details you registered are no longer right.</p>
+  <h2 id="help">Get help</h2>
+  <ul class="site-rows"><li><h3>Registration</h3><p><a href={tel(help.phone)}>{help.phone}</a> or <a href={`mailto:${help.email}`}>{help.email}</a></p></li><li><h3>{arrears.title}</h3><p><a href={tel(arrears.phone)}>{arrears.phone}</a></p></li></ul>
+  <FileDownload title={docs.manual.title} href={docs.manual.href} type="PDF" size={docs.manual.size} pages={docs.manual.pages} />
+  <SideNavigation slot="side" label="Organisations" items={organisations.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'organisations/register/' }))} />
+</DataProtection>

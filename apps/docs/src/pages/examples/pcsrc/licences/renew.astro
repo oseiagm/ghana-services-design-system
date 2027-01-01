@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button } from '@gsds/astro';
+import { at, contact, fee, register, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Renew your licence" lede="Your licence says when it ends. You also pay every year to keep it." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <h2>Every year</h2>
+  <p>Pay the yearly fee. For a rider it is {fee.yearly}. A company should <a href={tel(contact.hotline)}>call us</a> to ask how much it pays.</p>
+  <h2>When your licence ends</h2>
+  <ol class="site-rows">
+    <li><h3>At least three months before it ends</h3><p>Apply to renew. You follow the same steps as the first time.</p></li>
+    <li><h3>The day it ends</h3><p>If you have not renewed, you have 90 days left.</p></li>
+    <li><h3>90 days after it ends</h3><p>You must stop delivering. This is also true if we said no to your renewal.</p></li>
+  </ol>
+  <h2>How to renew</h2>
+  <p>Use the same online system that you registered with. If your licence is from before 2026, call us first.</p>
+  <p class="site-go"><Button href={register} iconEnd="external">Renew online</Button><a href={tel(contact.hotline)}>{contact.hotline}</a></p>
+  <h2>If we say no</h2>
+  <p>You can <a href={at('licences/challenge/')}>challenge the decision</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>

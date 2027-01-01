@@ -1,0 +1,17 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, visits } from '../../../../lib/parliament';
+---
+<Parliament title="Rules for visitors" lede="These rules let Members work, and keep everyone safe." trail={[{ label: 'Visit', path: 'visit/' }]}>
+  <h2>Before you come</h2>
+  <ul><li>Dress formally.</li><li>Bring a form of identification.</li><li>Leave large bags at home. You have to hand in packages before you go in.</li></ul>
+  <h2>What you cannot take into the gallery</h2>
+  <ul><li>Bags and briefcases</li><li>Phones, cameras, recorders and other electronic devices</li><li>Binoculars</li><li>Placards</li><li>Weapons of any kind</li></ul>
+  <p>Hand these in at the entrance. Switch off your phone first. You need permission to take photos.</p>
+  <h2>In the gallery</h2>
+  <ul><li>Stand when the Speaker's procession comes in or leaves.</li><li>Stay seated and quiet. Do not clap, shout or protest.</li><li>Do not eat, drink, smoke, read, write or draw.</li><li>Do what the Speaker and the security staff ask.</li></ul>
+  <Notice kind="warning" title="If you break the rules"><p>You may have to leave the gallery, and the police may look into it.</p></Notice>
+  <p><a href={at('visit/')}>Plan your visit</a></p>
+  <SideNavigation slot="side" label="In this section" items={beside(visits, Astro.url.pathname)} />
+</Parliament>

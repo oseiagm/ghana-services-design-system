@@ -1,0 +1,9 @@
+---
+import Health from '../../../layouts/Health.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, care, careers, programmes, site, stories } from '../../../lib/health';
+const groups = [{ title: 'Get care', path: 'care/', links: care }, { title: 'Programmes', path: 'programmes/', links: programmes }, { title: 'Train and work', path: 'careers/', links: careers }, { title: 'Policies and documents', path: 'policies/', links: [{ label: 'The National Health Policy', path: 'policies/national-health-policy/' }] }, { title: 'About', path: 'about/', links: [...about, { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', path: '', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Health title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap groups={groups} at={at} />
+</Health>

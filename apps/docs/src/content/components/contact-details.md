@@ -22,6 +22,7 @@ access:
     - "Offer at least one way that does not need a phone call, for deaf people."
 tokens: [border-control, text-muted, action, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "You can now change its built-in words with words, for a page in another language." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

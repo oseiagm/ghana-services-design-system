@@ -1,0 +1,18 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import Side from '../../../../components/statistics/Side.astro';
+import { Callout } from '@gsds/astro';
+import { at } from '../../../../lib/statistics';
+---
+<Statistics title="What we do" lede="We collect and publish official statistics about Ghana, so that decisions rest on facts." trail={[]}>
+  <h2>Our job</h2>
+  <p>The Statistical Service Act, 2019 (Act 1003) tells us to:</p>
+  <ul><li>collect, study and publish statistics about people, homes, farms and businesses</li><li>carry out the national censuses</li><li>lead and guide every public body that makes statistics</li><li>check which figures can be called official</li><li>keep one national store of data</li><li>train people to work with statistics.</li></ul>
+  <Callout title="Our vision" level={3}><p>To be the trusted provider of official statistics for good governance.</p></Callout>
+  <h2>What we value</h2>
+  <ul><li>Professionalism</li><li>Integrity</li><li>Accountability</li><li>Relevance</li></ul>
+  <h2>Free from influence</h2>
+  <p>We decide how to collect and publish our figures on scientific grounds. Everyone gets them on equal terms.</p>
+  <p>See <a href={at('about/people/')}>who leads the Service</a>.</p>
+  <Side section="about" slot="side" />
+</Statistics>

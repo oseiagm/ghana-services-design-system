@@ -1,0 +1,6 @@
+---
+import PlacePage from '../../../../components/tourism/PlacePage.astro';
+import { open } from '../../../../lib/tourism';
+export const getStaticPaths = () => open.map((p) => ({ params: { place: p.id }, props: { p } }));
+---
+<PlacePage {...Astro.props} />

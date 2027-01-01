@@ -1,0 +1,25 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Media } from '@gsds/astro';
+import { at, contact, letter, tel } from '../../../../lib/gdcl';
+const mail = letter('Help for my start-up', ['Business', 'What it does', 'Website', 'What you need help with']);
+---
+<Gdcl title="Help for start-ups" lede="From a first idea to meeting people who may invest." trail={[{ label: 'Programmes', path: 'programmes/' }]}>
+  <h2>What we run</h2>
+  <ul class="site-rows">
+    <li><h3>Six months of training</h3><p>Test your idea, build it, and learn to sell it. This programme has money to help some businesses start.</p></li>
+    <li><h3>Business plan contests</h3><p>Write a plan, and present it to judges.</p></li>
+    <li><h3>Meetings with investors</h3><p>Show your business to people who may put money into it.</p></li>
+    <li><h3>Courses and conferences</h3><p>Learn about running a business and about new technology.</p></li>
+  </ul>
+  <p>You can join after one of our courses, or come with a business that you already run.</p>
+  <Media caption="Building electronics at the Ghana Tech Lab"><Shot name="electronics" /></Media>
+  <h2>How to join</h2>
+  <p>We are not taking applications right now. <a href={mail}>Email us about your business</a>, or call <a href={tel(contact.phone)}>{contact.phone}</a>, and ask what is next.</p>
+  <p>The <a href={at('centre/hubs/')}>Tech Lab and Innovation Hub</a> at the Centre have programmes of their own.</p>
+  <h2>You may also need</h2>
+  <ul><li><a href={at('space/shared/')}>A desk or a small office</a></li><li><a href={at('programmes/students/')}>Help for students with a business idea</a></li></ul>
+  <Side section="programmes" slot="side" />
+</Gdcl>

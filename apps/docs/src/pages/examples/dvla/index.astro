@@ -1,0 +1,43 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import { Picture } from 'astro:assets';
+import office from '../../../assets/dvla/office.webp';
+import { Button, NavigationList, StepList, Table } from '@gsds/astro';
+import { at, contact, fees, online, services } from '../../../lib/dvla';
+const list = (...slugs: string[]) => slugs.map((slug) => services.find((s) => s.slug === slug)!).map((s) => ({ title: s.title, href: at(`${s.group}/${s.slug}/`) }));
+---
+<Dvla title="Licences and vehicles" kind="home">
+  <section class="hero"><div class="wrap">
+    <h1>Licences, number plates and roadworthy certificates</h1>
+    <p class="site-go"><Button size="large" href={online} iconEnd="external">Go to the online portal</Button><a href={at('offices/')}>Find an office near you</a></p>
+  </div></section>
+
+  <div class="wrap lanes">
+    <section><h2><a href={at('drivers/')}>For drivers</a></h2><NavigationList items={[{ title: 'Your first licence', href: at('drivers/first-licence/') }, ...list('renew-licence', 'lost-licence', 'international-permit', 'foreign-licence')]} /><p><a href={at('drivers/')}>All services for drivers</a></p></section>
+    <section><h2><a href={at('vehicles/')}>For vehicles</a></h2><NavigationList items={list('register', 'roadworthy-certificate', 'change-of-owner', 'personal-number', 'change-records')} /><p><a href={at('vehicles/')}>All services for vehicles</a></p></section>
+  </div>
+
+  <section class="tint"><div class="wrap split">
+    <div><h2>New to driving?</h2><p>It takes four stages to get your first licence. You need a Ghana Card and an approved driving school.</p><p class="site-go"><Button href={at('drivers/first-licence/')}>See every step</Button></p></div>
+    <StepList><li><h3>Get a learner's licence</h3><p>Apply online, then have an eye test and a physical examination.</p></li><li><h3>Train with an approved school</h3><p>There are more than 200 in Ghana.</p></li><li><h3>Pass two tests</h3><p>One on theory, and one in real traffic.</p></li><li><h3>Collect your licence</h3><p>You can drive with a temporary one until it is ready.</p></li></StepList>
+  </div></section>
+
+  <section class="wrap split part">
+    <div><h2>Is your vehicle safe to drive?</h2><p>Every vehicle needs a roadworthy certificate. A testing station checks it, and you can renew from one month before it runs out.</p><p class="site-go"><Button href={at('find/testing-stations/')}>Find a testing station</Button><a href={at('vehicles/roadworthy-certificate/')}>How it works</a></p></div>
+    <Table id="road" caption="What a roadworthy certificate costs" columns={[{ label: 'Vehicle' }, { label: 'Fee', number: true }]} rows={fees.roadworthy} />
+  </section>
+
+  <section class="office">
+    <div class="image"><Picture src={office} alt="A two-storey DVLA office with a pointed roof over its entrance" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1280]} sizes="(max-width: 56rem) 100vw, 55vw" quality={72} /></div>
+    <div class="words"><h2>DVLA is getting closer to you</h2><p>A new office opened in Jomoro in December 2026. New offices also opened in Weija-Gbawe and Twifo-Praso, and two new centres in Ottamens and Kwashieman.</p><p class="site-go"><Button href={at('offices/')}>Find an office</Button></p><p>Or call free on <a href={`tel:${contact.free.replaceAll(' ', '')}`}>{contact.free}</a>, {contact.hours}.</p></div>
+  </section>
+</Dvla>
+<style>
+  .hero { background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .hero > div { display: grid; gap: var(--gs-space-6); padding-block: clamp(3rem, 7vw, 6rem) clamp(6rem, 11vw, 9rem); } h1 { max-inline-size: 18ch; font-size: var(--gs-text-display); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  .hero :global(.gs-button) { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); } .hero .site-go > a:last-child { color: inherit; font-weight: 600; }
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } .lanes { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-block-start: calc(-1 * clamp(3rem, 6vw, 5rem)); background: var(--gs-color-page); box-shadow: 0 2px 14px rgb(0 0 0 / 0.12); } .lanes > section { display: grid; align-content: start; gap: var(--gs-space-5); padding: var(--gs-space-6); } .lanes > section + section { border-inline-start: 1px solid var(--gs-color-border); } .lanes h2 a { color: inherit; } .lanes h2 a:not(:hover) { text-decoration: none; }
+  .tint { margin-block-start: var(--gs-space-9); padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .part { padding-block: var(--gs-space-9); } .split { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gs-space-6) var(--gs-space-9); align-items: start; } .split > div:first-child { display: grid; gap: var(--gs-space-4); }
+  .office { display: grid; grid-template-columns: minmax(0, 1fr) max(45vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .image { min-block-size: 28rem; } .image :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; } .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-4); padding: var(--gs-space-8) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) var(--gs-space-8) clamp(1.5rem, 5vw, 4rem); } .words a:not(:global(.gs-button)) { color: inherit; }
+  .words :global(.gs-button) { --_bg: var(--gs-color-on-gold); --_fg: var(--gs-color-block-gold); --_hover: var(--gs-color-block-deep); }
+  @media (max-width: 56rem) { .lanes, .split, .office { grid-template-columns: minmax(0, 1fr); } .image { min-block-size: 0; aspect-ratio: 16 / 10; } .words { padding-inline: var(--gs-gutter); } .tint, .part { padding-block: var(--gs-space-8); } .lanes > section { padding: var(--gs-space-5); } .lanes > section + section { border-inline-start: 0; border-block-start: 1px solid var(--gs-color-border); } }
+</style>

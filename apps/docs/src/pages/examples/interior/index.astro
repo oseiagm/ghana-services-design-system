@@ -1,0 +1,59 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import Photo from '../../../components/Photo.astro';
+import Calls from './_Calls.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, bodies, groups, holidays, say, services, stories } from '../../../lib/interior';
+const pick: Record<string, string[]> = { citizenship: ['dual-citizenship', 'naturalisation', 'register-a-child'], living: ['work-permit', 'right-of-abode', 'immigrant-quota'], licence: ['private-security', 'auctioneer', 'key-cutting'] };
+const days = holidays.filter((h) => h.day);
+const num = (d: string) => String(Number(d.slice(8)));
+const mon = (d: string) => say(d, { month: 'short' });
+---
+<Interior title="Ministry of the Interior" kind="home">
+  <section class="top"><div class="wrap">
+    <div class="help" aria-labelledby="help" role="region"><h2 id="help">In an emergency, call</h2><Calls /><p class="free"><a href={at('safety/')}>What to say when you call<Icon name="arrow-right" /></a></p></div>
+    <div class="main">
+      <h1>Citizenship, permits and a safer Ghana</h1>
+      <p class="lede">Find out what you need, what it costs and how long it takes. Then apply online or at the Ministry in Accra.</p>
+      <div class="tasks">{groups.filter((g) => pick[g.id]).map((g) => <div><h2><a href={at(`services/#${g.id}`)}>{g.title}</a></h2><ul>{pick[g.id].map((slug) => { const s = services.find((x) => x.slug === slug)!; return <li><a href={at(`services/${slug}/`)}>{s.label}</a></li>; })}</ul></div>)}</div>
+      <p class="site-go"><Button size="large" href={at('services/')} iconEnd="arrow-right">See all services</Button><a href={at('services/fees/')}>Fees</a><a href={at('services/check-a-licence/')}>Check a licence</a></p>
+    </div>
+  </div></section>
+
+  <section class="curfew"><div class="wrap"><Icon name="alert" /><p><strong>There is a curfew in Bunkpurugu, North East Region, from 6 pm to 6 am.</strong> The notice is dated 24 December 2026.</p><a href={at('safety/curfews/')}>Read about curfews</a></div></section>
+
+  <section class="wrap part">
+    <div class="head"><h2>Public holidays in 2027</h2><p>When a holiday falls on a weekend or in the middle of the week, the day off can move. These are the days you get off.</p></div>
+    <ol class="days">{days.map((h) => { const d = h.off ?? h.day!; return <li><time datetime={d}><b>{num(d)}</b><span>{mon(d)}</span></time><p><strong>{h.name}</strong><span>{say(d, { weekday: 'long' })}</span></p></li>; })}</ol>
+    <p class="eid">Eid-ul-Fitr, Shaqq Day and Eid-ul-Adha depend on the moon. Their dates come later. <a href={at('holidays/')}>See the full calendar</a></p>
+  </section>
+
+  <section class="who"><div class="wrap">
+    <div class="image"><Photo name="independence-square" sizes="(max-width: 56rem) 100vw, 50vw" /></div>
+    <div class="words"><h2>One ministry, eleven agencies</h2><p>The Ministry sets policy and makes the rules for internal security. Its agencies do the work: on the streets, in prisons, at the borders and when disaster strikes.</p>
+      <ul>{bodies.slice(0, 6).map((b) => <li><a href={at(`about/agencies/#${b.id}`)}>{b.name}</a></li>)}</ul>
+      <p class="site-go"><Button variant="secondary" href={at('about/agencies/')} iconEnd="arrow-right">All agencies and their phone numbers</Button></p></div>
+  </div></section>
+
+  <section class="wrap part news">
+    <div class="head"><h2>News and notices</h2><p><a href={at('news/')}>All news and notices</a></p></div>
+    <NewsList items={stories.slice(0, 4).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind, text: s.text }))} />
+  </section>
+</Interior>
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } .lede { max-inline-size: 48ch; }
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); column-gap: var(--gs-space-8); align-items: stretch; }
+  .help { --gs-color-focus-ring: currentColor; display: grid; align-content: start; gap: var(--gs-space-3); padding: var(--gs-space-7) var(--gs-space-6); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .help :global(a) { color: inherit; } .help h2 { font-size: var(--gs-text-xl); } .help :global(.calls p > a) { text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .free a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); font-weight: 600; } .free :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .main { display: grid; align-content: start; gap: var(--gs-space-5); padding-block: var(--gs-space-8); }
+  .tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gs-space-6); margin-block: var(--gs-space-4); } .tasks h2 { font-size: var(--gs-text-lg); } .tasks ul { margin: var(--gs-space-2) 0 0; padding: 0; list-style: none; } .tasks li a { display: flex; align-items: center; min-block-size: var(--gs-target); padding-block: var(--gs-space-2); } .tasks li a:not(:hover) { text-decoration: none; } .tasks h2 a { color: inherit; text-decoration: none; } .tasks h2 a:hover { text-decoration: underline; }
+  .site-go > a:not(:global(.gs-button)) { display: inline-flex; align-items: center; min-block-size: var(--gs-target); }
+  .curfew { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .curfew .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-4); } .curfew p { flex: 1 1 24rem; } .curfew a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); color: inherit; font-weight: 600; } .curfew :global(.gs-icon) { flex: none; inline-size: 1.75rem; block-size: 1.75rem; }
+  .part { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-9); } .head { display: grid; gap: var(--gs-space-3); align-content: start; max-inline-size: 42rem; }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); column-gap: var(--gs-space-6); margin: 0; padding: 0; list-style: none; } .days li { display: flex; align-items: center; gap: var(--gs-space-4); padding-block: var(--gs-space-4); border-block-start: 1px solid var(--gs-color-border); }
+  .days time { flex: none; display: grid; justify-items: center; inline-size: 3.25rem; line-height: 1; } .days b { font-size: var(--gs-text-3xl); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .days time span { margin-block-start: var(--gs-space-1); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .days p { display: grid; } .days p span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .who { background: var(--gs-color-surface); } .who .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-8); align-items: stretch; } .image { position: relative; min-block-size: 26rem; } .image :global(.photo) { position: absolute; inset: 0; } .words { display: grid; align-content: center; gap: var(--gs-space-5); padding-block: var(--gs-space-8); } .words ul { margin: 0; padding: 0; list-style: none; } .words li a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); }
+  .news { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gs-space-6) var(--gs-space-8); }
+  @media (max-width: 62rem) { .top .wrap { grid-template-columns: minmax(0, 1fr); } .help { margin-inline: calc(-1 * var(--gs-gutter)); padding: var(--gs-space-6) var(--gs-gutter); } .main { padding-block: var(--gs-space-7); } .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); } }
+  @media (max-width: 56rem) { .who .wrap, .news { grid-template-columns: minmax(0, 1fr); } .who .wrap { gap: 0; } .image { min-block-size: 0; aspect-ratio: 16 / 9; margin-inline: calc(-1 * var(--gs-gutter)); } .part { padding-block: var(--gs-space-8); } }
+</style>

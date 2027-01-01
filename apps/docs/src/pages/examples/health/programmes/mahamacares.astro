@@ -1,0 +1,44 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Accordion, AccordionItem, ContactDetails, Notice, SideNavigation, StepList, Table } from '@gsds/astro';
+import { at, beside, fund } from '../../../../lib/health';
+const places: [string, string][] = [
+  ['Ashanti', 'Komfo Anokye Teaching Hospital; Kumasi South Hospital'], ['Bono', 'Sunyani Teaching Hospital'], ['Bono East', 'Holy Family Hospital'], ['Central', 'Cape Coast Teaching Hospital; Winneba Trauma and Specialist Hospital'], ['Eastern', 'Eastern Regional Hospital'],
+  ['Greater Accra', 'Korle Bu Teaching Hospital; Greater Accra Regional Hospital; 37 Military Hospital; University of Ghana Medical Centre'], ['North East', 'Baptist Medical Centre'], ['Northern', 'Tamale Teaching Hospital; Northern Regional Hospital'], ['Upper East', 'Upper East Regional Hospital'], ['Upper West', 'Upper West Regional Hospital'],
+  ['Volta', 'Ho Teaching Hospital; Volta Regional Hospital'], ['Western', 'Effia Nkwanta Regional Hospital'], ['Western North', 'Sefwi Wiawso Government Hospital'], ['Private hospitals', "International Maritime Hospital; Euracare Specialist Hospital; Trust Hospital; St. Michael's Hospital; Aisha Hospital"],
+];
+---
+<Health title="MahamaCares" lede="The Ghana Medical Trust Fund, known as MahamaCares, helps to pay for treatment that costs more than insurance covers." trail={[{ label: 'Programmes', path: 'programmes/' }]} toc={[{ id: 'who', label: 'Who can get help' }, { id: 'illnesses', label: 'Illnesses it covers now' }, { id: 'apply', label: 'How to apply' }, { id: 'pays', label: 'What it pays for' }, { id: 'hospitals', label: 'Hospitals' }, { id: 'questions', label: 'Common questions' }]}>
+  <h2 id="who">Who can get help</h2>
+  <p>You need all of these:</p>
+  <ul><li>You are a citizen of Ghana.</li><li>You have an active health insurance (NHIS) card. If it has expired, <a href={at('care/insurance/')}>renew it</a> first.</li><li>You have one of the illnesses below.</li><li>A specialist at an approved hospital refers you.</li></ul>
+  <p>Help is not automatic. The Fund looks at every application.</p>
+  <h2 id="illnesses">Illnesses it covers now</h2>
+  <div class="pair"><div><h3>Adults, 18 and over</h3><ul><li>Breast cancer</li><li>Cervical cancer</li><li>Prostate cancer</li></ul></div><div><h3>Children, under 18</h3><ul><li>Acute lymphoblastic leukaemia</li><li>Burkitt lymphoma</li><li>Wilms tumour</li><li>Retinoblastoma</li><li>Soft tissue sarcoma</li></ul></div></div>
+  <p>Heart disease, kidney disease, stroke and diabetes come in later phases.</p>
+  <h2 id="apply">How to apply</h2>
+  <p>You cannot apply yourself. Your specialist does it for you.</p>
+  <StepList>
+    <li><h3>See a specialist</h3><p>Go to an approved hospital. The specialist checks you and refers you to the Fund.</p></li>
+    <li><h3>A navigation officer sends the application</h3><p>Have your Ghana Card, NHIS card, medical report and test results ready.</p></li>
+    <li><h3>The Fund decides</h3><p>You get a text message within 14 days of a complete application.</p></li>
+    <li><h3>Start treatment</h3><p>If the Fund says yes, go back to your specialist.</p></li>
+  </StepList>
+  <Notice kind="warning" title="Do not pay first and hope to get it back"><p>The Fund does not repay bills that it did not approve before. In an emergency, get care at once. The hospital then tells the Fund.</p></Notice>
+  <h2 id="pays">What it pays for</h2>
+  <p>It can pay for specialist visits, tests, medicines, a hospital stay and surgery. It pays the hospital, not you. Ask the hospital what was approved before treatment starts.</p>
+  <p>It does not pay for travel, a place to stay or meals, or for treatment outside Ghana.</p>
+  <h2 id="hospitals">Hospitals</h2>
+  <Table id="hospitals-list" caption="Approved hospitals by region" columns={[{ label: 'Region' }, { label: 'Hospitals' }]} rows={places} />
+  <p>The list can change, and not every hospital offers every treatment. <a href={fund.providers}>See the latest list</a>, or ask your specialist.</p>
+  <h2 id="questions">Common questions</h2>
+  <Accordion>
+    <AccordionItem title="What if the Fund says no?"><p>You get an explanation. You can appeal through the specialist who applied for you.</p></AccordionItem>
+    <AccordionItem title="Can the hospital charge me extra?"><p>Not for treatment that the Fund has approved. If it does, talk to your navigation officer or call the Fund.</p></AccordionItem>
+    <AccordionItem title="Does it replace health insurance?"><p>No. It pays for specialist treatment that the NHIS does not fully cover. You need both.</p></AccordionItem>
+    <AccordionItem title="Which law set it up?"><p>The Ghana Medical Trust Fund Act, 2025 (Act 1144). <a href={fund.act}>Read the Act (PDF, 9 MB)</a>.</p></AccordionItem>
+  </Accordion>
+  <ContactDetails title="Contact the Fund" level={2} phone={fund.phone} hours={fund.hours} email={fund.email} address={fund.address} />
+  <SideNavigation slot="side" label="In this section" groups={beside('programmes', Astro.url.pathname)} />
+</Health>
+<style>.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-5) var(--gs-space-7); } .pair ul { margin-block-start: var(--gs-space-2); padding-inline-start: 1.25rem; } .pair li + li { margin-block-start: var(--gs-space-1); }</style>

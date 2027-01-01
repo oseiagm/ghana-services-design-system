@@ -2,6 +2,6 @@ import { EmailSignup } from '@gsds/react';
 
 export default function Example() {
   return (
-    <EmailSignup id="news" title="Get news about permits" text="One email a month about fees, dates and changes to the rules." action="#sign-up" privacyHref="#privacy" />
+    <EmailSignup id="news" title="Get new statistics by email" text="One email when new figures on prices, jobs and growth come out." action="#sign-up" privacyHref="#privacy" />
   );
 }

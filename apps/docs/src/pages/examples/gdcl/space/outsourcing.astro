@@ -1,0 +1,18 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { Button } from '@gsds/astro';
+import { at, contact, letter, tel } from '../../../../lib/gdcl';
+const mail = letter('Outsourcing in Ghana', ['Company', 'Country', 'What the company does', 'How many people you plan to employ']);
+---
+<Gdcl title="Outsourcing companies" lede="For companies that do work for others, such as answering their calls. We help new ones to start in Ghana." trail={[{ label: 'Rent space', path: 'space/' }]}>
+  <h2>How we help</h2>
+  <ul><li><strong>A place to work.</strong> <a href={at('space/offices/')}>Large office floors</a> with fast internet, parking and security.</li><li><strong>People.</strong> We help you find staff, and interns from universities that work with us.</li><li><strong>Paperwork.</strong> We help with company registration and work permits.</li><li><strong>Advice.</strong> We tell you about the market in Ghana, and about work with government.</li></ul>
+  <h2>People trained for the work</h2>
+  <p>In 2023 we agreed with the Diaspora African Forum to train young people for call centres. <a href={at('news/diaspora-african-forum/')}>Read about the agreement</a>.</p>
+  <h2>Support from government</h2>
+  <p>In May 2026 the Minister said that requests for space from investors will be a priority. A national plan for outsourcing is being written. <a href={at('news/space-for-outsourcing/')}>Read what the Minister said</a>.</p>
+  <h2>Talk to us</h2>
+  <p class="site-go"><Button href={mail} icon="mail">Email us</Button><a href={tel(contact.phone)}>{contact.phone}</a></p>
+  <Side section="space" slot="side" />
+</Gdcl>

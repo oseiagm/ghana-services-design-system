@@ -1,0 +1,22 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Media } from '@gsds/astro';
+---
+<Gdcl title="Tech Lab and Innovation Hub" lede="Two places at the Centre where people learn, build things and start businesses." trail={[{ label: 'The Centre', path: 'centre/' }]}>
+  <h2>Ghana Tech Lab</h2>
+  <Media caption="Learning to use a cutting machine at the Ghana Tech Lab"><Shot name="maker" /></Media>
+  <p>The lab teaches digital skills and helps people turn an idea into a product. It has:</p>
+  <ul><li>a workshop with machines for making things</li><li>labs for robotics, artificial intelligence and cybersecurity</li><li>a room for design and media</li><li>shared desks</li></ul>
+  <h3>How its main programme works</h3>
+  <p>You train for a month. Some people are then picked for two months of help to build a business. New businesses can get a grant. Others do an internship.</p>
+  <h3>Contact the lab</h3>
+  <p>Look for open courses at <a href="https://www.ghanatechlab.com">ghanatechlab.com</a>. Call <a href="tel:+233548983036">+233 54 898 3036</a> or email <a href="mailto:akwaaba@ghanatechlab.com">akwaaba@ghanatechlab.com</a>.</p>
+  <h2>Ghana Innovation Hub</h2>
+  <Media caption="Visitors at the Ghana Innovation Hub"><Shot name="hub" /></Media>
+  <p>The hub trains people and helps new businesses to grow. For its programmes, ask at the Centre.</p>
+  <h2>Who pays for them</h2>
+  <p>The government set up both hubs through its eTransform project. The World Bank supported it. By September 2022, the two had trained about 12,000 people.</p>
+  <Side section="centre" slot="side" />
+</Gdcl>

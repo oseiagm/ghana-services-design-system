@@ -24,7 +24,7 @@ access:
     - "Do not put a second link or button inside."
     - "Leave the alt text empty if the picture only decorates."
 words:
-  - { good: "Renew a permit", bad: "Read more", why: "Make the title say where it goes." }
+  - { good: "Renew your driver's licence", bad: "Read more", why: "Make the title say where it goes." }
 tokens: [page, border, action, focus, focus-band]
 changes:
   - { date: 2026-12-27, text: "Added a React version." }

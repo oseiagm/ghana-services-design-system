@@ -1,0 +1,23 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { KeyFigures, SideNavigation, Table } from '@gsds/astro';
+import { at, beside, levels } from '../../../../lib/health';
+const count: Record<string, string> = { 'CHPS compound': '7,270', 'Health centre': '1,125', Polyclinic: '65' };
+---
+<Health title="What the ministry does" lede="The ministry makes the plans and the rules for health in Ghana. Its agencies run the hospitals, clinics and services." toc={[{ id: 'vision', label: 'Vision and mission' }, { id: 'duties', label: 'Duties' }, { id: 'system', label: 'How care is organised' }, { id: 'progress', label: 'Progress for children' }]}>
+  <h2 id="vision">Vision and mission</h2>
+  <p>The vision is a healthy population for national development.</p>
+  <p>The mission is to promote health and vitality through access to quality health for all people living in Ghana, using motivated personnel. In this way the ministry also helps the economy, and a local health industry, to grow.</p>
+  <h2 id="duties">Duties</h2>
+  <p>The ministry gets its duties from section 13 of the Civil Service Act, 1993 (PNDCL 327). It:</p>
+  <ul><li>makes health policy</li><li>finds money and other resources for health, and shares them out</li><li>plans for the health workers that Ghana needs</li><li>sets rules for buying health goods and services</li><li>checks how well the Ghana Health Service, teaching hospitals, other agencies and partners are doing.</li></ul>
+  <h2 id="system">How care is organised</h2>
+  <p>Care starts in the community and moves up to specialists.</p>
+  <Table id="system-table" caption="Public clinics near home, 2024" columns={[{ label: 'Type' }, { label: 'Where' }, { label: 'Number', number: true }]} rows={levels.filter((l) => count[l.name]).map((l) => [`${l.name}s`, l.where, count[l.name]])} />
+  <p>District and regional hospitals come next. Teaching hospitals give the most specialised care.</p>
+  <p><a href={at('care/')}>Where to go for care</a></p>
+  <h2 id="progress">Progress for children</h2>
+  <p>Far fewer children die now than in 2003. These are deaths for every 1,000 babies born alive.</p>
+  <KeyFigures figures={[{ value: '40', label: 'before the age of 5', note: '2022. It was 111 in 2003.' }, { value: '28', label: 'in the first year', note: '2022. It was 64 in 2003.' }, { value: '17', label: 'in the first month', note: '2022. It was 43 in 2003.' }]} />
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Health>

@@ -1,0 +1,23 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { FileDownload, SideNavigation, Table } from '@gsds/astro';
+import { about, at, docs } from '../../../../lib/csa';
+---
+<Csa title="The law" lede="The Cybersecurity Act, 2020 (Act 1038) sets up the Authority and makes some acts online a crime." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'covers', label: 'What the Act covers' }, { id: 'crimes', label: 'Online crimes' }, { id: 'duties', label: 'Duties' }, { id: 'change', label: 'Plans to change the law' }]}>
+  <FileDownload title={docs[0]!.title} href={docs[0]!.href} type="PDF" size={docs[0]!.size} pages={docs[0]!.pages} />
+  <h2 id="covers">What the Act covers</h2>
+  <ul><li>The Authority, its Board and a fund for cybersecurity</li><li>Systems that the country depends on</li><li>Response teams, and who must report attacks</li><li>Licences and accreditation</li><li>Protection of children online, and other sexual offences online</li><li>How investigators can get data, with an order from a court</li></ul>
+  <p>Parliament passed the Act on 6 November 2020.</p>
+  <h2 id="crimes">Online crimes</h2>
+  <Table id="offences" caption="Prison terms for some online crimes" columns={[{ label: 'What a person does' }, { label: 'Section' }, { label: 'Time in prison' }]} rows={[
+    ['Makes, shares or keeps an indecent picture of a child', '62', '5 to 10 years, or a fine, or both'], ['Grooms a child online for sexual abuse', '63', '5 to 15 years'], ["Uses a child's details to arrange a meeting for sex", '65', '5 to 15 years'],
+    ['Threatens to share sexual pictures, to get money or sex', '66', '10 to 25 years'], ['Shares a private picture without permission, to hurt someone', '67', '1 to 3 years'], ['Threatens to share a private picture', '68', '1 to 3 years'], ['Breaks into a critical system', '40', '2 to 5 years, or a fine, or both. More if it causes harm'],
+  ]} />
+  <p>This is a summary. Read the Act for the full rules.</p>
+  <h2 id="duties">Duties</h2>
+  <ul><li>An organisation must <a href={at('report/organisations/')}>report an attack within 24 hours</a>.</li><li>A person or company must have <a href={at('licences/')}>a licence</a> to sell cybersecurity services.</li><li>Owners of <a href={at('critical-systems/')}>critical systems</a> must follow extra rules.</li></ul>
+  <h2 id="change">Plans to change the law</h2>
+  <p>In October and November 2025 the Authority asked the public for views on a draft bill to change the Act. The time for comments ended on 14 November 2025.</p>
+  <FileDownload title={docs[3]!.title} href={docs[3]!.href} type="PDF" size={docs[3]!.size} />
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'law/' }))} />
+</Csa>

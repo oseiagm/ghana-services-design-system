@@ -1,0 +1,20 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { SideNavigation, SummaryList } from '@gsds/astro';
+import { at, beside, docs } from '../../../../lib/health';
+const policy = docs.find((d) => d.title.includes('CHPS'))!;
+---
+<Health title="CHPS: care in your community" lede="Community-based Health Planning and Services (CHPS) brings a trained health officer to live and work near you." trail={[{ label: 'Programmes', path: 'programmes/' }]}>
+  <h2>What they can do for you</h2>
+  <ul><li>Care and advice in pregnancy, and family planning.</li><li>Care for newborn babies and children, with vaccines and growth checks.</li><li>First aid for cuts, burns and accidents at home.</li><li>Treatment for fever and other minor illness.</li><li>Advice on food, hygiene and staying healthy.</li><li>Visits to people who missed care or have just left hospital.</li></ul>
+  <p>Some compounds have a midwife. If yours does not, the officer sends you to a place where a trained person can help you give birth.</p>
+  <h2>How it works</h2>
+  <SummaryList rows={[{ label: 'A CHPS zone', value: 'Up to 5,000 people, or about 750 households' }, { label: 'A CHPS compound', value: 'A small clinic, with a home for the officer' }, { label: 'Community health officer', value: 'A trained community health nurse who works in the zone' }, { label: 'Volunteers', value: 'People from the community who help the officer' }, { label: 'Health committee', value: 'Community leaders who guide the work' }]} />
+  <p>Ghana had 7,270 of these services in 2024. They are the first step to care for many people outside the towns.</p>
+  <h2>What it costs</h2>
+  <p>Care at a CHPS compound is free when you get it. That is part of the national policy, and of <a href={at('programmes/free-primary-health-care/')}>free primary health care</a>.</p>
+  <h2>Read the policy</h2>
+  <p><a href={policy.href}>{policy.title}</a> (PDF, {policy.size}, {policy.pages} pages)</p>
+  <p><a href={at('care/')}>Find a CHPS compound near you</a></p>
+  <SideNavigation slot="side" label="In this section" groups={beside('programmes', Astro.url.pathname)} />
+</Health>

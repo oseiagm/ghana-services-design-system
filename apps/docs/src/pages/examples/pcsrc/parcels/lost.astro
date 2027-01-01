@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, Notice, StepList } from '@gsds/astro';
+import { at, contact, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Your parcel is lost" lede="A licensed courier has to be able to trace what it collects. Start there, then claim." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <StepList>
+    <li><h2>Ask the courier to trace it</h2><p>Give the tracking or receipt number. Ask who had the parcel last, where and when.</p></li>
+    <li><h2>Ask for its compensation policy</h2><p>A company must give us this policy when it applies for a licence. It says what the company pays when a parcel is lost or damaged.</p></li>
+    <li><h2>Make a claim in writing</h2><p>Say what was in the parcel and what it was worth. Send a copy of the receipt for the item.</p></li>
+    <li><h2>Complain to us</h2><p>Do this if the courier refuses, or does not answer.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={at('parcels/complain/')} iconEnd="arrow-right">Complain to us</Button></p>
+  <Notice title="Do you think someone stole it?"><p>Go to the police as well. Stealing mail is a crime, and a court can send a person to prison for up to two years.</p></Notice>
+  <h2>How much can you get?</h2>
+  <p>We do not publish a set amount. It depends on the courier's policy, and on what you agreed when you sent the parcel. Call <a href={tel(contact.hotline)}>{contact.hotline}</a> if the courier will not show you its policy.</p>
+  <h2>Did you send it by post?</h2>
+  <p>Ask at the post office first. You can complain to us about Ghana Post in the same way.</p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h2 { font-size: var(--gs-text-lg); }</style>

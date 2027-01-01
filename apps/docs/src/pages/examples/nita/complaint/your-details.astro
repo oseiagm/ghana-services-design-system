@@ -1,0 +1,29 @@
+---
+import Step from '../../../../components/nita/Step.astro';
+import { Button, Radios, TextInput } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+---
+<Step title="How can NITA reply?" back="complaint/what-happened/" step={2}>
+  <form class="gs-stack" action={at('complaint/check/')} data-form>
+    <Radios id="reply" legend="How should NITA reply?" options={[{ value: 'phone', label: 'Phone me' }, { value: 'email', label: 'Email me' }]} />
+    <TextInput id="phone" name="" label="Phone number" hint="For example, 024 000 0000. Needed if you want a call." type="tel" width="medium" autocomplete="off" />
+    <TextInput id="email" name="" label="Email address" hint="Needed if you want an email." type="email" autocomplete="off" />
+    <TextInput id="name" name="" label="Your name (optional)" autocomplete="off" />
+    <Button type="submit">Continue</Button>
+  </form>
+</Step>
+<script>
+  import { parsePhone } from '@gsds/core';
+  import { load, save, showErrors } from '../../../../lib/complaint';
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!; form.noValidate = true;
+  const field = (id: string) => form.querySelector<HTMLInputElement>(`#${id}`)!;
+  const radios = [...form.querySelectorAll<HTMLInputElement>('[type=radio]')];
+  const old = load(); (['phone', 'email', 'name'] as const).forEach((id) => { field(id).value = old[id] ?? ''; }); radios.forEach((r) => { r.checked = r.value === old.reply; });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const reply = radios.find((r) => r.checked)?.value as 'phone' | 'email' | undefined, typed = field('phone').value.trim(), email = field('email').value.trim();
+    const phone = (typed ? parsePhone(typed) : { ok: reply !== 'phone', display: '', message: 'Enter a phone number, so NITA can call you' }) as any;
+    const mail = email ? (/^\S+@\S+\.\S+$/.test(email) ? undefined : 'Enter an email address like name@example.com') : reply === 'email' ? 'Enter an email address, so NITA can reply' : undefined;
+    if (showErrors({ reply: reply ? undefined : 'Choose how NITA should reply', phone: phone.ok ? undefined : phone.message, email: mail })) { save({ reply, phone: phone.display ?? '', email, name: field('name').value.trim() }); location.href = form.action; }
+  });
+</script>

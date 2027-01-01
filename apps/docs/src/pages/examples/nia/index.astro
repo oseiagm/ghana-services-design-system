@@ -1,0 +1,23 @@
+---
+import Nia from '../../../layouts/Nia.astro';
+import Home from '../../../components/nia/Home.astro';
+import { at } from '../../../lib/nia';
+// The choice people really face, with the price beside it.
+const cases = [
+  { need: 'I have never had a card', path: 'first-card/', take: 'For anyone of 15 or older', price: 'Free, or GH₵ 30.00 from age 25' },
+  { need: 'My child needs a card', path: 'first-card/children/', take: 'From the age of 6', price: 'Free' },
+  { need: 'My card is lost, stolen or damaged', path: 'change/replace/', take: 'Go to the police first', price: 'GH₵ 200.00' },
+  { need: 'My details are wrong or have changed', path: 'change/details/', take: 'Tell us within 30 days', price: 'Free, or GH₵ 200.00 with a new card' },
+  { need: 'I registered, but have no card yet', path: 'first-card/collect/', take: 'Do not register again', price: 'Free' },
+  { need: 'I am Ghanaian and live abroad', path: 'abroad/', take: 'Start online', price: 'From US$ 55.00' },
+  { need: 'I am not Ghanaian, but live here', path: 'non-citizens/', take: 'After 90 days in Ghana', price: 'US$ 120.00, for a year' },
+];
+const t = {
+  h1: 'What do you need for your Ghana Card?', intro: 'Choose what fits you. You see what it costs, what to bring and where to go.', go: 'Go on with an online application', cases,
+  hold: { title: 'Dates of birth cannot be changed for now.', text: 'This started on 9 November 2026.', more: 'What this means for you' },
+  office: { title: 'Find an office near you', text: 'There is a district office in almost every part of Ghana. Choose your region to see phone numbers and digital addresses.', label: 'Region', all: 'All regions', button: 'Show offices', premium: 'Centres that are open day and night', alt: 'Three staff of the Authority show a leaflet to a trader at a busy market' },
+  before: { title: 'Before you go', items: [['Pay only the official way', 'Dial *771#, or pay at CalBank. Offices do not take cash. [See all fees](fees/)'], ['Read the printout', 'Check every letter before you sign. A mistake that you find later costs money.'], ['Someone asks for extra money?', 'Do not pay. [Tell us what happened](help/complaints/)']] },
+  copy: { title: 'Nobody may photocopy your card', text: 'Since 9 June 2026, a bank, company or public office must check your fingerprint or face. Looking at your card, or copying it, is no longer allowed.', button: 'Know your rights' },
+};
+---
+<Nia title="Ghana Card" kind="home"><Home at={at} t={t} /></Nia>

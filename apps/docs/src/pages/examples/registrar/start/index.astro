@@ -1,0 +1,16 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Choose from '../_Choose.astro';
+import { Table } from '@gsds/astro';
+import { at, types } from '../../../../lib/registrar';
+---
+<Registrar title="Find your type of business" lede="Answer one or two questions to see how to register. You can also compare every type below.">
+  <Choose />
+  <h2 class="compare">Compare every type</h2>
+  <Table id="types" caption="Who owns it, who pays its debts, and what it costs" columns={[{ label: 'Type' }, { label: 'Owners or members' }, { label: 'If it owes money' }, { label: 'To register' }, { label: 'Each year' }]} rows={types.map((t) => [t.label, t.owners, t.debts, t.fee, t.yearly])} />
+  <h2>Read about each type</h2>
+  <ul class="site-rows">{types.map((t) => <li><h3><a href={at(`start/${t.slug}/`)}>{t.label}</a></h3><p>{t.text}</p></li>)}</ul>
+  <More section="start" slot="side" />
+</Registrar>
+<style>.compare { margin-block-start: var(--gs-space-8); }</style>

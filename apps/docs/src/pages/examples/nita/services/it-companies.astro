@@ -1,0 +1,30 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, Details, Notice, StepList } from '@gsds/astro';
+import { at, company, companyRules, contact, foreign, portal } from '../../../../lib/nita';
+---
+<Nita title="Register an IT company" lede="For companies that supply IT services or equipment to ministries, departments, agencies and assemblies." trail={[{ label: 'Services', path: 'services/' }]} toc={[{ id: 'documents', label: 'Documents you need' }, { id: 'kinds', label: 'What your company does' }, { id: 'apply', label: 'How to apply' }, { id: 'fees', label: 'Fees and waiting times' }]}>
+  <p>Once NITA certifies your company, government bodies can check your certificate before they hire you.</p>
+  <p class="site-go"><Button size="large" href={portal.companies} iconEnd="external">Apply on the NITA portal</Button><a href={at('services/what-you-need/')}>Make a list of what you need</a></p>
+  <h2 id="documents">Documents you need</h2>
+  <ul>{company.map((c) => <li>{c}</li>)}<li>{companyRules}, unless you are a sole proprietor</li></ul>
+  <h3>If your company is from another country</h3>
+  <p>You also need:</p>
+  <ul>{foreign.map((c) => <li>{c}</li>)}</ul>
+  <h2 id="kinds">What your company does</h2>
+  <p>The form asks for your main activity.</p>
+  <Details summary="See the nine activities"><ul><li>Computers and related equipment</li><li>Communication equipment</li><li>Consumer electronics</li><li>Other ICT parts and goods</li><li>Manufacturing ICT equipment</li><li>Business and productivity software, and licences</li><li>IT consultancy and services</li><li>Leasing or renting ICT equipment</li><li>Other ICT services</li></ul></Details>
+  <Notice title="Ask for your category before you pay"><p>The portal lists its prices under 17 categories, with different names from the ones here. Email <a href={`mailto:${contact.email}`}>{contact.email}</a> to find out which one fits your business.</p></Notice>
+  <h2 id="apply">How to apply</h2>
+  <StepList>
+    <li><h3>Create an account</h3><p>Go to the <a href={portal.main}>NITA regulatory portal</a> and sign up.</p></li>
+    <li><h3>Fill in the company form</h3><p>Upload your documents.</p></li>
+    <li><h3>Pay your invoice</h3><p>You are sent to Ghana.Gov to pay. See <a href={at('help/paying/')}>how to pay</a>.</p></li>
+    <li><h3>Wait to hear from NITA</h3><p>NITA contacts your company and issues the certificate.</p></li>
+  </StepList>
+  <h2 id="fees">Fees and waiting times</h2>
+  <p>The portal shows an application fee and a yearly renewal fee. Check the amount there before you pay.</p>
+  <p>Need to know how long checks take, how long a certificate lasts or how to renew it? Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <More section="services" slot="side" />
+</Nita>

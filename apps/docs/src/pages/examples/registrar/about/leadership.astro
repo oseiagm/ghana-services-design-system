@@ -1,0 +1,24 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import { Image } from 'astro:assets';
+import { PersonCard } from '@gsds/astro';
+import { at, people } from '../../../../lib/registrar';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/registrar/people/*.webp', { eager: true });
+const photo = (name: string) => files[`../../../../assets/registrar/people/${name}.webp`].default;
+const [registrar, ...team] = people;
+---
+<Registrar title="Leadership" lede="The Registrar of Companies and the management team." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="first">
+    <Image src={photo(registrar.photo)} alt="" widths={[320, 640]} sizes="(max-width: 40rem) 100vw, 20rem" loading="eager" />
+    <div><h2>{registrar.name}</h2><p class="role">{registrar.role}</p><p>The Registrar took office in March 2025, with a background in law, corporate governance and leading institutions.</p><p>Her priorities are online registration, companies that follow the rules, and insolvency practitioners who help struggling companies recover instead of closing.</p><p><a href={at('news/plans-for-2027/')}>Read her plans for 2027</a></p></div>
+  </div>
+  <h2>Management team</h2>
+  <div class="people">{team.map((p) => <PersonCard name={p.name} role={p.role}><Image slot="photo" src={photo(p.photo)} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 16rem" /></PersonCard>)}</div>
+  <h2>Governing Board</h2>
+  <p>The Board has 11 members, appointed by the President. It sets policy and checks how the Office is run. To ask who sits on the Board, <a href={at('contact/')}>contact the Office</a>.</p>
+</Registrar>
+<style>
+  :global(.prose.text) { max-inline-size: none; } .first { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--gs-space-7); align-items: center; } .first img { inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; } .first > div { display: grid; gap: var(--gs-space-3); } .first > div > * { margin: 0; } .first .role { color: var(--gs-color-text-muted); }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } .people :global(img) { object-position: 50% 15%; }
+  @media (max-width: 40rem) { .first { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-5); } } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-4); } } @media (min-width: 62rem) { .people { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+</style>

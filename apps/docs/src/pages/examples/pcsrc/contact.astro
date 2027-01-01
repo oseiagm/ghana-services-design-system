@@ -1,0 +1,27 @@
+---
+import Pcsrc from '../../../layouts/Pcsrc.astro';
+import { NavigationList, OfficeLocation } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/pcsrc';
+const wa = `https://wa.me/233${contact.whatsapp.replaceAll(' ', '').slice(1)}`;
+---
+<Pcsrc title="Contact" lede="Call, email or come to our office in Accra." feedback={false}>
+  <h2>What is it about?</h2>
+  <NavigationList items={[{ title: 'A parcel that is late, lost, damaged or opened', href: at('parcels/') }, { title: 'A licence for a rider or a company', href: at('licences/') }, { title: 'A courier without a licence', href: at('sending/report/') }, { title: 'Information that we hold', href: at('about/right-to-information/') }]} />
+  <h2>Talk to us</h2>
+  <dl class="ways">
+    <div><dt>Hotline</dt><dd><a href={tel(contact.hotline)}>{contact.hotline}</a></dd><dd>{contact.hours}</dd></div>
+    <div><dt>Office</dt><dd><a href={tel(contact.phone)}>{contact.phone}</a></dd></div>
+    <div><dt>WhatsApp, to register</dt><dd><a href={wa}>{contact.whatsapp}</a></dd></div>
+    <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+    <div><dt>Post</dt><dd>The Executive Secretary, {contact.post}</dd></div>
+  </dl>
+  <OfficeLocation name="Visit" level={2} address={contact.address} near={contact.near} mapHref={contact.map} />
+  <p>We also have <a href={at('about/offices/')}>offices in Kumasi and Tamale</a>.</p>
+  <h2>For the press</h2>
+  <p>Ask for Edwin Nii Yeboah Burgesson, Public Relations Manager. Call the hotline, or email <a href={`mailto:${contact.email}?subject=Press`}>{contact.email}</a>.</p>
+  <h2>Complain about us</h2>
+  <p>Write to the Executive Secretary. Say that the complaint is about our own service, and what went wrong. Tell us how to reach you if you want an answer.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a>. Say which page you were on.</p>
+</Pcsrc>
+<style>.ways { display: grid; margin-block: var(--gs-space-4) var(--gs-space-7); } .ways > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0 var(--gs-space-5); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .ways > div:last-child { border-block-end: 0; } dt { font-weight: 600; } dd { grid-column: 2; margin: 0; } @media (max-width: 40rem) { .ways > div { grid-template-columns: minmax(0, 1fr); } dd { grid-column: 1; } }</style>

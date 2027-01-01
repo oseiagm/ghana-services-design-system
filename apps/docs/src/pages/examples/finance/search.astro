@@ -1,0 +1,6 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/finance';
+---
+<Finance title="Search" feedback={false}><SearchResults index={index} at={at} name="the ministry" tryWords={'"budget" or "debt"'} /></Finance>

@@ -1,0 +1,10 @@
+---
+// Names and amounts in two columns, like a bill.
+interface Props { rows: { label: string; value: string; text?: string }[] }
+---
+<dl class="amounts">{Astro.props.rows.map((r) => <div><dt>{r.label}{r.text && <span>{r.text}</span>}</dt><dd>{r.value}</dd></div>)}</dl>
+<style>
+  .amounts { margin-block: var(--gs-space-4) 0; } .amounts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gs-space-2) var(--gs-space-5); align-items: baseline; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .amounts > div:last-child { border-block-end: 0; }
+  dt { font-weight: 400; } dt > span { display: block; color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } dd { margin: 0; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 24rem) { .amounts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } dd { text-align: start; } }
+</style>

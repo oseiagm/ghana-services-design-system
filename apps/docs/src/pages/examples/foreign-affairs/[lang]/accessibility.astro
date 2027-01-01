@@ -1,0 +1,13 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Accessibility from '../../../../components/site/Accessibility.astro';
+import { media } from '../../../../lib/foreign-affairs';
+import { words } from '../../../../lib/words';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, say } = inLanguage[lang];
+---
+<ForeignAffairs lang={lang} title={words[lang].access.title} lede={words[lang].access.lede}>
+  <Accessibility email={media.email} phone={media.phone} lang={lang}><p>{say(t.accessText)}</p></Accessibility>
+</ForeignAffairs>

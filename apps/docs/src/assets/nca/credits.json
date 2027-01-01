@@ -1,0 +1,131 @@
+{
+  "note": "Pictures from nca.gov.gh, belonging to the National Communications Authority. They are here only to show the example. They are not covered by this repository's licence. Ask the Authority before you use them anywhere else. The large ones were made smaller. Nothing else was changed.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2021/10/cropped-nca-svg-icon.png"
+    },
+    "tower": {
+      "alt": "A phone mast seen from above, with solar panels beside it and people at its foot",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/12/IMG_9427.JPG-2048x1152.webp"
+    },
+    "site-visit": {
+      "alt": "NCA staff and engineers talk beside the fence of a phone mast",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/12/IMG_9428.webp"
+    },
+    "makola": {
+      "alt": "NCA staff in blue shirts speak to traders outside Makola Market",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/11/image.webp"
+    },
+    "market": {
+      "alt": "A crowd of transport workers in orange shirts at a lorry station in Koforidua",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/09/image-5.webp"
+    },
+    "studio": {
+      "alt": "NCA staff speak on air in a radio studio in Koforidua",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/09/image-6.webp"
+    },
+    "lab": {
+      "alt": "A bench of test equipment in the NCA laboratory",
+      "from": "https://nca.gov.gh/wp-content/uploads/2021/01/NCA-_2nd-_RF-lab-copy-e1613129238244.jpg"
+    },
+    "robot": {
+      "alt": "A robot arm that tests the radio energy of phones, in the NCA laboratory",
+      "from": "https://nca.gov.gh/wp-content/uploads/2021/01/NCA-_2nd-_Robot-copy.jpg"
+    },
+    "fianko": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/Rev-DG-scaled.jpg"
+    },
+    "salifu": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/DDGTO-25-scaled.jpg"
+    },
+    "mosore": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/03/EttaWebsite-B-scaled.jpg"
+    },
+    "ampah": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Board-Chair-S.jpg"
+    },
+    "atta-boateng": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Dr-George-Atta-Boateng-S.jpg"
+    },
+    "agyinasare": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Dr-Selaise-Agyinasare-S.jpg"
+    },
+    "asamoah": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Madam-Barbara-Serwaa-Asamoah-S.jpg"
+    },
+    "adjei": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Madam-Golda-S.jpg"
+    },
+    "sukparu": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/01/Deputy-Minister-Scaled.jpg"
+    },
+    "sarpong": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/01/Sarpong-Scaled-2.jpg"
+    },
+    "ibrahim": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/08/Alhaji-Abdul-Rauf-Ibrahim-Tanko.webp"
+    },
+    "gyeke-dako": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2026/08/Prof-Agyapomaa-Gyeke-Dako.webp"
+    },
+    "badu": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2024/04/Mrs.-Nana-Defie-Badu-Director-Consumer-and-Corporate-Affairs-b.jpg"
+    },
+    "odoom": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/DAdmin-2.jpg"
+    },
+    "pelpuo": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2024/04/Mrs.-Rahmata-Issahaq-Pelpuo-Director-Regional-Operations.jpg"
+    },
+    "amoah-wilson": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/DHR-5.jpg"
+    },
+    "nartey": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Mr-Nartey-25.jpg"
+    },
+    "baah-acheamfuor": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2024/04/Mr.-Kwame-Baah-Acheamfuor-Director-International-Relations.jpg"
+    },
+    "iddrisu": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2024/08/Abdul-Majeed-Iddrisu-Director-IT.jpg"
+    },
+    "apaya": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/DLegal-1.jpg"
+    },
+    "oduro-nimo": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/02/DAudit-1.jpg"
+    },
+    "egya-ansah": {
+      "alt": "",
+      "from": "https://nca.gov.gh/wp-content/uploads/2025/10/Ken-Mgt-2025-b.jpg"
+    }
+  },
+  "lists": {
+    "src/lib/nca-radio.json": "https://nca.gov.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+    "src/lib/nca-tv.json": "https://nca.gov.gh/wp-content/uploads/2026/08/Authorised-TV-Station-Q2-2026.pdf",
+    "src/lib/nca-tests.json": "https://nca.gov.gh/wp-content/uploads/2026/12/Quality-of-Service-Test-Results-for-Q3-2026.pdf"
+  }
+}

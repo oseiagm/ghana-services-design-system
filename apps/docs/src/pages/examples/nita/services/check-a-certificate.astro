@@ -1,0 +1,19 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, StepList } from '@gsds/astro';
+import { contact, portal } from '../../../../lib/nita';
+---
+<Nita title="Check a certificate" lede="Before you hire an IT professional or company, make sure their NITA certificate is real and still valid." trail={[{ label: 'Services', path: 'services/' }]}>
+  <p>You do not need an account.</p>
+  <p class="site-go"><Button size="large" href={portal.check} iconEnd="external">Check on the NITA portal</Button></p>
+  <h2>How to check</h2>
+  <StepList>
+    <li><h3>Ask for the certificate</h3><p>You can search with its number, the person's name or the company's name. If it has a QR code, you can scan that.</p></li>
+    <li><h3>Search or scan on the portal</h3><p>The result shows straight away.</p></li>
+    <li><h3>Compare the details</h3><p>Make sure the result matches the person or company you are dealing with.</p></li>
+  </StepList>
+  <h2>If the result is not clear</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a> with the certificate number. Wait for an answer before you rely on the certificate.</p>
+  <More section="services" slot="side" />
+</Nita>

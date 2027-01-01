@@ -1,0 +1,25 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { NavigationList } from '@gsds/astro';
+import { at, called, committees, members, profile, type Committee } from '../../../../lib/parliament';
+export const getStaticPaths = () => committees.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+const { c } = Astro.props as { c: Committee };
+const who = (seat: string) => { const m = members.find((x) => x.seat === seat); return m ? { name: m.name, href: profile(m) } : { name: 'Rt. Hon. Alban S. K. Bagbin', href: at('members/speaker/') }; };
+const party = (seat: string) => members.find((m) => m.seat === seat)?.party ?? 'The Speaker';
+const officers = c.seats.filter((s) => s[1] !== 'Member'), others = c.seats.filter((s) => s[1] === 'Member');
+const kinds = { Select: 'A select committee follows one subject. It studies the bills about it, and can look into the ministries and agencies that deal with it.', Standing: 'A standing committee does work that the House always needs.', Special: 'The Speaker may send proposed changes to a bill here, after its Second Reading. The sponsor of the bill, and the Members who proposed changes, can explain them.' } as Record<string, string>;
+const next = committees.filter((x) => x.kind === c.kind && x !== c); const i = next.findIndex((x) => x.name > c.name); const near = [...next.slice(i < 0 ? 0 : i), ...next].slice(0, 4);
+---
+<Parliament title={called(c)} lede={c.does} trail={[{ label: 'Committees', path: 'committees/' }]}>
+  <p>{kinds[c.kind]}</p>
+  <h2>Who leads it</h2>
+  <dl class="gs-summary-list">{officers.map(([seat, role]) => <div><dt>{role}</dt><dd><a href={who(seat).href}>{who(seat).name}</a>, {seat === 'Speaker' ? 'Speaker of Parliament' : `${seat} (${party(seat)})`}</dd></div>)}</dl>
+  <h2>Members</h2>
+  <div class="gs-table-scroll" role="region" aria-labelledby="members" tabindex="0"><table class="gs-table"><caption id="members">{`The other ${others.length} Members`}</caption>
+    <thead><tr><th scope="col">Member</th><th scope="col">Constituency</th><th scope="col">Party</th></tr></thead>
+    <tbody>{others.map(([seat]) => <tr><th scope="row"><a href={who(seat).href}>{who(seat).name}</a></th><td>{seat}</td><td>{party(seat)}</td></tr>)}</tbody></table></div>
+  {c.slug === 'petitions' && <p><a href={at('take-part/petition/')}>How to send a petition</a></p>}
+  {c.kind === 'Select' && <><h2>Have your say</h2><p>When this committee studies a bill, it can ask the public for written views. <a href={at('take-part/memoranda/')}>See how to give yours</a>.</p></>}
+  <div slot="side" class="more"><h2>Other committees</h2><NavigationList items={near.map((x) => ({ title: called(x), href: at(`committees/${x.slug}/`) }))} /><p><a href={at('committees/')}>All committees</a></p></div>
+</Parliament>
+<style>.more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); }</style>

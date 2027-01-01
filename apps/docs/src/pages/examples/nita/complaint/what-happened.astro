@@ -1,0 +1,22 @@
+---
+import Step from '../../../../components/nita/Step.astro';
+import { Button, Textarea } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+---
+<Step title="What happened?" back="complaint/" step={1}>
+  <form class="gs-stack" action={at('complaint/your-details/')} data-form>
+    {/* No names on the fields, so answers never end up in the web address. */}
+    <Textarea id="what" name="" label="Your complaint" hint="Say what happened and when, which service it was about, and any reference number you have. Do not include PINs or passwords." rows={8} maxCharacters={4000} required />
+    <Button type="submit">Continue</Button>
+  </form>
+</Step>
+<script>
+  import { load, save, showErrors } from '../../../../lib/complaint';
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!; form.noValidate = true;
+  const what = form.querySelector<HTMLTextAreaElement>('#what')!;
+  what.value = load().what ?? ''; what.dispatchEvent(new Event('input', { bubbles: true }));
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); const text = what.value.trim();
+    if (showErrors({ what: !text ? 'Say what happened' : text.length > 4000 ? 'Use 4,000 characters or fewer' : undefined })) { save({ what: text }); location.href = form.action; }
+  });
+</script>

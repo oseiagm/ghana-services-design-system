@@ -1,0 +1,10 @@
+---
+// Shows a notice once a forecast has ended. Without JavaScript, the page still says when the forecast was issued and when it ends.
+import { Notice } from '@gsds/astro';
+interface Props { /** When the forecast ends, such as 2027-01-01T18:00:00Z. */ until: string; href: string; /** The words in another language. The text is HTML. */ words?: { title: string; text: string } }
+const { until, href, words } = Astro.props;
+---
+<div data-ended={until} hidden><Notice kind="warning" title={words?.title ?? 'This forecast has ended'} level={2}>{words ? <p set:html={words.text} /> : <p>Do not use it to make plans. <a href={href}>See the newest forecast</a>.</p>}</Notice></div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-ended]')) if (Date.now() > Date.parse(box.dataset.ended!)) box.hidden = false;
+</script>

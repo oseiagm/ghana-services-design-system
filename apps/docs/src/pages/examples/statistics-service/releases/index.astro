@@ -1,0 +1,9 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import { NewsList } from '@gsds/astro';
+import { at, releases } from '../../../../lib/statistics';
+---
+<Statistics title="Releases" lede="New statistics, explained with charts and tables.">
+  <NewsList level={2} items={releases.map((r) => ({ title: r.title, href: at(`releases/${r.slug}/`), date: r.date, kind: r.kind, text: r.text }))} />
+  <p>See <a href={at('calendar/')}>when the next figures come out</a>, or <a href={at('figures/')}>all the main figures</a>.</p>
+</Statistics>

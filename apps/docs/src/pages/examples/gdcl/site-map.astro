@@ -1,0 +1,8 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, centre, programmes, rooms, site, space, stories } from '../../../lib/gdcl';
+---
+<Gdcl title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[{ title: 'Rent space', path: 'space/', links: [...space.slice(1), rooms] }, { title: 'Programmes', path: 'programmes/', links: programmes.slice(1) }, { title: 'The Centre', path: 'centre/', links: centre.slice(1) }, { title: 'About', path: 'about/', links: [...about.slice(1), { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }]} />
+</Gdcl>

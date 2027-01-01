@@ -1,0 +1,26 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Ways from '../../../../components/csa/Ways.astro';
+import { Notice, StepList } from '@gsds/astro';
+import { at, report } from '../../../../lib/csa';
+---
+<Csa title="Report an incident" lede="Tell CERT-GH, the national team for online attacks. Anyone can report.">
+  <h2 id="ways">How to report</h2>
+  <Ways />
+  <Notice kind="danger" title="Is someone in danger now?" level={3}><p>Call <a href="tel:112">112</a> first.</p></Notice>
+  <h2 id="ready">What to have ready</h2>
+  <ul><li>What happened, and when</li><li>Pictures of the messages, with names and phone numbers</li><li>The web address or username</li><li>The payment message, if you sent money</li></ul>
+  <p>Never send us your PIN, your password or a code. We do not need them.</p>
+  <h2 id="what">What you can report</h2>
+  <ul class="kinds"><li>Fraud and scams</li><li>Blackmail</li><li>Private pictures shared without permission</li><li>Online child abuse</li><li>Bullying</li><li>Someone who pretends to be you</li><li>An account that was broken into</li><li>False messages and links</li><li>Ransomware and other harmful software</li><li>False information</li><li>A website that was changed by an attacker</li><li>An online service that was stopped by an attack</li></ul>
+  <p>You can also report something you only suspect, before anyone loses money.</p>
+  <h2 id="next">What happens next</h2>
+  <StepList>
+    <li><h3>A duty officer reads your report</h3><p>They may ask you for more details.</p></li>
+    <li><h3>The team decides how urgent it is</h3><p>They check the report and give it to one person to handle.</p></li>
+    <li><h3>That person works on it</h3><p>They may bring in the police, your bank's regulator, the Data Protection Commission or another team.</p></li>
+  </StepList>
+  <p>In 2024, people contacted the Authority 15,146 times. In most cases they asked for advice before anything went wrong.</p>
+  <p>Do you work for an organisation that was attacked? <a href={at('report/organisations/')}>You must report it within 24 hours</a>.</p>
+</Csa>
+<style>.kinds { columns: 2 16rem; column-gap: var(--gs-space-7); } .kinds li { break-inside: avoid; }</style>

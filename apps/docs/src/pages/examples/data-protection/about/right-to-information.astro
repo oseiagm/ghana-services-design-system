@@ -1,0 +1,19 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Callout, ContactDetails, FileDownload, SideNavigation, StepList } from '@gsds/astro';
+import { about, at, contact, docs } from '../../../../lib/data-protection';
+---
+<DataProtection title="Right to information" lede="You can ask for information that the Commission holds. The Right to Information Act, 2019 (Act 989) gives you this right." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Fill in the form</h3><p>It is at the end of our manual. Say clearly what you want. Use one form for each request.</p><FileDownload title={docs.rti.title} href={docs.rti.href} type="Word" size={docs.rti.size} /></li>
+    <li><h3>Send it to the Information Officer</h3><p>Use the email or postal address on this page. We may call you if something is not clear.</p></li>
+    <li><h3>Get our decision</h3><p>We may give you all of the information, or part of it. We may also pass your request to another office, or refuse. If we refuse, we tell you why and how to ask for a review.</p></li>
+  </StepList>
+  <h2>What it costs</h2>
+  <p>It is free to ask. You may have to pay for copies. We tell you the cost first.</p>
+  <h2>Information Officer</h2>
+  <ContactDetails title="Pearl Gyekye" level={3} phone="025 630 1360" email="pearl.gyekye@dpc.gov.gh" address={`Data Protection Commission, ${contact.post}`} />
+  <Callout title="Do you want to see what another organisation knows about you?"><p>That is a different right. See <a href={at('your-rights/ask/')}>how to ask an organisation</a>.</p></Callout>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/right-to-information/' }))} />
+</DataProtection>

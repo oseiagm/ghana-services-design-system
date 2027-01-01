@@ -1,0 +1,33 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Notice } from '@gsds/astro';
+import { register } from '../../../../lib/interior';
+const lists = [{ id: 'security', title: 'Security companies', one: 'security company', many: 'security companies', rows: register.security }, { id: 'auctioneers', title: 'Auctioneers', one: 'auctioneer', many: 'auctioneers', rows: register.auctioneers }];
+---
+<Interior title="Check a licence" lede="Look up a security company or an auctioneer before you pay them." trail={[{ label: 'Services', path: 'services/' }]} toc={lists.map((l) => ({ id: l.id, label: l.title }))}>
+  <Notice kind="warning" title="These licences ended on 31 December 2026"><p>Everyone here held a licence in 2026. Ask to see the 2027 licence, or call the Ministry on <a href="tel:+233303956558">+233&nbsp;303&nbsp;956&nbsp;558</a>.</p></Notice>
+  <div class="find" data-find hidden><label class="gs-label" for="name">Name of the company or auctioneer</label><input class="gs-input" id="name" type="search" autocomplete="off" /></div>
+  {lists.map((l) => <section data-list data-one={l.one} data-many={l.many}><h2 id={l.id}>{l.title}</h2><p role="status" data-count>{l.rows.length} {l.many}</p><ul class="names" tabindex="0" aria-labelledby={l.id}>{l.rows.map(([name, region]) => <li data-name={name.toLowerCase()}><span>{name}</span><span>{region}</span></li>)}</ul></section>)}
+  <h2>If a name is not here</h2>
+  <p>It may be new, or it may have no licence. Call the Ministry before you sign or pay anything.</p>
+  <More section="services" slot="side" />
+</Interior>
+<style>
+  .find { display: grid; gap: var(--gs-space-2); max-inline-size: 28rem; margin-block-start: var(--gs-space-6); } .find[hidden] { display: none; } section { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-7); }
+  section .names.names { max-block-size: 30rem; overflow: auto; margin: 0; padding: 0; list-style: none; border: 1px solid var(--gs-color-border-control); } .names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--gs-space-5); margin: 0; padding: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .names li:last-child { border-block-end: 0; } .names li:last-child { border: 0; } .names li[hidden] { display: none; } .names span:last-child { color: var(--gs-color-text-muted); } .names:focus-visible { outline: 3px solid var(--gs-color-action); outline-offset: 2px; }
+</style>
+<script>
+  // Shows only the names that match. Without scripts every name shows.
+  const box = document.querySelector<HTMLElement>('[data-find]')!;
+  const input = box.querySelector('input')!;
+  const run = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/);
+    document.querySelectorAll<HTMLElement>('[data-list]').forEach((list) => {
+      let n = 0;
+      list.querySelectorAll<HTMLElement>('[data-name]').forEach((row) => { row.hidden = !words.every((w) => row.dataset.name!.includes(w)); if (!row.hidden) n++; });
+      list.querySelector('[data-count]')!.textContent = `${n || 'No'} ${n === 1 ? list.dataset.one : list.dataset.many}`;
+    });
+  };
+  box.hidden = false; input.addEventListener('input', run);
+</script>

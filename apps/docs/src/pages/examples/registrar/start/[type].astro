@@ -1,0 +1,37 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Notice, StepList, SummaryList } from '@gsds/astro';
+import { at, contact, paper, types, type Type } from '../../../../lib/registrar';
+export const getStaticPaths = () => types.map((t) => ({ params: { type: t.slug }, props: { t } }));
+const { t } = Astro.props as { t: Type };
+const company = /^(limited|unlimited)/.test(t.slug);
+---
+<Registrar title={t.title} lede={t.lede} trail={[{ label: 'Start a business', path: 'start/' }]}>
+  <h2>Is this right for you?</h2>
+  <ul>{t.suits.map((s) => <li>{s}</li>)}</ul>
+  <p>Not sure? <a href={at('start/')}>Answer a question or two to find your type</a>.</p>
+  {t.rules && <><h2>What to know first</h2><ul>{t.rules.map((s) => <li>{s}</li>)}</ul></>}
+  {t.slug === 'sole-proprietor' && <Notice title="Register soon after you start"><p>The law gives you 14 days from the day you start trading.</p></Notice>}
+  <h2>What you need</h2>
+  <ul>{t.bring.map((s) => <li>{s}</li>)}</ul>
+  {t.forms.length > 0 ? <Papers papers={t.forms.map(paper)} /> : <p>You cannot download this form. Buy it at an office, or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask for a copy.</p>}
+  <h2>How to register</h2>
+  <StepList>{t.steps.map((s, i) => <li><h3>{s.title}</h3><p>{s.text}{i === 0 && s.title === 'Choose a name' && <> <a href={at('start/choose-a-name/')}>See the rules for names</a>.</>}</p></li>)}</StepList>
+  <h2>What it costs</h2>
+  <SummaryList rows={t.costs} />
+  <p>Fees are not refunded. {t.costs.some((c) => c.label.startsWith('Fast')) && <><a href={at('fast-service/')}>Find out about fast service</a>.</>}</p>
+  <h2>What you get</h2>
+  <ul>{t.get.map((s) => <li>{s}</li>)}</ul>
+  <h2>After you register</h2>
+  <ul>{t.after.map((s) => <li>{s}</li>)}</ul>
+  <ul class="site-rows">
+    {company && <li><h3><a href={at('run/annual-returns/')}>File annual returns</a></h3><p>What to send, and what happens if you are late.</p></li>}
+    {company && <li><h3><a href={at('run/beneficial-owners/')}>Report beneficial owners</a></h3><p>Who you have to tell the Registrar about.</p></li>}
+    {company && <li><h3><a href={at('start/foreign-owners/')}>Owners from other countries</a></h3><p>How much capital foreign owners need.</p></li>}
+    {!company && !/external|professional/.test(t.slug) && <li><h3><a href={at('run/renew/')}>Renew each year</a></h3><p>Dial *222# on any phone, or go to an office.</p></li>}
+    <li><h3><a href={at('offices/')}>Find an office</a></h3><p>Where to hand in your papers.</p></li>
+  </ul>
+  <More section="start" slot="side" />
+</Registrar>

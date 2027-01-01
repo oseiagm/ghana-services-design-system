@@ -1,0 +1,20 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Callout, NavigationList } from '@gsds/astro';
+import { at, contact, licences, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Licences" lede="Everyone who delivers letters or parcels for money needs a licence from us. It is the law.">
+  <h2>Start here</h2>
+  <NavigationList items={[{ title: 'I ride or cycle', href: at('licences/riders/'), text: 'You deliver by motorbike, tricycle or bicycle, for yourself, a company or an app.' }, { title: 'I run a company', href: at('licences/companies/'), text: 'You have a courier, delivery or logistics company that is registered in Ghana.' }]} />
+  <h2>Who can have one</h2>
+  <ul><li>A citizen of Ghana</li><li>A company that is registered in Ghana</li><li>A partnership that is registered in Ghana</li></ul>
+  <h2>How long it takes</h2>
+  <p>We tell you within 5 working days that we have your application. We then have 60 days to give you an answer in writing.</p>
+  <h2>How long it lasts</h2>
+  <p>Your licence says when it ends. You also pay every year to keep it. If you do not use it within six months, it ends.</p>
+  <h2>More about licences</h2>
+  <ul class="site-rows">{licences.slice(3).map((l) => <li><h3><a href={at(l.path)}>{l.label}</a></h3><p>{l.text}</p></li>)}</ul>
+  <Callout title="Not sure what you need?"><p>Call <a href={tel(contact.hotline)}>{contact.hotline}</a>, {contact.hours}.</p></Callout>
+  <Side section="licences" slot="side" />
+</Pcsrc>

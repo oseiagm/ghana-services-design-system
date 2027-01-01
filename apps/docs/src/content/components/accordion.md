@@ -25,8 +25,9 @@ access:
     - "Use heading levels that follow the rest of the page."
 words:
   - { good: "How long does it take?", bad: "Timelines", why: "Use the question people have." }
-tokens: [action, action-subtle, border-control, focus, focus-band]
+tokens: [action, action-subtle, border, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Lines now only separate the rows. There is none on top or after the last row." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

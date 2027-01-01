@@ -1,0 +1,25 @@
+---
+// Every festival, by the month it starts in.
+import Tourism from '../../layouts/Tourism.astro';
+import Shot from './Shot.astro';
+import { Callout } from '@gsds/astro';
+import { festivals, months } from '../../lib/tourism';
+import { atIn, say, wordsIn, type Tongue } from '../../lib/tourism-words';
+interface Props { lang?: Tongue }
+const { lang = 'en' } = Astro.props;
+const t = wordsIn(lang), at = atIn(lang);
+const f = t.festivals, comma = lang === 'zh' ? '，' : ', ', stop = lang === 'zh' ? '。' : '. ';
+const all = festivals.map((x) => ({ id: x.id, months: x.months, photo: x.photo, region: t.regions[x.region], ...t.festivalsText[x.id] }));
+const groups = [...months.map((m, i) => ({ id: m.toLowerCase(), title: t.months[i], items: all.filter((x) => x.months[0] === i + 1) })), { id: 'moves', title: f.moves, items: all.filter((x) => !x.months.length) }].filter((g) => g.items.length);
+---
+<Tourism lang={lang} title={f.label} lede={f.lede} toc={groups.map((g) => ({ id: g.id, label: g.title }))}>
+  <Callout title={f.check} level={2}><p set:html={say(lang, f.checkText)} /></Callout>
+  {groups.map((g) => <section><h2 id={g.id}>{g.title}</h2>{g.id === 'moves' && <p>{f.movesText}</p>}<ul>{g.items.map((x) => <li class:list={[x.photo && 'pictured']}>
+    {x.photo && <div class="image"><Shot lang={lang} name={x.photo} quiet sizes="(max-width: 40rem) 100vw, 15rem" /></div>}
+    <div><h3>{x.page ? <a href={at(`festivals/${x.id}/`)}>{x.name}</a> : x.name}</h3><p class="when">{x.when}{stop}{x.where}{comma}{x.region}</p><p>{x.text}</p></div>
+  </li>)}</ul></section>)}
+</Tourism>
+<style>
+  section { margin-block-start: var(--gs-space-8); } h2 { padding-block-end: var(--gs-space-2); border-block-end: 2px solid var(--gs-color-text); } section > p { margin-block-start: var(--gs-space-3); } ul { margin: 0; padding: 0; list-style: none; } li { position: relative; margin: 0; padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); } li:last-child { border-block-end: 0; } .pictured { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--gs-space-5); } .image { aspect-ratio: 3 / 2; overflow: hidden; }
+  li > div:last-child { display: grid; align-content: start; gap: var(--gs-space-1); } h3 { margin: 0; font-size: var(--gs-text-lg); } li p { margin: 0; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } h3 a::after { content: ""; position: absolute; inset: 0; } @media (max-width: 40rem) { .pictured { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-3); } .image { aspect-ratio: 16 / 9; } }
+</style>

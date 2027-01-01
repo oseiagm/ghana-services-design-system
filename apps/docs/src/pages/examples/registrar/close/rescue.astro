@@ -1,0 +1,20 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../../lib/registrar';
+---
+<Registrar title="Get help for a company in trouble" lede="A company that cannot pay its bills today may still have a future. The law gives it time and expert help." trail={[{ label: 'Close a business', path: 'close/' }]}>
+  <h2>How it works</h2>
+  <p>This is called administration and restructuring. It comes from the Corporate Insolvency and Restructuring Act, 2020 (Act 1015).</p>
+  <ul><li>An insolvency practitioner runs the company for a time.</li><li>People the company owes have to wait. They cannot act against it while this lasts.</li><li>The practitioner writes a plan that should give creditors and shareholders a better result than closing.</li><li>If it works, the company carries on. If not, it can move to <a href={at('close/company/#cannot')}>official liquidation</a>.</li></ul>
+  <h2>Is it right for your company?</h2>
+  <p>It is for companies that are in difficulty, but have a real chance to recover. The sooner you ask, the more choices you have.</p>
+  <h2>Find an insolvency practitioner</h2>
+  <p>Only people licensed by the Registrar can do this work. The Registrar keeps a list, checks how they behave and can suspend or remove them.</p>
+  <p>Ask for the list by email at <a href={`mailto:${contact.email}`}>{contact.email}</a>, or call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>.</p>
+  <h2>Become an insolvency practitioner</h2>
+  <SummaryList rows={[{ label: 'Register', value: 'GH₵ 4,000.00' }, { label: 'Renew your licence', value: 'GH₵ 2,000.00' }]} />
+  <p>Ask the Office what you need to apply.</p>
+  <More section="close" slot="side" />
+</Registrar>

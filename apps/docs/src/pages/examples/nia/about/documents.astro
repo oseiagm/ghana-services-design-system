@@ -1,0 +1,12 @@
+---
+import { FileDownload } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, files } from '../../../../lib/nia';
+---
+<Nia title="Forms and reports" lede="Forms to download, the official fees and the annual reports." trail={[{ label: 'About', path: 'about/' }]}>
+  {files.map((g) => <><h2>{g.title}</h2><div class="files">{g.items.map((f) => <FileDownload title={f.title} href={f.href} type="PDF" size={f.size} />)}</div></>)}
+  <p>Are you looking for something else? <a href={at('about/right-to-information/')}>Ask for a document</a>, or <a href={at('about/laws/')}>read the laws</a>.</p>
+  <Side section="about" slot="side" />
+</Nia>
+<style>.files { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-4); } .files + :global(p) { margin-block-start: var(--gs-space-6); }</style>

@@ -1,0 +1,17 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { Button, NavigationList } from '@gsds/astro';
+import { at, business, businesses, portal } from '../../../../lib/tourism';
+---
+<Tourism title="Licences for tourism businesses" lede="If you host, feed, guide or drive visitors, you need a licence from the Authority.">
+  <p>Customers can check your licence online. If you work without one, the Authority can close your business.</p>
+  <p class="site-go"><Button href={at('business/how-to-apply/')}>How to get a licence</Button><a href={portal}>Sign in to the licence portal</a></p>
+  <h2>What kind of business do you run?</h2>
+  <p>Each kind has its own list of papers.</p>
+  <ul class="site-rows">{businesses.map((b) => <li><h3><a href={at(`business/${b.slug}/`)}>{b.name}</a></h3><p>{b.text}</p></li>)}</ul>
+  <h2>Once you have a licence</h2>
+  <ul><li>You are listed in the Authority's directory of licensed businesses.</li><li>The Authority can promote you, and send visitors to you.</li><li>You can join training and meet other businesses.</li></ul>
+  <NavigationList items={business.slice(1).map((b) => ({ title: b.label, text: b.text, href: at(b.path) }))} />
+  <Side section="business" slot="side" />
+</Tourism>

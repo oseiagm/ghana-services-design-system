@@ -1,0 +1,24 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { Button, StepList, SummaryList } from '@gsds/astro';
+import { at, coders } from '../../../../lib/gifec';
+---
+<Gifec title="One Million Coders" lede="Free courses in digital skills and coding, for Ghanaians who want a job, a better business or a new start." trail={[{ label: 'Learn', path: 'learn/' }]}>
+  <SummaryList rows={[{ label: 'Price', value: 'Free' }, { label: 'Who can join', value: 'Ghanaians with a Ghana Card' }, { label: 'Levels', value: 'Beginner, intermediate and advanced' }, { label: 'Courses', value: 'They include cybersecurity, data analysis and AI' }, { label: 'How you learn', value: 'At a centre, in a live online class, or online at your own speed' }]} />
+  <h2>How to join</h2>
+  <StepList>
+    <li><h3>Have your Ghana Card ready</h3><p>You need it to sign up.</p></li>
+    <li><h3>Sign up on the programme's website</h3><p>It is free. Do not pay anyone to register you.</p><p><Button href={coders.site} iconEnd="arrow-right">Go to One Million Coders</Button></p></li>
+    <li><h3>Choose a course, and a way to learn</h3><p>Pick a centre close to you, or learn online.</p></li>
+    <li><h3>Finish all three levels</h3><p>Employers increasingly look for the advanced skills.</p></li>
+  </StepList>
+  <h2>If you are at university</h2>
+  <p>Eleven universities have agreed to count the programme's certificates in their own courses. They include the University of Ghana, KNUST, the University of Cape Coast, UENR and GCTU. Ask your department how it works there.</p>
+  <h2>What GIFEC does</h2>
+  <p>The Ministry of Communication, Digital Technology and Innovations runs the programme. GIFEC gives it laptops, ICT centres and equipment.</p>
+  <h2>Get help to sign up</h2>
+  <p>Email <a href={`mailto:${coders.email}`}>{coders.email}</a> or call <a href={`tel:+233${coders.phone.replaceAll(' ', '').slice(1)}`}>{coders.phone}</a>.</p>
+  <p>No computer or internet? <a href={at('centres/')}>Find a community ICT centre</a>.</p>
+  <More section="learn" slot="side" />
+</Gifec>

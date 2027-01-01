@@ -1,0 +1,10 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import { OfficeLocation } from '@gsds/astro';
+import { at, centres, tel } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="Our centres" lede="Learn with us in Accra, Sunyani or Bolgatanga.">
+  <div class="places">{centres.map((c) => <section><OfficeLocation name={c.town} level={2} address={c.address} near={c.near} digitalAddress={c.digitalAddress} mapHref={`https://ghanapostgps.com/map/?search=${c.digitalAddress}`} /><p>{c.text}</p><p>Call <a href={tel(c.phone)}>{c.phone}</a></p>{c.slug !== 'accra' && <p><a href={at(`centres/${c.slug}/`)}>More about {c.town}</a></p>}</section>)}</div>
+  <p>Not every course runs at every centre. Call the centre before you choose.</p>
+</AitiKace>
+<style>:global(.prose.text) { max-inline-size: none; } .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--gs-space-7); margin-block-end: var(--gs-space-6); } section { display: grid; align-content: start; gap: var(--gs-space-3); } section > :global(*) { margin: 0; }</style>

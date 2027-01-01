@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/nita/credits.json';
+interface Props { name: keyof typeof credits.pictures; sizes: string; eager?: boolean; position?: string; alt?: string }
+const { name, sizes, eager, position = 'center', alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/nita/*.{webp,png}', { eager: true });
+const file = Object.entries(files).find(([path]) => path.includes(`/${name}.`))![1].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600].filter((w) => w <= file.width)} sizes={sizes} quality={72}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'nita-picture' }} style={`object-position:${position}`} />
+<style is:global>.nita-picture { display: block; block-size: 100%; } .nita-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

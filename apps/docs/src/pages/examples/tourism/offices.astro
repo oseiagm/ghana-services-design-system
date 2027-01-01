@@ -1,0 +1,28 @@
+---
+import Tourism from '../../../layouts/Tourism.astro';
+import { OfficeLocation, Select } from '@gsds/astro';
+import { contact, offices, regions, tel } from '../../../lib/tourism';
+const none = regions.filter((r) => !offices.some((o) => o.region === r));
+---
+<Tourism title="Offices" lede="The head office in Accra, and offices in the regions.">
+  <OfficeLocation name="Head office" address={contact.address} near={contact.near} hours={contact.hours} level={2}><p>Call <a href={tel(contact.phone)}>{contact.phone}</a></p></OfficeLocation>
+  <h2>Offices in the regions</h2>
+  <form data-region-form hidden><Select id="region" label="Region" placeholder="All regions" options={regions} /></form>
+  <p role="status" class="visually" data-said></p>
+  <ul class="offices">{offices.map((o) => <li data-region={o.region}><OfficeLocation name={`${o.town}, ${o.region}`} address={o.address} digitalAddress={o.digital} hours={o.hours} level={3}><p>Call {o.phone.map((n, i) => <>{i > 0 && ' or '}<a href={tel(n)}>{n}</a></>)}</p></OfficeLocation></li>)}</ul>
+  <div data-none>
+    <h2>Other regions</h2>
+    <p>For {none.slice(0, -1).join(', ')} and {none.at(-1)}, call the contact centre on <a href={tel(contact.centre[0])}>{contact.centre[0]}</a>. It will tell you which office to use.</p>
+  </div>
+</Tourism>
+<style>form { max-inline-size: 20rem; margin-block-end: var(--gs-space-6); } form[hidden] { display: none; } .visually:empty { display: none; } ul.offices.offices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-6); margin: 0; padding: 0; list-style: none; } .offices.offices > li { margin: 0; min-inline-size: 0; } .offices.offices > li[hidden] { display: none; } [data-none] { margin-block-start: var(--gs-space-8); } [data-none] p { margin-block-start: var(--gs-space-3); }</style>
+<script>
+  // Keeps the offices of one region.
+  const form = document.querySelector<HTMLFormElement>('[data-region-form]')!, region = form.querySelector('select')!, rows = [...document.querySelectorAll<HTMLElement>('[data-region]')];
+  form.hidden = false; form.addEventListener('submit', (event) => event.preventDefault());
+  region.addEventListener('change', () => {
+    rows.forEach((r) => { r.hidden = !!region.value && r.dataset.region !== region.value; });
+    const n = rows.filter((r) => !r.hidden).length;
+    document.querySelector('[data-said]')!.textContent = !region.value ? '' : n ? `${n} ${n === 1 ? 'office' : 'offices'} in ${region.value}` : `Call the contact centre to find the office for ${region.value}.`;
+  });
+</script>

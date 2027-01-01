@@ -1,0 +1,13 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Notice } from '@gsds/astro';
+---
+<AitiKace title="The draft Bill" lede="The Centre does not have an Act of its own. In October 2025 we published a draft of one." trail={[{ label: 'About', path: 'about/' }]}>
+  <Notice title="This is not law"><p>The Kofi Annan Centre of Excellence in ICT Bill, 2025 is a draft. We have not said if it has gone to Parliament.</p></Notice>
+  <h2>What it would change</h2>
+  <ul class="site-rows"><li><h3>The Centre would be set up by law</h3><p>It would do research, teach and give advice on technology. Sections 1 to 3.</p></li><li><h3>It would lead public research on ICT</h3><p>It would bring this work together, and manage the money for it. Section 4.</p></li><li><h3>Public offices would ask us first</h3><p>Before they pay for ICT training, they would have to speak to the Centre. If we can do it, they would buy it from us. Section 5.</p></li><li><h3>Research projects would need our agreement</h3><p>A public office would need a "no objection" from us before it asks for public money. We would have 30 days to answer. Sections 6 to 8.</p></li><li><h3>The President would appoint the board</h3><p>At least three members would be women. The centres in Bolgatanga and Sunyani would continue. Sections 9 to 22.</p></li></ul>
+  <p>The rest covers money, regulations and the change to the new law.</p>
+  <p><a href="https://gi-kace.gov.gh/about/legislation/">Read about the Bill on gi-kace.gov.gh</a>, where you can get the full text.</p>
+  <Side section="about" slot="side" />
+</AitiKace>

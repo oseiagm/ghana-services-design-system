@@ -1,0 +1,17 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { Callout, SideNavigation, StepList } from '@gsds/astro';
+import { at, rights, type Right } from '../../../../lib/data-protection';
+export const getStaticPaths = () => rights.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+const { r } = Astro.props as { r: Right };
+---
+<DataProtection title={r.label} lede={r.lede} trail={[{ label: 'Your rights', path: 'your-rights/' }]}>
+  <h2>What to do</h2>
+  <StepList>{r.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</StepList>
+  {r.letter && <Callout title="What to put in your letter"><ul>{r.letter.map((l) => <li>{l}</li>)}</ul></Callout>}
+  {r.know.map((k) => <><h2>{k.title}</h2><ul>{k.list.map((l) => <li>{l}</li>)}</ul></>)}
+  <p><a href={at('complain/')}>How to complain to the Commission</a></p>
+  <p class="from">{r.section} of the <a href={at('law/')}>Data Protection Act, 2012 (Act 843)</a></p>
+  <SideNavigation slot="side" label="Your rights" items={[{ label: 'All your rights', href: at('your-rights/') }, ...rights.map((x) => ({ label: x.label, href: at(`your-rights/${x.slug}/`), current: x === r }))]} />
+</DataProtection>
+<style>.from { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

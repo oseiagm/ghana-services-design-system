@@ -1,0 +1,10 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Table } from '@gsds/astro';
+import past from '../../../../assets/interior/ministers.json';
+---
+<Interior title="Past ministers" lede="Everyone who has led the Ministry since March 1957, with the latest first." trail={[{ label: 'About', path: 'about/' }]}>
+  <Table id="past" caption="Ministers, secretaries and commissioners for the Interior" columns={[{ label: 'Name' }, { label: 'Post' }, { label: 'Time in office' }]} rows={(past as string[][]).map(([n, p, t]) => [n, p.replace('Ag.', 'Acting'), t.replace('21th', '21st')])} />
+  <More section="about" slot="side" />
+</Interior>

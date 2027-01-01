@@ -1,0 +1,16 @@
+---
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import { at, gazettes, laws } from '../../../../lib/nia';
+---
+<Nia title="Laws" lede="The laws behind the Ghana Card." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>Acts and regulations</h2>
+  <ul class="site-rows">{laws.map((l) => <li><h3><a href={l.href}>{l.title} (PDF)</a></h3><p>{l.text}</p></li>)}</ul>
+  <h2>Notices in the Gazette</h2>
+  <ul class="site-rows">{gazettes.map((g) => <li><a href={g.href}>{g.title} (PDF)</a></li>)}</ul>
+  <h2>What the law asks of you</h2>
+  <ul><li>Give true details when you register.</li><li>Register only once.</li><li>Tell NIA within 30 days when your details change.</li><li>Use the Ghana Card when you have to prove who you are. <a href={at('card/')}>See when</a>.</li></ul>
+  <h2>What the law gives you</h2>
+  <ul><li>Your details are protected, also by the Data Protection Act, 2012 (Act 843).</li><li>You can have mistakes corrected.</li><li><a href={at('card/checks/')}>Nobody may copy your card</a> to check who you are.</li></ul>
+  <Side section="about" slot="side" />
+</Nia>

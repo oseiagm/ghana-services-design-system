@@ -1,0 +1,20 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { at, countries } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="What we do" lede="We speak for Ghana in the world, and look after Ghanaians abroad." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>For people</h2>
+  <ul><li>We issue <a href={at('passports/')}>passports</a>, in Ghana and abroad.</li><li>We <a href={at('documents/legalise/')}>legalise documents</a> for use in other countries.</li><li>We <a href={at('abroad/')}>help Ghanaians abroad</a> who are in danger or in trouble.</li><li>With the Ghana Immigration Service, we give <a href={at('visit/')}>visas</a> to visitors.</li></ul>
+  <h2>For Ghana</h2>
+  <ul><li>We build ties with other countries, and sign agreements on trade, work and travel.</li><li>We represent Ghana at the United Nations and the African Union.</li><li>We lead Ghana's call for the return of cultural treasures, and for justice for the slave trade.</li></ul>
+  <p>Ghana does not take sides between the great powers. This is called a non-aligned foreign policy.</p>
+  <h2>Around the world</h2>
+  <p>You can find Ghanaian embassies, high commissions and consulates in {countries.length} countries. A high commission does the same work as an embassy, in a country of the Commonwealth. A consulate helps people in one city or area.</p>
+  <p><a href={at('missions/')}>Find an embassy</a></p>
+  <h2>At the United Nations</h2>
+  <p>Ghana joined the United Nations on 8 March 1957, two days after independence. Ghanaian women and men serve as peacekeepers in many parts of the world. Ghana is a member of <a href={at('news/human-rights-council/')}>the Human Rights Council</a> until the end of 2029.</p>
+  <h2>Who leads the Ministry</h2>
+  <p>Hon. Samuel Okudzeto Ablakwa is the Minister for Foreign Affairs. Hon. James Gyakye Quayson is the Deputy Minister. <a href={at('about/ministers/')}>Read about the ministers</a>.</p>
+  <Side section="about" slot="side" />
+</ForeignAffairs>

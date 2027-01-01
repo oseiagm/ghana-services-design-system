@@ -1,0 +1,17 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { SideNavigation } from '@gsds/astro';
+import { advice, at } from '../../../../lib/csa';
+---
+<Csa title="Advice for government offices" lede="A weak point in one office can stop a service for everyone." trail={[{ label: 'Advice', path: 'advice/' }]}>
+  <h2>When someone pretends to be an official</h2>
+  <p>Criminals copy the name, picture and posts of a minister or a director. Then they offer jobs for money.</p>
+  <ul><li>Get the blue check mark for official accounts.</li><li>Search for false accounts often, and report them to the app.</li><li>Tell the public which accounts are real. Say that no one pays for a job.</li><li>Report each false account to us on <a href="tel:292">292</a>.</li></ul>
+  <h2>Keep software up to date</h2>
+  <ul><li>Use versions that the maker still supports, and install security updates quickly.</li><li>Run antivirus software on every computer.</li><li>Watch your network for signs of an attack.</li><li>Stop an attacker who gets into one computer from reaching the others.</li><li>Look at your plan for incidents often.</li></ul>
+  <h2>Choose the right provider</h2>
+  <p>Check that a cybersecurity company has a licence, and the right tier, before you sign. In August 2026 a government office was <a href={at('news/registrar-penalty/')}>fined GH₵ 240,000</a> over an unlicensed company.</p>
+  <h2>After an attack</h2>
+  <p>Tell the Security Operations Centre of the National Information Technology Agency, or CERT-GH, within 24 hours. <a href={at('report/organisations/')}>How to report an attack</a></p>
+  <SideNavigation slot="side" label="Advice" items={advice.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'advice/government/' }))} />
+</Csa>

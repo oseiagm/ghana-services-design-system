@@ -1,0 +1,20 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Button, OfficeLocation } from '@gsds/astro';
+import { at, centres, contact, tel } from '../../../../lib/aiti-kace';
+const c = centres[2]!;
+---
+<AitiKace title="Bolgatanga" lede="The Ghana Centre for Free and Open Source Resource and Research makes software for public offices." trail={[{ label: 'Centres', path: 'centres/' }]}>
+  <h2>Learn in Bolgatanga</h2>
+  <p>Call to ask which courses start next.</p><p class="site-go"><Button href={tel(c.phone)} icon="phone">Call {c.phone}</Button><a href={at('courses/')}>See all courses</a></p>
+  <h2>What the centre does</h2>
+  <p>It opened in 2018 to help government use open source software. This is software that anyone can use, study and change.</p>
+  <p>The team made NOSS, Ghana's first GNU/Linux operating system. <a href={at('research/projects/')}>See what else we have built</a>.</p>
+  <h2>Help for public offices</h2>
+  <ul><li>Work out what a digital service needs</li><li>Build software</li><li>Bring technology into daily work</li><li>Connect systems that do not talk to each other</li></ul>
+  <h2>Who to ask for</h2><p>Christian Danso is the manager.</p>
+  <OfficeLocation name="Find us" level={2} address={c.address} near={c.near} digitalAddress={c.digitalAddress} mapHref={`https://ghanapostgps.com/map/?search=${c.digitalAddress}`} />
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+  <Side section="centres" slot="side" />
+</AitiKace>

@@ -1,0 +1,11 @@
+---
+import Parliament from '../../../layouts/Parliament.astro';
+import { at } from '../../../lib/parliament';
+---
+<Parliament title="Disclaimer" lede="How you can use what is on this website.">
+  <h2>Copying and sharing</h2><p>You can read, download, print and share what is here, for information and not to make money. Parliament keeps all its other rights.</p>
+  <h2>This is not legal advice</h2><p>The website is for information only. If you have a legal problem, talk to a lawyer before you decide what to do.</p>
+  <h2>Mistakes and changes</h2><p>We try to keep everything correct, but we cannot promise that it always is. Things may change after we publish them. Parliament is not responsible for loss or damage that comes from using this website.</p>
+  <h2>Other websites</h2><p>Some links go to websites that Parliament does not run. A link does not mean that Parliament approves of what is there.</p>
+  <p>If you see a mistake, <a href={at('contact/')}>tell us</a>.</p>
+</Parliament>

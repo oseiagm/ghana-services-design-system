@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import { KeyFigures } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Side from '../../../../components/nia/Side.astro';
+import office from '../../../../assets/nia/head-office.webp';
+import { at, figures, files } from '../../../../lib/nia';
+---
+<Nia title="What we do" lede="The National Identification Authority registers everyone who lives in Ghana, and Ghanaians abroad.">
+  <Picture src={office} alt="The head office in Accra, with the words National Identification Authority above the entrance" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 44rem" quality={74} />
+  <p>We keep the National Identity Register, and give people a Ghana Card. Parliament set up the Authority with a law in 2006, and it turned 20 in 2026.</p>
+  <h2>Our work</h2>
+  <ul><li>We register Ghanaians in Ghana and abroad, and people from other countries who live here.</li><li>We give everyone in the register their own number, which never changes.</li><li>We print and hand out the cards.</li><li>We keep the register correct and safe.</li><li>We let organisations check who someone is, if the law allows it.</li></ul>
+  <h2>In numbers</h2>
+  <KeyFigures figures={figures.rows.slice(0, 3)} />
+  <p>We have also replaced {figures.rows[3].value} cards and changed {figures.rows[4].value} records. These figures go up to {figures.on}.</p>
+  <h2>How we keep the register safe</h2>
+  <p>A computer compares the fingerprints of every new person with those of everyone in the register. So nobody can register twice. Staff need permission at several levels before they can change a record, and their work is checked. We work in line with ISO/IEC 27001, the international standard for information security.</p>
+  <h2>Work with us</h2>
+  <p>There are no open positions now. New ones are announced on <a href="https://nia.gov.gh/jobs/">NIA's page for jobs</a>.</p>
+  <h2>More</h2>
+  <ul><li><a href={at('about/leadership/')}>Who leads the Authority</a></li><li><a href={at('about/laws/')}>The laws behind the Ghana Card</a></li><li><a href={at('about/documents/')}>{files[2].title}</a></li></ul>
+  <Side section="about" slot="side" />
+</Nia>
+<style>picture { display: block; } picture :global(img), img { display: block; inline-size: 100%; block-size: auto; } .gs-figures + p { margin-block-start: var(--gs-space-4); }</style>

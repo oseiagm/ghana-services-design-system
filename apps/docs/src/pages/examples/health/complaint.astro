@@ -1,0 +1,25 @@
+---
+import Health from '../../../layouts/Health.astro';
+import { Button, SideNavigation } from '@gsds/astro';
+import { ambulance, at, beside, contact, fund, ghs, nhis, tel } from '../../../lib/health';
+---
+<Health title="Make a complaint" lede="Tell the people who can put it right. If you are not sure who that is, tell the ministry." feedback={false} toc={[{ id: 'who', label: 'Who to tell' }, { id: 'ministry', label: 'The ministry' }, { id: 'say', label: 'What to say' }, { id: 'website', label: 'This website' }]}>
+  <h2 id="who">Who to tell</h2>
+  <ul class="site-rows">
+    <li><h3>A public clinic or hospital</h3><p>Tell the Ghana Health Service. <a href={ghs.complaint}>Use its complaint form</a>, call <a href={tel(ghs.phone)}>{ghs.phone}</a> or email <a href={`mailto:${ghs.email}`}>{ghs.email}</a>.</p></li>
+    <li><h3>You were asked to pay for care that NHIS covers</h3><p>Call the NHIS on <a href={tel(nhis.phone)}>{nhis.phone}</a>, or go to any district office.</p></li>
+    <li><h3>An ambulance</h3><p>Email the National Ambulance Service at <a href={`mailto:${ambulance.email}`}>{ambulance.email}</a>. Give the date, time and place, and the ambulance number if you know it.</p></li>
+    <li><h3>MahamaCares</h3><p>Talk to the navigation officer at your hospital. Or call the Fund on <a href={tel(fund.phone)}>{fund.phone}</a>.</p></li>
+    <li><h3>Someone wants money for a health job</h3><p>Do not pay. Recruitment is free. Tell the ministry, using the details below.</p></li>
+  </ul>
+  <h2 id="ministry">The ministry</h2>
+  <p>The Client Service Unit deals with complaints about the ministry. It answers letters and emails within 5 working days.</p>
+  <ul><li>Email <a href={`mailto:${contact.clients}?subject=Complaint`}>{contact.clients}</a></li><li>Call {contact.clientPhones.map((p, i) => <>{i > 0 && ' or '}<a href={tel(p)}>{p}</a></>)}</li><li>Visit {contact.address}. It is open {contact.hours}, except on public holidays.</li></ul>
+  <p class="site-go"><Button href={`mailto:${contact.clients}?subject=Complaint`}>Email your complaint</Button></p>
+  <h2 id="say">What to say</h2>
+  <ul><li>What happened, and when.</li><li>The name of the clinic, hospital or office.</li><li>What you would like to happen now.</li><li>How to reach you.</li></ul>
+  <p>Do not send medical records or ID numbers in your first message.</p>
+  <h2 id="website">This website</h2>
+  <p>Did something on a page not work, or is something wrong? Email <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a> and say which page it was.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

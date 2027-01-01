@@ -1,0 +1,22 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Aside from '../../../components/gmet/Aside.astro';
+import { at, contact, tel } from '../../../lib/gmet';
+---
+<Gmet title="Aviation" lede="We give pilots, airlines and airports the weather information they need to fly safely." toc={[{ id: 'services', label: 'What we provide' }, { id: 'risks', label: 'Dangers in the air' }, { id: 'offices', label: 'Airport offices' }, { id: 'paid', label: 'Who pays' }]}>
+  <h2 id="services">What we provide</h2>
+  <ul class="site-rows">
+    <li><h3>Airport reports (METAR)</h3><p>The weather at the airport now.</p></li>
+    <li><h3>Airport forecasts (TAF)</h3><p>The weather expected at the airport in the coming hours.</p></li>
+    <li><h3>Flight briefings</h3><p>The weather on your route, before you take off.</p></li>
+    <li><h3>Danger warnings (SIGMET)</h3><p>Weather that could put aircraft in the air at risk.</p></li>
+  </ul>
+  <h2 id="risks">Dangers in the air</h2>
+  <p>In the rainy season, tall storm clouds build up, mostly in the afternoon. They can bring rough air, sudden changes of wind, lightning and poor visibility.</p>
+  <p>Small aircraft should keep away from them.</p>
+  <h2 id="offices">Airport offices</h2>
+  <p>We have weather offices at Accra International Airport and at Kumasi airport. To reach them, call us on <a href={tel(contact.phone)}>{contact.phone}</a>.</p>
+  <h2 id="paid">Who pays</h2>
+  <p>The law gives us a share of some aviation charges. We get 10% of landing charges, 10% of over-flight charges and 5% of the airport tax. See <a href={at('about/law/')}>the law</a>.</p>
+  <Aside slot="side" section="forecasts" />
+</Gmet>

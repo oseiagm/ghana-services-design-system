@@ -1,0 +1,30 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import More from './_More.astro';
+import { Notice } from '@gsds/astro';
+import { at, contact, offices } from '../../../lib/registrar';
+const tel = (n: string) => `tel:${n.replaceAll(' ', '')}`;
+---
+<Registrar title="Offices" lede={`Seven places to register, renew and file. They are open ${contact.hours}.`}>
+  <ul class="jump">{offices.map((o) => <li><a href={`#${o.id}`}>{o.name}</a></li>)}</ul>
+  {offices.map((o) => <section id={o.id}>
+    <div class="top"><h2>{o.name}</h2><p>{o.region} Region</p></div>
+    {o.note && <p>{o.note}</p>}
+    <dl>
+      <div><dt>Address</dt><dd>{o.address}{o.near && <><br />{o.near}</>}</dd></div>
+      {o.digital && <div><dt>Digital address</dt><dd>{o.digital}</dd></div>}
+      {o.post && <div><dt>Post</dt><dd>{o.post}</dd></div>}
+      <div><dt>Phone</dt><dd>{o.phones.map((n, i) => <>{i > 0 && ', '}<a href={tel(n)}>{n}</a></>)}</dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${o.email}`}>{o.email}</a></dd></div>
+    </dl>
+    <p><a href={o.map}>Map of {o.name}</a></p>
+  </section>)}
+  <Notice title="No office near you?"><p>Renew a business name or partnership by dialling *222#. ORC staff also visit other regions to register businesses. <a href={at('contact/')}>Ask when they are coming to yours</a>.</p></Notice>
+  <More section="help" slot="side" />
+</Registrar>
+<style>
+  ul.jump.jump { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); padding: 0; list-style: none; max-inline-size: none; } .jump li { margin: 0; } .jump a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); }
+  section { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-7); scroll-margin-block-start: var(--gs-space-5); } section > *, .top > * { margin: 0 !important; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--gs-space-5); } .top p { color: var(--gs-color-text-muted); } h2 { font-size: var(--gs-text-xl); }
+  dl { display: grid; gap: var(--gs-space-2); } dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--gs-space-4); } dt { color: var(--gs-color-text-muted); } dd { margin: 0; overflow-wrap: anywhere; } @media (max-width: 30rem) { dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>

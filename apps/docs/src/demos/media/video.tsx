@@ -2,13 +2,13 @@ import { Media } from '@gsds/react';
 
 export default function Example() {
   return (
-    <Media caption="How to apply for a market stall permit. 1 minute, 6 MB." transcript={
+    <Media caption="How to renew your driver's licence. 1 minute, 6 MB." transcript={
       <>
-        <p>To apply, you need your phone and your digital address.</p>
-        <p>First, open the permits page and press Apply.</p>
+        <p>To renew, you need your licence and your Ghana Card.</p>
+        <p>First, fill in the form online and get your invoice.</p>
       </>
     }>
-      <video controls preload="none" aria-label="How to apply for a market stall permit"></video>
+      <video controls preload="none" aria-label="How to renew your driver's licence"></video>
     </Media>
   );
 }

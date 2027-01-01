@@ -1,0 +1,22 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import { Accordion, AccordionItem, Notice, Timeline } from '@gsds/astro';
+import { contact } from '../../../../lib/gdnr';
+---
+<Gdnr title="The draft Bill" lede="The Ghana Domain Name Registry Bill, 2025 would change who needs a .gh name, and who can sell one." trail={[{ label: 'Law', path: 'law/' }]}>
+  <Notice kind="warning" title="This is not law" level={2}><p>It is a draft, and it can still change. You do not have to do anything now.</p></Notice>
+  <h2>What could change for you</h2>
+  <Accordion>
+    <AccordionItem title="If you run a business or organisation" open><ul><li>You would need an active .gh name for any official public website, and use it for official email.</li><li>You would have six months to move.</li><li>Some could be let off, for example if they are only online outside Ghana.</li><li>A penalty could be a fine, losing a business licence, or up to two years without public contracts.</li></ul></AccordionItem>
+    <AccordionItem title="If you sell names"><ul><li>You would need a licence from us, and pay a fee.</li><li>We would decide within 60 days.</li><li>We would publish every licensed registrar. We could suspend a licence or take it away.</li></ul></AccordionItem>
+    <AccordionItem title="If you have a dispute"><ul><li>A committee of five would hear cases in groups of three, and decide within 30 days.</li><li>You would have to use it before you go to court.</li><li>You could appeal to the High Court.</li></ul></AccordionItem>
+    <AccordionItem title="If you work in government"><ul><li>We would provide secure email, and set standards for websites.</li><li>A security centre would watch for attacks on every government name.</li></ul></AccordionItem>
+    <AccordionItem title="For the internet in Ghana"><p>A fund would support small businesses, training and community projects.</p></AccordionItem>
+  </Accordion>
+  <h2>Where it is now</h2>
+  <Timeline label="Progress of the draft Bill" events={[{ title: 'People could comment', text: '13 October to 7 November 2025', state: 'done' }, { title: 'The Ministry meets the people it affects, and finishes the draft', text: 'No result has been published yet', state: 'now' }, { title: 'Parliament looks at it', state: 'next' }]} />
+  <p>You can no longer send comments. For questions, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <p><a href="https://gdnr.org.gh/regulation/instruments/gdnr-bill-2025-draft/">The draft Bill on gdnr.org.gh</a></p>
+  <Side section="law" slot="side" />
+</Gdnr>

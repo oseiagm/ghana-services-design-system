@@ -1,0 +1,24 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, ghs, levels, tel } from '../../../../lib/health';
+---
+<Health title="Where to go for care" lede="Go to the clinic nearest to you first. It can send you to a hospital if you need one." toc={[{ id: 'find', label: 'Find a clinic or hospital' }, { id: 'levels', label: 'What each place does' }, { id: 'bring', label: 'What to bring' }]}>
+  <Notice kind="danger" title="In an emergency, call 112"><p>It is free, day and night. <a href={at('care/emergency/')}>When to call, and what to say</a>.</p></Notice>
+  <h2 id="find">Find a clinic or hospital</h2>
+  <p>The Ghana Health Service lists more than 10,000 health facilities. You can search by place or by type.</p>
+  <p class="site-go"><Button href={ghs.finder} iconEnd="external">Open the facility finder</Button></p>
+  <p>No internet? Call the Ghana Health Service on <a href={tel(ghs.phone)}>{ghs.phone}</a>.</p>
+  <h2 id="levels">What each place does</h2>
+  <p>The first three are for everyday care. Hospitals are for emergencies, and for people who are sent there.</p>
+  <ul class="site-rows">{levels.map((l) => <li><h3>{l.name}</h3><p class="where">{l.where}</p><p>{l.does}</p></li>)}</ul>
+  <h2 id="bring">What to bring</h2>
+  <ul>
+    <li>Your Ghana Card, or another ID that shows you live in the community.</li>
+    <li>Your health insurance card, if you have one. You need it at district, regional and teaching hospitals.</li>
+    <li>Your referral, if a clinic is sending you to a hospital.</li>
+  </ul>
+  <p>At a CHPS compound, health centre or polyclinic that offers <a href={at('programmes/free-primary-health-care/')}>free primary health care</a>, you do not need insurance.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>
+<style>.where { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

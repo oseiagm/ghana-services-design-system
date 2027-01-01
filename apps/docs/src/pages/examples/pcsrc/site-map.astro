@@ -1,0 +1,8 @@
+---
+import Pcsrc from '../../../layouts/Pcsrc.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, law, licences, parcels, sending, site, stories } from '../../../lib/pcsrc';
+---
+<Pcsrc title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[{ title: 'Parcel problems', path: 'parcels/', links: parcels.slice(1) }, { title: 'Sending', path: 'sending/', links: sending.slice(1) }, { title: 'Licences', path: 'licences/', links: licences.slice(1) }, { title: 'The law', path: 'law/', links: law.slice(1) }, { title: 'About', path: 'about/', links: [...about.slice(1), { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }]} />
+</Pcsrc>

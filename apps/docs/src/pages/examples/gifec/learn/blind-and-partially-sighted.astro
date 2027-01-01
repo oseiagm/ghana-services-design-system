@@ -1,0 +1,18 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import Ask from '../../../../components/gifec/Ask.astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="Training for blind and partially sighted people" lede="Learn to use a computer and a phone with a screen reader, which reads aloud what is on the screen." trail={[{ label: 'Learn', path: 'learn/' }]}>
+  <h2>What you learn</h2>
+  <ul><li>the basics of a computer</li><li>how to use a screen reader</li><li>phone apps that work well without sight</li><li>how to find your way around the internet</li></ul>
+  <h2>The last training</h2>
+  <p>In November 2026, 300 people learned in four regions: Bono, Central, Eastern and Upper West. It ended at the Akropong School for the Blind. GIFEC ran it with the International Telecommunication Union (ITU) and ST Foundation. <a href={at('news/visual-impairment-training/')}>Read about it</a>.</p>
+  <h2>The next one</h2>
+  <p>GIFEC has not given a date. Schools, associations and people who want to join can ask for its Sustainability, Diversity and Accessibility Unit, which looks after this work.</p>
+  <Ask title="Ask about the next training" />
+  <h2>Other training</h2>
+  <p>People with disabilities have also joined <a href={at('learn/small-businesses/')}>training for small businesses</a> and <a href={at('learn/one-million-coders/')}>One Million Coders</a>. When you sign up, say what you need.</p>
+  <More section="learn" slot="side" />
+</Gifec>

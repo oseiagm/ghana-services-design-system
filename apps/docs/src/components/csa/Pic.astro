@@ -1,0 +1,8 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../assets/csa/credits.json';
+interface Props { name: Exclude<keyof typeof credits.pictures, 'mark'>; sizes: string; eager?: boolean; /** The words for the photo in another language. */ alt?: string }
+const { name, sizes, eager, alt = credits.pictures[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/csa/*.webp', { eager: true });
+---
+<Picture src={files[`../../assets/csa/${name}.webp`]!.default} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes={sizes} quality={74} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />

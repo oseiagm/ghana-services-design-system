@@ -1,0 +1,22 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import { NavigationList, OfficeLocation } from '@gsds/astro';
+import { at, contact, registrars, tel } from '../../../lib/gdnr';
+const shop = registrars[0]!;
+---
+<Gdnr title="Contact" lede="For a problem with a name you bought, your registrar can help you fastest." feedback={false}>
+  <div class="ways">
+    <section><h2>Your .gh name</h2><p>To buy, renew or change a name.</p><p>{shop.name}<br /><a href={tel(shop.phone)}>{shop.phone}</a><br /><a href={`mailto:${shop.email}`}>{shop.email}</a></p></section>
+    <section><h2>The Registry</h2><p>For rules, registrars, events and everything else.</p><p><a href={tel(contact.phone)}>{contact.phone}</a><br /><a href={tel(contact.second)}>{contact.second}</a><br /><a href={`mailto:${contact.email}`}>{contact.email}</a></p></section>
+  </div>
+  <OfficeLocation name="Visit us" level={2} address={contact.address} near={contact.near} digitalAddress={contact.digitalAddress} hours={contact.hours} mapHref="https://ghanapostgps.com/map/?search=GA-079-0539" />
+  <h2>Complain about our service</h2>
+  <p>Call, email or come to the office. Say that it is a complaint, and what it is about. It is free, and you do not have to give your name. If you want an answer, tell us how to reach you.</p>
+  <h2>Report a harmful website</h2>
+  <p>Is a website trying to steal money or passwords? Call or text the Cyber Security Authority on <a href="tel:292">292</a>.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say which page you were on.</p>
+  <h2>You may not need to call</h2>
+  <NavigationList items={[{ title: 'Renew a name that expired', href: at('expiry/') }, { title: 'Find out who owns a name', href: at('owner/') }, { title: 'Get a .gov.gh name', href: at('government/') }]} />
+</Gdnr>
+<style>.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-end: var(--gs-space-7); } section { display: grid; align-content: start; gap: var(--gs-space-2); } section > * { margin: 0; } section h2 { font-size: var(--gs-text-lg); }</style>

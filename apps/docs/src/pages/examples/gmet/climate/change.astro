@@ -1,0 +1,19 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { Button, Table } from '@gsds/astro';
+import { at, live } from '../../../../lib/gmet';
+---
+<Gmet title="Climate change" lede="Ghana is getting hotter and the sea is rising. How much depends on what the world does now." trail={[{ label: 'Climate', path: 'climate/' }]} toc={[{ id: 'change', label: 'By the end of the century' }, { id: 'rain', label: 'Rain is harder to predict' }, { id: 'now', label: 'What we see now' }, { id: 'district', label: 'Your district' }]}>
+  <h2 id="change">By the end of the century</h2>
+  <p>The table shows the change from the years 1991 to 2020. Emissions are the gases that warm the planet, such as those from burning fuel.</p>
+  <Table id="atlas" caption="Ghana in 2081 to 2100" columns={[{ label: 'If the world’s emissions are' }, { label: 'Temperature', number: true }, { label: 'Rain in a year', number: true }, { label: 'Sea level', number: true }]} rows={[['Low', '+0.5°C', '+12 mm', '+0.42 m'], ['Medium', '+1.5°C', '+22 mm', '+0.52 m'], ['High', '+3.7°C', '+17 mm', '+0.69 m']]} />
+  <h2 id="rain">Rain is harder to predict</h2>
+  <p>The changes in rain are small, and we are less sure of them. Rain could go up or down.</p>
+  <h2 id="now">What we see now</h2>
+  <p>2025 was one of the warmest years in 35 years. In April, Navrongo reached 43.2°C. Axim had the most rain that year and Tema had the least.</p>
+  <h2 id="district">Your district</h2>
+  <p>The Ghana Climate Atlas has maps for every district. We made it with the Danish Meteorological Institute, and launched it in March 2026.</p>
+  <p class="site-go"><Button href={live.atlas}>Open the Climate Atlas</Button><a href={at('news/climate-atlas/')}>About the atlas</a></p>
+  <Aside slot="side" section="climate" />
+</Gmet>

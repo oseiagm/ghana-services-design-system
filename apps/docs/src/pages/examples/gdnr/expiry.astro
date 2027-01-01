@@ -1,0 +1,16 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Side from '../../../components/gdnr/Side.astro';
+import { Notice, StepList } from '@gsds/astro';
+import { at, lookup, stages } from '../../../lib/gdnr';
+---
+<Gdnr title="When a name expires" lede="You have 60 days to renew. Your website and email stop working after 30." trail={[]}>
+  <h2>Renew it</h2>
+  <StepList><li><h3>Find your registrar</h3><p>It is the company that you paid. If you do not know, <a href={lookup}>look up your name</a>.</p></li><li><h3>Ask for the price</h3><p>Ask how many years you can pay for. The most is 10.</p></li><li><h3>Pay, and keep the receipt</h3></li><li><h3>Check the new date</h3><p>Look up your name again. It shows when it now expires.</p></li></StepList>
+  <h2>Day by day</h2>
+  <ol class="site-rows">{stages.map((s) => <li><h3>Day {s.from} to {s.to}: {s.title.toLowerCase()}</h3><p>{s.text}</p></li>)}</ol>
+  <p>While you wait to renew, you cannot move the name to another registrar.</p>
+  <Notice kind="warning" title="Do not wait for a reminder" level={2}><p>Write the date down yourself. Tell your registrar when your email or phone number changes, so that it can reach you.</p></Notice>
+  <p>These days come from the policy of the current .gh registry. They do not apply to .gov.gh and .mil.gh. The registry can change them, so check with your registrar. <a href={at('law/rules/')}>Read the policy</a>.</p>
+  <Side section="keep" slot="side" />
+</Gdnr>

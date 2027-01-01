@@ -1,0 +1,11 @@
+---
+// How to reach the Centre about one thing. The Centre has no form for most of its work, so it is a phone number and an email.
+import { Button } from '@gsds/astro';
+import { contact, tel } from '../../lib/aiti-kace';
+interface Props { title: string; level?: 2 | 3; subject?: string }
+const { title, level = 2, subject } = Astro.props;
+const H = `h${level}` as 'h2';
+---
+<section class="ask"><H>{title}</H><div class="words"><slot /></div>
+  <p class="site-go"><Button href={tel(contact.phone)} icon="phone">Call {contact.phone}</Button><a href={`mailto:${contact.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}>{contact.email}</a></p></section>
+<style>.ask { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-7); padding: var(--gs-space-5) var(--gs-space-6); background: var(--gs-color-surface); } .ask > * { margin: 0; } h2 { font-size: var(--gs-text-xl); } .words :global(p) { margin: 0; } .words:empty { display: none; }</style>

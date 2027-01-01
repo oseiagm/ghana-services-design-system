@@ -1,0 +1,71 @@
+---
+// The home page, for every language. News and figures show on the English page alone.
+import { Picture } from 'astro:assets';
+import { Button, Icon, KeyFigures, KeyPoints, NavigationList, NewsList, Select } from '@gsds/astro';
+import street from '../../assets/nia/street.webp';
+import { figures, news, portal, regions } from '../../lib/nia';
+import { rich } from '../../lib/agency';
+interface Props {
+  /** Set on a page in another language. */
+  local?: boolean; at: (path?: string) => string;
+  t: {
+    h1: string; intro: string; go: string; cases: { need: string; path: string; take: string; price: string }[]; hold: { title: string; text: string; more: string };
+    office: { title: string; text: string; label: string; all: string; button: string; premium: string; alt: string }; before: { title: string; items: string[][] }; copy: { title: string; text: string; button: string };
+  };
+}
+const { local = false, at, t } = Astro.props;
+/** The way to a page that exists only in English. */
+/** Pay by phone, read the paper, watch out. */
+const icons = ['phone', 'document', 'alert'] as const;
+const up = local ? '../' : '';
+---
+<section class="wrap choose">
+  <div class="intro">
+    <h1>{t.h1}</h1>
+    <p>{t.intro}</p>
+    <p class="site-go"><Button href={portal} iconEnd="external">{t.go}</Button></p>
+  </div>
+  <NavigationList items={t.cases.map((c) => { const [value, ...rest] = c.price.split(', '); return { title: c.need, text: c.take, href: at(c.path), value, valueText: rest.join(', ') || undefined }; })} />
+</section>
+
+<section class="hold"><div class="wrap"><Icon name="alert" /><p><strong>{t.hold.title}</strong> {t.hold.text}</p><a href={at(`${up}change/name-or-date-of-birth/`)}>{t.hold.more}</a></div></section>
+
+<section class="office">
+  <div class="words"><h2>{t.office.title}</h2><p>{t.office.text}</p>
+    <form action={at('centres/')}><Select id="region" label={t.office.label} placeholder={t.office.all} options={regions} /><Button type="submit">{t.office.button}</Button></form>
+    <p><a href={at(`${up}centres/premium/`)}>{t.office.premium}</a></p></div>
+  <div class="image"><Picture src={street} alt={t.office.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1280, 1920]} sizes="(max-width: 56rem) 100vw, 55vw" quality={72} /></div>
+</section>
+
+<section class="wrap before"><h2>{t.before.title}</h2>
+  <KeyPoints>{t.before.items.map(([title, text], i) => <li><Icon name={icons[i]} /><h3>{title}</h3><p set:html={rich(text, at)} /></li>)}</KeyPoints>
+</section>
+
+<section class="copy"><div class="wrap">
+  <h2>{t.copy.title}</h2>
+  <div><p>{t.copy.text}</p><p class="site-go"><Button href={at(`${up}card/checks/`)}>{t.copy.button}</Button>{!local && <a href={at('card/organisations/')}>For organisations</a>}</p></div>
+</div></section>
+
+{!local && <>
+<section class="wrap news"><div class="head"><h2>News</h2><p><a href={at('news/')}>All news</a></p></div>
+  <NewsList items={news.slice(0, 4).map((n) => ({ title: n.title, href: at(`news/${n.slug}/`), date: n.date, kind: n.kind, text: n.text }))} /></section>
+
+<section class="count"><div class="wrap"><h2>The Ghana Card in numbers</h2><KeyFigures figures={[figures.rows[0], figures.rows[1], figures.rows[2]]} /><p>Until {figures.on}. <a href={at('about/')}>More about the Authority</a></p></div></section>
+</>}
+<style>
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .choose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-7) var(--gs-space-8); align-items: start; padding-block: var(--gs-space-8); } .intro { display: grid; gap: var(--gs-space-5); } .intro > p:not(.site-go) { max-inline-size: 36ch; font-size: var(--gs-text-lg); }
+ 
+ 
+ 
+  .hold { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .hold .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-4); } .hold p { flex: 1 1 20rem; } .hold a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); color: inherit; font-weight: 600; } .hold :global(.gs-icon) { flex: none; inline-size: 1.75rem; block-size: 1.75rem; }
+  .office { display: grid; grid-template-columns: minmax(0, 1fr) max(40vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)); background: var(--gs-color-surface); } .image { position: relative; min-block-size: 29rem; } .image :global(img) { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 30% 50%; }
+  .words { display: grid; align-content: center; gap: var(--gs-space-5); padding: var(--gs-space-8) clamp(1.5rem, 4vw, 4rem) var(--gs-space-8) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .words form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gs-space-3); align-items: end; max-inline-size: 30rem; } .words form :global(.gs-button) { min-block-size: 3.125rem; }
+  .before { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-9); }
+  .copy { --gs-color-focus-ring: currentColor; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .copy .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gs-space-5) var(--gs-space-8); align-items: center; padding-block: var(--gs-space-9); } .copy h2 { font-size: var(--gs-text-3xl); line-height: 1.08; } .copy .wrap > div { display: grid; gap: var(--gs-space-5); } .copy .site-go > a:last-child:not(:global(.gs-button)) { color: inherit; font-weight: 600; } .copy :global(.gs-button) { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); }
+  .news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gs-space-6) var(--gs-space-8); padding-block: var(--gs-space-9); } .head { display: grid; align-content: start; gap: var(--gs-space-3); }
+  .count { background: var(--gs-color-surface); } .count .wrap { display: grid; gap: var(--gs-space-6); padding-block: var(--gs-space-8) var(--gs-space-9); }
+  @media (max-width: 62rem) { .choose { grid-template-columns: minmax(0, 1fr); padding-block: var(--gs-space-7); } }
+  @media (max-width: 56rem) { .office, .copy .wrap, .news { grid-template-columns: minmax(0, 1fr); } .image { order: -1; min-block-size: 0; aspect-ratio: 16 / 9; } .words { padding: var(--gs-space-7) var(--gs-gutter); } .before, .copy .wrap, .news { padding-block: var(--gs-space-8); } }
+  @media (max-width: 36rem) { .words form { grid-template-columns: minmax(0, 1fr); } }
+</style>

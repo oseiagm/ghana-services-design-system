@@ -1,0 +1,8 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, at, budget, economy } from '../../../lib/finance';
+interface Props { section: 'budget' | 'economy' | 'about' }
+const items = { budget, economy, about }[Astro.props.section].map((i) => ({ label: i.label, href: at(i.path), current: Astro.url.pathname === at(i.path) }));
+---
+<SideNavigation label="In this section" items={items} />

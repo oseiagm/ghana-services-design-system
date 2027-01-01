@@ -1,0 +1,21 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { act, at, law } from '../../../../lib/pcsrc';
+const parts = [
+  ['You need a licence', 'Nobody can run a postal or courier service without one.', '10 to 13', 'licences/'], ['Couriers must trace and deliver on time', 'They promise this before they get a licence.', '14', 'licences/duties/'], ['Ghana Post is the national service', 'Some work is only for Ghana Post.', '15 to 17', 'sending/post-office/'],
+  ['Licences can be renewed, changed or cancelled', 'We must give notice, and listen to you.', '18 to 21', 'licences/renew/'], ['You can challenge us', 'You can go to the Minister, then to court.', '22', 'licences/challenge/'], ['Some things cannot be sent', 'A courier can open a parcel to check.', '29 to 31', 'sending/not-allowed/'],
+  ['Mail is protected', 'It is a crime to steal, open or hide it.', '37 to 48', 'law/offences/'], ['We settle some disputes', 'For example, about unfair charges.', '51', 'law/unfair/'], ['We keep a register', 'It lists licences, and those we suspend or cancel.', '52', 'sending/licensed/'],
+];
+---
+<Pcsrc title="The law" lede="One Act of Parliament set us up, and says what couriers must do.">
+  <h2>The Act</h2>
+  <p>It is the Postal and Courier Services Regulatory Commission Act, 2003 (Act 649). <a href={act}>Find the Act in the library of Parliament</a>.</p>
+  <ul class="site-rows">{parts.map(([name, text, section, path]) => <li><h3><a href={at(path)}>{name}</a></h3><p>{text}</p><p>{section!.includes('to') ? 'Sections' : 'Section'} {section}</p></li>)}</ul>
+  <h2>The regulations</h2>
+  <p>The Postal and Courier Services Regulations, 2013 (L.I. 2205) add more detail. They are not online here. Email us to ask for a copy.</p>
+  <h2>A new law</h2>
+  <p>The Ministry is working on a law that would give us a wider job, which includes logistics. The Act above is still the one that applies.</p>
+  <p>These pages are in plain words. If you have a case, read the Act itself or ask a lawyer.</p>
+  <Side section="law" slot="side" />
+</Pcsrc>

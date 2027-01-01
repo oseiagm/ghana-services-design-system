@@ -1,0 +1,13 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import { PersonCard } from '@gsds/astro';
+import { board, management } from '../../../../lib/nita';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/nita/people/*.webp', { eager: true });
+import { Image } from 'astro:assets';
+const photo = (name?: string) => name ? files[`../../../../assets/nita/people/${name}.webp`]?.default : undefined;
+const groups = [{ title: 'Board of Directors', text: "The Board sets NITA's direction and makes sure it is well run.", people: board }, { title: 'Management', text: "The management team leads NITA's departments and its day-to-day work.", people: management }];
+---
+<Nita title="Board and management" lede="Meet the people who set NITA's direction and lead its work." trail={[{ label: 'About', path: 'about/' }]}>
+  {groups.map((g) => <><h2>{g.title}</h2><p>{g.text}</p><div class="people">{g.people.map((p) => { const src = photo(p.photo); return src ? <PersonCard name={p.name} role={p.role}><Image slot="photo" src={src} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 50vw, 16rem" /></PersonCard> : <PersonCard name={p.name} role={p.role}><span slot="photo" aria-hidden="true">{p.name.split(' ').slice(1).filter((_, i, a) => i === 0 || i === a.length - 1).map((w) => w[0])}</span></PersonCard>; })}</div></>)}
+</Nita>
+<style>:global(.prose.text) { max-inline-size: none; } .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block-start: var(--gs-space-5); } .people :global(img) { object-position: 50% 15%; } @media (max-width: 30rem) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--gs-space-4); } } @media (min-width: 62rem) { .people { grid-template-columns: repeat(5, minmax(0, 1fr)); } }</style>

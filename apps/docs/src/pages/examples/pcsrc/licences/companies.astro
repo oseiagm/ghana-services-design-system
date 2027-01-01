@@ -1,0 +1,28 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, FileDownload, Notice, StepList, Table } from '@gsds/astro';
+import { at, contact, files, register, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Get a licence for a company" lede="For courier, delivery and logistics companies, and for shops or apps that deliver with their own riders." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <h2>Choose the kind of licence</h2>
+  <Table id="kinds" caption="Kinds of licence" columns={[{ label: 'Where you deliver' }, { label: 'Size of company' }]} rows={[['In Ghana only', 'Small, medium or large'], ['Ghana and other countries', 'Small, medium or large']]} />
+  <p>We do not publish what makes a company small, medium or large. Call us if you are not sure.</p>
+  <h2>How to apply</h2>
+  <StepList>
+    <li><h3>Register online</h3><p>Choose “Registration”, then “Company”.</p></li>
+    <li><h3>Write to us</h3><p>Address your letter to the Executive Secretary. Use paper with your company's name on it, and sign and stamp it.</p></li>
+    <li><h3>Send your papers</h3><p>See <a href={at('licences/papers/')}>which papers you need</a>.</p></li>
+    <li><h3>Show us your office</h3><p>We visit the place you will work from, and write a report.</p></li>
+    <li><h3>Pay the first licence fee</h3><p>We tell you how much. It depends on your licence.</p></li>
+    <li><h3>Get your certificate</h3><p>You can start work once you have it.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={register} iconEnd="external">Register online</Button><a href={tel(contact.hotline)}>{contact.hotline}</a></p>
+  <Notice title="The online system is new"><p>It started in 2026. Ask us if you still need the paper form and the letter before you pay for copies.</p></Notice>
+  <h2>The paper form</h2>
+  <FileDownload {...files.company} />
+  <h2>Do you have riders?</h2>
+  <p>Each rider in your team has to be registered too. Send them to <a href={at('licences/riders/')}>the page for riders</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

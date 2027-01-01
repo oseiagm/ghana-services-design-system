@@ -1,0 +1,9 @@
+---
+import { Picture } from 'astro:assets';
+import boardroom from '../../assets/gdnr/boardroom.webp';
+import meeting from '../../assets/gdnr/meeting.webp';
+const all = { boardroom: { src: boardroom, alt: 'Nine people stand behind a long table in a meeting room, under rows of framed portraits' }, meeting: { src: meeting, alt: 'People with laptops listen around a long table in a meeting room' } };
+interface Props { name: keyof typeof all }
+const p = all[Astro.props.name];
+---
+<Picture src={p.src} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960]} sizes="(max-width: 48rem) 100vw, 44rem" quality={76} />

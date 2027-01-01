@@ -1,0 +1,17 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Picture } from 'astro:assets';
+import photo from '../../../../assets/parliament/committee-room.webp';
+import { KeyFigures, Media, SideNavigation } from '@gsds/astro';
+import { about, at, beside, committees, members } from '../../../../lib/parliament';
+---
+<Parliament title="What Parliament does" lede="Parliament makes the laws of Ghana, decides how public money is spent, and checks the work of the government.">
+  <KeyFigures figures={[{ value: String(members.length), label: 'Members of Parliament', note: 'One for each constituency' }, { value: '41', label: 'Members who are women' }, { value: String(committees.length), label: 'committees' }]} />
+  <h2>It makes laws</h2><p>A new law starts as a bill. Members study it, debate it and change it before they vote. <a href={at('business/how-a-law-is-made/')}>See how a law is made</a>.</p>
+  <h2>It controls public money</h2><p>The President sends the budget to Parliament every year. The government cannot spend it until Parliament agrees. Parliament also has to approve loans and tax waivers.</p>
+  <h2>It asks questions</h2><p>Members can question Ministers and the heads of independent bodies. A Minister has up to three weeks to answer. Parliament can also vote to censure a Minister.</p>
+  <Media caption="Much of the work happens in committee rooms, not in the chamber." credit="Picture: Parliament of Ghana"><Picture src={photo} alt="People sit along both sides of a long table in a committee room" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1280]} sizes="(max-width: 62rem) 100vw, 45rem" quality={72} /></Media>
+  <h2>It checks appointments</h2><p>The President nominates people for high offices, such as Ministers and Supreme Court Justices. The <a href={at('committees/appointments/')}>Appointments Committee</a> questions them, and the House decides.</p>
+  <h2>It speaks for people</h2><p>Each Member speaks for one constituency. Members can make statements about what is happening there, and present <a href={at('take-part/petition/')}>petitions</a> from the public.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(about, Astro.url.pathname)} />
+</Parliament>

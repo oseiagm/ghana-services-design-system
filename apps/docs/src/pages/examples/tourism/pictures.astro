@@ -1,0 +1,12 @@
+---
+import Tourism from '../../../layouts/Tourism.astro';
+import Shot from '../../../components/tourism/Shot.astro';
+import { festivals, news, picture, places } from '../../../lib/tourism';
+const names = [...new Set(['canopy-bridge', ...places.map((p) => p.photo), ...festivals.flatMap((f) => f.photo ?? []), ...news.flatMap((n) => n.photo ?? [])])];
+const all = names.map((name) => ({ name, ...picture(name) }));
+---
+<Tourism title="Pictures" lede="Who took the pictures on this website." feedback={false}>
+  <p>Ask the owner before you use a picture. Pictures with a Creative Commons licence are free to use if you follow the licence.</p>
+  <ul class="credits">{all.map((p) => <li><div class="image"><Shot name={p.name} quiet sizes="7rem" /></div><div><p>{p.alt}</p><p class="by">{p.by}{p.licence && `, ${p.licence}`}{p.source && <>. <a href={p.source}>See the original<span class="gs-visually-hidden">: {p.alt}</span></a></>}</p></div></li>)}</ul>
+</Tourism>
+<style>ul.credits.credits { margin: var(--gs-space-6) 0 0; padding: 0; list-style: none; } .credits.credits > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--gs-space-4); margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .credits.credits > li:last-child { border-block-end: 0; } .image { aspect-ratio: 3 / 2; overflow: hidden; } li p { margin: 0; } .by { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); overflow-wrap: anywhere; } @media (max-width: 30rem) { .credits.credits > li { grid-template-columns: 5rem minmax(0, 1fr); } }</style>

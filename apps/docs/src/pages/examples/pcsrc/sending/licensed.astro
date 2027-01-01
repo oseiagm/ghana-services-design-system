@@ -1,0 +1,17 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Table } from '@gsds/astro';
+import { at, contact, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Licensed couriers" lede="We publish the names of companies with a licence. These lists are not live, so check a courier before you use it." trail={[{ label: 'Sending', path: 'sending/' }]}>
+  <Table id="lists" caption="Lists we have published" columns={[{ label: 'Year' }, { label: 'Companies' }, { label: 'Notes' }]} rows={[['2025', 'About 140', '94 deliver only in Ghana. 45 deliver to other countries too.'], ['2023', 137, 'Ghana Post is also on the list.']]} />
+  <h2>See the names</h2>
+  <ul><li><a href="https://pcsrc.gov.gh/operators-in-good-standing-2023/">The 2023 list, on pcsrc.gov.gh</a></li><li><a href="https://pcsrc.gov.gh/operators-in-good-standing/">The 2019 list, on pcsrc.gov.gh</a></li></ul>
+  <p>The 2025 list came out in the newspapers in September 2025. For a copy, email <a href={`mailto:${contact.email}?subject=${encodeURIComponent('List of licensed couriers')}`}>{contact.email}</a>.</p>
+  <h2>Is your courier not on a list?</h2>
+  <p>It may have registered later. Since 2026, riders and companies register online, so <a href={at('sending/check/')}>check the licence itself</a>, or call <a href={tel(contact.hotline)}>{contact.hotline}</a>.</p>
+  <h2>See the full record</h2>
+  <p>The Act says we must keep a register of licences, and of any that we suspend or cancel. You can ask for a copy of any part of it. There is a fee, so ask us how much before you pay.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

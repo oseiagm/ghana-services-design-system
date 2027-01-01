@@ -1,0 +1,23 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { ContactDetails, FileDownload, StepList } from '@gsds/astro';
+import { at, contact, file } from '../../../../lib/finance';
+---
+<Finance title="Right to information" lede="You have a right to information about public affairs. Here is how to ask the ministry for it." trail={[{ label: 'About', path: 'about/' }]}>
+  <p>Article 21(1)(f) of the 1992 Constitution and the Right to Information Act, 2019 (Act 989) give you this right.</p>
+  <h2>Look here first</h2>
+  <p>The information may already be public. Check <a href={at('budget/documents/')}>budget documents</a>, <a href={at('economy/debt/')}>public debt</a> and <a href={at('economy/')}>data on the economy</a>.</p>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Get the form</h3><p>Download it below these steps.</p></li>
+    <li><h3>Say what you want</h3><p>Name the information and the dates it should cover. Use one form for each request. Say if you want a paper copy, an electronic copy or Braille.</p></li>
+    <li><h3>Send it</h3><p>Email it to <a href={`mailto:${contact.rti}`}>{contact.rti}</a>, or hand it in at the front desk.</p></li>
+    <li><h3>Get a decision</h3><p>The ministry writes to you. If it says no, it must tell you why. If a person's life or liberty is at risk, say so. You should then hear within 48 hours.</p></li>
+  </StepList>
+  <FileDownload title="Application for access to information" href={file('basic-page/Application-for-Access-to-Information-Act.pdf')} type="PDF" size="120 KB" pages={6} />
+  <h2>Help with your request</h2>
+  <ContactDetails title="Right to Information Office" level={3} phone={contact.phone} hours={contact.hours} email={contact.rti} address={contact.address} digitalAddress={contact.digital} />
+  <p>The <a href="https://rtic.gov.gh/">Right to Information Commission</a> looks after this right across the country.</p>
+  <More section="about" slot="side" />
+</Finance>

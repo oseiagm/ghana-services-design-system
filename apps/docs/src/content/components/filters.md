@@ -34,7 +34,7 @@ changes:
 
 ## Show the number of results
 
-Say how many results are left, such as "12 permits". Put it in an element with `role="status"` if the list changes without loading a new page.
+Say how many results are left, such as "12 services". Put it in an element with `role="status"` if the list changes without loading a new page.
 
 ## Do not lead to nothing
 

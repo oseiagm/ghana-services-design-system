@@ -1,0 +1,8 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/nca';
+---
+<Nca title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The laws, forms and reports are PDF files. Many are scans, which a screen reader cannot read. Ask us if you need one in another format.</p></Accessibility>
+</Nca>

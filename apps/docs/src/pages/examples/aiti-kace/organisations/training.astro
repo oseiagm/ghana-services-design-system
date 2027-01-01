@@ -1,0 +1,19 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { at, pages, title } from '../../../../lib/aiti-kace';
+const good = ['ai-productivity', 'office-productivity', 'power-bi', 'cyber-attacks', 'cisa'].map((s) => pages.find((c) => c.slug === s)!);
+---
+<AitiKace title="Train your staff" lede="Training for public offices, companies, NGOs and development partners." trail={[{ label: 'For organisations', path: 'organisations/' }]}>
+  <p>Our trainers have taught staff of Ghana Club 100 companies, international firms and regional organisations. By 2023, we had trained over 9,500 company staff and over 5,030 people in the public service.</p>
+  <Photo name="asking" ratio="16 / 9" position="50% 40%" />
+  <h2>Courses that suit a team</h2>
+  <ul class="site-rows">{good.map((c) => <li><h3><a href={at(`courses/${c.slug}/`)}>{title(c)}</a></h3><p>{c.text}</p></li>)}</ul>
+  <p>We also train staff to get ready for cyber attacks. Ask us for a course on another subject.</p>
+  <h2>What to tell us</h2>
+  <ul><li>How many people you want to train</li><li>What they do, and what they already know</li><li>What they should be able to do afterwards</li><li>When, and in which town</li></ul>
+  <Ask title="Ask for a quote" subject="Training for our staff" />
+  <Side section="organisations" slot="side" />
+</AitiKace>

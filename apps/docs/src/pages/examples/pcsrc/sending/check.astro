@@ -1,0 +1,21 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import Shot from '../../../../components/pcsrc/Shot.astro';
+import { Button, Media, Notice } from '@gsds/astro';
+import { at, contact, proof, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Check a courier" lede="Every rider and delivery company needs a licence from us. Ask to see it before you hand over a parcel." trail={[{ label: 'Sending', path: 'sending/' }]}>
+  <h2>Ask the rider to show you</h2>
+  <ol class="site-rows">{proof.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>
+  <h2>Then check it</h2>
+  <p>We keep a register of every licence. Call us, and give the rider's name and licence number.</p>
+  <p class="site-go"><Button href={tel(contact.hotline)} icon="phone">Call {contact.hotline}</Button><a href={at('sending/licensed/')}>Lists of licensed couriers</a></p>
+  <p>The phone line is open {contact.hours}.</p>
+  <Notice kind="warning" title="Does the rider have nothing to show?"><p>Use someone else. The police can stop a rider without a licence, and your parcel may be held up or lost.</p></Notice>
+  <p>Then <a href={at('sending/report/')}>tell us about the rider</a>.</p>
+  <Media><Shot name="clipboard" /></Media>
+  <h2>Booking through an app or a shop?</h2>
+  <p>The rider still needs to be registered. This is true for riders who work for a company, for an app or for themselves.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

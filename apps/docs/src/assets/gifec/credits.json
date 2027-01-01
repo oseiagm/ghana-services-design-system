@@ -1,0 +1,18 @@
+{
+  "note": "The logo belongs to the Ghana Investment Fund for Electronic Communications. The pictures belong to the Ministry of Communication, Digital Technology and Innovations. They are here only to show the example. They are not covered by this repository's licence. Ask the owner before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "changed": "The empty space around the logo is cut away. The pictures are saved again as WebP. Pages show only a part of some pictures.",
+  "pictures": {
+    "mark": { "alt": "", "from": "https://gifec.gov.gh/agencies/gifec/icons/icon-512.png (without the white background and the small line of text)" },
+    "mark-on-dark": { "alt": "", "from": "https://gifec.gov.gh/agencies/gifec/icons/icon-512.png (as above, with white in place of the blue, and a lighter green and red)" },
+    "class": { "alt": "Pupils work on laptops at long desks while a teacher points at a screen on the wall.", "from": "https://moc.gov.gh/news-notices/minister-announces-plans-for-ict-lab-in-bouya-community-during-rural-telephony-site-commissioning/" },
+    "girls": { "alt": "Girls in blue uniforms and white headscarves work on laptops in a classroom.", "from": "https://moc.gov.gh/news-notices/training-of-girls-under-the-national-girls-in-ict-programme-ongoing-in-upper-west-region/" },
+    "teacher": { "alt": "A trainer with a microphone speaks to teachers who sit at laptops in a hall.", "from": "https://moc.gov.gh/news-notices/empowering-teachers-girls-in-ict-tot-underway-in-upper-west/" },
+    "ho": { "alt": "People stand and talk in a bright room where learners sit at desks with laptops.", "from": "https://moc.gov.gh/news-notices/samuel-nartey-george-urges-one-million-coders-participants-to-complete-all-three-levels/" },
+    "field": { "alt": "A group of people walk together across a green field under a cloudy sky.", "from": "https://moc.gov.gh/news-notices/minister-inspects-four-rural-telephony-sites-identifies-three-more-communities-for-connectivity/" },
+    "nkwantakese": { "alt": "A chief in a patterned cloth shakes hands with a smiling visitor, in front of a painted wall.", "from": "https://moc.gov.gh/news-notices/nkwantakese-set-for-digital-skills-boost-as-minister-pledges-30-laptops/" },
+    "volta": { "alt": "A visitor leans over to talk with a girl at a computer while others look on.", "from": "https://moc.gov.gh/news-notices/minister-tours-girls-in-ict-training-centres-in-the-volta-region/" },
+    "laptops": { "alt": "A long row of laptops and black chairs in a white room.", "from": "https://moc.gov.gh/news-notices/uhas-integrates-digital-technologies-into-health-training-with-200-laptops/" },
+    "north": { "alt": "Girls sit at a long row of laptops in a classroom with brown walls and open windows.", "from": "https://moc.gov.gh/about/girls-in-ict/" }
+  }
+}

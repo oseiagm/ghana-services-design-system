@@ -1,0 +1,24 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Aside from '../../../components/gmet/Aside.astro';
+import Levels from '../../../components/gmet/Levels.astro';
+import { Button, Details, Table } from '@gsds/astro';
+import { at, emergency, live, tel } from '../../../lib/gmet';
+---
+<Gmet title="Warnings" lede="There were no weather warnings when we last checked, on 1 January 2027." toc={[{ id: 'colours', label: 'What the colours mean' }, { id: 'choose', label: 'How we choose a colour' }, { id: 'last', label: 'The last warning' }, { id: 'help', label: 'Who to call' }]}>
+  <p>Warnings can come at any time. Always check the live page.</p>
+  <p class="site-go"><Button href={live.alerts}>Check for live warnings</Button><a href={live.email}>Get warnings by email</a></p>
+  <h2 id="colours">What the colours mean</h2>
+  <Levels />
+  <h2 id="choose">How we choose a colour</h2>
+  <p>We ask two questions. How likely is the weather? And how much harm could it do?</p>
+  <Table id="likely" caption="How likely" columns={[{ label: 'We say' }, { label: 'The chance is' }]} rows={[['Low', 'Under 40%'], ['Medium', '40 to 60%'], ['High', 'Over 60%']]} />
+  <p>So a small chance of something very harmful can still get a warning.</p>
+  <h2 id="last">The last warning</h2>
+  <Details summary="Yellow alert for rain, 2 December 2026 (ended)"><p>Issued at 3:34 pm for parts of the Volta, Eastern, Greater Accra and Central regions. It ended at 8 pm the same day.</p></Details>
+  <h2 id="help">Who to call</h2>
+  <p>If someone is in danger, call <a href="tel:112">112</a>.</p>
+  <ul class="site-rows">{emergency.slice(1).map((e) => <li><h3>{e.name}</h3><p><a href={tel(e.number)}>{e.number}</a></p></li>)}</ul>
+  <p><a href={at('prepare/')}>Get ready for bad weather</a></p>
+  <Aside slot="side" section="warnings" />
+</Gmet>

@@ -1,0 +1,16 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import { NewsList, Share, Tag } from '@gsds/astro';
+import { at, say, stories, type Story } from '../../../../lib/interior';
+export const getStaticPaths = () => stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Story };
+---
+<Interior title={s.title} trail={[{ label: 'News and notices', path: 'news/' }]}>
+  <p class="about"><Tag>{s.kind}</Tag><span>Published <time datetime={s.date}>{say(s.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time></span></p>
+  {s.body.map((b) => <p>{b}</p>)}
+  {s.slug === 'bunkpurugu-curfew' && <p><a href={at('safety/curfews/')}>See all curfews</a></p>}
+  {s.slug === 'january-holidays' && <p><a href={at('holidays/')}>See every holiday in 2027</a></p>}
+  <Share url={new URL(at(`news/${s.slug}/`), Astro.site).href} title={s.title} />
+  <div slot="side" class="more"><h2>More news</h2><NewsList items={stories.filter((x) => x !== s).map((m) => ({ title: m.title, href: at(`news/${m.slug}/`), date: m.date, kind: m.kind }))} /></div>
+</Interior>
+<style>.about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); } .more { display: grid; gap: var(--gs-space-4); } .more > h2 { font-size: var(--gs-text-xl); } .more :global(.gs-news-list h3) { font-size: var(--gs-text-lg); }</style>

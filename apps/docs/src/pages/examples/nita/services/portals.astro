@@ -1,0 +1,23 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { ContactDetails, Tag } from '@gsds/astro';
+import { at, contact, portal } from '../../../../lib/nita';
+const portals = [
+  { title: 'NITA regulatory portal', href: portal.main, text: 'Apply for certification, pay your invoice and follow your application.', who: 'IT professionals, IT companies, and foreign companies with a local partner', account: true },
+  { title: 'Data centre portal', href: portal.dataCentres, text: 'Register a commercial data centre, before you build it and before you open.', who: 'Companies that run data centres', account: true },
+  { title: 'Certificate check', href: portal.check, text: 'Search by certificate number, name or company, or scan the QR code.', who: 'Anyone who hires or buys from IT professionals and companies', account: false },
+  { title: 'Smartworkplace', href: 'https://smartworkplace.gov.gh/', text: 'The workplace platform for government.', who: 'Public servants', account: true },
+  { title: 'Ghana.Gov', href: 'https://www.ghana.gov.gh/', text: 'Government services online in one place. You also pay NITA invoices through it.', who: 'Citizens, residents and businesses', account: false },
+  { title: 'Ghana Electronic Procurement System (GhanEPS)', href: 'https://www.ghaneps.gov.gh/epps/prepareViewCAOrganisation.do?id=12284', text: 'See NITA\'s tenders and send your bid. NITA does not run this system.', who: 'Suppliers who bid for NITA contracts', account: true },
+];
+---
+<Nita title="Online portals" lede="The websites where you apply, pay, check a certificate or bid for a contract." trail={[{ label: 'Services', path: 'services/' }]}>
+  <p>Each portal opens on its own website and keeps its own records. Not sure what you need? <a href={at('services/what-you-need/')}>Get your list of documents first</a>.</p>
+  <ul class="site-rows">{portals.map((p) => <li><h2><a href={p.href}>{p.title}</a></h2><p>{p.text}</p><p>For: {p.who}</p>{p.account && <p><Tag>You need an account</Tag></p>}</li>)}</ul>
+  <h2>If a portal does not work</h2>
+  <p>For the regulatory portal, email <a href={`mailto:${contact.support}`}>{contact.support}</a> or call <a href="tel:+233302661777">{contact.supportPhone}</a>.</p>
+  <ContactDetails title="For anything else" level={3} phone={contact.phone} hours={contact.hours} email={contact.email} />
+  <More section="services" slot="side" />
+</Nita>
+<style>.site-rows h2 { font-size: var(--gs-text-lg); }</style>

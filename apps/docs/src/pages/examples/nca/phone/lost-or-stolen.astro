@@ -1,0 +1,15 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Callout, StepList } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+---
+<Nca title="Lost or stolen phone" lede="Act quickly. Your number can open your mobile money and your accounts." trail={[{ label: 'Phone and internet', path: 'phone/' }]}>
+  <StepList><li><h2>Call your network</h2><p>Use someone else’s phone. Ask them to block your SIM and your mobile money.</p></li><li><h2>Get a new SIM with the same number</h2><p>Go to your network with your Ghana Card. They check that you are the owner first.</p></li><li><h2>Tell the police</h2><p>Do this if the phone was stolen. Give them its IMEI number, which is on the box.</p></li><li><h2>Change your passwords</h2><p>Start with your email, then your bank and social media.</p></li></StepList>
+  <h2>Can NCA block a stolen phone?</h2>
+  <p>Not yet. NCA is planning a national register of phones, called the Central Equipment Identity Register. It will use the IMEI, the number that each phone has, to block stolen phones on every network in Ghana.</p>
+  <p>You do not have to register your phone for this. We will say when it starts.</p>
+  <Callout title="Find your IMEI today"><p>Dial <a href="tel:*%2306%23">*#06#</a>. Write the number down and keep it at home.</p></Callout>
+  <p>Before you buy a used phone, <a href={at('phone/approved-devices/')}>check that it is approved</a>.</p>
+  <More section="phone" slot="side" />
+</Nca>

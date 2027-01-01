@@ -1,0 +1,16 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import Side from '../../../../components/dvla/Side.astro';
+import { Callout, PersonCard } from '@gsds/astro';
+---
+<Dvla title="About DVLA" lede="DVLA promotes good driving, and makes sure that vehicles on the road are safe.">
+  <h2>What DVLA does</h2>
+  <p>It licenses drivers and registers vehicles. It works from offices in all parts of Ghana, and a Prestige Centre at its head office in Accra.</p>
+  <Callout title="Mission" level={3}><p>To ensure best practices for licensing drivers and vehicles to promote road safety and environmental sustainability.</p></Callout>
+  <h2>Values</h2>
+  <ul><li>Respect</li><li>Integrity</li><li>Excellence</li><li>Putting customers first</li><li>Diversity</li></ul>
+  <h2>Who leads DVLA</h2>
+  <PersonCard name="Julius Neequaye Kotey" role="Chief Executive" />
+  <p>A governing board oversees the Authority.</p>
+  <Side section="about" slot="side" />
+</Dvla>

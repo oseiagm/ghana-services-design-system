@@ -1,0 +1,30 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import Picture from '../_Picture.astro';
+import { FileDownload, KeyFigures } from '@gsds/astro';
+import { at, file, pillars } from '../../../../lib/finance';
+---
+<Finance title="The New Economy" lede="A four-year plan to make more in Ghana, sell more abroad and create jobs." trail={[{ label: 'The 2027 budget', path: 'budget/' }]}>
+  <div class="open"><div class="cover"><Picture name="new-economy-cover" eager sizes="12rem" /></div>
+    <div><p>Ghana sells gold, cocoa and oil, but much of the work of turning them into finished goods happens somewhere else. When world prices fall, jobs and the cedi suffer.</p><p>This plan starts in 2027, the year Ghana marks 70 years of independence. It puts public money into eight areas, so that businesses can grow and hire.</p></div></div>
+  <KeyFigures figures={[{ value: 'US$ 10 billion', label: 'from 2027 to 2030' }, { value: 'GH₵ 30 billion', label: 'in the 2027 budget', note: '1.5% of the size of the economy' }]} />
+  <h2>The eight areas</h2>
+  <ol class="pillars">{pillars.map((p) => <li><h3>{p.title}</h3>{p.money && <p class="money">{p.money}</p>}<p>{p.text}</p><ul>{p.goals.map((g) => <li>{g}</li>)}</ul></li>)}</ol>
+  <h2>Where the money comes from</h2>
+  <ul><li>Government will aim for a smaller surplus before interest. This frees money equal to 1% of the size of the economy each year.</li><li>Tax changes that Parliament has already approved, and better collection, should bring in another 0.5%.</li></ul>
+  <p>Every project must first be checked for value for money.</p>
+  <h2>Two big projects outside the plan's money</h2>
+  <p><strong>The Accra-Kumasi Expressway</strong> will be 198.7 km long, with six lanes. Engineers estimate that it will cost US$ 2.98 billion. About US$ 3 billion had been saved for it by 11 November 2026, from oil money and mineral royalties.</p>
+  <p><strong>The Western Corridor Railway</strong> will run from Takoradi through Nsuta and Awaso to Nyinahin. Oil money and mineral royalties from 2027 and 2028 will pay for it.</p>
+  <h2>Read the plan</h2>
+  <FileDownload title="The New Economy, 2027 to 2030" href={file('budget-statements/New-Economy-Document.pdf')} type="PDF" size="7.4 MB" pages={182} />
+  <p>See also <a href={at('budget/spending/')}>where the rest of the budget goes</a>.</p>
+  <More section="budget" slot="side" />
+</Finance>
+<style>
+  .open { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--gs-space-6); align-items: start; } .open p + p { margin-block-start: var(--gs-space-4); } .cover { aspect-ratio: 1000 / 1414; border: 1px solid var(--gs-color-border); }
+  .pillars.pillars { padding: 0; list-style: none; counter-reset: pillar; } .pillars > li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--gs-space-2) var(--gs-space-3); margin: 0; padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); counter-increment: pillar; } .pillars > li:last-child { border-block-end: 0; }
+  .pillars > li::before { content: counter(pillar); grid-row: 1; color: var(--gs-color-action); font-size: var(--gs-text-xl); font-weight: 700; line-height: 1.3; } .pillars h3 { grid-column: 2; margin: 0; font-size: var(--gs-text-xl); line-height: 1.3; } .pillars .money { grid-column: 3; grid-row: 1; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .pillars > li > p:not(.money), .pillars > li > ul { grid-column: 2 / -1; margin-block-start: 0; }
+  @media (max-width: 36rem) { .open { grid-template-columns: minmax(0, 1fr); } .cover { inline-size: 10rem; } .pillars > li { grid-template-columns: 1.75rem minmax(0, 1fr); } .pillars .money { grid-column: 2; grid-row: auto; } }
+</style>

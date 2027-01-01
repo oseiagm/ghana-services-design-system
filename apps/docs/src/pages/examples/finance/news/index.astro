@@ -1,0 +1,9 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import { NewsList } from '@gsds/astro';
+import { at, contact, stories } from '../../../../lib/finance';
+---
+<Finance title="News" lede="News, press releases and bond notices from the ministry.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind, text: s.text }))} />
+  <p>For older news, or if you are a journalist with a question, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Finance>

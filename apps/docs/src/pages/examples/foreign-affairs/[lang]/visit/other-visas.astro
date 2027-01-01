@@ -1,0 +1,19 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import { Accordion, AccordionItem, Button, SideNavigation } from '@gsds/astro';
+import { missionVisas } from '../../../../../lib/foreign-affairs';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, at, say, visitPages } = inLanguage[lang], o = t.other;
+---
+<ForeignAffairs lang={lang} title={s.other} lede={say(o.lede)} trail={[{ label: s.visit, path: 'visit/' }]}>
+  <p class="site-go"><Button size="large" href={missionVisas} iconEnd="external">{say(o.start)}</Button><a href={at('missions/')}>{s.find}</a></p>
+  <p>{say(o.fees)}</p>
+  <h2>{say(t.visit.everyone)}</h2>
+  <ul>{o.bring.map((b) => <li>{say(b)}</li>)}</ul>
+  <h2>{say(o.more)}</h2>
+  <Accordion>{o.why.map((w, i) => <AccordionItem title={say(w.title)} open={i === 0}><ul>{w.list.map((l) => <li>{say(l)}</li>)}</ul></AccordionItem>)}</Accordion>
+  <p>{say(o.end)}</p>
+  <SideNavigation slot="side" label={s.section} groups={[{ title: s.visit, items: visitPages.map((p) => ({ label: p.label, href: at(p.path), current: Astro.url.pathname === at(p.path) })) }]} />
+</ForeignAffairs>

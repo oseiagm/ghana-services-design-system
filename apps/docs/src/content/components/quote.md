@@ -11,7 +11,7 @@ avoid:
   - when: "You want to praise your own service."
     instead: "Leave it out."
 demos:
-  - { id: main, title: "Quote", note: "The person and words are made up." }
+  - { id: main, title: "Quote", note: "Kwame Nkrumah, on the night Ghana became independent." }
 access:
   built:
     - "The words and the person are linked for screen readers."

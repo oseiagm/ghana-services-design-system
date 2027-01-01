@@ -1,0 +1,12 @@
+---
+// The menu beside a page, for the section it belongs to.
+import { SideNavigation } from '@gsds/astro';
+import { about, beside, business, checks, complaints, kinds, licences, phone } from '../../lib/nca';
+interface Props { section: 'complaints' | 'phone' | 'licences' | 'checks' | 'about' }
+const { section } = Astro.props;
+const here = Astro.url.pathname;
+const groups = section === 'licences'
+  ? [...kinds.map((k) => ({ title: k.title, items: beside(licences.filter((l) => l.group === k.id).map((l) => ({ label: l.label, path: `licences/${l.slug}/` })), here) })), { title: 'For business', items: beside(business, here) }]
+  : [{ title: { complaints: 'Complaints', phone: 'Phone and internet', checks: 'Networks and stations', about: 'About' }[section], items: beside({ complaints, phone, checks, about }[section], here) }];
+---
+<SideNavigation label="In this section" groups={groups} />

@@ -1,0 +1,13 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import More from '../../../components/nca/More.astro';
+import { OfficeLocation } from '@gsds/astro';
+import { contact, offices, tel } from '../../../lib/nca';
+---
+<Nca title="Our offices" lede="You can bring a complaint or an application to any of them." toc={[{ id: 'head', label: 'Head office' }, ...offices.map((o) => ({ id: o.town.toLowerCase().replace(' ', '-'), label: o.town }))]}>
+  <section><h2 id="head">Head office</h2><OfficeLocation name="National Communications Authority" address={contact.place} digitalAddress={contact.digital} /><p class="ways"><a href={tel(contact.phone)}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p></section>
+  {offices.map((o) => <section><h2 id={o.town.toLowerCase().replace(' ', '-')}>{o.town}</h2><OfficeLocation name={`${o.region} Region`} address={`${o.address}. ${o.post}`} digitalAddress={o.digital} /><p class="ways">{o.phones.map((p) => <a href={tel(p)}>{p}</a>)}<a href={`mailto:${o.email}`}>{o.email}</a></p></section>)}
+  <p>Call before you travel, to check that the office is open.</p>
+  <More section="about" slot="side" />
+</Nca>
+<style>section { display: grid; gap: var(--gs-space-3); } section + section { margin-block-start: var(--gs-space-7); } section h2 { scroll-margin-block-start: var(--gs-space-5); } .ways { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .ways a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; overflow-wrap: anywhere; }</style>

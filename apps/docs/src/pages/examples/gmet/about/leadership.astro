@@ -1,0 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { PersonCard } from '@gsds/astro';
+import { at, people } from '../../../../lib/gmet';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../../../assets/gmet/people/*.webp', { eager: true });
+const photo = (name?: string) => name && photos[`../../../../assets/gmet/people/${name}.webp`]?.default;
+---
+<Gmet title="Leadership" lede="A board governs the agency. The Director-General runs it from day to day." trail={[{ label: 'About', path: 'about/' }]} toc={people.map((p) => ({ id: p.id, label: p.title }))}>
+  {people.map((g) => <><h2 id={g.id}>{g.title}</h2>{g.text && <p>{g.text}</p>}<div class="people">{g.list.map((p) => { const src = photo(p.photo); return !src ? <PersonCard name={p.name} role={p.role} level={3} /> : <PersonCard name={p.name} role={p.role} level={3}><Picture slot="photo" src={src} alt="" formats={['avif']} fallbackFormat="webp" widths={[240, 480]} sizes="(max-width: 40rem) 6rem, 14rem" quality={78} /></PersonCard>; })}</div></>)}
+  <p>Read <a href={at('about/law/')}>how the law sets up the board</a>.</p>
+  <Aside slot="side" section="about" />
+</Gmet>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-5); margin-block: var(--gs-space-5) var(--gs-space-7); } .people :global(:is(h3, p)) { margin: 0; } .people :global(picture) { display: block; block-size: 100%; } .people :global(img) { object-position: 50% 15%; }</style>

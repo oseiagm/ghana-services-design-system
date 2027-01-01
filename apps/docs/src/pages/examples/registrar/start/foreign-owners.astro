@@ -1,0 +1,16 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { Table } from '@gsds/astro';
+import { at } from '../../../../lib/registrar';
+---
+<Registrar title="Owners from other countries" lede="If some or all of the owners are not Ghanaian, the company needs a minimum amount of capital." trail={[{ label: 'Start a business', path: 'start/' }]}>
+  <h2>How much capital you need</h2>
+  <Table id="capital" caption="Minimum stated capital, or the same amount in cedis at the bank rate" columns={[{ label: 'What the company does' }, { label: 'Foreign and Ghanaian owners', number: true }, { label: 'Foreign owners only', number: true }]} rows={[['Services, such as construction, education or consultancy', 'US$ 200,000', 'US$ 500,000'], ['Trading, such as importing, retail or general goods', 'US$ 1,000,000', 'US$ 1,000,000']]} />
+  <p>If there are foreign and Ghanaian owners, the Ghanaian owners must hold at least 10% of the company when it is set up.</p>
+  <h2>Who else to register with</h2>
+  <p>Every business with a foreign owner also registers with the Ghana Investment Promotion Centre (GIPC), which gives you an investment certificate. Ask GIPC if you need other permits, and check the minimum capital with them before you send money.</p>
+  <h2>Choose how to register</h2>
+  <ul class="site-rows"><li><h3><a href={at('start/limited-by-shares/')}>Set up a new company in Ghana</a></h3><p>A company limited by shares, with foreign owners.</p></li><li><h3><a href={at('start/external-company/')}>Open a branch of a company abroad</a></h3><p>Register it as an external company.</p></li></ul>
+  <More section="start" slot="side" />
+</Registrar>

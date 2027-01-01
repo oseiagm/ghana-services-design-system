@@ -1,0 +1,18 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import { NavigationList, OfficeLocation } from '@gsds/astro';
+import { at, contact, tel } from '../../../lib/gdcl';
+---
+<Gdcl title="Contact" lede="Call or email us about space, rooms, visits and programmes." feedback={false}>
+  <div class="ways"><section><h2>Call</h2><p><a href={tel(contact.phone)}>{contact.phone}</a></p></section><section><h2>Email</h2><p><a href={`mailto:${contact.email}`}>{contact.email}</a></p></section></div>
+  <OfficeLocation name="Visit" level={2} address={contact.address} near={contact.near} digitalAddress={contact.digitalAddress} mapHref={contact.map} />
+  <p>We do not publish opening hours. Please call before you come.</p>
+  <h2>What to have ready</h2>
+  <NavigationList items={[{ title: 'To rent an office', href: at('space/apply/') }, { title: 'To ask for a meeting room', href: at('rooms/') }, { title: 'To bring a group', href: at('tours/') }, { title: 'To ask for information we hold', href: at('about/right-to-information/') }]} />
+  <h2>Complain about our service</h2>
+  <p>Call, email or come to the Centre. Say that it is a complaint, and what it is about. It is free, and you do not have to give your name. You can complain for someone else.</p>
+  <p>If you want an answer, tell us how to reach you. We will look into it, and tell you what we found and what we will do.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}?subject=Website`}>{contact.email}</a>. Say which page you were on.</p>
+</Gdcl>
+<style>.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block-end: var(--gs-space-7); } section { display: grid; align-content: start; gap: var(--gs-space-2); } section > * { margin: 0; } section h2 { font-size: var(--gs-text-lg); } section p { font-size: var(--gs-text-lg); font-weight: 600; }</style>

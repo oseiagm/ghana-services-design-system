@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, Callout, StepList } from '@gsds/astro';
+import { at, contact, tel } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="If your bike is seized" lede="We check riders with the police. If you deliver without a licence, they can take your bike." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <h2>How to get it back</h2>
+  <StepList>
+    <li><h3>Call us</h3><p>Ask where the bike is, and what you have to pay.</p></li>
+    <li><h3>Pay the penalty</h3><p>We do not publish the amount. Pay only the way we tell you, and ask for a receipt.</p></li>
+    <li><h3>Register</h3><p>We take you through the steps. You get your bike back after you pay and start your licence.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={tel(contact.hotline)} icon="phone">{contact.hotline}</Button><span>{contact.hours}</span></p>
+  <h2>If you have a licence</h2>
+  <p>Show the officer your QR code sticker or your Rider ID. If you left them at home, call us so that we can look for your record.</p>
+  <h2>If you think it was wrong</h2>
+  <p>Write down the officer's name, the place and the time. Then email <a href={`mailto:${contact.email}`}>{contact.email}</a>, and say what happened.</p>
+  <Callout title="Do not wait for a check"><p>We do not say where the next one will be. <a href={at('licences/riders/')}>Register on your phone</a>.</p></Callout>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

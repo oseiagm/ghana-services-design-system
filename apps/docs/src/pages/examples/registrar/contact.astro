@@ -1,0 +1,18 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import More from './_More.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, contact } from '../../../lib/registrar';
+---
+<Registrar title="Contact" lede="Call, send a message or visit. Have your registration number ready if you have one." feedback={false}>
+  <ContactDetails title="Head office and call centre" phone={contact.phone} hours={contact.hours} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digitalAddress} />
+  <h2>WhatsApp or Telegram</h2>
+  <p>Send a message to <a href={`https://wa.me/233${contact.whatsapp.replaceAll(' ', '').slice(1)}`}>{contact.whatsapp}</a>.</p>
+  <h2>Other offices</h2>
+  <p>There are offices in Tema, Kumasi, Sekondi-Takoradi, Sunyani and Tamale, and a service desk in Kasoa. <a href={at('offices/')}>See addresses and phone numbers</a>.</p>
+  <h2>If something went wrong</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say what happened, at which office and on which day. Add your registration number and a picture of your receipt.</p>
+  <h2>Report fraud</h2>
+  <p>Has someone changed your company's records, or used its name without permission? Call the Office straight away and report it to the police.</p>
+  <More section="help" slot="side" />
+</Registrar>

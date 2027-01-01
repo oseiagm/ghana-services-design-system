@@ -17,3 +17,10 @@ These parts are not covered by the Apache License in this repository:
   places.json in apps/docs/src/lib.
 - The drawing of the coat of arms, by Sodacan, is in the public domain. The flag and coat
   of arms of Ghana are protected by the Flag and Arms Protection Act, 1959 (Act 61).
+- The example websites of public bodies, in apps/docs/src/pages/examples, use facts, marks
+  and pictures that these bodies have published. They belong to those bodies, which have not
+  endorsed the examples. See credits.json in each folder in apps/docs/src/assets. Figures
+  from the Ghana Statistical Service are under the Creative Commons Attribution 4.0 licence.
+  Figures from the World Bank are under the Creative Commons Attribution 3.0 IGO licence.
+  The translations are ours. The bodies have not checked them. The map of Ghana in the
+  Ghana Meteorological Agency example is from Natural Earth, which is in the public domain.

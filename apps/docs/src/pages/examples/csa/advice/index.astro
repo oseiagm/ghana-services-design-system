@@ -1,0 +1,17 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { SideNavigation } from '@gsds/astro';
+import { advice, at } from '../../../../lib/csa';
+---
+<Csa title="Protect yourself" lede="Small habits that make it much harder for someone to trick you or get into your accounts." toc={[{ id: 'passwords', label: 'Passwords and PINs' }, { id: 'phone', label: 'Your phone and computer' }, { id: 'share', label: 'What you share' }, { id: 'messages', label: 'Messages and links' }]}>
+  <h2 id="passwords">Passwords and PINs</h2>
+  <ul><li>Make each password at least 12 characters long, and hard to guess.</li><li>Use a different password for each account.</li><li>Turn on two-step verification, so a password alone is not enough.</li><li>Never tell anyone a PIN, a password or a code. Not even someone from your bank.</li></ul>
+  <h2 id="phone">Your phone and computer</h2>
+  <ul><li>Install updates when they come. They repair weak points.</li><li>Use antivirus software on a computer, and keep a copy of your files somewhere else.</li><li>Lock your phone with a password.</li><li>Look at what each app is allowed to see. Delete the ones you do not use.</li><li>Take your phone only to a repair shop that you trust.</li></ul>
+  <h2 id="share">What you share</h2>
+  <ul><li>Keep your accounts private, and choose who can see your posts.</li><li>Do not post your address, your Ghana Card number or your bank details.</li><li>Think before you post a picture. It is hard to take back.</li><li>Do not accept people you do not know.</li></ul>
+  <h2 id="messages">Messages and links</h2>
+  <ul><li>Do not open links or files that you did not expect.</li><li>Check who is asking. Call them on a number you already know.</li><li>Slow down when a message tells you to hurry.</li></ul>
+  <p><a href={at('scams/')}>See how common scams work</a></p>
+  <SideNavigation slot="side" label="Advice" items={advice.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'advice/' }))} />
+</Csa>

@@ -1,0 +1,25 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, Notice, SideNavigation, StepList } from '@gsds/astro';
+import { at, beside, ghs } from '../../../../lib/health';
+---
+<Health title="Travelling to Ghana" lede="Every arriving passenger must complete the Ghana Health Declaration. It is free, and it helps to keep Ebola out of Ghana." trail={[{ label: 'Get care', path: 'care/' }]}>
+  <p class="site-go"><Button href={ghs.declare} iconEnd="external">Start the declaration</Button></p>
+  <Notice kind="warning" title="The declaration is free"><p>Some websites ask for money. They are fake. Use only <strong>ehds.ghs.gov.gh</strong>.</p></Notice>
+  <h2>Before you travel</h2>
+  <StepList>
+    <li><h3>Wait until 48 hours before you leave</h3><p>Complete the form in the last 48 hours before your flight.</p></li>
+    <li><h3>Have your details ready</h3><p>Your passenger and flight details, and the countries you visited in the last 21 days.</p></li>
+    <li><h3>Answer the health questions</h3><p>They ask about symptoms, and about contact with someone who was ill.</p></li>
+    <li><h3>Keep your QR code</h3><p>You get it as soon as you submit the form. Show it to the Port Health officer when you arrive.</p></li>
+  </StepList>
+  <p>If you feel ill before you travel, postpone your trip and see a doctor.</p>
+  <h2>When you arrive</h2>
+  <p>Port Health officers check every passenger's temperature and declaration. They may take you aside if you have symptoms or came from an affected area.</p>
+  <p>If you come from a country where Ebola is spreading, they may follow up with you for up to 21 days.</p>
+  <h2>If you feel ill on the way</h2>
+  <p>Tell a Port Health officer straight away. In an emergency, call <a href="tel:112">112</a>. It is free, day and night.</p>
+  <p>False information, or hiding symptoms, can lead to action under the law.</p>
+  <p><a href={at('care/alerts/')}>The signs of Ebola and mpox</a></p>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

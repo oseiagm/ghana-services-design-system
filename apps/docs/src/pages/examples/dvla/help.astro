@@ -1,0 +1,22 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import { Accordion, AccordionItem } from '@gsds/astro';
+import { at, contact, online } from '../../../lib/dvla';
+---
+<Dvla title="Help" lede="Answers to common questions.">
+  <h2>Licences</h2>
+  <Accordion>
+    <AccordionItem title="How do I renew my driver's licence?"><p>Start on the <a href={online}>online portal</a> to save time. Then take your old licence to any DVLA office and have an eye test. <a href={at('drivers/renew-licence/')}>See what to bring</a>.</p></AccordionItem>
+    <AccordionItem title="Can I learn to drive without a school?"><p>No. You need proof of training from a certified driving school before you can take the tests. <a href={at('find/driving-schools/')}>Find a school</a>.</p></AccordionItem>
+    <AccordionItem title="What if I do not read English?"><p>You can use Dagbani, Ewe, Ga, Hausa, Nzema or Twi.</p></AccordionItem>
+    <AccordionItem title="I lost my licence. What now?"><p>Report it to the police and get a police extract. Then <a href={at('drivers/lost-licence/')}>apply for a replacement</a>.</p></AccordionItem>
+  </Accordion>
+  <h2>Vehicles</h2>
+  <Accordion>
+    <AccordionItem title="What do I need to register a vehicle?"><p>The customs documents, your Ghana Card and two passport photos. The vehicle also needs an inspection report. <a href={at('vehicles/register/')}>See every step</a>.</p></AccordionItem>
+    <AccordionItem title="When can I renew my roadworthy certificate?"><p>From one month before it runs out.</p></AccordionItem>
+    <AccordionItem title="Can someone register my vehicle for me?"><p>Yes. They need a letter that gives them permission, their own Ghana Card and two passport photos.</p></AccordionItem>
+  </Accordion>
+  <h2>Still need help?</h2>
+  <p>Call <a href={`tel:${contact.free.replaceAll(' ', '')}`}>{contact.free}</a> free, or see <a href={at('contact/')}>other ways to reach DVLA</a>.</p>
+</Dvla>

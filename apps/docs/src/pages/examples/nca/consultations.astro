@@ -1,0 +1,24 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import { Callout, Table } from '@gsds/astro';
+import { at, contact } from '../../../lib/nca';
+const list: [string, string, string, string?][] = [
+  ['Prices that networks charge each other for national roaming', '12 March 2026', '3 April 2026'], ['Business text messages from abroad', '12 March 2026', '10 April 2026'],
+  ['Technical standards for phones and other devices', '10 February 2026', '31 March 2026'], ['A licence for companies that run networks for others', '6 February 2026', '6 March 2026'],
+  ['Wi-Fi in the lower 6 GHz band', '8 January 2026', '25 February 2026'], ['Guidelines for value added services', '6 January 2026', '4 February 2026'],
+];
+---
+<Nca title="Consultations" lede="Before we make a new rule, we ask people and companies what they think.">
+  <Callout title="Nothing is open for comment"><p>On 1 January 2027 every consultation had closed. New ones appear here and in the news.</p></Callout>
+  <h2>How to comment</h2>
+  <ul><li>Read the paper, and answer its questions in a Word document.</li><li>Add the cover sheet from the paper.</li><li>Email both to <a href={`mailto:${contact.email}`}>{contact.email}</a> before the closing date.</li></ul>
+  <p>We publish the comments we receive.</p>
+  <h2>Closed consultations</h2>
+  <Table id="closed" caption="Most recent first" columns={[{ label: 'Subject' }, { label: 'Opened' }, { label: 'Closed' }]} rows={list.map((r) => r.slice(0, 3) as string[])} />
+  <h2>What changed</h2>
+  <ul class="site-rows">
+    <li><h3>SIM registration</h3><p>We asked for comments in December 2025. The rules became law in 2026. <a href={at('phone/sim-registration/')}>Read what they mean for you</a>.</p></li>
+    <li><h3>Two new Bills</h3><p>In October 2025 people could comment on a National Communications Authority Bill and an Electronic Communications Bill. They would replace the two main Acts from 2008.</p></li>
+    <li><h3>Fees</h3><p>We asked about new fees in May 2025. <a href={at('licences/fees/')}>See the fees now</a>.</p></li>
+  </ul>
+</Nca>

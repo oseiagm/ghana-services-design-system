@@ -1,0 +1,60 @@
+// The NIA website in Hausa. A first draft: a fluent speaker has to check it before it is published.
+export const ha = {
+  free: 'Kyauta',
+  hours: { 'Monday to Friday, 8am to 5pm': 'Litinin zuwa Jumma’a, 8am zuwa 5pm', 'Day and night, every day': 'Dare da rana, kowace rana', '8am to 4pm': '8am zuwa 4pm', '9.30am to 6.30pm': '9.30am zuwa 6.30pm' },
+  menu: { first: 'Katin farko', replace: 'Katin da ya ɓace', details: 'Canza bayanai', fees: 'Kuɗi', offices: 'Ofisoshi', contact: 'Tuntuɓe mu', card: 'Sami kati', help: 'Sami taimako', english: 'Da Turanci', children: 'Katin yara', abroad: '’Yan Ghana a ƙasashen waje', foreign: 'Waɗanda ba ’yan Ghana ba', complaint: 'Faɗi matsala ko zamba', privacy: 'Bayananku', cookies: 'Cookie', access: 'Sauƙin amfani ga kowa' },
+  home: {
+    h1: 'Me kuke buƙata game da Ghana Card?', intro: 'Ku zaɓi abin da ya shafe ku. Za ku ga kuɗin, abin da za ku zo da shi, da inda za ku je.', go: 'Ci gaba da application (da Turanci)',
+    cases: [
+      { need: 'Ban taɓa samun kati ba', path: 'first-card/', take: 'Ga duk wanda ya kai shekara 15 ko fiye', price: 'Kyauta, ko {first} daga shekara 25' },
+      { need: 'Katina ya ɓace, an sace shi ko ya lalace', path: 'change/replace/', take: 'Ku fara zuwa wurin ’yan sanda', price: '{replace}' },
+      { need: 'Bayanaina ba daidai ba ne, ko sun canza', path: 'change/details/', take: 'Ku gaya mana cikin kwana 30', price: 'Kyauta, ko {changeCard} da sabon kati' },
+      { need: 'Yarona yana buƙatar kati', path: '../first-card/children/', take: 'Daga shekara 6. Da Turanci', price: 'Kyauta' },
+      { need: 'Na yi rajista, amma ban sami kati ba', path: '../first-card/collect/', take: 'Kada ku sake yin rajista. Da Turanci', price: 'Kyauta' },
+    ],
+    hold: { title: 'A yanzu ba a iya canza ranar haihuwa.', text: 'An fara haka a 9 November 2026.', more: 'Abin da wannan yake nufi (da Turanci)' },
+    office: { title: 'Nemo ofis a kusa da ku', text: 'Akwai district ofis a yawancin wuraren Ghana. Ku zaɓi yankinku don ganin lambobin waya da digital address.', label: 'Yanki', all: 'Dukan yankuna', button: 'Nuna ofisoshi', premium: 'Ofisoshin da suke buɗe dare da rana (da Turanci)', alt: 'Ma’aikatan NIA uku suna nuna wa wani ɗan kasuwa takarda a kasuwa' },
+    before: { title: 'Kafin ku tafi', items: [['Ku biya ta hanyar da ta dace', 'Ku danna *771#, ko ku biya a CalBank. Ofisoshi ba sa karɓar kuɗi a hannu. [Duba dukan kuɗin](fees/)'], ['Ku karanta takardar', 'Ku duba kowane harafi kafin ku sa hannu. Idan kuka ga kuskure daga baya, za ku biya kuɗi.'], ['Wani yana neman ƙarin kuɗi?', 'Kada ku biya. [Ku gaya mana abin da ya faru (da Turanci)](../help/complaints/)']] },
+    copy: { title: 'Ba wanda yake da izinin yin photocopy na katinku', text: 'Tun 9 June 2026, dole ne banki, kamfani ko ofishin gwamnati ya duba zanen yatsunku ko fuskarku. Ba a yarda su duba katin kawai ko su yi photocopy ba.', button: 'Ku san haƙƙinku (da Turanci)' },
+  },
+  centres: {
+    region: 'Yanki', allRegions: 'Dukan yankuna', kind: 'Irin ofis', allKinds: 'Dukan iri', kinds: { district: 'District ofisoshi', premium: 'Premium centre', '24-hour': '24-hour centre', 'non-citizen': 'Waɗanda ba ’yan Ghana ba' }, tags: { district: '', regional: 'Regional ofis', '24-hour': '24-hour centre', 'non-citizen': 'Waɗanda ba ’yan Ghana ba', premium: 'premium centre' },
+    name: 'Sunan wurin', one: 'Ofis {n}', many: 'Ofisoshi {n}', none: 'Ba a sami ofis ba. Ku gwada wani suna ko yanki.', open: 'Yawancin ofisoshi suna buɗe Litinin zuwa Jumma’a, 8am zuwa 5pm. Idan lokacin ya bambanta, za ku gan shi a wurin ofishin.', map: 'a taswira',
+    call: 'Ku kira kafin ku yi tafiya mai nisa', callText: 'Ofis zai iya kasancewa a rufe, ko babu network. Idan ba a amsa ba, ku kira babban ofis a {phone}.', more: 'Kuna so ku je da yamma ko ƙarshen mako? Duba [premium da 24-hour centre (da Turanci)](../centres/premium/).',
+  },
+  pages: {
+    'first-card/': { title: 'Ku sami Ghana Card na farko', lede: 'Ga ’yan Ghana da suke zaune a Ghana kuma sun kai shekara 15 ko fiye.', body: [
+      { rows: [['Kuɗi', 'Kyauta idan ba ku kai shekara 25 ba. {first} daga shekara 25'], ['Wuri', 'Kowane district ofis. Dole ku je da kanku'], ['Tsawon lokaci', 'Ana buga yawancin kati a ranar']] }, { go: 'Fara a online (da Turanci)', href: '{portal}', large: true },
+      { h: 'Abin da za ku zo da shi' }, 'Ku kawo ɗaya daga cikin waɗannan. Ku kawo original, ba photocopy ba:', { list: ['Birth certificate daga Births and Deaths Registry', 'Passport na Ghana da bai ƙare ba', 'Certificate of naturalisation ko registration, idan kun zama ’yan Ghana daga baya'] }, 'Ku kawo digital address na gidanku ma. Idan kuna da katin SSNIT, NHIS, haraji, zaɓe ko driver’s licence, ku kawo shi. Ko ba ku da su, kuna iya yin rajista.',
+      { h: 'Abin da za ku yi' }, { steps: [['Ku fara a online, ko ku je ofis', 'Kuna iya farawa a portal. Idan ba ku yi haka ba, ma’aikata za su taimaka muku ku cika form.'], ['Ku nuna takardunku', 'Ma’aikaci zai duba su, ya yi muku wasu tambayoyi.'], ['Ku ba da zanen yatsu, idanu da hoto', 'Za a yi scan na dukan yatsunku da idanunku biyu. Sannan ku sa hannu.'], ['Ku duba takardar da kyau', 'Za a buga bayananku. Ku karanta su duka kafin ku sa hannu. Idan kuka ga kuskure bayan an buga katin, za ku biya kuɗi.'], ['Ku karɓi katinku', 'Za a duba zanen yatsanku, a ba ku katin. Idan babu wuta ko network, za a gaya muku rana da wurin karɓa.']] },
+      { h: 'Idan ba ku da takardu' }, 'Ɗan’uwanku da yake da Ghana Card zai iya yin rantsuwa ya ba da shaida a kanku. Wasu mutane biyu ma za su iya yin haka. [Duba yadda ake yi (da Turanci)](../first-card/vouching/).',
+      { h: 'Idan kun taɓa yin rajista' }, 'Kun yi rajista daga 2008 zuwa 2018? To dole ku sake yi.', 'Kun yi rajista daga baya, amma ba ku sami kati ba? Kada ku sake yin rajista. Ya saɓa wa doka. Ku gaya wa ofis su nemo bayananku su buga katinku.',
+      { h: 'Idan kuna da nakasa' }, 'Ma’aikata za su taimaka muku. Kuna iya zuwa da ɗan’uwa ko aboki.', { go: 'Nemo ofis', href: 'centres/' }] },
+    'change/replace/': { title: 'Katin da ya ɓace, aka sace ko ya lalace', lede: 'Ku fara gaya wa ’yan sanda. Sannan ku je ofishin NIA.', body: [
+      { rows: [['Kuɗi', '{replace} a district ofis'], ['Wuri', 'Kowane ofishin NIA a Ghana'], ['Wanda zai je', 'Ku da kanku, domin za a duba zanen yatsunku']] },
+      { h: 'Abin da za ku zo da shi' }, { list: ['Police extract, original. Ba a karɓar photocopy, amma za a mayar muku da naku', 'Katin da ya lalace, idan har yanzu yana hannunku'] },
+      { h: 'Abin da za ku yi' }, { steps: [['Ku je ofishin ’yan sanda mafi kusa', 'Ku ce katinku ya ɓace, an sace shi ko ya lalace, ku nemi police extract.'], ['Ku je ofishin NIA', 'Ma’aikata za su cika form tare da ku. Ku sa hannu, ko ku yi amfani da babban yatsa.'], ['Ku jira a amince', 'Wani ma’aikaci zai duba. Idan ba a amince ba, za a gaya muku dalili.'], ['Ku biya', 'Ku danna *771#, ku yi amfani da CalBank app, ko ku je kowane CalBank. Ofisoshin NIA ba sa karɓar kuɗi a hannu.'], ['Ku karɓi sabon katinku', 'Za a sake ɗaukar zanen yatsu, idanu da hotonku. Sannan a buga katin a ba ku.']] }, { go: 'Nemo ofis', href: 'centres/' }] },
+    'change/details/': { title: 'Ku gyara ko ku canza bayananku', lede: 'Sabon adireshi, kuskure a katinku, ko canji a rayuwarku.', body: [
+      { notice: 'A yanzu ba a iya canza ranar haihuwa', text: 'NIA ta dakatar da wannan a 9 November 2026. NIA za ta faɗi lokacin da za a ci gaba. [Karanta ƙari (da Turanci)](../change/name-or-date-of-birth/).', kind: 'warning' },
+      { rows: [['Kuɗi', 'Kyauta, ko {changeCard} idan kuna buƙatar sabon kati'], ['Lokaci', 'Cikin kwana 30 daga ranar canjin. Doka ce'], ['Tsawon lokaci', 'Ba koyaushe a ranar ba. NIA za ta gaya muku']] },
+      { h: 'Abin da za ku zo da shi' }, { list: ['Ghana Card ɗinku', 'Takardar da ta tabbatar da canjin'] }, 'Ba kwa buƙatar shaida don canza lambar waya, imel, adireshi, next of kin, bayanan miji ko mata, ko harsunan da kuke magana.',
+      { h: 'Abin da za ku yi' }, { steps: [['Ku nuna takardunku', 'Ma’aikaci zai duba abin da kuke so ku canza.'], ['Ku sa hannu', 'Ma’aikata za su cika form tare da ku. Wani ma’aikaci zai amince, ko ya gaya muku dalilin da ya sa ba a amince ba.'], ['Ku biya, idan akwai kuɗi', 'Ku danna *771#, ku yi amfani da CalBank app, ko ku je kowane CalBank. Ofisoshin NIA ba sa karɓar kuɗi a hannu.'], ['Ku duba takardar da kyau', 'Ku karanta sababbin bayanan kafin ku sa hannu.'], ['Ku karɓi sabon katinku', 'Wasu canje-canje suna buƙatar sabon kati. To za a karɓi tsohon.']] },
+      { h: 'Sabon suna' }, 'Dole ne sabon suna ya fara fitowa a Ghana Gazette. NIA ba ta karɓar marriage certificate, affidavit ko receipt daga Assembly Press. [Duba dokokin (da Turanci)](../change/name-or-date-of-birth/).', { go: 'Nemo ofis', href: 'centres/' }] },
+    'fees/': { title: 'Kuɗi', lede: 'Kuɗin da ake biya tun 2 February 2026.', body: [
+      { h: 'A Ghana' }, 'District ofis ya fi arha. A premium da 24-hour centre kuna biyan ƙari, amma kuna zaɓar lokacin da ya dace da ku.', { table: 'ghana', caption: 'Kuɗi a Ghana', columns: ['Aiki', 'District ofis', 'Premium centre', '24-hour centre'], labels: ['Katin farko, ba ku kai shekara 25 ba', 'Katin farko, kun kai shekara 25 ko fiye', 'Katin da ya ɓace, aka sace ko ya lalace', 'Katin da ya ƙare', 'Canza bayanai, ba sabon kati', 'Canza bayanai, da sabon kati', 'Canza nationality zuwa ɗan Ghana'] },
+      { h: 'Yadda za ku biya' }, { list: ['Ku danna *771#.', 'Ku yi amfani da CalBank app.', 'Ku je kowane CalBank.'] }, { notice: 'Kada ku taɓa biya da kuɗi a hannu', text: 'Ofisoshin NIA ba sa karɓar kuɗi a hannu, kuma ba a yarda ma’aikata su nemi fiye da kuɗin da ke nan ba. [Ku faɗa idan sun yi haka (da Turanci)](../help/complaints/).', kind: 'warning' },
+      { h: 'Sauran kuɗi' }, '[’Yan Ghana a ƙasashen waje, waɗanda ba ’yan Ghana ba, da ’yan gudun hijira (da Turanci)](../fees/)'] },
+    'centres/': { title: 'Nemo ofis', lede: 'Ofisoshin NIA a dukan yankuna 16.', body: [] },
+    'contact/': { title: 'Tuntuɓe mu', lede: 'Ku kira Litinin zuwa Jumma’a, 8am zuwa 5pm. Idan game da wani ofis ne, ku kira ofishin.', body: [
+      { h: 'Game da katinku' }, 'Ku kira {phone1}, {phone2}, {phone3} ko {phone4}. Ko ku rubuta zuwa {email}.', { h: 'Ofis a kusa da ku' }, 'Kowane ofis yana da lambar wayarsa. [Nemo ofis](centres/).', { h: 'Zamba da matsaloli' }, 'Idan ma’aikaci ya nemi kuɗi a wurinku, ko an ƙi karɓar katinku, ku gaya mana. [Yadda za ku faɗa (da Turanci)](../help/complaints/).', { contact: 'Babban ofis', visit: 'Inda muke' },
+      { h: 'Ku kare bayananku' }, 'Kada ku sa hoton katinku a imel. Ba ma taɓa tambayar password ko PIN ɗinku.'] },
+    'cookies/': { title: 'Cookie', lede: 'Cookie ƙaramin fayil ne da gidan yanar gizo yake adanawa a wayarku ko kwamfutarku.', body: [] },
+    'privacy/': { title: 'Bayananku', lede: 'Abin da wannan gidan yanar gizo yake karɓa, da dalilin haka.', body: [
+      { h: 'Abin da muke karɓa' }, 'Ba kwa buƙatar account. Wannan gidan yanar gizo ba ya taɓa tambayar lambar Ghana Card, takardunku ko kuɗi. Ba mu amfani da cookie na talla. Duba [cookie da muke amfani da su](cookies/).',
+      { h: 'Idan kuna yin application' }, 'Kuna yin application a portal na NIA. Wani gidan yanar gizo ne dabam. A can, ko a ofis, kuke ba da bayananku, zanen yatsunku da hotonku.',
+      { h: 'Inda ake adana bayananku' }, 'Ana adana bayananku a National Identity Register. Kamfani ko ofis zai iya duba su ne kawai idan NIA ta ba da izini kuma doka ta yarda.',
+      { h: 'Haƙƙinku' }, 'Data Protection Act, 2012 (Act 843) ta ba ku damar tambayar abin da aka sani game da ku, da neman a gyara kuskure. Ku rubuta zuwa {email}.'] },
+    'accessibility/': { title: '', lede: '', body: ['Portal da ake yin application wani gidan yanar gizo ne dabam, kuma takardun PDF ne. Ƙila ba za su yi aiki da kyau da na’urar karanta allo ko madannai ba. Ku kira mu idan kuna buƙatar taimako.'] },
+    'thanks/': { title: '', lede: '', body: [{ go: 'Koma shafin farko', href: '' }] },
+  },
+};

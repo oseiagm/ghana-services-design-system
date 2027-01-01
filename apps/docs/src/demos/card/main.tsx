@@ -2,8 +2,8 @@ import { Card } from '@gsds/react';
 
 export default function Example() {
   return (
-    <Card title="Renew a permit" href="#renew">
-      <p>For permits that expired in the last 6 months.</p>
+    <Card title="Renew your driver's licence" href="#renew">
+      <p>Start online, then have an eye test.</p>
     </Card>
   );
 }

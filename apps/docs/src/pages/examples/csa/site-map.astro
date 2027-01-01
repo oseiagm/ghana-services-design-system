@@ -1,0 +1,13 @@
+---
+import Csa from '../../../layouts/Csa.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, advice, at, licences, organisations, scams, site, stories } from '../../../lib/csa';
+const maps = [
+  { title: 'Get help', links: [{ label: 'Report an incident', path: 'report/' }, { label: 'Alerts', path: 'alerts/' }, { label: 'Contact', path: 'contact/' }] },
+  { title: 'Scams', path: 'scams/', links: scams.map((s) => ({ label: s.label, path: `scams/${s.slug}/` })) },
+  { title: 'Advice', links: advice }, { title: 'Licences', links: licences }, { title: 'Organisations', links: organisations }, { title: 'About', links: about },
+  { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) },
+  { title: 'About this website', links: site.slice(0, 3) },
+];
+---
+<Csa title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></Csa>

@@ -1,0 +1,17 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { Callout } from '@gsds/astro';
+import { contact, tel } from '../../../../lib/gdcl';
+---
+<Gdcl title="Students and graduates" lede="Turn your final-year project into a business, with a year of support." trail={[{ label: 'Programmes', path: 'programmes/' }]}>
+  <p>Many students build something clever at university. Then national service starts, and the idea is left behind. The Tertiary Digital Innovation Programme gives you time, a team and a coach, so that you can keep going.</p>
+  <h2>Who can join</h2>
+  <p>You must:</p>
+  <ul><li>be in your final year, or a recent graduate, at a university that takes part</li><li>have an idea for a technology business</li><li>show how the idea helps with one of the Sustainable Development Goals, such as health or clean water</li><li>have two or three partners who will work on it with you</li><li>do your national service with us</li><li>work only on your idea for the first 12 months</li></ul>
+  <p>We want at least 30% to 40% of team members to be women.</p>
+  <h2>What you get</h2>
+  <ul><li>Coaching from people who have built a business</li><li>A place to work on your idea</li><li>Real work with private companies</li></ul>
+  <Callout title="When you can apply"><p>The programme is not open right now. Call <a href={tel(contact.phone)}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask about the next one, and if your university takes part.</p></Callout>
+  <Side section="programmes" slot="side" />
+</Gdcl>

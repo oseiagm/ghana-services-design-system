@@ -21,9 +21,10 @@ access:
     - "Leave the photo description empty if the name is right beside it."
     - "Use the title each person chooses."
 words:
-  - { good: "Director, Permits", bad: "Dir. (PMT)", why: "Write the job in full, so people outside the office understand it." }
+  - { good: "Director, Demography", bad: "Dir. (DEMO)", why: "Write the job in full, so people outside the office understand it." }
 tokens: [action, action-subtle, text-muted]
 changes:
+  - { date: 2027-01-01, text: "Left titles such as Dr. and Hon. out of the initials." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---
@@ -37,8 +38,8 @@ Show three or four at most, then link to a page with everyone.
 Use the same shape, size and plain background for every person. If one photo is missing, use letters for that person until you have it.
 
 ```html
-<PersonCard name="Ama Example" role="Chief Director">
-  <img slot="photo" src="ama.jpg" alt="" width="400" height="400">
+<PersonCard name="Omar Seidu" role="Deputy Government Statistician">
+  <img slot="photo" src="omar-seidu.jpg" alt="" width="400" height="400">
 </PersonCard>
 ```
 

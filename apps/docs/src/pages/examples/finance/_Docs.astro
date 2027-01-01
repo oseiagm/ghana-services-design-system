@@ -1,0 +1,7 @@
+---
+import { FileDownload } from '@gsds/astro';
+import { file, type Doc } from '../../../lib/finance';
+interface Props { docs: Doc[] }
+---
+<div class="docs">{Astro.props.docs.map((d) => <FileDownload title={d.title} href={file(d.path)} type={d.type ?? 'PDF'} size={d.size} pages={d.pages} />)}</div>
+<style>.docs { display: grid; gap: var(--gs-space-3); margin-block-start: var(--gs-space-4); }</style>

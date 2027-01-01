@@ -1,0 +1,20 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { Timeline } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="History" lede="GIFEC began as a fund for telephones. Today it also pays for internet, computers and training." trail={[{ label: 'About', path: 'about/' }]}>
+  <Timeline label="The history of GIFEC" events={[
+    { title: 'A fund for telephones', date: '2004', state: 'done', text: 'The government sets up the Ghana Investment Fund for Telecommunications (GIFTEL), to bring basic phone service to places without it.' },
+    { title: 'A new name and a wider job', date: '2008', state: 'done', text: 'The Electronic Communications Act turns GIFTEL into GIFEC. Internet and broadcasting are now part of its job.' },
+    { title: 'Satellite links', date: '2016', state: 'done', text: 'A satellite hub joins far-off communities and schools to the network.' },
+    { title: 'Small sites for small places', date: '2017 to 2019', state: 'done', text: 'GIFEC, Huawei and MTN build Rural Star sites for places with fewer than 1,000 people.' },
+    { title: 'Training across the country', date: '2020 to 2023', state: 'done', text: 'GIFEC trains women, young people and artisans with partners such as the ITU, UNESCO and GIZ.' },
+    { title: 'A new Board', date: 'August 2025', state: 'done', text: 'Ten trustees are sworn in.' },
+    { title: 'A new law is discussed', date: 'June 2026', state: 'done', text: 'A draft bill would turn GIFEC into the Digital Economy and Innovation Development Fund.' },
+    { title: 'A check of every rural phone site', date: 'Announced in October 2026', state: 'now', text: 'It will show which sites are finished and working.' },
+  ]} />
+  <p><a href={at('about/law/')}>Read about the law and the draft bill</a></p>
+  <More section="about" slot="side" />
+</Gifec>

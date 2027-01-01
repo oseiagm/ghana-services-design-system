@@ -1,0 +1,8 @@
+---
+import Tourism from '../../../layouts/Tourism.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, business, businesses, festivalPages, legal, news, open, plan } from '../../../lib/tourism';
+---
+<Tourism title="Site map" lede="Every page on this website." feedback={false}>
+  <SiteMap at={at} groups={[{ title: 'Places to visit', path: 'places/', links: open.map((p) => ({ label: p.name, path: `places/${p.id}/` })) }, { title: 'Festivals', path: 'festivals/', links: festivalPages.map((f) => ({ label: f.name, path: `festivals/${f.id}/` })) }, { title: 'Plan your visit', path: 'plan/', links: plan }, { title: 'For businesses', path: 'business/', links: [...business, ...businesses.map((b) => ({ label: b.name, path: `business/${b.slug}/` }))] }, { title: 'About', path: 'about/', links: [...about.slice(1).filter((a) => a.path !== 'news/'), { label: 'Offices', path: 'offices/' }, { label: 'Contact', path: 'contact/' }] }, { title: 'News', path: 'news/', links: news.map((n) => ({ label: n.title, path: `news/${n.slug}/` })) }, { title: 'This website', links: [{ label: 'Search', path: 'search/' }, ...legal.slice(0, -1)] }]} />
+</Tourism>

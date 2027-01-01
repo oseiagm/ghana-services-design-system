@@ -1,0 +1,29 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import Photo from '../_Photo.astro';
+import { Media } from '@gsds/astro';
+import { at, departments, documents } from '../../../../lib/registrar';
+---
+<Registrar title="What the Office does" lede="The Office of the Registrar of Companies registers every business in Ghana, keeps their records and makes sure they follow the rules.">
+  <h2>Its job</h2>
+  <p>The Office was set up under section 351 of the Companies Act, 2019 (Act 992). It has three main tasks.</p>
+  <ul class="site-rows">
+    <li><h3>Register</h3><p>Business names, partnerships, companies and professional bodies.</p></li>
+    <li><h3>Regulate</h3><p>It inspects companies, licenses insolvency practitioners and acts as official liquidator.</p></li>
+    <li><h3>Educate</h3><p>It teaches business owners and the public how registration works.</p></li>
+  </ul>
+  <Media caption="Staff register businesses at the Kwahu Business Forum 2026." credit="Picture: ORC"><Photo name="forum" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2>Vision and mission</h2>
+  <p>The Office wants to be a world-class, innovative business registry that puts customers first and helps Ghana develop. Its mission is to make Ghana an attractive place to do business, through good registration services and clear guidance.</p>
+  <p>Its values are integrity, service excellence, innovation, transparency and professionalism.</p>
+  <h2>Who runs it</h2>
+  <p>An 11-member Governing Board, appointed by the President, sets the direction. The Registrar of Companies runs the Office each day, with a deputy and the heads of department. <a href={at('about/leadership/')}>Meet the management team</a>.</p>
+  <h2 id="departments">Departments</h2>
+  <dl>{departments.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <h2>Annual report</h2>
+  <Papers papers={[documents.report]} />
+  <More section="about" slot="side" />
+</Registrar>
+<style>dl { } dl div { display: grid; gap: var(--gs-space-1); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } dl div:last-child { border-block-end: 0; } dt { font-weight: 600; } dd { margin: 0; } @media (min-width: 48rem) { dl div { grid-template-columns: 2fr 3fr; gap: var(--gs-space-5); } }</style>

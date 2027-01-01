@@ -1,0 +1,20 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { SideNavigation, Table } from '@gsds/astro';
+import { at, law } from '../../../../lib/data-protection';
+---
+<DataProtection title="Penalties" lede="A court can order a fine, a prison term or both. These are the most it can give for each offence." trail={[{ label: 'The law', path: 'law/' }]}>
+  <Table id="penalties" caption="The highest penalties in Act 843" columns={[{ label: 'Offence' }, { label: 'Section' }, { label: 'Fine, in penalty units' }, { label: 'Prison' }]} rows={[
+    ['Using personal data without being registered', '56', '250', '2 years'], ['Giving false facts when you register', '47', '150', '1 year'], ['Ignoring a notice from the Commission', '80', '150', '1 year'],
+    ['Buying personal data, or getting or sharing it when you know you should not', '88', '250', '2 years'], ['Selling personal data, or offering it for sale', '89', '2,500', '5 years'],
+    ['Refusing to serve someone who will not hand over a record', '82', '250', '2 years'], ['Any other offence in the Act', '95', '5,000', '10 years'],
+  ]} />
+  <p>Another law sets what one penalty unit is worth in cedis, and it can change.</p>
+  <h2>Before it goes to court</h2>
+  <p>The Commission can:</p>
+  <ul><li>visit and inspect an organisation at any reasonable time</li><li>send an enforcement notice. It says what must change, and by when</li><li>order an organisation to stop using personal data</li><li>cancel a registration for a good reason</li></ul>
+  <p>An organisation can appeal against an enforcement notice.</p>
+  <h2>Compensation</h2>
+  <p>A person who was harmed can also get compensation from the organisation. See <a href={at('complain/')}>how to complain</a>.</p>
+  <SideNavigation slot="side" label="The law" items={law.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'law/penalties/' }))} />
+</DataProtection>

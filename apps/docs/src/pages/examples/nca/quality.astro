@@ -1,0 +1,57 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import More from '../../../components/nca/More.astro';
+import TownFinder from '../../../components/nca/TownFinder.astro';
+import { Details, FileDownload, Table } from '@gsds/astro';
+import { at, doc } from '../../../lib/nca';
+import { has, operators, passed, regions, tests, towns } from '../../../lib/nca-networks';
+const upper = (s: string) => (/^\d/.test(s) ? s : s[0]!.toUpperCase() + s.slice(1));
+const line = (by: Partial<Record<string, number>>) => {
+  const pick = (v: number) => tests.filter((t) => by[t.id] === v);
+  const miss = pick(0).map((t) => t.miss), none = pick(2).map((t) => t.label);
+  return { good: miss.length ? '' : none.length ? 'Met every standard we could check' : 'Met every standard', miss: miss.length ? upper(miss.join(', ')) : '', none: none.join(', ') };
+};
+---
+<Nca title="How good is your network?" lede="We tested calls and data in 48 towns from July to September 2026." toc={[{ id: 'find', label: 'Find your town' }, { id: 'all', label: 'All towns together' }, { id: 'rules', label: 'What we test' }, { id: 'bad', label: 'If your service is bad' }]}>
+  <h2 id="find">Find your town</h2>
+  <TownFinder />
+  <p role="status" class="count" data-count>{towns.length} towns</p>
+  {regions.map((r) => <div data-region><Details summary={`${r} (${towns.filter((t) => t.region === r).length})`}><ul class="towns">{towns.filter((t) => t.region === r).map((t) => <li id={t.id} data-town={t.name}><h3>{t.name}</h3><dl>{operators.map((o) => { const x = line(t.by[o]); return <div><dt>{o}</dt><dd>{x.good ? <span>{x.good}</span> : <span class="miss">{x.miss}</span>}{x.none && <span class="none">No clear result for: {x.none}</span>}</dd></div>; })}</dl></li>)}</ul></Details></div>)}
+  <p>The report has no 4G results for AT. A town can have good results while your own street does not.</p>
+  <h2 id="all">All towns together</h2>
+  <Table id="totals" caption="Towns that met the standard, out of 48" columns={[{ label: 'Test' }, ...operators.map((o) => ({ label: o, number: true }))]} rows={tests.map((t) => [t.label, ...operators.map((o) => (has(o, t.id) ? passed(o, t.id) : 'No result'))])} />
+  <h2 id="rules">What we test</h2>
+  <dl class="rules">{tests.map((t) => <div><dt>{t.label}</dt><dd>{t.rule}</dd></div>)}</dl>
+  <Details summary="What the voice score means"><ul><li>4.1 to 5 is excellent, like talking face to face.</li><li>3.5 to 4.1 is good.</li><li>2.5 to 3.5 is fair. You have to make an effort to understand.</li><li>1 to 2.5 is poor.</li></ul></Details>
+  <p>In February 2026 we made the rules stricter. Fewer than 1% of calls may drop, and networks must reach every town in a district. <a href={at('news/stricter-quality-rules/')}>Read about the new rules</a>.</p>
+  <h2 id="bad">If your service is bad</h2>
+  <p>Tell your provider where and when it happens. If nothing changes, <a href={at('complaints/')}>complain to NCA</a>.</p>
+  <p>You can also see older voice scores for each district on <a href="https://mos.nca.org.gh/">mos.nca.org.gh</a>.</p>
+  <FileDownload title="Test results, July to September 2026" href={doc('2026/12/Quality-of-Service-Test-Results-for-Q3-2026.pdf')} type="PDF" size="1.7 MB" />
+  <More section="checks" slot="side" />
+</Nca>
+<style>
+  .count { font-weight: 600; } [data-region][hidden], .towns li[hidden] { display: none; }
+  .towns.towns { margin: 0; padding: 0; list-style: none; } .towns li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--gs-space-2) var(--gs-space-5); margin: 0; padding-block: var(--gs-space-4); border-block-start: 1px solid var(--gs-color-border); scroll-margin-block-start: var(--gs-space-5); } .towns h3 { margin: 0; font-size: var(--gs-text-base); }
+  .towns dl { display: grid; gap: var(--gs-space-2); margin: 0; } .towns dl div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--gs-space-3); } .towns dt { color: var(--gs-color-text-muted); } .towns dd { display: grid; margin: 0; } .miss { font-weight: 600; } .none { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+  .rules { margin-inline: 0; } .rules div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .rules div:last-child { border-block-end: 0; } .rules dt { font-weight: 600; } .rules dd { margin: 0; }
+  @media (max-width: 36rem) { .towns li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  // Shows one town when people choose it. Without scripts every town shows.
+  const pick = document.querySelector<HTMLSelectElement>('#town')!, form = pick.form!;
+  const show = () => {
+    let name = '';
+    document.querySelectorAll<HTMLElement>('[data-region]').forEach((r) => {
+      let n = 0;
+      r.querySelectorAll<HTMLElement>('[data-town]').forEach((t) => { t.hidden = !!pick.value && t.id !== pick.value; if (!t.hidden) { n++; name = t.dataset.town!; } });
+      r.hidden = !n; r.querySelector('details')!.open = !!pick.value && n > 0;
+    });
+    document.querySelector('[data-count]')!.textContent = pick.value ? `Results for ${name}` : '48 towns';
+  };
+  const asked = new URLSearchParams(location.search).get('town');
+  if (asked && [...pick.options].some((o) => o.value === asked)) pick.value = asked;
+  pick.addEventListener('change', show);
+  form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+  show();
+</script>

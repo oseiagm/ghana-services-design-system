@@ -1,0 +1,18 @@
+---
+import AitiKace from '../../../layouts/AitiKace.astro';
+import { NavigationList, OfficeLocation } from '@gsds/astro';
+import { at, centres, contact, tel } from '../../../lib/aiti-kace';
+---
+<AitiKace title="Contact" lede="Call the centre nearest to you, or send an email." feedback={false}>
+  <ul class="ways">{centres.map((c) => <li><h2>{c.town}</h2><p><a href={tel(c.phone)}>{c.phone}</a></p></li>)}</ul>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+  <OfficeLocation name="Visit us in Accra" level={2} address={contact.address} near={contact.near} digitalAddress={contact.digitalAddress} mapHref={`https://ghanapostgps.com/map/?search=${contact.digitalAddress}`} />
+  <p>We have not published opening hours. Call before you travel. <a href={at('centres/')}>See all three addresses</a>.</p>
+  <h2>Complain about a course or our service</h2>
+  <p>Call, email or come to the office. Say that it is a complaint, and what it is about. If you want an answer, tell us how to reach you.</p>
+  <h2>A problem with this website</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. Say which page you were on.</p>
+  <h2>You may not need to call</h2>
+  <NavigationList items={[{ title: 'Dates and fees', href: at('dates/') }, { title: 'How to join a course', href: at('enrol/') }, { title: 'Hire a venue', href: at('organisations/venue/') }]} />
+</AitiKace>
+<style>.ways.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-5) var(--gs-space-6); margin-block-end: var(--gs-space-5); padding: 0 !important; list-style: none; } .ways.ways li { margin: 0; } .ways h2 { margin: 0; font-size: var(--gs-text-lg); } .ways p { margin: 0; }</style>

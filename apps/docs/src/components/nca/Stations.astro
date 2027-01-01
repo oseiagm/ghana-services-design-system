@@ -1,0 +1,31 @@
+---
+// A long list of stations in groups that open. The search box opens the groups that match. Without scripts, people open the groups themselves.
+import { Details, Tag } from '@gsds/astro';
+export interface Station { key: string; name: string; owner: string; place?: string; on: boolean }
+interface Props { label: string; one: string; many: string; groups: { title: string; note?: string; rows: Station[] }[] }
+const { label, one, many, groups } = Astro.props;
+const total = groups.reduce((n, g) => n + g.rows.length, 0);
+---
+<div class="find" data-find data-one={one} data-many={many} hidden><label class="gs-label" for="station">{label}</label><input class="gs-input" id="station" type="search" autocomplete="off" /></div>
+<p role="status" class="count" data-count>{total} {many}</p>
+<div class="groups">{groups.map((g) => <div data-group><Details summary={`${g.title} (${g.rows.length})`}>{g.note && <p>{g.note}</p>}<ul class="list">{g.rows.map((r) => <li data-words={`${r.name} ${r.owner} ${r.key} ${r.place ?? ''} ${g.title}`.toLowerCase()}><b>{r.key}</b><p><strong>{r.name || r.owner}</strong>{r.name && r.name !== r.owner && <span>{r.owner}</span>}{r.place && <span>{r.place}</span>}</p>{!r.on && <Tag>Not on air</Tag>}</li>)}</ul></Details></div>)}</div>
+<style>
+  .find { display: grid; gap: var(--gs-space-2); max-inline-size: 28rem; } .find[hidden] { display: none; } .count { font-weight: 600; }
+  .list.list { margin: 0; padding: 0; list-style: none; } .list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: start; gap: 0 var(--gs-space-4); margin: 0; padding-block: var(--gs-space-3); border-block-start: 1px solid var(--gs-color-border); } .list li[hidden], [data-group][hidden] { display: none; }
+  .list b { font-variant-numeric: tabular-nums; } .list p { display: grid; margin: 0; } .list span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .list :global(.gs-tag) { margin-block-start: 0.125rem; }
+  @media (max-width: 30rem) { .list li { grid-template-columns: 3.25rem minmax(0, 1fr); } .list :global(.gs-tag) { grid-column: 2; justify-self: start; margin-block-start: var(--gs-space-2); } }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-find]')!, input = box.querySelector('input')!;
+  const run = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let all = 0;
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+      let n = 0;
+      g.querySelectorAll<HTMLElement>('[data-words]').forEach((r) => { r.hidden = !words.every((w) => r.dataset.words!.includes(w)); if (!r.hidden) n++; });
+      all += n; g.hidden = !n; g.querySelector('details')!.open = words.length > 0 && n > 0;
+    });
+    document.querySelector('[data-count]')!.textContent = `${all || 'No'} ${all === 1 ? box.dataset.one : box.dataset.many}`;
+  };
+  box.hidden = false; input.addEventListener('input', run); if (input.value) run();
+</script>

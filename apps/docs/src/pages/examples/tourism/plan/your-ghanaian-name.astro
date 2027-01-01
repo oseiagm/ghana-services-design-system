@@ -1,0 +1,34 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { Button, DateInput, Table } from '@gsds/astro';
+import { names } from '../../../../lib/tourism';
+---
+<Tourism title="Your Ghanaian name" lede="In many Ghanaian families, a child's first name comes from the day of the week." trail={[{ label: 'Plan your visit', path: 'plan/' }]}>
+  <form class="gs-stack born" data-names={JSON.stringify(names)} hidden novalidate><DateInput id="born" legend="When were you born?" hint="For example, 6 3 1957" /><Button type="submit">Find my name</Button></form>
+  <div role="status" data-answer></div>
+  <p class="quiet" data-quiet hidden>Your date stays on your phone or computer. We do not see it or keep it.</p>
+  <h2>A name for every day</h2>
+  <Table id="days" caption="Akan day names" columns={[{ label: 'Day' }, { label: 'Man' }, { label: 'Woman' }]} rows={names} />
+  <h2>Other forms</h2>
+  <p>The same name can sound different from place to place. Kwasi can be Kwesi or Akwasi, and Kwadwo can be Kojo. Abena can be Araba, Kwabena can be Kobina, and Afua can be Efua. Ewe families say Komla for a boy born on a Tuesday, and Kofi for a boy born on a Friday.</p>
+  <p>Many families choose other names too, from their language, their faith or a relative.</p>
+  <Side section="plan" slot="side" />
+</Tourism>
+<style is:global>.born { padding: var(--gs-space-6); background: var(--gs-color-surface); } .born[hidden] { display: none; } [data-answer]:not(:empty) { margin-block-start: var(--gs-space-5); padding: var(--gs-space-6); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } [data-answer] strong { display: block; font-size: var(--gs-text-3xl); line-height: 1.1; letter-spacing: -0.03em; } .quiet { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>
+<script>
+  // Works out the day of the week in the browser. The date goes nowhere.
+  const form = document.querySelector<HTMLFormElement>('[data-names]')!, answer = document.querySelector<HTMLElement>('[data-answer]')!;
+  const names = JSON.parse(form.dataset.names!) as string[][];
+  form.hidden = false; document.querySelector<HTMLElement>('[data-quiet]')!.hidden = false;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const [d, m, y] = ['day', 'month', 'year'].map((p) => Number(form.querySelector<HTMLInputElement>(`#born-${p}`)!.value));
+    const date = new Date(Date.UTC(2000, 0, 1)); date.setUTCFullYear(y, m - 1, d);
+    const fine = y > 1800 && date.getUTCDate() === d && date.getUTCMonth() === m - 1 && date.getTime() <= Date.now();
+    answer.replaceChildren();
+    if (!fine) { answer.textContent = 'Enter a real date in the past, with the year in four numbers, such as 1957.'; return; }
+    const [day, man, woman] = names[date.getUTCDay()], name = document.createElement('strong');
+    name.textContent = `${man} or ${woman}`; answer.append(`You were born on a ${day}. Your name is `, name);
+  });
+</script>

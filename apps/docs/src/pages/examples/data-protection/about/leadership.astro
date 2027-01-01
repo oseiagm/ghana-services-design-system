@@ -1,0 +1,24 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { SideNavigation } from '@gsds/astro';
+import { about, at } from '../../../../lib/data-protection';
+const units = [
+  ['Legal', 'Advises the Commission, and supports investigations and court cases.'], ['Regulatory and Compliance', 'Checks that organisations follow the law. It includes registration, renewals, unpaid fees, training and the regional offices.'],
+  ['Tech and Ethics', 'Runs our computer systems and online services.'], ['Corporate Affairs', 'Gives news and information to the public.'], ['Finance and Administration', 'Looks after money, staff, buying, transport and planning.'], ['Internal Audit', 'Checks how the Commission itself works.'],
+];
+---
+<DataProtection title="Leadership" lede="An Executive Director runs the Commission. A Board makes sure that it does its work well." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'director', label: 'Executive Director' }, { id: 'board', label: 'The Board' }, { id: 'units', label: 'Departments' }]}>
+  <h2 id="director">Executive Director</h2>
+  <p class="name">Dr. Arnold Kavaarpuo</p>
+  <h2 id="board">The Board</h2>
+  <p>The Commission has not published the full list of members. Its news names two:</p>
+  <ul class="site-rows"><li><h3>Teki Akuetteh</h3><p>Chair of the Board, named in September 2025</p></li><li><h3>Mohammed Adams Sukparu</h3><p>Member, named in August 2026. Also Deputy Minister for Communication, Digital Technology and Innovations</p></li></ul>
+  <h3>Who sits on the Board</h3>
+  <p>The President appoints the members. By law, they are:</p>
+  <ul><li>a chairperson</li><li>the Executive Director</li><li>one person each from the National Communications Authority, the Commission on Human Rights and Administrative Justice, the Ministry, the National Information Technology Agency, the Bank of Ghana and the Statistical Service</li><li>one person chosen by the Industry Forum</li><li>two more people chosen by the President, at least one of them a woman</li></ul>
+  <p>A member serves for up to three years, and can be appointed once more.</p>
+  <h2 id="units">Departments</h2>
+  <ul class="site-rows">{units.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ul>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/leadership/' }))} />
+</DataProtection>
+<style>.name { font-size: var(--gs-text-lg); font-weight: 600; }</style>

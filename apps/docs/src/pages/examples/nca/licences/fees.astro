@@ -1,0 +1,14 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import Fees from '../../../../components/nca/Fees.astro';
+import { FileDownload, Table } from '@gsds/astro';
+import { at, doc, licences } from '../../../../lib/nca';
+---
+<Nca title="Fees" lede="What you pay for each licence. All amounts are in Ghana cedis." trail={[{ label: 'Licences', path: 'licences/' }]} toc={[...licences.map((l) => ({ id: `fee-${l.slug}`, label: l.label })), { id: 'other', label: 'Other charges' }]}>
+  <p>Most licences have three fees: one to apply, one if you are approved, and one each year.</p>
+  {licences.map((l) => <><h2 id={`fee-${l.slug}`}>{l.label}</h2><Fees id={`all-${l.slug}`} sets={l.fees} /><p><a href={at(`licences/${l.slug}/`)}>{l.title}</a></p></>)}
+  <h2 id="other">Other charges</h2>
+  <Table id="others" caption="Searches, copies and visits, in Ghana cedis" columns={[{ label: 'Service' }, { label: 'Fee', number: true }]} rows={[['Industry data, first 10 pages', '1,200.00'], ['Industry data, each page after that', '12.00'], ['Search report for one person', '2,400.00'], ['Search report for a company', '6,100.00'], ['Replace a lost licence', '2,600.00'], ['First inspection of your premises', 'Free'], ['Second inspection', '2,000.00']]} />
+  <p>Students and researchers do not pay for data.</p>
+  <FileDownload title="All NCA fees in the law (L.I. 2512)" href={doc('2026/02/Schedule-of-Fees-and-Charges-NCA-Extract.pdf')} type="PDF" size="22.5 MB" pages={50} />
+</Nca>

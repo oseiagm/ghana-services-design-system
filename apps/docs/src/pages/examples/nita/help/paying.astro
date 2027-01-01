@@ -1,0 +1,21 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Notice, StepList, Tabs } from '@gsds/astro';
+import { contact, portal } from '../../../../lib/nita';
+---
+<Nita title="Pay for certification" lede="You pay after you apply, when NITA sends you an invoice. Online payments go through Ghana.Gov." trail={[{ label: 'Help', path: 'help/' }]}>
+  <Notice title="Check the amount first"><p>Your invoice shows what to pay. Find it on the <a href={portal.main}>regulatory portal</a>.</p></Notice>
+  <h2>Choose how to pay</h2>
+  <Tabs label="Ways to pay" tabs={[{ id: 'momo', label: 'Mobile money' }, { id: 'card', label: 'Bank card' }, { id: 'ussd', label: 'USSD' }, { id: 'bank', label: 'At a bank' }]}>
+    <Fragment slot="momo"><h3>Mobile money</h3><StepList><li><p>On your invoice, press "Pay" and choose Mobile Money.</p></li><li><p>Choose your network and check the phone number.</p></li><li><p>Approve the payment on your phone.</p></li><li><p>Wait to be sent back to the NITA portal.</p></li></StepList><p class="extra"><strong>Using MTN?</strong> The number comes from your portal account and you cannot change it on the payment page. You can type a different number for Telecel and AirtelTigo.</p></Fragment>
+    <Fragment slot="card"><h3>Bank card</h3><StepList><li><p>On your invoice, press "Pay" and choose Bank Card.</p></li><li><p>Type your card details and continue.</p></li><li><p>Press "Pay".</p></li><li><p>Wait to be sent back to the NITA portal. Your invoice is updated for you.</p></li></StepList></Fragment>
+    <Fragment slot="ussd"><h3>USSD</h3><StepList><li><p>On your invoice, press "Pay" and choose "Pay with *222#".</p></li><li><p>You see a code that starts with *222* and ends with your own invoice number and #. Dial it on your phone.</p></li><li><p>Wait for the text message that says you have paid.</p></li><li><p>Go back to Ghana.Gov and press "Confirm Payment".</p></li></StepList></Fragment>
+    <Fragment slot="bank"><h3>At a bank</h3><StepList><li><p>Go to any bank branch with your invoice number.</p></li><li><p>Pay by cash or cheque, and give the invoice number as the reference.</p></li><li><p>Make a cheque out to National Information Technology Agency (NITA). Write the invoice number on the back.</p></li></StepList></Fragment>
+  </Tabs>
+  <h2>If your invoice still says unpaid</h2>
+  <p>Sign in to the portal, open the menu under your name and choose "Invoices". Find your invoice and press "CHECK STATUS".</p>
+  <p>If that does not work, email <a href={`mailto:${contact.payments}`}>{contact.payments}</a>.</p>
+  <More section="help" slot="side" />
+</Nita>
+<style>h3 { margin-block-end: var(--gs-space-4); } .extra { margin-block-start: var(--gs-space-5); }</style>

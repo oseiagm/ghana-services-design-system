@@ -1,0 +1,52 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import Pic from '../../../components/data-protection/Pic.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, contact, organisations, portal, rights, stories, tel } from '../../../lib/data-protection';
+const tell = rights.filter((r) => r.tell);
+---
+<DataProtection kind="home" title="Data Protection Commission">
+  <section class="say" aria-labelledby="say">
+    <div class="who"><div>
+      <h1 id="say">Your data. Your say.</h1>
+      <p>Banks, shops, schools and apps keep facts about you. The law gives you rights over them.</p>
+      <p class="site-go"><a class="go" href={at('complain/')}>Complain to us<Icon name="arrow-right" /></a><a href={tel(contact.phone)}><Icon name="phone" />{contact.phone}</a></p>
+    </div></div>
+    <div class="tell"><div>
+      <h2>You can tell any organisation to:</h2>
+      <ul>{tell.map((r) => <li><h3><a href={at(`your-rights/${r.slug}/`)}>{r.tell}</a></h3><p>{r.limit}</p><Icon name="chevron-right" /></li>)}</ul>
+    </div></div>
+  </section>
+
+  <section class="wrap part two">
+    <div><h2>Has someone misused your data?</h2>
+      <ol class="steps"><li><h3>Tell the organisation first</h3><p>Keep the date, and any number it gives you.</p></li><li><h3>Then tell us</h3><p>If it does not fix the problem, we can look into it. It is free.</p></li></ol>
+      <p><a href={at('complain/')}>How to complain</a></p></div>
+    <div><h2>Is this organisation registered?</h2><p>Anyone who uses personal data must be on our register. Look before you share your details.</p>
+      <p class="site-go"><Button variant="secondary" href={`${portal}check-register`} iconEnd="external">Search the register</Button><a href={at('check/')}>Other ways to check</a></p></div>
+  </section>
+
+  <section class="duty"><div class="wrap part">
+    <div class="lead"><h2>Does your organisation hold data about people?</h2><p>Then you must register with us before you use it. This is true for a big bank, a small shop, a school or a church.</p><p class="site-go"><Button size="large" href={at('organisations/register/')}>Register or renew</Button></p></div>
+    <ul class="jobs">{[organisations[0]!, organisations[3]!, organisations[2]!, organisations[5]!].map((o) => <li><h3><a href={at(o.path)}>{o.label}</a></h3><p>{o.text}</p></li>)}</ul>
+  </div></section>
+
+  <section class="wrap part news">
+    <figure><Pic name="campaign" sizes="(max-width: 60rem) 100vw, 40rem" /><figcaption>The start of the "Privacy is Personal" campaign, September 2025</figcaption></figure>
+    <div><h2>News</h2><NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date }))} /><p><a href={at('news/')}>All news</a></p></div>
+  </section>
+</DataProtection>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; } .part { padding-block: var(--gs-space-9); } ul, ol { margin: 0; padding: 0; list-style: none; }
+  .who { background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .who > div, .tell > div { padding: var(--gs-space-8) var(--gs-gutter); } .who > div { display: grid; align-content: center; gap: var(--gs-space-5); block-size: 100%; }
+  h1 { font-size: var(--gs-text-display); line-height: 1; letter-spacing: -0.035em; } .who p { max-inline-size: 32ch; font-size: var(--gs-text-lg); } .who .site-go { max-inline-size: none; } .who a { display: inline-flex; align-items: center; gap: var(--gs-space-2); min-block-size: var(--gs-target); color: inherit; font-weight: 600; } .who .go { padding-inline: var(--gs-space-5); border-radius: var(--gs-radius-field); background: var(--gs-color-on-block); color: var(--gs-color-block-deep); text-decoration: none; } .go:hover { text-decoration: underline; }
+  .tell h2 { font-size: var(--gs-text-lg); color: var(--gs-color-text-muted); font-weight: 600; } .tell ul { margin-block-start: var(--gs-space-3); } .tell li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--gs-space-4); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .tell li:last-child { border: 0; }
+  .tell h3 { font-size: var(--gs-text-xl); line-height: 1.2; letter-spacing: -0.015em; } .tell li p { grid-row: 2; color: var(--gs-color-text-muted); } .tell li > :global(.gs-icon) { grid-area: 1 / 2 / 3 / 3; inline-size: 1.5rem; block-size: 1.5rem; color: var(--gs-color-action); } .tell h3 a { text-decoration: none; } .tell h3 a::after { content: ""; position: absolute; inset: 0; } .tell li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .two { display: grid; gap: var(--gs-space-8); } .two > div { display: grid; align-content: start; gap: var(--gs-space-4); } .steps { counter-reset: s; } .steps li { position: relative; padding: var(--gs-space-2) 0 var(--gs-space-3) var(--gs-space-7); counter-increment: s; } .steps li::before { content: counter(s); position: absolute; inset: var(--gs-space-2) auto auto 0; color: var(--gs-color-action); font-size: var(--gs-text-xl); font-weight: 700; line-height: 1.2; } .steps h3 { font-size: var(--gs-text-lg); line-height: 1.3; }
+  .duty { background: var(--gs-color-surface); } .duty > div { display: grid; gap: var(--gs-space-7); } .lead { display: grid; align-content: start; gap: var(--gs-space-4); } .lead > p { max-inline-size: 46ch; font-size: var(--gs-text-lg); } .jobs li { padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .jobs li:last-child { border-block-end: 0; } .jobs h3 { font-size: var(--gs-text-lg); } .jobs p { color: var(--gs-color-text-muted); }
+  .news { display: grid; gap: var(--gs-space-7); } figure { margin: 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; } figcaption { margin-block-start: var(--gs-space-2); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .news > div { display: grid; align-content: start; gap: var(--gs-space-4); }
+  @media (min-width: 60rem) {
+    .say { display: grid; grid-template-columns: max(42vw, (100vw - var(--gs-page)) / 2 + 0.42 * var(--gs-page)) minmax(0, 1fr); } .who > div { padding: var(--gs-space-9) var(--gs-space-7) var(--gs-space-9) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .tell > div { padding: var(--gs-space-7) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) var(--gs-space-7) var(--gs-space-8); }
+    .two { grid-template-columns: 7fr 5fr; gap: var(--gs-space-9); } .duty > div { grid-template-columns: 5fr 6fr; gap: var(--gs-space-9); } .news { grid-template-columns: 7fr 5fr; gap: var(--gs-space-8); }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { Button, Notice, StepList } from '@gsds/astro';
+import { at, contact, portal, signUp, tel, videos } from '../../../../lib/tourism';
+---
+<Tourism title="How to get a licence" lede="The four steps, from your account to your licence." trail={[{ label: 'For businesses', path: 'business/' }]}>
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Make an account</h3><p>Sign up on the licence portal with your name, email address and phone number.</p></li>
+    <li><h3>Send your application</h3><p>Fill in the form for your kind of business and add your papers. <a href={at('business/')}>See what you need</a>.</p></li>
+    <li><h3>Get ready for a visit</h3><p>The Authority reads your application, and may come to inspect your premises.</p></li>
+    <li><h3>Pay, and get your licence</h3><p>Pay the fees on the portal. The Authority then gives you your licence.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={signUp} iconEnd="external">Make an account</Button><a href={portal}>Sign in</a></p>
+  <Notice title="Is your business already on the portal?" level={2}><p>If you had a licence before the portal opened in May 2026, look for your business first. If you find it, you can claim it.</p></Notice>
+  <h2>Renew your licence</h2>
+  <p>You renew every year on the same portal. Send in your yearly returns first. These show how your business did in the last year.</p>
+  <h2>Watch how it works</h2>
+  <p>Short videos show you how to sign up, claim your business, pay and send in returns. <a href={videos}>Watch the videos</a>.</p>
+  <h2>Get help</h2>
+  <p>Call <a href={tel(contact.centre[0])}>{contact.centre[0]}</a>, or <a href={at('offices/')}>visit your regional office</a>.</p>
+  <Side section="business" slot="side" />
+</Tourism>

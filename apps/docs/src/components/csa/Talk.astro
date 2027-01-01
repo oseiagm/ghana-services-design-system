@@ -1,0 +1,17 @@
+---
+// A photo beside words for parents.
+import { Button } from '@gsds/astro';
+import Pic from './Pic.astro';
+interface Props { title: string; text: string; button: string; href: string; alt?: string }
+const { title, text, button, href, alt } = Astro.props;
+---
+<section class="talk">
+  <div class="photo"><Pic name="school-talk" alt={alt} sizes="(max-width: 56rem) 100vw, 60vw" /></div>
+  <div class="words"><h2>{title}</h2><p>{text}</p><p class="site-go"><Button size="large" href={href} iconEnd="arrow-right">{button}</Button></p></div>
+</section>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .talk { display: grid; grid-template-columns: max(40vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)) minmax(0, 1fr); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .photo { position: relative; min-block-size: 30rem; overflow: hidden; } .photo :global(picture) { position: absolute; inset: 0; } .photo :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 20%; }
+  .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-5); padding-block: var(--gs-space-8); padding-inline: clamp(1.5rem, 5vw, 5rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .words p { max-inline-size: 46ch; }
+  @media (max-width: 56rem) { .talk { grid-template-columns: minmax(0, 1fr); } .photo { min-block-size: 0; aspect-ratio: 3 / 2; } .words { padding-inline: var(--gs-gutter); } }
+</style>

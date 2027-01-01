@@ -1,0 +1,70 @@
+{
+  "note": "Pictures from orc.gov.gh, belonging to the Office of the Registrar of Companies. They are here only to show the example. They are not covered by this repository's licence. Ask the Office before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark-on-dark": {
+      "alt": "",
+      "from": "https://orc.gov.gh/img/favicon/favicon-192x192.png"
+    },
+    "desk": {
+      "alt": "An officer at a desk explains a form to two clients at the Prestige Center.",
+      "from": "https://orc.gov.gh/img/prestige-1.jpg"
+    },
+    "prestige": {
+      "alt": "The entrance of the ORC Prestige Center, a glass-fronted building with a garden in front.",
+      "from": "https://orc.gov.gh/img/prestige-2.jpg"
+    },
+    "forum": {
+      "alt": "ORC staff register businesses at laptops during the Kwahu Business Forum 2026.",
+      "from": "https://orc.gov.gh/img/gallery/kwahu-business-forum-2026/01.jpg"
+    },
+    "clinic": {
+      "alt": "Two people sit with a laptop at a registration clinic run by ORC and Access Bank.",
+      "from": "https://orc.gov.gh/img/gallery/orc-access-bank-registration-clinics/01.jpg"
+    },
+    "class": {
+      "alt": "A speaker explains registration at a clinic for the Chefs Association of Ghana.",
+      "from": "https://orc.gov.gh/img/gallery/registration-clinic-for-chefs-association-of-ghana/01.jpg"
+    },
+    "symposium": {
+      "alt": "People look at tablets together at the ORC stakeholder symposium.",
+      "from": "https://orc.gov.gh/img/gallery/orc-stakeholder-symposium/01.jpg"
+    },
+    "radio": {
+      "alt": "Three ORC staff speak in a radio studio during the business registration clinic in Wa.",
+      "from": "https://orc.gov.gh/img/gallery/business-registration-and-sensitization-clinic-in-wa/01.jpg"
+    },
+    "carols": {
+      "alt": "Maame Samma Peprah, Registrar of Companies, speaks at a lectern with the ORC logo.",
+      "from": "https://orc.gov.gh/img/news/orc-2027-priorities-samma-peprah.jpg"
+    },
+    "audit": {
+      "alt": "Members of the new Audit Committee stand in a row with the Registrar of Companies.",
+      "from": "https://orc.gov.gh/img/news/orc-audit-committee-inauguration-2026.jpg"
+    },
+    "call-centre": {
+      "alt": "Call centre staff and managers in a group photo at their training workshop.",
+      "from": "https://orc.gov.gh/img/news/call-centre-capacity.jpg"
+    },
+    "registrar": {
+      "alt": "Maame Samma Peprah, Registrar of Companies.",
+      "from": "https://orc.gov.gh/img/mrs-samma.jpg"
+    }
+  },
+  "people": {
+    "from": "https://orc.gov.gh/management-team.php",
+    "files": [
+      "benjamin-zigorsh-nyakpenu",
+      "cynthia-akpe-doe",
+      "george-fiadzigbey",
+      "jones-ansah",
+      "josephine-sitsofe-tsekpo",
+      "love-afia-kesewa-yeboah",
+      "maame-samma-peprah",
+      "prince-kakah",
+      "rebecca-aryeetey-smith",
+      "vivian-ampere",
+      "yayra-adzo-banini"
+    ]
+  }
+}

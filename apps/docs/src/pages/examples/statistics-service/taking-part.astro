@@ -1,0 +1,20 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import Side from '../../../components/statistics/Side.astro';
+import { Callout } from '@gsds/astro';
+import { contact } from '../../../lib/statistics';
+---
+<Statistics title="If we visit or call you" lede="What we ask, and how we protect your answers." trail={[{ label: 'Surveys', path: 'surveys/' }]}>
+  <p>We ask people, households and businesses about their lives and work. Your answers help Ghana to plan schools, clinics, roads and jobs.</p>
+  <Callout title="Your answers stay private"><p>The Statistical Service Act, 2019 (Act 1003) protects them. It is an offence for anyone who works with us to give them away.</p></Callout>
+  <h2>We never use your answers for</h2>
+  <ul><li>tax</li><li>law enforcement</li><li>immigration control</li><li>selling or marketing</li><li>punishing anyone.</li></ul>
+  <h2>What we never publish</h2>
+  <ul><li>Your name, or the name of your business</li><li>Your address or phone number</li><li>Any ID number</li><li>Anything else that could show who you are</li></ul>
+  <p>We take out personal details and add answers together before we publish. Our statistics are about groups, not people.</p>
+  <h2>Who works for us</h2>
+  <p>Every officer, temporary or permanent, takes an oath of secrecy and signs an agreement before seeing any answers.</p>
+  <h2>Not sure it is us?</h2>
+  <p>Ask for the officer's name and the name of the survey. Then call <a href="tel:+233302664304">{contact.phone}</a> to check, before you answer.</p>
+  <Side section="surveys" slot="side" />
+</Statistics>

@@ -1,0 +1,21 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Callout, Media } from '@gsds/astro';
+import { at } from '../../../../lib/nita';
+---
+<Nita title="About NITA" lede="NITA regulates information technology in Ghana and puts the Government's e-Government strategy into action.">
+  <p>Parliament set up NITA in December 2008, through the National Information Technology Agency Act, 2008 (Act 771). It took over from the <a href={at('about/history/')}>Ghana ICT Directorate</a>.</p>
+  <h2>What NITA does</h2>
+  <ul><li><strong>Rules and standards.</strong> Sets the standards government systems must meet, and checks that they are followed.</li><li><strong>Networks and data centres.</strong> Runs the National ICT Backbone and the government's data centres.</li><li><strong>Security.</strong> Helps keep government systems and public data safe.</li><li><strong>Advice and training.</strong> Advises the government on ICT policy, and trains people in digital skills.</li></ul>
+  <p>See <a href={at('about/duties/')}>all its duties under the law</a>.</p>
+  <h2>Mandate, vision and mission</h2>
+  <Callout title="Mandate" level={3}><p>To regulate, coordinate, and promote Ghana's ICT and digital services sector to ensure quality, efficiency, and professional standards across the digital ecosystem.</p></Callout>
+  <Callout title="Vision" level={3}><p>A secure, inclusive, and interoperable Digital Ghana where technology empowers citizens, drives innovation, and accelerates development.</p></Callout>
+  <Callout title="Mission" level={3}><p>To regulate, coordinate, and deliver trusted digital infrastructure, systems, and services that enable effective governance, citizen participation, and sustainable national growth.</p></Callout>
+  <h2>Values</h2>
+  <ul><li><strong>Integrity.</strong> Honest, open and accountable.</li><li><strong>Agility.</strong> Quick to adapt.</li><li><strong>Collaboration.</strong> Working together.</li><li><strong>Customer centric.</strong> Putting citizens first.</li><li><strong>Excellence.</strong> High standards, done well.</li></ul>
+  <Media caption="The Minister, Hon. Samuel Nartey George (MP), with NITA management and staff on 27 February 2025." credit="Picture: Ministry of Communication, Digital Technology and Innovations"><Picture name="leaders" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <More section="about" slot="side" />
+</Nita>

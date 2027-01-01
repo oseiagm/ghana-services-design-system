@@ -1,0 +1,18 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Stations from '../../../../components/nca/Stations.astro';
+import { FileDownload } from '@gsds/astro';
+import { at, doc } from '../../../../lib/nca';
+import data from '../../../../lib/nca-radio.json';
+const kind: Record<string, string> = { c: 'Commercial', m: 'Community', u: 'Campus', p: 'Public', f: 'Foreign public' };
+const groups = Object.entries(data as unknown as Record<string, [string, string, string, number, string, string][]>).map(([title, rows]) => ({ title, rows: rows.map(([name, owner, fm, on, town, k]) => ({ key: fm || 'FM', name, owner, place: `${town}. ${kind[k]}`, on: !!on })) }));
+---
+<Nca title="Radio stations" lede="Every FM station with a licence in June 2026, by region." trail={[{ label: 'Networks and stations', path: 'quality/' }]}>
+  <Stations label="Station, owner, town or frequency" one="station" many="stations" groups={groups} />
+  <h2>Is a station not here?</h2>
+  <p>It may be new, or it may be on air without a licence. <a href={at('contact/')}>Ask NCA</a>.</p>
+  <p>Do you want to start one? See <a href={at('licences/radio-station/')}>how to get a radio licence</a>.</p>
+  <FileDownload title="Licensed FM stations, April to June 2026" href={doc('2026/08/Q2-2026-FM-DATA-1.pdf')} type="PDF" size="1.4 MB" pages={40} />
+  <More section="checks" slot="side" />
+</Nca>

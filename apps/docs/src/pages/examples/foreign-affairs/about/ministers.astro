@@ -1,0 +1,21 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Image } from 'astro:assets';
+import { PersonCard } from '@gsds/astro';
+import minister from '../../../../assets/foreign-affairs/minister.webp';
+import { at } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Ministers" lede="The people who lead the Ministry of Foreign Affairs." trail={[{ label: 'About', path: 'about/' }]}>
+  <div class="people">
+    <PersonCard level={2} name="Samuel Okudzeto Ablakwa" role="Minister for Foreign Affairs"><Image slot="photo" src={minister} alt="" widths={[240, 480]} sizes="(max-width: 40rem) 60vw, 18rem" /></PersonCard>
+    <PersonCard level={2} name="James Gyakye Quayson" role="Deputy Minister for Foreign Affairs" />
+  </div>
+  <h2>About the Minister</h2>
+  <p>Hon. Samuel Okudzeto Ablakwa is also the Member of Parliament for North Tongu, and became Minister in 2025.</p>
+  <ul><li>2009: Deputy Minister for Information</li><li>2013: Deputy Minister for Education</li><li>2017 to 2024: Ranking Member of Parliament's Committee on Foreign Affairs</li></ul>
+  <h2>In the news</h2>
+  <ul><li><a href={at('news/canada/')}>Canada and Ghana agree on five areas of work</a></li><li><a href={at('news/danish-parliament/')}>Members of the Danish Parliament visit the Ministry</a></li></ul>
+  <Side section="about" slot="side" />
+</ForeignAffairs>
+<style>.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-6); } .people + h2 { margin-block-start: var(--gs-space-8); }</style>

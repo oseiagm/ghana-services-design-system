@@ -1,0 +1,51 @@
+---
+// Every office, with a way to find one. Without scripts they all show, by region. The names of offices and regions stay as they are.
+import { Accordion, AccordionItem, Select, TextInput } from '@gsds/astro';
+import { offices, regions, tel, type Office } from '../../lib/nia';
+interface Props { t: { region: string; allRegions: string; kind: string; allKinds: string; kinds: Record<string, string>; tags: Record<Office['kind'] | 'premium', string>; name: string; one: string; many: string; none: string; open: string; map: string; hours?: Record<string, string> } }
+const { t } = Astro.props;
+const tag = (o: Office) => [t.tags[o.kind], o.premium && t.tags.premium].filter(Boolean).join(', ');
+const kinds = (o: Office) => [o.kind, o.premium && 'premium'].filter(Boolean).join(' ');
+---
+<form data-find hidden>
+  <Select id="region" label={t.region} placeholder={t.allRegions} options={regions} />
+  <Select id="kind" label={t.kind} placeholder={t.allKinds} options={Object.entries(t.kinds).map(([value, label]) => ({ value, label }))} />
+  <TextInput id="name" label={t.name} type="search" autocomplete="off" />
+</form>
+<p role="status" class="count" data-count data-none={t.none} data-one={t.one} data-many={t.many}>{t.many.replace('{n}', String(offices.length))}</p>
+<p>{t.open}</p>
+<div class="list"><Accordion>{regions.map((r) => <div data-region={r}><AccordionItem title={r}><ul class="offices">{offices.filter((o) => o.region === r).map((o) => <li data-kinds={kinds(o)} data-name={`${o.name} ${o.street ?? ''}`.toLowerCase()}>
+  <h3>{o.name}</h3>
+  {tag(o) && <p class="kind">{tag(o)}</p>}
+  {o.street && <p>{o.street}</p>}
+  {o.gps && <p>{o.map ? <a href={`https://www.google.com/maps/search/?api=1&query=${o.map}`}>{o.gps}<span class="gs-visually-hidden">, {o.name} {t.map}</span></a> : o.gps}</p>}
+  {o.phone && <p><a href={tel(o.phone)}>{o.phone}</a></p>}
+  {o.hours && <p>{t.hours?.[o.hours] ?? o.hours}</p>}
+</li>)}</ul></AccordionItem></div>)}</Accordion></div>
+<style>
+  :global(.prose.text:has(.offices)) { max-inline-size: none; } form:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--gs-space-5); align-items: end; } .count { font-weight: 600; } .list { margin-block-start: var(--gs-space-6); } [hidden] { display: none; }
+  .list :global(.gs-accordion *), .list :global(.gs-accordion) { max-inline-size: none; }
+  [data-region] { border-block-end: 1px solid var(--gs-color-border); } [data-region]:last-of-type { border-block-end: 0; }
+  .offices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--gs-space-6); margin: 0; padding: var(--gs-space-2) 0 var(--gs-space-4); list-style: none; } .offices li { display: grid; align-content: start; gap: var(--gs-space-1); margin: 0; } .offices li[hidden] { display: none; } .offices h3 { margin: 0; font-size: var(--gs-text-md); } .offices p { margin: 0; overflow-wrap: anywhere; } .offices a { display: inline-block; padding-block: 0.25rem; } .kind { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
+</style>
+<script>
+  // Shows the offices that fit. Without scripts every office shows, by region.
+  const form = document.querySelector<HTMLFormElement>('[data-find]')!;
+  const region = form.querySelector<HTMLSelectElement>('#region')!, kind = form.querySelector<HTMLSelectElement>('#kind')!, name = form.querySelector<HTMLInputElement>('#name')!;
+  const show = () => {
+    const words = name.value.trim().toLowerCase(); let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-region]').forEach((part) => {
+      let some = 0;
+      part.querySelectorAll<HTMLElement>('[data-kinds]').forEach((o) => {
+        const on = (!region.value || part.dataset.region === region.value) && (!kind.value || o.dataset.kinds!.split(' ').includes(kind.value)) && (!words || o.dataset.name!.includes(words));
+        o.hidden = !on; if (on) some++;
+      });
+      n += some; part.hidden = !some; part.querySelector('details')!.open = some > 0 && !!(region.value || kind.value || words);
+    });
+    const count = document.querySelector<HTMLElement>('[data-count]')!; count.textContent = (n === 0 ? count.dataset.none! : n === 1 ? count.dataset.one! : count.dataset.many!).replace('{n}', String(n));
+  };
+  // Other pages send a choice in the address.
+  const asked = new URLSearchParams(location.search);
+  for (const s of [region, kind]) { const v = asked.get(s.id); if (v && [...s.options].some((o) => o.value === v)) s.value = v; }
+  form.hidden = false; form.addEventListener('submit', (event) => event.preventDefault()); form.addEventListener('input', show); show();
+</script>

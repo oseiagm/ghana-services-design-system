@@ -1,0 +1,22 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { KeyPoints, SideNavigation, Timeline } from '@gsds/astro';
+import { about, at, docs } from '../../../../lib/csa';
+const plan = docs.find((d) => d.title.includes('2028'))!;
+---
+<Csa title="What we do" lede="The Cyber Security Authority protects people, organisations and services in Ghana from attacks online." toc={[{ id: 'work', label: 'Our work' }, { id: 'values', label: 'Our values' }, { id: 'history', label: 'How we started' }, { id: 'plan', label: 'Our plan to 2028' }]}>
+  <h2 id="work">Our work</h2>
+  <ul><li>Prevent attacks, and respond when they happen</li><li>Make rules for cybersecurity companies and professionals</li><li>Check the owners of systems that the country depends on</li><li>Teach people how to stay safe online</li><li>Bring public offices and private companies together</li><li>Work with other countries</li></ul>
+  <p>The Authority is a government agency under the Ministry of Communication, Digital Technology and Innovations.</p>
+  <h2 id="values">Our values</h2>
+  <KeyPoints>{[['Confidentiality', 'We protect national and personal information.'], ['Reliability', 'People can depend on us when they report.'], ['Inclusiveness', 'We listen to many views before we decide.'], ['Commitment', 'We work for a safer digital Ghana.'], ['Professionalism', 'We do our work with skill.'], ['Integrity', 'We are honest.']].map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</KeyPoints>
+  <h2 id="history">How we started</h2>
+  <Timeline label="History" events={[{ title: 'CERT-GH begins', date: '2014', text: 'A team to protect government networks.', state: 'done' }, { title: 'National Cyber Security Secretariat', date: '2017', text: 'The first national adviser on cybersecurity is appointed.', state: 'done' }, { title: 'National Cyber Security Centre', date: '2018', state: 'done' }, { title: 'The Cybersecurity Act', date: '2020', text: 'Parliament passes Act 1038.', state: 'done' }, { title: 'The Authority opens', date: '1 October 2021', state: 'done' }]} />
+  <h2 id="plan">Our plan to 2028</h2>
+  <p>The plan is called "Ghana: Leading Africa in Cybersecurity Excellence". It covers strong systems, skills, action against crime, work with partners, and a better Authority.</p>
+  <p>In 2024 the International Telecommunication Union gave Ghana 99.27% for cybersecurity. That put Ghana in the top group, with 45 other countries.</p>
+  <p><a href={plan.href}>Read the plan (PDF, {plan.size})</a></p>
+  <p>In 2026 the Authority looked for office space in Kumasi, Ho and Cape Coast. We will show the addresses here when the offices open.</p>
+  <SideNavigation slot="side" label="About" items={about.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'about/' }))} />
+</Csa>
+<style> dt { font-weight: 700; } dd { margin: 0; }</style>

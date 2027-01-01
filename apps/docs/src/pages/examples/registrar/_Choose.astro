@@ -1,0 +1,24 @@
+---
+// One question at a time, made of links. The browser shows the question that the link points to, so it works without scripts.
+import { Icon } from '@gsds/astro';
+import { at } from '../../../lib/registrar';
+const type = (slug: string) => at(`start/${slug}/`);
+const questions = [
+  { id: 'who', title: 'Who is starting this?', options: [['Just me', 'You own it alone', '#alone'], ['Two or more people, for profit', 'You share the profit', '#together'], ['A group with a purpose', 'A church, club, association or social enterprise', type('limited-by-guarantee')], ['People in the same profession', 'At least 50 qualified members', type('professional-body')], ['A company that already exists', 'In Ghana or in another country', '#existing']] },
+  { id: 'alone', title: 'Who should pay if the business owes money?', options: [['I will', 'The simplest and cheapest way to start', type('sole-proprietor')], ['The company, not me', 'You need two directors and a secretary', type('limited-by-shares')]] },
+  { id: 'together', title: 'Who should pay if the business owes money?', options: [['We will, all of us', 'For 2 to 20 partners with a signed agreement', type('partnership')], ['The company, not us', 'You buy shares in the company', type('limited-by-shares')]] },
+  { id: 'existing', title: 'Where is the company registered?', options: [['In Ghana', 'You want to trade under a second name', type('second-name')], ['In another country', 'You want to open a branch in Ghana', type('external-company')]] },
+];
+---
+<div class="choose">{questions.map((q, i) => <section id={q.id} tabindex="-1" aria-labelledby={`${q.id}-title`}>
+  <h2 id={`${q.id}-title`}>{q.title}</h2>
+  <ul>{q.options.map(([label, hint, href]) => <li><a href={href}><span><strong>{label}</strong><small>{hint}</small></span><Icon name="arrow-right" /></a></li>)}</ul>
+  {i > 0 && <p><a href="#who">Back to the first question</a></p>}
+</section>)}</div>
+<style>
+  .choose section { display: none; gap: var(--gs-space-4); scroll-margin-block-start: var(--gs-space-6); } .choose section:target, .choose:not(:has(:target)) section:first-child { display: grid; } .choose section:focus { outline: none; box-shadow: none; }
+  .choose h2.choose-title, .choose h2 { margin: 0; font-size: var(--gs-text-xl); } .choose ul { display: grid; gap: var(--gs-space-2); margin: 0; padding: 0; list-style: none; max-inline-size: none; } .choose li { margin: 0; }
+  .choose li a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-4); padding: var(--gs-space-4) var(--gs-space-5); border: 1px solid var(--gs-color-border-control); border-radius: var(--gs-radius-field); background: var(--gs-color-page); color: var(--gs-color-text); text-decoration: none; }
+  .choose li a:hover { border-color: var(--gs-color-action); background: var(--gs-color-action-subtle); } .choose li a span { display: grid; } .choose small { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .choose li :global(.gs-icon) { flex: none; inline-size: 1.25rem; block-size: 1.25rem; color: var(--gs-color-action); }
+  @media print { .choose section { display: grid; } }
+</style>

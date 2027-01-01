@@ -1,0 +1,15 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { Callout } from '@gsds/astro';
+import { at, hazards, live, type Hazard } from '../../../../lib/gmet';
+export const getStaticPaths = () => hazards.map((h) => ({ params: { slug: h.slug }, props: { h } }));
+const { h } = Astro.props as { h: Hazard };
+---
+<Gmet title={h.title} lede={h.lede} trail={[{ label: 'Get ready', path: 'prepare/' }]} toc={h.parts.map((p) => ({ id: p.id, label: p.title }))}>
+  {h.parts.map((p) => <><h2 id={p.id}>{p.title}</h2>{p.text?.map((t) => <p>{t}</p>)}{p.list && <ul>{p.list.map((l) => <li>{l}</li>)}</ul>}</>)}
+  <Callout title="If someone is in danger"><p>Call <a href="tel:112">112</a>. You can also call NADMO on <a href="tel:0302964884">0302 964 884</a>.</p></Callout>
+  <h2>More help</h2>
+  <ul><li><a href={live.alerts}>Check for live warnings</a></li>{h.links?.map((l) => <li><a href={at(l.path)}>{l.label}</a></li>)}</ul>
+  <Aside slot="side" section="warnings" />
+</Gmet>

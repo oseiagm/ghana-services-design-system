@@ -1,0 +1,21 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import Hero from '../../../../components/csa/Hero.astro';
+import Happened from '../../../../components/csa/Happened.astro';
+import Talk from '../../../../components/csa/Talk.astro';
+import { type Local } from '../../../../lib/csa';
+import { inLanguage, paths, pages } from '../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, fill } = inLanguage(lang);
+const h = t.home;
+// The same order as the questions. A question with no page in this language leads to the English one, and says so.
+const to = ['mobile-money', 'online-shopping', 'blackmail', 'whatsapp', 'fake-messages', 'investment'].map((slug) => `${pages.includes(slug as never) ? '' : '../'}scams/${slug}/#now`).concat('advice/children/#happened', '../report/organisations/');
+if (to.length !== h.happened.list.length) throw new Error('Each question needs a page');
+const items = h.happened.list.map((label, i) => ({ label: to[i]!.startsWith('../') ? `${label} ${t.english}` : label, href: at(to[i]) }));
+---
+<Csa lang={lang} title="Cyber Security Authority" kind="home">
+  <Hero title={h.title} say={h.say} form={h.form} first={{ title: h.first.title, list: h.first.list.map((l) => l.map(fill)) }} />
+  <Happened title={h.happened.title} all={h.happened.all} href={at('scams/')} items={items} />
+  <Talk title={h.talk.title} text={h.talk.text} button={h.talk.button} alt={h.talk.photo} href={at('advice/children/')} />
+</Csa>

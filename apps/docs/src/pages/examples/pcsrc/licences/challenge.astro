@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { StepList } from '@gsds/astro';
+import { at, contact } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Challenge a decision" lede="You can ask the Minister to look at what we decided." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <h2>What you can challenge</h2>
+  <ul><li>We refused to give you a licence, or to renew it.</li><li>We changed your licence.</li><li>We suspended or cancelled your licence.</li></ul>
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Ask us why</h3><p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. A mistake or a missing paper may be easy to fix.</p></li>
+    <li><h3>Write to the Minister</h3><p>Write to the Minister for Communication, Digital Technology and Innovations. Say what we decided and why you disagree. Add a copy of our letter.</p></li>
+    <li><h3>Wait for the answer</h3><p>The Minister has 30 days to decide.</p></li>
+    <li><h3>Go further</h3><p>If you do not agree, or if 30 days pass with no answer, you can use a mediator or go to court.</p></li>
+  </StepList>
+  <p>You can find the address on <a href="https://moc.gov.gh/">the Ministry's website</a>.</p>
+  <h2>Other complaints</h2>
+  <p>If you are unhappy with how we treated you, see <a href={at('contact/')}>how to complain about us</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

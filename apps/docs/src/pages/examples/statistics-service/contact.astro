@@ -1,0 +1,12 @@
+---
+import Statistics from '../../../layouts/Statistics.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, contact } from '../../../lib/statistics';
+---
+<Statistics title="Contact" lede="Call, email or visit us." feedback={false}>
+  <ContactDetails title="Head office" phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} />
+  <h2>About prices and the economy</h2>
+  <p>Email the Economic Statistics Division: <a href={`mailto:${contact.prices}`}>{contact.prices}</a>, or call <a href="tel:+233302664382">+233 302 664 382</a>.</p>
+  <h2>To ask for data</h2>
+  <p>See <a href={at('use-our-data/')}>how to find, reuse and ask for data</a>.</p>
+</Statistics>

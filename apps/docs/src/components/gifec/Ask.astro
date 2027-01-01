@@ -1,0 +1,6 @@
+---
+// Who to call. It ends most pages, so nobody is left without a next step.
+import { ContactDetails } from '@gsds/astro';
+import { contact } from '../../lib/gifec';
+---
+<ContactDetails title={Astro.props.title ?? 'Ask GIFEC'} level={2} phone={contact.phone} email={contact.email} />

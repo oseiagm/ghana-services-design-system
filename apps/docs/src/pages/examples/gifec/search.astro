@@ -1,0 +1,6 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/gifec';
+---
+<Gifec title="Search" feedback={false}><SearchResults index={index} at={at} name="GIFEC" tryWords={'"network" or "computer"'} /></Gifec>

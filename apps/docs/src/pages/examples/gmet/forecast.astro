@@ -1,0 +1,27 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Aside from '../../../components/gmet/Aside.astro';
+import Ended from '../../../components/gmet/Ended.astro';
+import ZoneForecast from '../../../components/gmet/ZoneForecast.astro';
+import { Button, FileDownload, Notice, Table } from '@gsds/astro';
+import { at, forecast, live } from '../../../lib/gmet';
+---
+<Gmet title={forecast.title} lede={`Issued at ${forecast.issued}. It covers ${forecast.from} to 6 pm.`} toc={[{ id: 'zones', label: 'Zone by zone' }, { id: 'parts', label: 'Night, morning and afternoon' }, { id: 'risk', label: 'Risks' }, { id: 'town', label: 'Your town' }, { id: 'when', label: 'When we publish' }]}>
+  <Ended until={forecast.until} href={live.forecast} />
+  <p class="site-go"><Button href={live.forecast}>See the newest forecast</Button><a href={live.alerts}>Check for live warnings</a></p>
+  <section id="zones" class="map"><ZoneForecast /></section>
+  <h2 id="parts">Night, morning and afternoon</h2>
+  <ul class="site-rows">{forecast.parts.map((p) => <li><h3>{p.title}</h3><p class="gs-hint">{p.hours}</p><p>{p.text}</p></li>)}</ul>
+  <Notice kind="warning" title="If you are driving" level={2}><p>Take care at night and early in the morning. Mist can make it hard to see.</p></Notice>
+  <h2 id="risk">Risks</h2>
+  <Table id="risks" caption="Risk levels in this forecast" columns={[{ label: 'Where' }, { label: 'Level' }, { label: 'Why' }]} rows={forecast.risks.map((r) => [r.place, r.level, r.text])} />
+  <p><a href={at('warnings/#colours')}>What the levels mean</a></p>
+  <h2 id="town">Your town</h2>
+  <p>We also make a forecast for about 130 towns. It covers seven days, and today hour by hour.</p>
+  <p><a href={live.towns}>Find the forecast for your town</a></p>
+  <h2 id="when">When we publish</h2>
+  <p>We publish a new forecast several times a day. We also publish forecasts for the weekend, the week ahead and the month.</p>
+  <FileDownload title="This forecast as we published it" href={forecast.file} type="PDF" size="375 KB" pages={1} />
+  <Aside slot="side" section="forecasts" />
+</Gmet>
+<style>.map { margin-block-start: var(--gs-space-7); } .map :global(:is(ul, li)) { max-inline-size: none; } .map :global(:is(li, h2, p)) { margin: 0; } .map :global(h2) { font-size: var(--gs-text-xl); }</style>

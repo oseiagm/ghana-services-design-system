@@ -1,0 +1,15 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { at } from '../../../../lib/pcsrc';
+const rights = [
+  ['A fair price', 'Basic postal services must have a reasonable price, and be open to everyone.'], ['A post office you can get into', 'The Persons with Disability Act, 2006 (Act 715) protects this right.'], ['Clear information', 'You can compare services before you choose. You must be told when a service starts or stops.'],
+  ['What you paid for', 'The service must match the price and what was agreed.'], ['Privacy', 'What you send and receive is nobody else\'s business.'], ['Safety', 'A service must not put your health or security at risk.'], ['To be heard, and to have it put right', 'The courier must listen when you complain. You can bring the complaint to us.'],
+];
+---
+<Pcsrc title="Your rights" lede="What you can expect when you use a courier or the post office." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <ul class="site-rows">{rights.map(([name, text]) => <li><h2>{name}</h2><p>{text}</p></li>)}</ul>
+  <h2>What we ask of you</h2>
+  <ul><li>Be honest about what is in the parcel. A false statement is an offence.</li><li>Do not send <a href={at('sending/not-allowed/')}>anything that is banned</a>.</li><li>Look after letter boxes and other postal equipment.</li><li>Do not send things in a way that harms the environment.</li><li>Look for a fair deal, and ask questions before you pay.</li></ul>
+  <Side section="parcels" slot="side" />
+</Pcsrc>

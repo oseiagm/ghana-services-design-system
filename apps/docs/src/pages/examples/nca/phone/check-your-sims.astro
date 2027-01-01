@@ -1,0 +1,16 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { Notice, StepList } from '@gsds/astro';
+import { at } from '../../../../lib/nca';
+---
+<Nca title="Check the SIMs on your Ghana Card" lede="See every number that is registered to you. Someone may have used your card without asking." trail={[{ label: 'Phone and internet', path: 'phone/' }]}>
+  <p class="code"><a href="tel:*402*1%23">*402*1#</a></p>
+  <StepList><li><h2>Dial the code</h2><p>Use any mobile phone. You do not need the internet.</p></li><li><h2>Type your details</h2><p>Enter your Ghana Card number and your date of birth.</p></li><li><h2>Read the text message</h2><p>It lists the numbers registered to your card.</p></li></StepList>
+  <h2>If you see a number you do not know</h2>
+  <p>Take your Ghana Card to a shop of the network that owns the number. Ask them to remove it from your card. If they do not, <a href={at('complaints/')}>complain to NCA</a>.</p>
+  <p>If someone used the number for fraud, tell the police too.</p>
+  <Notice kind="warning" title="Keep your codes to yourself"><p>NCA and the networks never need your mobile money PIN to check your SIMs.</p></Notice>
+  <More section="phone" slot="side" />
+</Nca>
+<style>.code a { display: inline-block; font-size: var(--gs-text-display); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; } .code { margin-block-end: var(--gs-space-6); }</style>

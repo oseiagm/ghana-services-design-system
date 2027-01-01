@@ -1,0 +1,18 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { Callout } from '@gsds/astro';
+import { at } from '../../../../lib/finance';
+---
+<Finance title="What the ministry does" lede="We manage Ghana's public money: what comes in, what goes out and what is owed.">
+  <p>The Ministry of Finance is one of the central management agencies of the Civil Service. Its job is set by the Civil Service Law, 1993 (PNDCL 327).</p>
+  <h2>Our job</h2>
+  <ul><li><strong>Plan for the economy.</strong> We make policies on tax, spending and finance, and check that they work.</li><li><strong>Raise money.</strong> We find the money government needs, in Ghana and abroad.</li><li><strong>Share it out.</strong> We write <a href={at('budget/')}>the national budget</a>, and help public bodies to spend with care.</li><li><strong>Keep debt under control.</strong> We borrow, repay and report on <a href={at('economy/debt/')}>public debt</a>.</li><li><strong>Be open.</strong> We publish what is collected and spent, so that people can hold government to account.</li><li><strong>Support banks and finance.</strong> We help to build a financial system that more people can use.</li></ul>
+  <h2>Vision and mission</h2>
+  <Callout title="Vision" level={3}><p>To be the lead Economic Management Institution for development and prosperity for all Ghanaians.</p></Callout>
+  <Callout title="Mission" level={3}><p>To ensure effective economic policy management for the attainment of macroeconomic stability and sustainable economic growth through sound fiscal policy and efficient public financial management by deploying competent staff and robust systems for the development of Ghana.</p></Callout>
+  <h2>Our values: PEER</h2>
+  <ul><li><strong>Professional.</strong> We work to the highest standards.</li><li><strong>Ethical.</strong> We are honest, and answer for what we do.</li><li><strong>Efficient.</strong> We finish work on time and use resources with care.</li><li><strong>Responsive.</strong> We listen, and act early.</li></ul>
+  <p>See <a href={at('help/#standards')}>how long we take to answer you</a>.</p>
+  <More section="about" slot="side" />
+</Finance>

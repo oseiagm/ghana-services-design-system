@@ -1,0 +1,20 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { Accordion, AccordionItem, SideNavigation } from '@gsds/astro';
+import { about, at, beside } from '../../../../lib/parliament';
+---
+<Parliament title="How a sitting works" lede="The House follows a set of rules called the Standing Orders." trail={[{ label: 'About', path: 'about/' }]}>
+  <h2>The order of a day</h2>
+  <ol><li>Prayers, and a roll call</li><li>Messages from the President, and news from the Speaker</li><li>Corrections to the record of earlier sittings</li><li>Statements by Members</li><li>New papers, and the First Reading of bills</li><li>Motions, which include the Second and Third Reading of bills</li><li>The Consideration Stage of bills</li></ol>
+  <p>Question time usually lasts up to one hour. The Order Paper says what comes when on the day. <a href={at('business/papers/')}>See the latest Order Paper</a>.</p>
+  <h2>Things to know</h2>
+  <Accordion>
+    <AccordionItem title="The mace"><p>The mace stands upright in front of the House at every sitting. It is tilted when the House goes through a bill clause by clause. Members bow to it when they come in. When the House is on a break, the Bank of Ghana keeps it.</p></AccordionItem>
+    <AccordionItem title="How many Members must be there"><p>The House needs one-third of all its Members, and the person in the chair. This is called a quorum. If there are too few, a bell rings. After ten minutes the Members are counted, and the sitting can be stopped.</p></AccordionItem>
+    <AccordionItem title="Languages"><p>Debates are usually in English. A Member can speak a local language if it can be interpreted. Sittings are also interpreted in sign language as far as possible.</p></AccordionItem>
+    <AccordionItem title="Majority and Minority"><p>The party with the most seats is the Majority. The party with the second most seats is the Minority. Each has a leader, a deputy and three whips. <a href={at('members/leadership/')}>See who they are</a>.</p></AccordionItem>
+    <AccordionItem title="Sitting, meeting and session"><p>A sitting is usually one day of work. A meeting is a run of sittings. A session is a year of meetings. The sitting on 18 December 2026 was sitting 27 of the third meeting, in the second session of the Ninth Parliament.</p></AccordionItem>
+  </Accordion>
+  <h2>Read the rules</h2><p>The Standing Orders have 31 parts and 292 orders. <a href="https://www.parliament.gh/orders">Read the Standing Orders</a>.</p>
+  <SideNavigation slot="side" label="In this section" items={beside(about, Astro.url.pathname)} />
+</Parliament>

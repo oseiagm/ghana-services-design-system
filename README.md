@@ -42,7 +42,7 @@ pnpm --filter ./apps/docs preview --port 4321       # in one terminal
 pnpm test:browser                                   # in another
 ```
 
-The browser checks need Chromium: `pnpm exec playwright install chromium`. They run axe on every page in light and dark, check every page at 320 pixels wide, and go through the example application by keyboard and mouse.
+The browser checks need Chromium: `pnpm exec playwright install chromium`. They run axe on every page in light and dark, check every page at 320 pixels wide, and go through the example complaint form by keyboard and mouse.
 
 The same checks run in Firefox and in WebKit, the engine Safari uses:
 
@@ -86,9 +86,10 @@ In Git Bash on Windows, first run `export MSYS2_ENV_CONV_EXCL=BASE_PATH`. Otherw
 
 ## Before you use it for a real service
 
-- **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. The coat of arms is in the footer and the browser icon. To remove it, empty `apps/docs/src/components/CoatOfArms.astro`, delete `apps/docs/public/coat-of-arms.svg`, `favicon-32.png` and `apple-touch-icon.png` with their links in `Base.astro`, and copy `apps/docs/src/assets/icon-star.svg` over `apps/docs/public/favicon.svg`.
+- **Flag and coat of arms.** Act 61 of 1959 restricts their use without a minister's licence. Get a licence or legal advice. The coat of arms is on its guidance page, on some of the example websites and in the browser icon. To remove it, empty `apps/docs/src/components/CoatOfArms.astro`, replace the marks in `apps/docs/src/assets`, delete `apps/docs/public/coat-of-arms.svg`, `favicon-32.png` and `apple-touch-icon.png` with their links in `Base.astro`, and copy `apps/docs/src/assets/icon-star.svg` over `apps/docs/public/favicon.svg`.
 - **The name Okoh.** The typeface is named after Theodosia Okoh, who designed the flag. Ask Okoh's family before a public body uses it.
-- **Languages.** Have speakers check the language names in the language switcher.
+- **Languages.** Have fluent speakers check the translated example websites, and the language names in the language switcher.
+- **Example websites.** They use the names, marks and public facts of real public bodies, which have not approved them. Search engines are told to leave them out. Ask each body before you show its website as its own, and check every fee, date and phone number with it.
 - **Testing.** No disabled people have tested this yet, and nobody has checked it with a screen reader.
 - **NITA.** The National Information Technology Agency has its own draft design system. Check with it which one your agency should use.
 

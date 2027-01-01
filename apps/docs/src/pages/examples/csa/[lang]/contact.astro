@@ -1,0 +1,22 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { ContactDetails, Notice } from '@gsds/astro';
+import { contact, report, tel } from '../../../../lib/csa';
+import { type Local } from '../../../../lib/csa';
+import { inLanguage, paths } from '../../../../lib/csa-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { t, words, html } = inLanguage(lang);
+const c = t.contact, f = words.footer!;
+---
+<Csa lang={lang} title={c.title} lede={c.lede}>
+  <Notice kind="danger" title={c.now}><p set:html={html(c.nowText)} /></Notice>
+  <ContactDetails title={c.office} phone={contact.phones[0]} email={contact.email} address={contact.address} digitalAddress={contact.digital} words={{ phone: f.phone.replace(/\s*:$/, ''), email: f.email.replace(/\s*:$/, ''), visit: c.address, digitalAddress: f.digitalAddress }} />
+  <p>{c.general}. {c.before}</p>
+  <h2>{c.other}</h2>
+  <ul class="site-rows">
+    <li><h3>{c.licences}</h3><p class="ways"><a href={tel(contact.compliancePhone)}>{contact.compliancePhone}</a><a href={`mailto:${contact.compliance}`}>{contact.compliance}</a></p></li>
+    <li><h3>{c.incident}</h3><p class="ways"><a href={`mailto:${report.email}`}>{report.email}</a></p></li>
+  </ul>
+</Csa>
+<style>.ways { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .ways a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; overflow-wrap: anywhere; }</style>

@@ -1,0 +1,6 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/dvla';
+---
+<Dvla title="Search" feedback={false}><SearchResults index={index} at={at} name="DVLA" tryWords={'"licence" or "roadworthy"'} /></Dvla>

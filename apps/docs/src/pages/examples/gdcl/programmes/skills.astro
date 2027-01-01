@@ -1,0 +1,22 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import Shot from '../../../../components/gdcl/Shot.astro';
+import { Media, SummaryList } from '@gsds/astro';
+import { at, contact, letter, tel } from '../../../../lib/gdcl';
+const mail = letter('Training where we live', ['Community', 'Region', 'How many people', 'What they want to learn']);
+---
+<Gdcl title="Digital skills training" lede="Courses for young people, organisations and whole communities, taught with experts." trail={[{ label: 'Programmes', path: 'programmes/' }]}>
+  <h2>Training for a community</h2>
+  <p>We choose a community and teach its young people. We call this programme Impact Sourcing.</p>
+  <SummaryList rows={[{ label: 'You learn', value: 'Phones and computers, Windows, Microsoft Office, digital marketing and AI tools' }, { label: 'Cost', value: 'Free' }, { label: 'After', value: 'Some jobs at companies in the Centre are kept for people who finish' }]} />
+  <h2>Online advertising</h2>
+  <p>Learn to run adverts on TikTok, LinkedIn, Snapchat, Facebook, Instagram and others.</p>
+  <SummaryList rows={[{ label: 'Time', value: 'Four hours a week in class, and more to study online' }, { label: 'Cost', value: 'Ask us' }]} />
+  <Media caption="A trainee gets a certificate. We ran the course with the Youth Employment Agency."><Shot name="certificate" /></Media>
+  <h2>Join a course</h2>
+  <p>No course is open right now. We announce new ones on our social media pages and in <a href={at('news/')}>our news</a>. Call <a href={tel(contact.phone)}>{contact.phone}</a> to ask about the next one.</p>
+  <h2>Ask for training where you live</h2>
+  <p>A Member of Parliament can ask us to train people in the constituency. In 2023 we taught for ten days in Akim Oda, and <a href={at('news/akim-oda-training/')}>everyone got a certificate</a>. <a href={mail}>Email us to ask</a>.</p>
+  <Side section="programmes" slot="side" />
+</Gdcl>

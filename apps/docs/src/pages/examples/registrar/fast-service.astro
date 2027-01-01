@@ -1,0 +1,19 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import More from './_More.astro';
+import Photo from './_Photo.astro';
+import { Media, Table } from '@gsds/astro';
+import { at, contact, fees } from '../../../lib/registrar';
+---
+<Registrar title="Fast service" lede="Pay more at the Prestige Center in Accra, and get your documents within two days." trail={[{ label: 'Help', path: 'help/' }]}>
+  <Media credit="Picture: ORC"><Photo name="prestige" eager sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2>What you can do there</h2>
+  <ul><li>Register a business name, a company or a professional body</li><li>Renew a business name</li><li>File annual returns</li><li>Re-register an older business</li></ul>
+  <h2>What it costs</h2>
+  <p>You pay this on top of the <a href={at('fees/')}>normal fee</a>.</p>
+  <Table id="fast" caption="Extra fee for fast service" columns={[{ label: 'Service' }, { label: 'Extra fee', number: true }]} rows={fees.find((f) => f.id === 'fast')!.rows} />
+  <p>A company limited by shares costs GH₵ 585.00. With fast service you pay GH₵ 1,885.00, and 1% of your stated capital.</p>
+  <h2>Where to go</h2>
+  <p>The Prestige Center is at the <a href={at('offices/#accra')}>head office in Accra</a>. It is open {contact.hours}. Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> to ask how long your service takes.</p>
+  <More section="help" slot="side" />
+</Registrar>

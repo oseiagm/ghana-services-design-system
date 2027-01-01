@@ -1,0 +1,19 @@
+---
+import ForeignAffairs from '../../../../../layouts/ForeignAffairs.astro';
+import { Notice, StepList, SummaryList } from '@gsds/astro';
+import { everyLanguage, inLanguage, type Translated } from '../../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, say, html } = inLanguage[lang], c = t.certificate;
+---
+<ForeignAffairs lang={lang} title={say(c.title)} lede={say(c.lede)} trail={[{ label: s.abroad, path: 'abroad/' }]}>
+  <SummaryList rows={c.facts.map((f) => ({ label: say(f.label), value: say(f.value) }))} />
+  <h2>{say(c.away)}</h2>
+  <p set:html={html(c.awayText)} />
+  <ul>{c.awayBring.map((b) => <li>{say(b)}</li>)}</ul>
+  <h2>{say(c.here)}</h2>
+  <p>{say(c.bring)}</p>
+  <ul>{c.hereBring.map((b) => <li>{say(b)}</li>)}</ul>
+  <StepList>{c.steps.map((x) => <li><h3>{say(x.title)}</h3><p>{say(x.text)}</p></li>)}</StepList>
+  <Notice title={say(c.lost)} level={2}><p set:html={html(c.lostText)} /></Notice>
+</ForeignAffairs>

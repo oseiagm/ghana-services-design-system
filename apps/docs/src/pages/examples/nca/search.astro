@@ -1,0 +1,6 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/nca';
+---
+<Nca title="Search" feedback={false}><SearchResults index={index} at={at} name="NCA" tryWords={'"SIM" or "licence"'} /></Nca>

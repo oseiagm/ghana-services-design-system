@@ -1,0 +1,10 @@
+---
+import Parliament from '../../../../layouts/Parliament.astro';
+import { NewsList } from '@gsds/astro';
+import { at, live, stories } from '../../../../lib/parliament';
+---
+<Parliament title="News" lede="What Parliament and its committees are doing.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  <div slot="side" class="more"><h2>Get news on your phone</h2><p>Follow Parliament's <a href={live.whatsapp}>WhatsApp channel</a>.</p></div>
+</Parliament>
+<style>.more { display: grid; gap: var(--gs-space-3); } .more > h2 { font-size: var(--gs-text-xl); }</style>

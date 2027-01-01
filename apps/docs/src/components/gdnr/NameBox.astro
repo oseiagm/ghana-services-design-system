@@ -1,0 +1,19 @@
+---
+// The box for the name people want. It works without scripts: the next page then explains the rules.
+import { Button, Select, TextInput } from '@gsds/astro';
+import { at, endings } from '../../lib/gdnr';
+/** Ends with "-check" on the page that shows the answer. */
+interface Props { ending?: string; big?: boolean }
+const { ending = 'com', big } = Astro.props;
+---
+<form class:list={['namebox', big && 'big']} action={at('check/')} method="get" data-namebox>
+  <TextInput id="name" label="The name you want" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="63" required />
+  <Select id="ending" label="Ending" options={endings.map((e) => ({ value: e.id, label: e.name }))} value={ending} required />
+  <Button type="submit" size="large">Check this name</Button>
+</form>
+<style>
+  .namebox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, auto) auto; align-items: end; gap: var(--gs-space-3); } .namebox > :global(.gs-button) { min-block-size: 3.25rem; } .namebox > :global(.gs-field) { min-inline-size: 0; margin: 0; } .namebox :global(.gs-input) { max-inline-size: none; inline-size: 100%; }
+  .big :global(:is(.gs-input, .gs-select)) { max-inline-size: none; } .big :global(.gs-input) { block-size: 4rem; padding-block: 0; font-size: var(--gs-text-xl); font-weight: 600; letter-spacing: -0.01em; } .big > :global(.gs-button) { min-block-size: 4rem; padding-inline: var(--gs-space-6); } .big { grid-template-columns: minmax(0, 1fr) minmax(12rem, auto) auto; }
+  @media (max-width: 62rem) { .big { grid-template-columns: minmax(0, 1fr) minmax(11rem, auto); } .big > :global(.gs-button) { grid-column: 1 / -1; min-block-size: 3.5rem; } .big :global(:is(.gs-input, .gs-select)) { max-inline-size: none; } .big :global(.gs-input) { block-size: 4rem; } }
+  @media (max-width: 40rem) { .namebox { grid-template-columns: minmax(0, 1fr); } .namebox > :global(.gs-button) { grid-column: auto; } }
+</style>

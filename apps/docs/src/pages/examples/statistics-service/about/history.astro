@@ -1,0 +1,16 @@
+---
+import Statistics from '../../../../layouts/Statistics.astro';
+import Side from '../../../../components/statistics/Side.astro';
+import { Timeline } from '@gsds/astro';
+---
+<Statistics title="History" lede="From the first census in 1891 to today." trail={[{ label: 'About', path: 'about/' }]}>
+  <Timeline label="History of the Ghana Statistical Service" events={[
+    { title: 'The first census', date: '1891', text: 'Official statistics began with the first population census, in what was then the Gold Coast.', state: 'done' },
+    { title: 'Office of the Government Statistician', date: '1948', text: 'The first office with the job of bringing statistics together.', state: 'done' },
+    { title: 'Central Bureau of Statistics', date: '1961', text: 'The office grew and got a new name after independence.', state: 'done' },
+    { title: 'Ghana Statistical Service', date: '1985', text: 'A new law (PNDC Law 135) made the Service an independent public body.', state: 'done' },
+    { title: 'A new law', date: '2019', text: 'The Statistical Service Act, 2019 (Act 1003) made its role stronger.', state: 'done' },
+    { title: 'National Statistical Advisory Committee', date: '2022', text: 'The Committee started work, to guide everyone who makes official statistics.', state: 'done' },
+  ]} />
+  <Side section="about" slot="side" />
+</Statistics>

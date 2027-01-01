@@ -1,0 +1,27 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import Papers from '../_Papers.astro';
+import { Callout } from '@gsds/astro';
+import { at, contact, paper } from '../../../../lib/registrar';
+---
+<Registrar title="Close a business" lede="If you have stopped trading, tell the Registrar. Until you do, you still have to renew or file each year.">
+  <h2>What are you closing?</h2>
+  <ul class="site-rows">
+    <li><h3><a href="#name">A business name</a></h3><p>You trade alone, or your company has a second name.</p></li>
+    <li><h3><a href={at('close/company/')}>A company</a></h3><p>The way to close depends on whether it can pay what it owes.</p></li>
+    <li><h3><a href="#external">A branch of a company from another country</a></h3><p>The company is leaving Ghana, or is being closed at home.</p></li>
+  </ul>
+  <Callout title="Is the company in trouble, but worth saving?"><p>You may not have to close. The law gives a company time to recover. <a href={at('close/rescue/')}>See what help there is</a>.</p></Callout>
+  <h2 id="name">Close a business name</h2>
+  <p>Write to the Registrar and say that you have stopped trading. You have three months from the day you stop.</p>
+  <ul><li>Give the business name and its registration number.</li><li>Say when you stopped.</li><li>Sign the letter yourself. If the owner has died, the person who handles their affairs signs it. For a company's second name, a director signs it.</li></ul>
+  <p>Take the letter to <a href={at('offices/')}>any office</a>, or post it to {contact.post}. The Registrar can then take the name off the register.</p>
+  <h2 id="external">Close an external company</h2>
+  <ul><li>Use Form 24 if the parent company is being closed in its home country.</li><li>Use Form 25 if the company no longer has a place of business in Ghana.</li></ul>
+  <p>The Registrar publishes the notice in the Companies Bulletin, then takes the name off the register. Publishing it costs GH₵ 800.00.</p>
+  <Papers papers={['FORM-24.pdf', 'FORM-25.pdf'].map(paper)} />
+  <h2>Close a partnership</h2>
+  <p>Ask the Office what to send. Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <More section="close" slot="side" />
+</Registrar>

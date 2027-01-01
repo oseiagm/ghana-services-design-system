@@ -1,0 +1,26 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Button, Notice, SideNavigation, StepList, SummaryList } from '@gsds/astro';
+import { at, beside, tel, training } from '../../../../lib/health';
+---
+<Health title="Apply to train" lede="Apply to a health training institution on the ministry's admission portal." trail={[{ label: 'Train and work', path: 'careers/' }]} toc={[{ id: 'before', label: 'Before you start' }, { id: 'apply', label: 'How to apply' }, { id: 'after', label: 'After you apply' }, { id: 'help', label: 'Get help' }]}>
+  <h2 id="before">Before you start</h2>
+  <SummaryList rows={[{ label: 'Portal', value: 'Admission Portal 2027' }, { label: 'Application fee', value: 'GH₵ 150' }, { label: 'You need', value: 'An email address and a phone number that you can use' }]} />
+  <p>Check that you have the right results before you pay. Choose "View eligibility" on the portal to see what each course asks for.</p>
+  <p class="site-go"><Button href={training.portal} iconEnd="external">Go to the admission portal</Button></p>
+  <h2 id="apply">How to apply</h2>
+  <StepList>
+    <li><h3>Open the portal</h3><p>Choose "Make payment and register". Read the instructions in red, and complete the form.</p></li>
+    <li><h3>Pay GH₵ 150</h3><p>Choose how you want to pay.</p></li>
+    <li><h3>Get your PIN and serial number</h3><p>They come by text message and email. Keep them safe.</p></li>
+    <li><h3>Complete your application</h3><p>Enter the PIN and serial number to open the form.</p></li>
+  </StepList>
+  <Notice kind="warning" title="Pay only on the portal"><p>Do not give money, your PIN or your serial number to anyone who says they can get you a place.</p></Notice>
+  <h2 id="after">After you apply</h2>
+  <p>Log in to the portal to see what is happening with your application.</p>
+  <h2 id="help">Get help</h2>
+  <p>Call one of the portal's help lines:</p>
+  <ul>{training.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}</ul>
+  <p>Already trained? <a href={at('careers/jobs/')}>See how to apply for a post</a>.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('careers', Astro.url.pathname)} />
+</Health>

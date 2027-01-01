@@ -1,0 +1,6 @@
+# The made-up examples that the real ones replaced in version 0.3.0.
+/examples/permit/* /examples/ 301
+/examples/permit-react/ /examples/ 301
+/examples/agency/ /examples/ 301
+/examples/cookies/ /examples/ 301
+/examples/statistics/ /examples/statistics-service/ 301

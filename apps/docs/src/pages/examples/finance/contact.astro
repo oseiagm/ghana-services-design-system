@@ -1,0 +1,19 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import { ContactDetails, OfficeLocation } from '@gsds/astro';
+import { at, contact } from '../../../lib/finance';
+const mail = (e: string) => `mailto:${e}`;
+---
+<Finance title="Contact the ministry" lede="Call, write or visit. Calls to the call centre are free.">
+  <ContactDetails title="General questions" phone={contact.free} hours={contact.hours} email={contact.email} />
+  <p>The main office number is <a href="tel:+233302747197">{contact.phone}</a>.</p>
+  <h2>Write to the right team</h2>
+  <ul class="site-rows">
+    <li><h3>A problem with our service</h3><p><a href={mail(contact.clients)}>{contact.clients}</a>. <a href={at('help/#complaints')}>Read how to complain</a>.</p></li>
+    <li><h3>Information under the Right to Information Act</h3><p><a href={mail(contact.rti)}>{contact.rti}</a>. <a href={at('about/right-to-information/')}>Read what to send</a>.</p></li>
+    <li><h3>Ideas for the next budget</h3><p><a href={mail(contact.ideas)}>{contact.ideas}</a>. <a href={at('budget/how-it-is-made/#ideas')}>Read when to send them</a>.</p></li>
+    <li><h3>Your own tax</h3><p>Ask the <a href="https://gra.gov.gh/">Ghana Revenue Authority</a>.</p></li>
+  </ul>
+  <h2>Visit</h2>
+  <OfficeLocation name="Ministry of Finance" address={contact.address} digitalAddress={contact.digital} hours={contact.hours} mapHref={contact.map}><p>Write to: {contact.post}</p></OfficeLocation>
+</Finance>

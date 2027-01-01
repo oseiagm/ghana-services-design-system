@@ -1,0 +1,12 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import { ContactDetails } from '@gsds/astro';
+import { at, contact } from '../../../lib/dvla';
+---
+<Dvla title="Contact" lede="Call, email or visit DVLA, or make a complaint." feedback={false}>
+  <ContactDetails title="Head office" phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+  <p>Call free on <a href={`tel:${contact.free.replaceAll(' ', '')}`}>{contact.free}</a>. You can also <a href={at('offices/')}>visit another office</a>.</p>
+  <h2 id="complain">Make a complaint</h2>
+  <p>Tell the complaints desk what happened, where, and on which day. Add your invoice number if you have one.</p>
+  <ul><li>WhatsApp or text: {contact.whatsapp.map((n, i) => <>{i > 0 && ' or '}<a href={`tel:${n.replaceAll(' ', '')}`}>{n}</a></>)}</li><li>Email: <a href={`mailto:${contact.complaints}`}>{contact.complaints}</a></li></ul>
+</Dvla>

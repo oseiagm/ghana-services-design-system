@@ -1,0 +1,17 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Button, OfficeLocation } from '@gsds/astro';
+import { at, centres, contact, tel } from '../../../../lib/aiti-kace';
+const c = centres[1]!;
+---
+<AitiKace title="Sunyani" lede="The Smart Technologies Research Centre teaches digital skills and studies artificial intelligence." trail={[{ label: 'Centres', path: 'centres/' }]}>
+  <h2>Learn in Sunyani</h2>
+  <p>The centre runs our courses and programmes. Call to ask which ones start next.</p><p class="site-go"><Button href={tel(c.phone)} icon="phone">Call {c.phone}</Button><a href={at('courses/')}>See all courses</a></p>
+  <h2>What the centre studies</h2>
+  <ul><li>Artificial intelligence: computers that find patterns and make predictions</li><li>Language: computers that read and understand what people write and say</li><li>The Internet of Things: everyday objects that connect to the internet</li></ul>
+  <h2>Who to ask for</h2><p>Anita Danso is the Business Development Manager.</p>
+  <OfficeLocation name="Find us" level={2} address={c.address} near={c.near} digitalAddress={c.digitalAddress} mapHref={`https://ghanapostgps.com/map/?search=${c.digitalAddress}`} />
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+  <Side section="centres" slot="side" />
+</AitiKace>

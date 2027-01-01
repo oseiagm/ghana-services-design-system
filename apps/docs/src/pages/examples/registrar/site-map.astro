@@ -1,0 +1,7 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, close, help, run, site, start, stories } from '../../../lib/registrar';
+const groups = [{ title: 'Start a business', path: 'start/', links: start.slice(1) }, { title: 'Run a business', path: 'run/', links: run.slice(1) }, { title: 'Close a business', path: 'close/', links: close.slice(1) }, { title: 'Help', path: 'help/', links: help.filter((h) => h.path !== 'help/') }, { title: 'About', path: 'about/', links: about.slice(1) }, { title: 'News and notices', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) }, { title: 'This website', path: '', links: [{ label: 'Search', path: 'search/' }, ...site.slice(0, -1)] }];
+---
+<Registrar title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={groups} at={at} /></Registrar>

@@ -1,0 +1,18 @@
+---
+import Gmet from '../../../../../layouts/Gmet.astro';
+import { Picture } from 'astro:assets';
+import storm from '../../../../../assets/gmet/storm.webp';
+import { Callout, NavigationList } from '@gsds/astro';
+import { type Local } from '../../../../../lib/gmet';
+import { inLanguage, paths, safe } from '../../../../../lib/gmet-local';
+export const getStaticPaths = paths;
+const { lang } = Astro.params as { lang: Local };
+const { at, t, html } = inLanguage(lang);
+const p = t.prepare;
+---
+<Gmet lang={lang} title={p.title} lede={p.lede}>
+  <NavigationList items={safe(lang).map((s) => ({ title: s.label, text: s.text, href: at(s.path) }))} />
+  <figure><Picture src={storm} alt={p.photo} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 46rem" quality={74} /><figcaption>{p.caption}</figcaption></figure>
+  <Callout title={p.danger}><p set:html={html(p.dangerText)} /></Callout>
+</Gmet>
+<style>figure { margin: var(--gs-space-7) 0 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; } figcaption { margin-block-start: var(--gs-space-2); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

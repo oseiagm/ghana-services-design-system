@@ -1,0 +1,19 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button } from '@gsds/astro';
+import { at, letter } from '../../../../lib/pcsrc';
+const mail = letter('Dispute with a courier', ['Name of the courier', 'What you were charged, or what was unfair', 'What you think is fair', 'Dates', 'Your name and phone number']);
+---
+<Pcsrc title="If a courier treats you unfairly" lede="We can settle some disputes between a customer and a licensed courier." trail={[{ label: 'The law', path: 'law/' }]}>
+  <h2>What we can settle</h2>
+  <ul><li>The courier charged you more than others, or gave you worse terms, for no good reason.</li><li>The courier favoured someone else, and you lost out.</li><li>The courier charged you for something that the Act does not allow.</li></ul>
+  <p>The courier can also bring a dispute to us.</p>
+  <h2>How it works</h2>
+  <ol><li>You write to us.</li><li>We look at whether the claim is true. We may ask someone else to do this for us.</li><li>We decide what should happen, and give our reasons.</li></ol>
+  <p>If the courier's licence allows what it did, we cannot call it unfair.</p>
+  <p class="site-go"><Button href={mail} icon="mail">Write an email</Button></p>
+  <h2>Late, lost or damaged parcels</h2>
+  <p>Use <a href={at('parcels/complain/')}>our complaints page</a> for these.</p>
+  <Side section="law" slot="side" />
+</Pcsrc>

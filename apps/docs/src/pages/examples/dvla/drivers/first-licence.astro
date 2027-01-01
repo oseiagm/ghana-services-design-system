@@ -1,0 +1,22 @@
+---
+import Dvla from '../../../../layouts/Dvla.astro';
+import Side from '../../../../components/dvla/Side.astro';
+import { Button, Notice, StepList } from '@gsds/astro';
+import { at, online } from '../../../../lib/dvla';
+---
+<Dvla title="Your first licence" lede="The whole journey, from learner to full licence." trail={[{ label: 'Drivers', path: 'drivers/' }]} toc={[{ id: 'before', label: 'Before you start' }, { id: 'stages', label: 'The four stages' }, { id: 'cost', label: 'What it costs' }]}>
+  <h2 id="before">Before you start</h2>
+  <ul><li>You need a valid Ghana Card.</li><li>You must be 18 for licence A or B, and 21 for licence E.</li><li>You must read English, or understand Dagbani, Ewe, Ga, Hausa, Nzema or Twi.</li></ul>
+  <h2 id="stages">The four stages</h2>
+  <StepList>
+    <li><h3>Get your learner's licence</h3><p>Apply online and get your invoice. Then visit a DVLA office to pay, have a physical examination, and give your photo and fingerprints. You also need an eye test at an <a href={at('find/eye-centres/')}>approved eye centre</a>.</p><p>You leave with an L-plate, the syllabus and the Highway Code.</p></li>
+    <li><h3>Learn to drive</h3><p>Training with a certified school is compulsory. <a href={at('find/driving-schools/')}>Find a driving school</a>, and keep proof of your training.</p></li>
+    <li><h3>Take two tests</h3><p>First the theory test. You answer on a computer, or you can ask for an oral test. Then the driving test, in real traffic.</p></li>
+    <li><h3>Get your licence</h3><p>You get a temporary licence and a P-plate at once. Collect your actual licence on the date you are given.</p></li>
+  </StepList>
+  <p class="site-go"><Button size="large" href={online} iconEnd="external">Apply for a learner's licence</Button><a href={at('drivers/learners-licence/')}>What to bring</a></p>
+  <h2 id="cost">What it costs</h2>
+  <p>A new licence B costs GH₵ 642.25 for stages 1 and 2. Your driving school charges its own fee. <a href={at('fees/')}>See all fees</a>.</p>
+  <Notice kind="warning" title="Do it yourself" level={3}><p>You have to come in person. Nobody can take the tests or give fingerprints for you.</p></Notice>
+  <Side section="drivers" slot="side" />
+</Dvla>

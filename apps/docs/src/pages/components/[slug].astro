@@ -46,8 +46,8 @@ const toc = [
   {data.also && <p class="also">Also called: {data.also}</p>}
 
   <section id="when-to-use" class="when">
-    <div><h2>Use it when</h2><ul>{data.use.map((u) => <li>{u}</li>)}</ul></div>
-    <div><h2>Use something else when</h2><ul>{data.avoid.map((a) => <li>{a.when} <strong>{a.instead}</strong></li>)}</ul></div>
+    <div><h2><Icon name="check" />Use it when</h2><ul>{data.use.map((u) => <li>{u}</li>)}</ul></div>
+    <div><h2><Icon name="close" />Use something else when</h2><ul>{data.avoid.map((a) => <li>{a.when} <strong>{a.instead}</strong></li>)}</ul></div>
   </section>
 
   {variants.length > 0 && <section id="variants">
@@ -87,16 +87,16 @@ const toc = [
   section { margin-block-start: var(--gs-space-8); }
   section > h2 { margin-block-end: var(--gs-space-4); }
   .when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); }
-  .when > div { padding-block-start: var(--gs-space-4); border-block-start: 4px solid var(--gs-color-danger); } .when > div:first-child { border-color: var(--gs-color-success); }
+  .when h2 { display: flex; align-items: center; gap: var(--gs-space-2); } .when h2 :global(.gs-icon) { flex: none; inline-size: 1.5rem; block-size: 1.5rem; color: var(--gs-color-danger); } .when > div:first-child :global(.gs-icon) { color: var(--gs-color-success); }
   .when h2 { font-size: var(--gs-text-lg); letter-spacing: -0.02em; } .when ul { padding-inline-start: 1.25rem; margin-block-start: var(--gs-space-3); } .when li + li { margin-block-start: var(--gs-space-2); }
   .also { margin-block-start: var(--gs-space-4); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }
   .access { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gs-space-6); } .access h3 { font-size: var(--gs-text-lg); } .access ul { margin-block-start: var(--gs-space-3); padding-inline-start: 1.25rem; } .access li + li { margin-block-start: var(--gs-space-2); }
-  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-4); } .words p { padding: var(--gs-space-4) var(--gs-space-5); border: 1px solid var(--gs-color-border); border-block-start: 4px solid var(--_c); font-size: var(--gs-text-lg); } .words span { display: flex; align-items: center; gap: var(--gs-space-2); margin-block-end: var(--gs-space-2); color: var(--_c); font-size: var(--gs-text-sm); font-weight: 700; } .words :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gs-space-4); } .words p { padding: var(--gs-space-4) var(--gs-space-5); border: 1px solid var(--gs-color-border); font-size: var(--gs-text-lg); } .words span { display: flex; align-items: center; gap: var(--gs-space-2); margin-block-end: var(--gs-space-2); color: var(--_c); font-size: var(--gs-text-sm); font-weight: 700; } .words :global(.gs-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
   .good { --_c: var(--gs-color-success); } .bad { --_c: var(--gs-color-danger); } .words .why { grid-column: 1 / -1; padding: 0; border: 0; font-size: inherit; }
   .variant { margin-block-start: var(--gs-space-6); } .variant p { margin-block: var(--gs-space-2) 0; max-inline-size: var(--gs-measure); } .variant :global(.demo) { margin-block-start: var(--gs-space-4); }
-  .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } dd { margin: 0; }
-  .options > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .options dt { font-weight: 700; } .options dt span { margin-inline-start: var(--gs-space-3); font-size: var(--gs-text-sm); font-weight: 400; color: var(--gs-color-text-muted); } .options dd { grid-column: span 2; overflow-wrap: anywhere; } @media (max-width: 40rem) { .options > div { grid-template-columns: 1fr; } .options dd { grid-column: auto; } } .options dd p + p { margin-block-start: var(--gs-space-1); }
+  .keys > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .keys > div:last-child { border-block-end: 0; } dd { margin: 0; }
+  .options > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-4); border-block-end: 1px solid var(--gs-color-border); } .options > div:last-child { border-block-end: 0; } .options dt { font-weight: 700; } .options dt span { margin-inline-start: var(--gs-space-3); font-size: var(--gs-text-sm); font-weight: 400; color: var(--gs-color-text-muted); } .options dd { grid-column: span 2; overflow-wrap: anywhere; } @media (max-width: 40rem) { .options > div { grid-template-columns: 1fr; } .options dd { grid-column: auto; } } .options dd p + p { margin-block-start: var(--gs-space-1); }
   kbd { font: inherit; font-weight: 700; padding: 0.125rem 0.625rem; border: 1px solid var(--gs-color-border-control); border-radius: 0.25rem; }
-  .tokens { list-style: none; padding: 0; } .tokens li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
+  .tokens { list-style: none; padding: 0; } .tokens li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-2) var(--gs-space-4); padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .tokens li:last-child { border-block-end: 0; }
   .swatches { display: flex; border: 1px solid var(--gs-color-border-control); } .swatches i { inline-size: 1.75rem; block-size: 1.75rem; }
 </style>

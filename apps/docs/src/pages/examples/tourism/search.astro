@@ -1,0 +1,6 @@
+---
+import Tourism from '../../../layouts/Tourism.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/tourism';
+---
+<Tourism title="Search" feedback={false}><SearchResults index={index} at={at} name="the Ghana Tourism Authority" tryWords={'"waterfall" or "licence"'} /></Tourism>

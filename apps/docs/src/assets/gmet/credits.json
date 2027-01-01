@@ -1,0 +1,46 @@
+{
+  "note": "The mark, pictures and portraits belong to the Ghana Meteorological Agency. The storm picture comes from a story it shares with the University of Leeds. They are here only to show the example. They are not covered by this repository's licence. Ask the owner before you use them anywhere else.",
+  "map": "The outline of Ghana and Lake Volta in lib/gmet-map.json is from Natural Earth, which is in the public domain. The zone borders follow the map in the agency's 2026 seasonal forecast.",
+  "taken": "2027-01-01",
+  "pictures": {
+    "mark": {
+      "alt": "",
+      "from": "https://www.meteo.gov.gh/media/images/smart_logo_GMet_resized_SyTkkJc.original.png",
+      "changed": "Cropped to the round mark."
+    },
+    "forecast-room": {
+      "alt": "Visitors and camera crews stand in a forecast room, in front of a wall of screens with weather maps and charts.",
+      "from": "https://www.meteo.gov.gh/media/images/656A0921.original.jpg"
+    },
+    "head-office": {
+      "alt": "The black gates of the Ghana Meteorological Agency head office, under a blue sky.",
+      "from": "https://www.meteo.gov.gh/media/images/GMetBuilding.original.jpg"
+    },
+    "storm": {
+      "alt": "Dark storm clouds hang over cars and a minibus on a town street.",
+      "from": "https://www.meteo.gov.gh/media/images/Storm_in_Ghana_on_02_04_2025_v3.original.jpg",
+      "changed": "Cropped at the top and bottom."
+    },
+    "new-building": {
+      "alt": "A group of leaders cuts a white ribbon at the door of the new building, as people take photos.",
+      "from": "https://www.meteo.gov.gh/media/images/656A0868.original.jpg"
+    },
+    "workshop": {
+      "alt": "About thirty people stand together outside a hotel entrance, between two banners for the climate workshop.",
+      "from": "https://www.meteo.gov.gh/media/images/656A1495.original.jpg"
+    },
+    "unesco": {
+      "alt": "Eleven people stand in two rows on the forecourt of an office building.",
+      "from": "https://www.meteo.gov.gh/media/images/GMET5301.original.jpg"
+    },
+    "achimota": {
+      "alt": "Students and guests stand on a school stage. People at the front hold a sign that says Observe To Protect.",
+      "from": "https://www.meteo.gov.gh/media/images/GMET0101.original.jpg"
+    },
+    "people": {
+      "alt": "",
+      "from": "https://www.meteo.gov.gh/organisation/staff/",
+      "changed": "Portraits, cropped square."
+    }
+  }
+}

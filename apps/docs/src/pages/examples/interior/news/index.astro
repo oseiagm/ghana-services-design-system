@@ -1,0 +1,11 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import { NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/interior';
+const sets = [{ kind: 'Notice', title: 'Notices' }, { kind: 'News', title: 'News' }];
+---
+<Interior title="News and notices" lede="Holidays, curfews and what the Ministry has been doing.">
+  {sets.map((s) => <><h2>{s.title}</h2><NewsList items={stories.filter((x) => x.kind === s.kind).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`), date: x.date, text: x.text }))} /></>)}
+  <h2>Older news</h2>
+  <p>You can read older stories in <a href="https://mint.gov.gh/media">the Ministry's media centre</a>.</p>
+</Interior>

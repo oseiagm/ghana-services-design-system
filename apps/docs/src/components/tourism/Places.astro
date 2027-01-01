@@ -1,0 +1,35 @@
+---
+// Every place, to narrow down by region and by kind.
+import Tourism from '../../layouts/Tourism.astro';
+import Cards from './Cards.astro';
+import { Filters, Select } from '@gsds/astro';
+import { kinds, places, regions } from '../../lib/tourism';
+import { fill, wordsIn, type Tongue } from '../../lib/tourism-words';
+interface Props { lang?: Tongue }
+const { lang = 'en' } = Astro.props;
+const all = wordsIn(lang), t = all.places;
+---
+<Tourism lang={lang} title={t.label} lede={t.lede}>
+  <form class="pick" data-pick data-one={t.one} data-many={t.many} data-none={t.none} hidden><Select id="region" label={t.region} placeholder={t.any} options={regions.map((r) => ({ value: r, label: all.regions[r] }))} /><Filters id="kind" legend={t.like} options={kinds.map((k, i) => ({ value: k, label: all.kinds[i] }))} /></form>
+  <p role="status" class="count" data-count>{fill(t.many, { n: places.length })}</p>
+  <p data-nothing hidden>{t.hint}</p>
+  <Cards lang={lang} places={places} />
+</Tourism>
+<style>:global(.prose.text) { max-inline-size: none; } .pick { display: grid; grid-template-columns: 18rem 1fr; align-items: end; gap: var(--gs-space-5) var(--gs-space-7); } .pick[hidden] { display: none; } .count { font-weight: 600; margin-block: var(--gs-space-6) var(--gs-space-5); } @media (max-width: 48rem) { .pick { grid-template-columns: minmax(0, 1fr); } }</style>
+<script>
+  // Keeps the places in one region, of the kinds that are ticked. The choice stays in the address, so it can be shared.
+  const form = document.querySelector<HTMLFormElement>('[data-pick]')!, region = form.querySelector('select')!, boxes = [...form.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+  const say = form.dataset;
+  const rows = [...document.querySelectorAll<HTMLElement>('li[data-region]')], asked = new URLSearchParams(location.search);
+  const show = () => {
+    const ticked = boxes.filter((b) => b.checked).map((b) => b.value);
+    rows.forEach((r) => { r.hidden = (!!region.value && r.dataset.region !== region.value) || (ticked.length > 0 && !ticked.includes(r.dataset.kind!)); });
+    const n = rows.filter((r) => !r.hidden).length;
+    document.querySelector('[data-count]')!.textContent = n ? (n === 1 ? say.one : say.many)!.replace('{n}', String(n)) : say.none!;
+    document.querySelector<HTMLElement>('[data-nothing]')!.hidden = n > 0;
+  };
+  region.value = asked.get('region') ?? ''; if (region.selectedIndex < 0) region.value = '';
+  form.hidden = false; form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('change', () => { show(); const q = new URLSearchParams(); if (region.value) q.set('region', region.value); history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}`); });
+  show();
+</script>

@@ -1,0 +1,35 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import { FileDownload } from '@gsds/astro';
+import { at, doc } from '../../../lib/nca';
+type D = [string, string, string, string];
+const sets: { id: string; title: string; docs: D[] }[] = [
+  { id: 'acts', title: 'Acts', docs: [
+    ['National Communications Authority Act, 2008 (Act 769)', 'Sets up NCA and says what it must do.', '2020/09/Ghana-National-Communications-Authority-Act-769.pdf', '252 KB'],
+    ['Electronic Communications Act, 2008 (Act 775)', 'The main law for phone, internet, radio and TV services.', '2023/04/NCA-Electronic-Communications-Act-775.pdf', '381 KB'],
+    ['Electronic Communications (Amendment) Act, 2009 (Act 786)', 'Changes to the main law.', '2020/09/Ghana-Electronic-Communications-Amendment-Act-Act-787.pdf', '1.5 MB'],
+  ] },
+  { id: 'regulations', title: 'Regulations', docs: [
+    ['Electronic Communications Regulations, 2011 (L.I. 1991)', 'Licences, customers, quality and equipment.', '2020/09/Electronic-Communications-Regulations-LI1993.pdf', '585 KB'],
+    ['Numbering Resource Registration Regulations, 2026 (L.I. 2533)', 'SIM registration.', '2026/12/ELECTRONIC-COMMUNICATIONS-NUMBERING-RESOURCE-REGISTRATION-REGULATIONS-2026.pdf', '18.2 MB'],
+    ['Mobile Number Portability Regulations, 2011 (L.I. 1994)', 'Changing network and keeping your number.', '2020/09/Mobile-Number-Portability-Regulations-2011-L.I.-1994-31st-May-2011.pdf', '606 KB'],
+    ['Electronic Communications Tribunal Regulations, 2016 (L.I. 2235)', 'How to appeal.', '2020/09/Electronic-Communications-Tribunal-Regulations-2016-L.I.-2235.pdf', '5.1 MB'],
+    ['Fees and Charges Regulations, 2025 (L.I. 2512)', 'The part that lists NCA fees.', '2026/02/Schedule-of-Fees-and-Charges-NCA-Extract.pdf', '22.5 MB'],
+  ] },
+  { id: 'guidelines', title: 'Guidelines', docs: [
+    ['Network promotional messages, 2026', 'When and how networks may send adverts.', '2026/09/GUIDELINES-ON-THE-MANAGEMENT-OF-NETWORK-PROMOTIONAL-MESSAGES-1.pdf', '2.4 MB'],
+    ['Dispute Resolution Committee, 2024', 'How the committee settles a dispute.', '2024/08/GAZETTE-OF-USER-GUIDELINES-OF-THE-DISPUTE-RESOLUTION-COMMITTEE.pdf', '3.6 MB'],
+    ['Short codes and special numbers, 2024', 'Who can get a number, and the conditions.', '2024/10/GAZETTE-PUBLICATION-OF-AMENDMENT-TO-THE-SPECIAL-NUMBERING-RESOURCES-SNR-ADMINISTRATIVE-FRAMEWORKGUIDELINES.pdf', '3.4 MB'],
+    ['Type approval, 2015', 'How devices are tested and approved.', '2021/11/Type-Approval-Revised-Guidelines-2015-Final-Revised2.pdf', '1.8 MB'],
+    ['Masts and antennas', 'Where masts can stand, and who must agree.', '2024/01/GUIDELINES-FOR-DEPLOYMENT-OF-COMMUNICATION-TOWERS-AND-ANTENNAS.pdf', '12.9 MB'],
+  ] },
+];
+---
+<Nca title="The law" lede="The Acts, regulations and guidelines that NCA works under. They are PDF files, and some are large." toc={[...sets.map((s) => ({ id: s.id, label: s.title })), { id: 'penalties', label: 'Penalties' }]}>
+  {sets.map((s) => <><h2 id={s.id}>{s.title}</h2>{s.docs.map(([title, text, u, size]) => <div class="doc"><FileDownload title={title} href={doc(u)} type="PDF" size={size} /><p>{text}</p></div>)}</>)}
+  <h2 id="penalties">Penalties</h2>
+  <p>It is an offence to:</p>
+  <ul><li>run a communications service without a licence</li><li>use a radio frequency without permission, or for something else</li><li>install, make or assemble communications equipment without permission</li><li>sell a SIM that is already registered.</li></ul>
+  <p>A court can fine or imprison people, and we can take away the equipment. <a href={at('licences/')}>Find the licence you need</a>.</p>
+</Nca>
+<style>.doc { display: grid; gap: var(--gs-space-1); } .doc p { color: var(--gs-color-text-muted); }</style>

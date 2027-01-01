@@ -1,0 +1,25 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, Notice, StepList, SummaryList } from '@gsds/astro';
+import { at, contact, fee, register, tel } from '../../../../lib/pcsrc';
+const wa = `https://wa.me/233${contact.whatsapp.replaceAll(' ', '').slice(1)}?text=Hi`;
+---
+<Pcsrc title="Register as a rider" lede="You can do it on your phone. You do not have to come to our office." trail={[{ label: 'Licences', path: 'licences/' }]}>
+  <SummaryList rows={[{ label: 'Who', value: 'Anyone who delivers by motorbike, tricycle or bicycle, even if you ride for a company or an app' }, { label: 'Cost', value: `${fee.total} to start, then ${fee.yearly} a year` }, { label: 'You get', value: 'A Rider ID, a licence number and a QR code sticker' }]} />
+  <h2>Get your papers ready</h2>
+  <ul><li>Your Ghana Card</li><li>Your rider's licence from the DVLA</li><li>The registration number and type of your bike, and the owner's name</li><li>Your insurance</li><li>The company that tracks your bike, if you have one</li></ul>
+  <h2>How to register</h2>
+  <StepList>
+    <li><h3>Choose how to start</h3><p>Send “Hi” on WhatsApp to <a href={wa}>{contact.whatsapp}</a>. Or dial <a href={`tel:${contact.ussd.replace('#', '%23')}`}>{contact.ussd}</a>, or <a href={register}>use the website</a>.</p></li>
+    <li><h3>Choose “Registration”</h3><p>Then choose “Single Biker”.</p></li>
+    <li><h3>Answer the questions, and pay</h3><p>The fee is {fee.total}. Pay only inside the system. Do not give money to a person.</p></li>
+    <li><h3>Save your sticker</h3><p>It comes on WhatsApp with your Rider ID. Print it, or keep it on your phone.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={register} iconEnd="external">Register online</Button><a href={tel(contact.hotline)}>{contact.hotline}</a></p>
+  <Notice title="Carry it every time you ride"><p>The police and our officers can ask to see it. If you have no licence, <a href={at('licences/seized/')}>they can take your bike</a>.</p></Notice>
+  <h2>After you register</h2>
+  <p>Record each trip with “Log Delivery” in the same system. See <a href={at('licences/duties/')}>all your duties</a>.</p>
+  <Side section="licences" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h3 { font-size: var(--gs-text-lg); }</style>

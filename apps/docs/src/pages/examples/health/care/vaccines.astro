@@ -1,0 +1,17 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Notice, SideNavigation, Table } from '@gsds/astro';
+import { at, beside, ghs, vaccines } from '../../../../lib/health';
+---
+<Health title="Vaccines for children" lede="Vaccines protect your child from serious illness. You can get them at public clinics and hospitals." trail={[{ label: 'Get care', path: 'care/' }]} toc={[{ id: 'when', label: 'What your child needs, and when' }, { id: 'missed', label: 'If you missed one' }, { id: 'others', label: 'Pregnant women and adults' }]}>
+  <h2 id="when">What your child needs, and when</h2>
+  <Table id="vaccines" caption="National schedule, from birth to 9 years" columns={[{ label: 'Age' }, { label: 'What to get' }]} rows={vaccines} />
+  <p>* Malaria and HPV vaccines are being introduced in stages. Ask your clinic if it has them.</p>
+  <p>At 18 months, your child should also get a mosquito net that is treated with insecticide.</p>
+  <h2 id="missed">If you missed one</h2>
+  <p>Go to your clinic and talk to a health worker. There is a plan to help children catch up.</p>
+  <h2 id="others">Pregnant women and adults</h2>
+  <p>Pregnant women can get a tetanus and diphtheria (Td) vaccine, on a schedule of its own. COVID-19 vaccines are for everyone aged 15 and over.</p>
+  <Notice title="Ask a health worker about your own child" level={2}><p>This is the national schedule. Your clinic can tell you what your child has had, and what comes next. <a href={ghs.vaccines}>See doses on the Ghana Health Service website</a>, or <a href={at('care/')}>find a clinic</a>.</p></Notice>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

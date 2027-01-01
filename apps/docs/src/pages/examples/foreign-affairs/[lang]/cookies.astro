@@ -1,0 +1,11 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import CookieChoice from '../../../../components/site/CookieChoice.astro';
+import { everyLanguage, inLanguage, type Translated } from '../../../../lib/foreign-affairs-in';
+export const getStaticPaths = everyLanguage;
+const lang = Astro.params.lang as Translated;
+const { t, s, say } = inLanguage[lang];
+---
+<ForeignAffairs lang={lang} title={s.cookies} lede={say(t.cookiesLede)} askCookies={false} feedback={false}>
+  <CookieChoice name="gs-foreign-affairs-cookies" lang={lang} />
+</ForeignAffairs>

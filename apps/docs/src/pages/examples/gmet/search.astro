@@ -1,0 +1,6 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import SearchResults from '../../../components/site/SearchResults.astro';
+import { at, index } from '../../../lib/gmet';
+---
+<Gmet title="Search" feedback={false}><SearchResults index={index} at={at} name="the Ghana Meteorological Agency" tryWords={'"rain" or "harmattan"'} /></Gmet>

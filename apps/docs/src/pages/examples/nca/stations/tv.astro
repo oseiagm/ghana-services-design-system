@@ -1,0 +1,18 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import Stations from '../../../../components/nca/Stations.astro';
+import { FileDownload } from '@gsds/astro';
+import { at, doc } from '../../../../lib/nca';
+import data from '../../../../lib/nca-tv.json';
+const sets: [string, string, string?][] = [['1', 'Free channels across Ghana', 'You can watch these with an ordinary aerial. The number is the channel number on your TV or decoder.'], ['2', 'Free channels in one region'], ['7', 'Free satellite channels', 'You need a satellite dish.'], ['6', 'Free satellite services with many channels'], ['3', 'Pay TV with an aerial'], ['5', 'Pay TV by satellite'], ['9', 'Companies that sell pay TV subscriptions'], ['8', 'TV over the internet'], ['4', 'Radio on digital TV'], ['10', 'The national digital TV network']];
+const groups = sets.map(([id, title, note]) => ({ title, note, rows: (data as unknown as Record<string, [string, string, string, number][]>)[id]!.map(([name, owner, no, on]) => ({ key: no || 'TV', name, owner, on: !!on })) }));
+---
+<Nca title="TV channels" lede="Every TV channel and service with a licence in June 2026." trail={[{ label: 'Networks and stations', path: 'quality/' }]}>
+  <Stations label="Channel, owner or number" one="channel or service" many="channels and services" groups={groups} />
+  <h2>Problems with TV</h2>
+  <p>If you pay for TV and something is wrong, tell the company first. If it does not help, <a href={at('complaints/')}>complain to NCA</a>.</p>
+  <p>Do you want to start a channel? See <a href={at('licences/tv-channel/')}>how to get a TV licence</a>.</p>
+  <FileDownload title="Licensed TV stations, April to June 2026" href={doc('2026/08/Authorised-TV-Station-Q2-2026.pdf')} type="PDF" size="849 KB" />
+  <More section="checks" slot="side" />
+</Nca>

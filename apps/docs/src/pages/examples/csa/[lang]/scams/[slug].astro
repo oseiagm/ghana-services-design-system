@@ -1,0 +1,24 @@
+---
+import Csa from '../../../../../layouts/Csa.astro';
+import { SideNavigation, StepList } from '@gsds/astro';
+import { languages, type Local } from '../../../../../lib/csa';
+import { inLanguage, pages, scamLinks } from '../../../../../lib/csa-local';
+export const getStaticPaths = () => languages.flatMap((lang) => pages.map((slug) => ({ params: { lang, slug } })));
+const { lang } = Astro.params as { lang: Local };
+const { at, t, fill, html } = inLanguage(lang);
+const slug = Astro.params.slug as (typeof pages)[number], s = t.scams, page = t.pages[slug], [label, about] = s.list[slug] as [string, string];
+// Keeping the proof comes last, but for blackmail it is already part of the steps.
+const now = slug === 'blackmail' ? page.now : [...page.now, s.keep];
+---
+<Csa lang={lang} title={label} lede={about} trail={[{ label: t.nav.scams, path: 'scams/' }]}>
+  <p class="jump"><a href="#now">{s.jump}</a></p>
+  <h2>{s.how}</h2>
+  <ol class="how">{page.how.map((l) => <li>{l}</li>)}</ol>
+  <h2>{s.avoid}</h2>
+  <ul>{page.avoid.map((l) => <li>{l}</li>)}</ul>
+  <h2 id="now">{s.now}</h2>
+  <StepList>{now.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}<li><h3>{fill(s.tell)}</h3><p class="tell" set:html={html(s.tellText)} /></li></StepList>
+  <p><a href={at(`../scams/${slug}/`)}>{s.more}</a></p>
+  <SideNavigation slot="side" label={t.nav.scams} items={scamLinks(lang).map((l) => ({ label: l.label, href: at(l.path), current: l.slug === slug }))} />
+</Csa>
+<style>.jump { font-size: var(--gs-text-lg); font-weight: 600; } .how li { margin-block-end: var(--gs-space-2); } .tell :global(a[href*="wa.me"]) { white-space: nowrap; }</style>

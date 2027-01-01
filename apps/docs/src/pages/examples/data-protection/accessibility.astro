@@ -1,0 +1,8 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/data-protection';
+---
+<DataProtection title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The Act, the guides and the forms are PDF or Word files, which can be hard to use with a screen reader. The list of fees is a picture of a printed page, so we have written it out on this website. Ask us if you need a file in another format.</p></Accessibility>
+</DataProtection>

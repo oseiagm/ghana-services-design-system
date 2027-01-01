@@ -1,0 +1,12 @@
+---
+// A picture with the name of its maker.
+import { Media } from '@gsds/astro';
+import Shot from './Shot.astro';
+import { picture } from '../../lib/tourism';
+import { agencyIn, fill, wordsIn, type Tongue } from '../../lib/tourism-words';
+interface Props { name: string; caption?: string; lang?: Tongue }
+const { name, caption, lang = 'en' } = Astro.props;
+const p = picture(name);
+---
+<div class="figure"><Media caption={caption} credit={fill(wordsIn(lang).place.photo, { by: [p.by === 'Ghana Tourism Authority' ? agencyIn(lang).name : p.by, p.licence].filter(Boolean).join(', ') })}><Shot lang={lang} name={name} eager sizes="(max-width: 62rem) 100vw, 46rem" /></Media></div>
+<style>.figure { margin-block-end: var(--gs-space-6); } .figure :global(.shot) { block-size: auto; } .figure :global(.shot img) { block-size: auto; max-block-size: 34rem; } .figure + :global(h2) { margin-block-start: var(--gs-space-6); }</style>

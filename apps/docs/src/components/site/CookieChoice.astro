@@ -1,0 +1,25 @@
+---
+// The cookies a website keeps, and a way to change your mind.
+import { Button, Notice, Radios, Table } from '@gsds/astro';
+import { words, type Lang } from '../../lib/words';
+interface Props { name: string; also?: [string, string, string][]; lang?: Lang }
+const { name, also = [], lang = 'en' } = Astro.props;
+const t = words[lang].choice;
+---
+<div data-saved tabindex="-1" hidden><Notice kind="success" title={t.saved}><p>{t.change}</p></Notice></div>
+<h2>{t.keep}</h2>
+<Table id="needed" caption={t.on} columns={t.columns.map((label) => ({ label }))} rows={[[name, t.answer, t.six], ...also, ['gs-theme', t.mode, t.until]]} />
+<h2>{t.extra}</h2>
+<p>{t.about}</p>
+<form class="gs-stack" data-cookie-form={name}><Radios id="extra" legend={t.ask} options={[{ value: 'yes', label: t.yes }, { value: 'no', label: t.no }]} /><Button type="submit">{t.save}</Button></form>
+<noscript><p>{t.off}</p></noscript>
+<style>[data-saved]:focus { outline: none; box-shadow: none; } [data-saved][hidden] + h2 { margin-block-start: 0; }</style>
+<script>
+  import { cookieChoice, setCookieChoice } from '@gsds/core';
+  const form = document.querySelector<HTMLFormElement>('[data-cookie-form]')!;
+  const NAME = form.dataset.cookieForm!;
+  const saved = document.querySelector<HTMLElement>('[data-saved]')!;
+  const wanted = cookieChoice(NAME) ?? 'no';
+  form.querySelectorAll<HTMLInputElement>('input').forEach((i) => { i.checked = i.value === wanted; });
+  form.addEventListener('submit', (event) => { event.preventDefault(); setCookieChoice(form.querySelector<HTMLInputElement>('input:checked')!.value as 'yes' | 'no', NAME); saved.hidden = false; saved.focus(); });
+</script>

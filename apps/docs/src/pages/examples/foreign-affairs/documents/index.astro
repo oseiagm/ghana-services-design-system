@@ -1,0 +1,12 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import { ContactDetails, NavigationList, Notice } from '@gsds/astro';
+import { at, contact, menuOf } from '../../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Documents" lede="Get these papers from the Consular and Humanitarian Affairs Bureau, at the Ministry in Accra.">
+  <NavigationList items={menuOf('documents').map((d) => ({ title: d.label, text: d.text, href: at(d.path) }))} />
+  <h2>How to pay</h2>
+  <p>Each service costs GH₵ 200.00, in cash. Pay only the officer from the Controller and Accountant-General's Department, at the payment point inside the Ministry. Always get an official receipt.</p>
+  <Notice title="Protect yourself from fraud" kind="warning" level={2}><p>Do not pay anyone else, and do not pay more than the fee. If someone asks you to, tell the Ministry on <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>.</p></Notice>
+  <ContactDetails title="Where to go" phone={contact.phone} hours={contact.hours} email={contact.email} address={contact.address} digitalAddress={contact.digitalAddress} />
+</ForeignAffairs>

@@ -1,0 +1,6 @@
+---
+import FestivalPage from '../../../../components/tourism/FestivalPage.astro';
+import { festivalPages } from '../../../../lib/tourism';
+export const getStaticPaths = () => festivalPages.map((f) => ({ params: { festival: f.id }, props: { f } }));
+---
+<FestivalPage {...Astro.props} />

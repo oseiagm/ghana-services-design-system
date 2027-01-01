@@ -1,0 +1,23 @@
+---
+import Registrar from '../../../../layouts/Registrar.astro';
+import More from '../_More.astro';
+import { Callout } from '@gsds/astro';
+import { at, contact } from '../../../../lib/registrar';
+---
+<Registrar title="Merge companies" lede="Join two or more companies. One takes over the others, or they form a new company together." trail={[{ label: 'Run a business', path: 'run/' }]}>
+  <h2>What to send</h2>
+  <ul>
+    <li>The merger proposal that was approved.</li>
+    <li>A certificate from the directors of each company that is being taken over. It says that the merger was approved.</li>
+    <li>A certificate from the directors of the company that takes over. It says that no creditor will lose out.</li>
+    <li>A signed form from each director and secretary of the company that takes over. It says that they agree to act.</li>
+    <li>A fairness report from an insolvency practitioner chosen by each company, unless the law lets you leave it out.</li>
+    <li>The notice that reserves the name, if there is a new company or a new name.</li>
+    <li>Any certificate needed under section 244(2) of the Companies Act, 2019.</li>
+  </ul>
+  <h2>What happens next</h2>
+  <p>The Registrar issues a certificate of merger within 7 days of getting your documents. If the companies form a new one, you also get a certificate of incorporation.</p>
+  <p>The certificate of merger costs GH₵ 2,000.00.</p>
+  <Callout title="Talk to the Office first"><p>A merger affects staff, creditors and shareholders. Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={at('offices/')}>visit an office</a> before you start.</p></Callout>
+  <More section="run" slot="side" />
+</Registrar>

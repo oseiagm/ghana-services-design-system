@@ -1,0 +1,30 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import Picture from '../../../../components/nita/Picture.astro';
+import { Button, Media, NavigationList, Notice } from '@gsds/astro';
+import { at, contact } from '../../../../lib/nita';
+---
+<Nita title="GovCERT" lede="The Government Computer Emergency Response Team protects government systems from attack, and helps when one happens." trail={[{ label: 'Help', path: 'help/' }]}
+  toc={[{ id: 'does', label: 'What GovCERT does' }, { id: 'who', label: 'Who it helps' }, { id: 'advice', label: 'Security advice' }, { id: 'contact', label: 'Contact GovCERT' }]}>
+  <Notice kind="danger" title="Is a government system under attack now?"><p>Disconnect it from the network, but do not switch it off. Then <a href={at('help/report-an-incident/')}>follow these steps</a>.</p></Notice>
+  <h2 id="does">What GovCERT does</h2>
+  <ul>
+    <li><strong>Watches for threats.</strong> Keeps an eye on government networks all the time, to spot anything unusual.</li>
+    <li><strong>Gives warnings.</strong> Tells agencies about weaknesses and how to fix them.</li>
+    <li><strong>Responds fast.</strong> Sends a team to contain a serious attack and recover systems safely.</li>
+    <li><strong>Investigates.</strong> Finds out how an attack happened, and keeps the evidence.</li>
+    <li><strong>Studies harmful software.</strong> Learns how it works, to build defences against it.</li>
+    <li><strong>Tests systems.</strong> Looks for gaps in important systems before attackers do.</li>
+  </ul>
+  <Media caption="A GovCERT analyst watches for threats." credit="Picture: NITA"><Picture name="govcert" sizes="(max-width: 62rem) 100vw, 45rem" /></Media>
+  <h2 id="who">Who it helps</h2>
+  <p>GovCERT works for ministries, departments and agencies.</p>
+  <p>If cybercrime, fraud or online abuse affects you personally, report it to the Cyber Security Authority (CSA).</p>
+  <h2 id="advice">Security advice</h2>
+  <p>GovCERT will publish its security warnings here. These standards help you prepare:</p>
+  <NavigationList items={[{ title: 'Recovery and backup', href: at('standards/recovery-and-backup/'), text: 'How to protect information and get it back after a loss.' }, { title: 'Information security policy statement', href: at('standards/information-security/'), text: 'How NITA protects the information it manages.' }]} />
+  <h2 id="contact">Contact GovCERT</h2>
+  <p class="site-go"><Button icon="mail" href={`mailto:${contact.govcert}`}>Email GovCERT</Button><span>{contact.govcert}</span></p>
+  <More section="help" slot="side" />
+</Nita>

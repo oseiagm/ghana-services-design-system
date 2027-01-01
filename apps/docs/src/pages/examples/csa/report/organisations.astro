@@ -1,0 +1,21 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Button, StepList, SummaryList } from '@gsds/astro';
+import { at, report, tel } from '../../../../lib/csa';
+---
+<Csa title="Report an attack on an organisation" lede="The person in charge must report a cyber attack within 24 hours of finding it." trail={[{ label: 'Report an incident', path: 'report/' }]}>
+  <p class="site-go"><Button size="large" href={tel(report.short)}>Call {report.short}</Button><a href={`mailto:${report.email}`}>{report.email}</a></p>
+  <h2>Who to tell</h2>
+  <SummaryList rows={[{ label: 'Banks and finance', value: 'Bank of Ghana Security Operations Centre' }, { label: 'Telecoms', value: 'National Communications Authority CERT' }, { label: 'Government', value: 'National Information Technology Agency Security Operations Centre' }, { label: 'Everyone else', value: 'CERT-GH, on 292' }]} />
+  <p>If you are not sure, call 292. CERT-GH passes your report to the right team.</p>
+  <h2>What to do</h2>
+  <StepList>
+    <li><h3>Tell your sector team or CERT-GH</h3><p>Do it within 24 hours, even if you do not know everything yet.</p></li>
+    <li><h3>Keep the evidence</h3><p>Save logs, messages and copies of what the attacker changed.</p></li>
+    <li><h3>Limit the damage</h3><p>Look into what happened and stop it from spreading. Follow your own plan for incidents.</p></li>
+  </StepList>
+  <h2>If you do not report</h2>
+  <p>The law sets a penalty of 250 to 5,000 penalty units. At GH₵ 12 a unit, that is GH₵ 3,000 to GH₵ 60,000. For the owner of a critical system it can reach 10,000 units.</p>
+  <h2>More rules for critical systems</h2>
+  <p>Owners of critical systems must also report weak points that an audit finds, within 72 hours. <a href={at('critical-systems/')}>Read the rules</a>.</p>
+</Csa>

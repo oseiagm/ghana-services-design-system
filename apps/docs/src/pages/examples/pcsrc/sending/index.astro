@@ -1,0 +1,22 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import Shot from '../../../../components/pcsrc/Shot.astro';
+import { Media } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Sending" lede="A few minutes now can save you a lost or broken parcel.">
+  <h2>Choose the courier</h2>
+  <ul><li><a href={at('sending/check/')}>Check that it has a licence</a>.</li><li>Ask how long it takes, and what it costs.</li><li>Ask what you get if the parcel is late, lost or damaged.</li></ul>
+  <p>For letters and basic post, you can also use <a href={at('sending/post-office/')}>the post office</a>.</p>
+  <h2>Pack it well</h2>
+  <ul><li>Use a strong box, and fill the gaps.</li><li>Cover anything sharp.</li><li>Write both addresses and phone numbers clearly.</li><li>Take a photo of the item, and of the closed box.</li></ul>
+  <Media><Shot name="van" /></Media>
+  <h2>When you hand it over</h2>
+  <ul><li>Say what is inside, and be honest about it.</li><li>Ask for a receipt with a tracking number.</li><li>Write down the rider's name and Rider ID.</li></ul>
+  <h2>Money, gold and jewels</h2>
+  <p>You can send these by courier. Tell the courier what they are worth, and ask if it will cover them in full.</p>
+  <h2>Check the rules</h2>
+  <p>Some things are <a href={at('sending/not-allowed/')}>against the law to send</a>.</p>
+  <Side section="sending" slot="side" />
+</Pcsrc>

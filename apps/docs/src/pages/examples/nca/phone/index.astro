@@ -1,0 +1,11 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { at, free, phone, tel } from '../../../../lib/nca';
+---
+<Nca title="Your phone and internet" lede="What you can expect from your provider, and what you can do yourself.">
+  <ul class="site-rows">{phone.map((p) => <li><h2><a href={at(p.path)}>{p.label}</a></h2><p>{p.text}</p></li>)}</ul>
+  <h2>Something else wrong?</h2>
+  <p>Start with your provider. If they do not put it right, <a href={at('complaints/')}>complain to NCA</a> or call us free on <a href={tel(free)}>{free}</a>.</p>
+  <More section="phone" slot="side" />
+</Nca>

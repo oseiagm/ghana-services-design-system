@@ -1,0 +1,20 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import More from '../../../components/gifec/More.astro';
+import { ContactDetails } from '@gsds/astro';
+import { contact, nca } from '../../../lib/gifec';
+---
+<Gifec title="Make a complaint" lede="Tell GIFEC if you are not happy with its service, or with how you were treated. It is free.">
+  <h2>What you can complain about</h2>
+  <p>For example: a delay, a mistake, a decision you think is wrong, or how staff treated you. You can also complain for someone else.</p>
+  <h2>How to complain</h2>
+  <p>Call, email, write or visit. Say that it is a complaint, what happened, and when.</p>
+  <p>You do not have to give your name. If you want a reply, say how to reach you.</p>
+  <ContactDetails title="Complain to GIFEC" level={2} phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digital} />
+  <h2>What happens next</h2>
+  <p>GIFEC writes down your complaint and looks into it. It then tells you what it found and what it will do. It has not said how long this takes.</p>
+  <h2>If it is about something else</h2>
+  <ul><li><strong>Your phone or internet company:</strong> <a href={nca}>complain to the National Communications Authority</a>.</li><li><strong>How GIFEC uses your personal details:</strong> complain to the Data Protection Commission.</li></ul>
+  <p>You can still go to court, or to any other authority.</p>
+  <More section="contact" slot="side" />
+</Gifec>

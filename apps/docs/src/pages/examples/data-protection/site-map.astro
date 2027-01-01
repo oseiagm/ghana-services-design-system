@@ -1,0 +1,13 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import SiteMap from '../../../components/site/SiteMap.astro';
+import { about, at, law, organisations, rights, site, stories } from '../../../lib/data-protection';
+const maps = [
+  { title: 'Your rights', path: 'your-rights/', links: rights.map((r) => ({ label: r.label, path: `your-rights/${r.slug}/` })) },
+  { title: 'Get help', links: [{ label: 'Complain', path: 'complain/' }, { label: 'Check an organisation', path: 'check/' }, { label: 'Contact', path: 'contact/' }] },
+  { title: 'Organisations', links: organisations }, { title: 'The law', links: law }, { title: 'About', links: about },
+  { title: 'News', path: 'news/', links: stories.map((s) => ({ label: s.title, path: `news/${s.slug}/` })) },
+  { title: 'About this website', links: site.slice(0, 3) },
+];
+---
+<DataProtection title="Site map" lede="Every page on this website." feedback={false}><SiteMap groups={maps} at={at} /></DataProtection>

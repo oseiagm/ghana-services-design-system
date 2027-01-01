@@ -1,0 +1,38 @@
+---
+import Nca from '../../../layouts/Nca.astro';
+import More from '../../../components/nca/More.astro';
+import BarChart from '../../../components/site/BarChart.astro';
+import LineChart from '../../../components/site/LineChart.astro';
+import { Details, FileDownload, KeyFigures, Table } from '@gsds/astro';
+import { at, count, doc } from '../../../lib/nca';
+const months = ['Dec 2025', 'Jan 2026', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul 2026'];
+const voice = [42871955, 43559970, 43488631, 43500269, 44010670, 43881343, 44151279, 43106546];
+const data = [28698390, 28286149, 29043095, 29727467, 29951857, 30295578, 30515711, 30800194];
+const quarters = ['Jan to Mar 2025', 'Apr to Jun 2025', 'Jul to Sep 2025', 'Oct to Dec 2025', 'Jan to Mar 2026'];
+const millions = (v: number) => `${(v / 1e6).toFixed(1)}m`;
+---
+<Nca title="Industry figures" lede="How many people use phones, mobile internet, fibre and satellite." toc={[{ id: 'mobile', label: 'Mobile phones' }, { id: 'internet', label: 'Mobile internet' }, { id: 'home', label: 'Internet at home' }, { id: 'prices', label: 'Prices' }, { id: 'broadcast', label: 'Radio and TV' }, { id: 'reports', label: 'Reports' }]}>
+  <KeyFigures figures={[{ value: '43.1m', label: 'active mobile numbers', note: 'July 2026' }, { value: '30.8m', label: 'numbers that use mobile internet', note: 'July 2026' }, { value: '571', label: 'FM stations on air', note: 'June 2026' }]} />
+  <h2 id="mobile">Mobile phones</h2>
+  <p>There are more active numbers than people in Ghana, because many people have more than one SIM.</p>
+  <BarChart title="Active mobile numbers" note="By network, July 2026" show={millions} bars={[{ label: 'MTN', value: 30968044 }, { label: 'Telecel', value: 9191104 }, { label: 'AT', value: 2947398 }]} />
+  <h2 id="internet">Mobile internet</h2>
+  <LineChart title="Numbers that use mobile internet" note="Millions, each month" summary="The number rose from 28.7 million in December 2025 to 30.8 million in July 2026, with one small fall in January." points={months.map((label, i) => ({ label, value: data[i]! / 1e6 }))} top={40} step={10} unit="m" />
+  <BarChart title="Mobile internet by network" note="July 2026" show={millions} bars={[{ label: 'MTN', value: 24646152 }, { label: 'Telecel', value: 4959805 }, { label: 'AT', value: 1194237 }]} />
+  <Details summary="See the numbers for each month"><Table id="monthly" caption="Active mobile numbers, and numbers that use mobile internet" columns={[{ label: 'Month' }, { label: 'Mobile', number: true }, { label: 'Mobile internet', number: true }]} rows={months.map((m, i) => [m, count(voice[i]!), count(data[i]!)])} /></Details>
+  <p>People used 1,250,099 terabytes of mobile data from January to March 2026. That is two thirds more than in the same months of 2025.</p>
+  <h2 id="home">Internet at home</h2>
+  <Table id="fixed" caption="Connections at the end of each period" columns={[{ label: 'Period' }, { label: 'Fibre', number: true }, { label: 'Starlink satellite', number: true }]} rows={quarters.map((q, i) => [q, count([227350, 236479, 250569, 261938, 273095][i]!), count([9316, 12718, 16435, 22706, 28612][i]!)])} />
+  <p>MTN has 178,718 of the fibre connections. Most Starlink customers are in Greater Accra (10,820), Ashanti (5,427) and Western (3,329).</p>
+  <h2 id="prices">Prices</h2>
+  <p>These are the average prices without a bundle. They did not change from January 2025 to March 2026.</p>
+  <Table id="tariffs" caption="Average price, January to March 2026" columns={[{ label: 'Service' }, { label: 'Price', number: true }]} rows={[['Call to any network', 'GH₵ 0.14'], ['Text to any network', 'GH₵ 0.06'], ['Data, each megabyte', 'GH₵ 0.14']]} />
+  <h2 id="broadcast">Radio and TV</h2>
+  <p>In June 2026 there were 793 licensed FM stations, and 571 of them were on air. There were 170 licensed TV channels and services, and 124 were on air. See the lists of <a href={at('stations/radio/')}>radio stations</a> and <a href={at('stations/tv/')}>TV channels</a>.</p>
+  <h2 id="reports">Reports</h2>
+  <FileDownload title="Statistical bulletin, January to March 2026" href={doc('2026/06/Q1_2026_Statistical_Bulletin.pdf')} type="PDF" size="2.0 MB" />
+  <FileDownload title="Communications industry report, 2025" href={doc('2026/07/2025-CIR.pdf')} type="PDF" size="8.9 MB" />
+  <p>See more on <a href="https://statisticaldashboard.nca.org.gh/">the NCA dashboard</a>.</p>
+  <More section="checks" slot="side" />
+</Nca>
+<style>:global(.prose) > :global(:is(.chart, .line)) { margin-block-start: var(--gs-space-6); }</style>

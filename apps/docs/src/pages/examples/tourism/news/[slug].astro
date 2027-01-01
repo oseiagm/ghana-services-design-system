@@ -1,0 +1,19 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Figure from '../../../../components/tourism/Figure.astro';
+import { NewsList, Share } from '@gsds/astro';
+import { at, news } from '../../../../lib/tourism';
+export const getStaticPaths = () => news.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+const { n } = Astro.props;
+const day = new Date(n.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Tourism title={n.title} lede={n.text} trail={[{ label: 'News', path: 'news/' }]}>
+  <p><time datetime={n.date}>{day}</time></p>
+  {n.photo && <Figure name={n.photo} />}
+  {n.body.map((t) => <p>{t}</p>)}
+  {n.link && <p class="site-go"><a href={n.link.href ?? at(n.link.path)}>{n.link.label}</a></p>}
+  <div class="share"><Share title={n.title} url={Astro.url.href} /></div>
+  <h2>More news</h2>
+  <NewsList level={3} items={news.filter((x) => x !== n).slice(0, 3).map((x) => ({ title: x.title, href: at(`news/${x.slug}/`), date: x.date }))} />
+</Tourism>
+<style>.share { margin-block: var(--gs-space-7); }</style>

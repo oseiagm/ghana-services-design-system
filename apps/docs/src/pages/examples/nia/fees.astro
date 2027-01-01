@@ -1,0 +1,25 @@
+---
+import { FileDownload, Notice, Table } from '@gsds/astro';
+import Nia from '../../../layouts/Nia.astro';
+import { at, files, foreign, ghana, outside, outsideColumns, placeColumns } from '../../../lib/nia';
+const list = files[1].items[0];
+---
+<Nia title="Fees" lede="What every service costs since 2 February 2026." toc={[{ id: 'ghana', label: 'In Ghana' }, { id: 'pay', label: 'How to pay' }, { id: 'abroad', label: 'Abroad' }, { id: 'non-citizens', label: 'Non-citizens' }, { id: 'refugees', label: 'Refugees' }, { id: 'other', label: 'Other services' }]}>
+  <h2 id="ghana">In Ghana</h2>
+  <p>A district office is the cheapest. At a premium or 24-hour centre you pay more for a time that suits you.</p>
+  <Table id="ghana-fees" caption="Fees in Ghana, by kind of office" columns={placeColumns} rows={ghana} />
+  <p><a href={at('centres/premium/')}>What is the difference between these offices?</a></p>
+  <h2 id="pay">How to pay</h2>
+  <ul><li>Dial *771#.</li><li>Use the CalBank app.</li><li>Go to any CalBank branch.</li></ul>
+  <Notice title="Never pay in cash" kind="warning" level={2}><p>NIA offices do not take cash, and staff may not ask for more than the fees on this page. <a href={at('help/complaints/')}>Report it if they do</a>.</p></Notice>
+  <h2 id="abroad">Abroad</h2>
+  <p>You pay the value in cedis, on NIA's portal.</p>
+  <Table id="abroad-fees" caption="Fees for Ghanaians abroad" columns={outsideColumns} rows={outside} />
+  <h2 id="non-citizens">Non-citizens</h2>
+  <Table id="foreign-fees" caption="Fees for a non-citizen card, for each person" columns={[{ label: 'Service' }, { label: 'Fee', number: true }]} rows={foreign} />
+  <h2 id="refugees">Refugees</h2>
+  <p>A first card, a renewal and a new card each cost the cedi value of US$ 15.00 a person. Changes without a new card are free.</p>
+  <h2 id="other">Other services</h2>
+  <ul><li>Send a card to another office in Ghana: GH₵ 75.00, plus the courier.</li><li>Send a card to another country: US$ 45.00, plus the courier.</li><li><a href={at('first-card/groups/')}>Registration at work or at home</a>: from GH₵ 410.00 a person.</li><li><a href={at('card/organisations/')}>Access for organisations that check cards</a>: GH₵ 2,500.00.</li></ul>
+  <FileDownload title={list.title} href={list.href} type="PDF" size={list.size} />
+</Nia>

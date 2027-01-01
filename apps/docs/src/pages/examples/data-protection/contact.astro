@@ -1,0 +1,15 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import { OfficeLocation } from '@gsds/astro';
+import { at, contact, lines, tel } from '../../../lib/data-protection';
+---
+<DataProtection title="Contact" lede="Call, write or visit us in Accra. You can speak to us from Monday to Friday, 9am to 5pm.">
+  <h2>Call or write</h2>
+  <ul class="site-rows">{lines.map((l) => <li><h3>{l.title}</h3><p class="ways"><a href={tel(l.phone)}>{l.phone}</a>{l.email && <a href={`mailto:${l.email}`}>{l.email}</a>}</p></li>)}</ul>
+  <p>Is there a problem with your data? See <a href={at('complain/')}>how to complain</a>.</p>
+  <h2>Visit</h2>
+  <OfficeLocation name="Head office" level={3} address={contact.address} digitalAddress={contact.digital} />
+  <h2>Post</h2>
+  <p>Data Protection Commission, {contact.post}</p>
+</DataProtection>
+<style>.ways { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .ways a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; overflow-wrap: anywhere; }</style>

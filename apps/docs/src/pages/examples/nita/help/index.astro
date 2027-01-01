@@ -1,0 +1,21 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Accordion, AccordionItem, ContactDetails } from '@gsds/astro';
+import { at, contact } from '../../../../lib/nita';
+---
+<Nita title="Help" lede="Answers to common questions, and how to reach someone.">
+  <h2>Paying for certification</h2>
+  <Accordion>
+    <AccordionItem title="Who takes my payment?"><p>All online payments go through Ghana.Gov. After you apply, you get an invoice and are sent there to pay. Then you come back to the NITA portal, and your invoice is updated.</p></AccordionItem>
+    <AccordionItem title="How can I pay?"><p>By bank card, mobile money or a USSD code, or at a bank with your invoice number. See <a href={at('help/paying/')}>how to pay, step by step</a>.</p></AccordionItem>
+    <AccordionItem title="What if my payment goes wrong?"><p>Follow the instructions on the payment page. If they do not help, email <a href={`mailto:${contact.payments}`}>{contact.payments}</a>.</p></AccordionItem>
+  </Accordion>
+  <h2>Certificates</h2>
+  <Accordion><AccordionItem title="How do I know someone is certified?"><p>Search by certificate number, name or company, or scan the QR code. See <a href={at('services/check-a-certificate/')}>check a certificate</a>.</p></AccordionItem></Accordion>
+  <h2>Policies and standards</h2>
+  <Accordion><AccordionItem title="Where are NITA's policy documents?"><p>Acts, standards, frameworks and policy statements are in <a href={at('standards/')}>Standards and law</a>.</p></AccordionItem></Accordion>
+  <h2>Still need help?</h2>
+  <ContactDetails title="Contact NITA" level={3} phone={contact.phone} hours={contact.hours} email={contact.email} />
+  <More section="help" slot="side" />
+</Nita>

@@ -1,0 +1,12 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { Accordion, AccordionItem } from '@gsds/astro';
+import boards from '../../../../assets/interior/boards.json';
+const count = (seats: string[]) => [...new Set(seats)].map((s) => ({ s, n: seats.filter((x) => x === s).length }));
+---
+<Interior title="Boards and councils" lede="Most agencies have a board or council. It sets policy for the agency and advises the Minister." trail={[{ label: 'About', path: 'about/' }]}>
+  <p>Open one to see who has a seat.</p>
+  <Accordion>{(boards as [string, string[]][]).map(([name, seats]) => <AccordionItem title={name}><ul>{count(seats).map(({ s, n }) => <li>{s}{n > 1 && ` (${n} seats)`}</li>)}</ul></AccordionItem>)}</Accordion>
+  <More section="about" slot="side" />
+</Interior>

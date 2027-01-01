@@ -1,0 +1,15 @@
+---
+import Nia from '../../../layouts/Nia.astro';
+import { at, contact } from '../../../lib/nia';
+---
+<Nia title="Privacy" lede="What this website collects, and why.">
+  <h2>What we collect</h2>
+  <p>You do not need an account to use this website. It never asks for your Ghana Card number, your documents or a payment. We do not use advertising cookies. If you search, your words are used only to show results.</p>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>When you apply</h2>
+  <p>You apply on the portal of NIA, which is a separate website. There, or at an office, you give your personal details, fingerprints and photo.</p>
+  <h2>The register</h2>
+  <p>Your details are kept in the National Identity Register. Organisations can check them only if NIA has approved it and the law allows it. They may keep them only for <a href={at('card/organisations/#fees')}>a limited time</a>.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) lets you ask what an organisation holds about you, and ask it to correct mistakes. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Nia>

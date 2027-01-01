@@ -1,0 +1,15 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { FileDownload } from '@gsds/astro';
+import { askFor, at, contact, docs } from '../../../../lib/health';
+const groups = [...new Set(docs.map((d) => d.group))].map((title) => ({ title, id: title.toLowerCase().replace(/[^a-z]+/g, '-'), list: docs.filter((d) => d.group === title) }));
+---
+<Health title="Policies and documents" lede="The plans that shape health care in Ghana. All of them are PDF files." toc={[...groups.map((g) => ({ id: g.id, label: g.title })), { id: 'ask', label: 'Ask for a copy' }]}>
+  <p>Short of time? Read <a href={at('policies/national-health-policy/')}>the National Health Policy in short</a>.</p>
+  {groups.map((g) => <><h2 id={g.id}>{g.title}</h2><ul class="site-rows docs">{g.list.map((d) => <li><FileDownload title={d.title} href={d.href} type="PDF" size={d.size} pages={d.pages} /><p>{d.text} <span>{d.when}.</span></p></li>)}</ul></>)}
+  <h2 id="ask">Ask for a copy</h2>
+  <p>These are not on this website yet. Email <a href={`mailto:${contact.email}?subject=Document`}>{contact.email}</a> and say which one you need.</p>
+  <ul class="site-rows">{askFor.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}</ul>
+  <p>Looking for something else? Use your <a href={at('about/right-to-information/')}>right to information</a>.</p>
+</Health>
+<style>.docs > li { gap: var(--gs-space-3); } .docs p span { color: var(--gs-color-text-muted); }</style>

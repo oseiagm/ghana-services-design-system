@@ -1,0 +1,21 @@
+---
+import Gmet from '../../../layouts/Gmet.astro';
+import Aside from '../../../components/gmet/Aside.astro';
+import { FileDownload, Table } from '@gsds/astro';
+import { at, files, live } from '../../../lib/gmet';
+---
+<Gmet title="Weather for farming" lede="Use the forecast to choose what to plant, and when." toc={[{ id: 'plant', label: 'When to plant' }, { id: 'dry', label: 'If the rain may fail' }, { id: 'bulletin', label: 'Our ten-day bulletin' }, { id: 'more', label: 'What else we forecast' }]}>
+  <h2 id="plant">When to plant</h2>
+  <ul><li>Rain in January and February does not mean the season has started.</li><li>Wait until the rain is steady before you sow.</li><li>Look at <a href={at('seasons/')}>when the rain usually starts</a> in your area.</li><li>Ask your agricultural extension officer which crops suit the season.</li></ul>
+  <h2 id="dry">If the rain may fail</h2>
+  <ul><li>Choose seed that ripens early or needs less water.</li><li>Collect and store rainwater.</li><li>Use small-scale irrigation if you can.</li><li>Check your crops for armyworm.</li><li>Do not burn the bush.</li></ul>
+  <p>This matters more in 2027, because of a <a href={at('seasons/el-nino/')}>strong El Niño</a>.</p>
+  <h2 id="bulletin">Our ten-day bulletin</h2>
+  <p>Every ten days we sum up the rain and heat for farmers. The newest one we have here covers 21 to 30 November 2026. That time has passed, so use it only to look back. <a href={live.farm}>See the newest bulletin</a>.</p>
+  <Table id="ten-day" caption="21 to 30 November 2026" columns={[{ label: 'What' }, { label: 'Where' }, { label: 'How much', number: true }]} rows={[['Most rain', 'Akatsi', '125.4 mm'], ['Least rain, where it rained', 'Atebubu', '3.8 mm'], ['No rain', 'The north', '0 mm'], ['Hottest days, on average', 'Navrongo', '39.2°C'], ['Coolest days, on average', 'Abetifi', '31.2°C']]} />
+  <FileDownload title="Ten-day farming bulletin, 21 to 30 November 2026" href={files.farm} type="PDF" size="1.6 MB" />
+  <h2 id="more">What else we forecast</h2>
+  <p>We also follow soil moisture, damp in the air, and how much water the ground and plants lose. We forecast the harvest for maize, sorghum, groundnut, millet and rice.</p>
+  <p>To get this for your farm or project, <a href={at('data/')}>ask for data</a>.</p>
+  <Aside slot="side" section="seasons" />
+</Gmet>

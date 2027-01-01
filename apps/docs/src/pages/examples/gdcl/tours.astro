@@ -1,0 +1,21 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import Side from '../../../components/gdcl/Side.astro';
+import Shot from '../../../components/gdcl/Shot.astro';
+import { Button, Media } from '@gsds/astro';
+import { contact, letter, tel } from '../../../lib/gdcl';
+const mail = letter('A group visit', ['School or organisation', 'Date you would like', 'How many people', 'What you want to see', 'Name and phone number of one person']);
+---
+<Gdcl title="Group visits" lede="See how technology businesses work, and meet the people who run them." trail={[{ label: 'The Centre', path: 'centre/' }]}>
+  <h2>Who can come</h2>
+  <ul><li>schools and universities</li><li>people who run a start-up</li><li>staff from government and from companies</li></ul>
+  <h2>What you can see</h2>
+  <p>Technology companies, hubs and labs at the Centre. We can also arrange visits to others elsewhere.</p>
+  <Media caption="A class at the Ghana Tech Lab"><Shot name="lesson" /></Media>
+  <h2>Ask for a visit</h2>
+  <p>Call or email, and tell us:</p>
+  <ul><li>the name of your school or organisation</li><li>the date you would like</li><li>how many people will come</li><li>what you want to see</li><li>who we should call</li></ul>
+  <p class="site-go"><Button href={mail} icon="mail">Email us about a visit</Button><a href={tel(contact.phone)}>{contact.phone}</a></p>
+  <p>Wait until we confirm the date. Ask us then how long the visit takes, how many people can come, and if there is a cost.</p>
+  <Side section="centre" slot="side" />
+</Gdcl>

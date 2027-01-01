@@ -1,0 +1,22 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import RainYear from '../../../../components/gmet/RainYear.astro';
+import { SummaryList, Table } from '@gsds/astro';
+import { at, facts, towns, zones } from '../../../../lib/gmet';
+export const getStaticPaths = () => zones.map((z) => ({ params: { zone: z.id }, props: { z } }));
+const { z } = Astro.props as { z: (typeof zones)[number] };
+const list = towns.filter((t) => t.zone === z.id), lead = list.find((t) => t.name === z.lead)!;
+---
+<Gmet title={z.title} lede={z.lede} trail={[{ label: 'Climate', path: 'climate/' }]} toc={[{ id: 'like', label: 'What it is like' }, { id: 'rain', label: `Rain in ${z.lead}` }, { id: 'towns', label: 'Towns in this zone' }]}>
+  <h2 id="like">What it is like</h2>
+  {z.body.map((b) => <p>{b}</p>)}
+  <SummaryList rows={z.onset.map(([label, value]) => ({ label, value }))} />
+  <section id="rain"><RainYear town={lead} level={2} /></section>
+  <h2 id="towns">Towns in this zone</h2>
+  <Table id="town-list" caption="A usual year, 1981 to 2010" columns={[{ label: 'Town' }, { label: 'Wettest month' }, { label: 'Hottest month' }, { label: 'Coolest nights' }, { label: 'Rain (mm)', number: true }]} rows={list.map((t) => { const f = facts(t); return [t.name, f.wettest, `${f.hottest}, ${f.high.toFixed(1)}°C`, `${f.coolest}, ${f.low.toFixed(1)}°C`, f.rain.toLocaleString('en-GB')]; })} />
+  <p>Temperatures are the average for the month. Single days can be hotter or cooler.</p>
+  <p>For the weather now, see <a href={at('forecast/')}>the forecast</a>. For other towns or dates, <a href={at('data/')}>ask for data</a>.</p>
+  <Aside slot="side" section="climate" />
+</Gmet>
+<style>#rain { margin-block-start: var(--gs-space-7); } #rain :global(h2) { margin: 0; }</style>

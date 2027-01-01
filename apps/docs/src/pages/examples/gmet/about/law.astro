@@ -1,0 +1,21 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { FileDownload } from '@gsds/astro';
+import { files } from '../../../../lib/gmet';
+---
+<Gmet title="The law" lede="The Ghana Meteorological Agency Act, 2004 (Act 682) made the agency and sets out its work." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'duties', label: 'Our duties' }, { id: 'board', label: 'The board' }, { id: 'money', label: 'Our money' }, { id: 'stations', label: 'Weather stations' }, { id: 'next', label: 'A new law' }]}>
+  <h2 id="duties">Our duties</h2>
+  <ul><li>Advise the Government on the weather.</li><li>Make forecasts that help aircraft, ships and oil rigs to work safely.</li><li>Give information and warnings to farmers, transport, and those who manage water and energy.</li><li>Keep to international standards.</li><li>Have an office in the capital of every region.</li></ul>
+  <h2 id="board">The board</h2>
+  <p>The President appoints the members, in consultation with the Council of State. They come from ministries, the Water Resources Commission, the Ghana Institution of Engineers, a university and air transport, among others.</p>
+  <p>A term is at most three years. The board must meet at least once every three months.</p>
+  <h2 id="money">Our money</h2>
+  <p>Parliament changed the act in 2019. We now get 10% of landing charges, 10% of over-flight charges and 5% of the airport tax. We also charge for some data and reports.</p>
+  <h2 id="stations">Weather stations</h2>
+  <p>Only the agency can approve a new weather station. Our officers may enter land to inspect a station, after they tell the owner.</p>
+  <h2 id="next">A new law</h2>
+  <p>A new bill would turn the agency into the Ghana Meteorological Authority. We asked people for their views on it in June 2026. It is not law yet.</p>
+  <FileDownload title="Ghana Meteorological Agency Act, 2004 (Act 682)" href={files.act} type="PDF" size="162 KB" />
+  <Aside slot="side" section="about" />
+</Gmet>

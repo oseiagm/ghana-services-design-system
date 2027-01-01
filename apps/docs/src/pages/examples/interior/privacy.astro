@@ -1,0 +1,19 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/interior';
+---
+<Interior title="Privacy" lede="What this website collects, and why." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'complaints', label: 'Complaints' }, { id: 'visits', label: 'Counting visits' }, { id: 'portal', label: 'Applications' }, { id: 'rights', label: 'Your rights' }]}>
+  <h2 id="collect">What we collect</h2>
+  <p>You do not need an account to read this website, and you do not have to tell us who you are.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="complaints">Complaints</h2>
+  <p>You can complain without giving your name. If you do, the Ministry does not try to find out who you are.</p>
+  <h2 id="visits">Counting visits</h2>
+  <p>We only count visits if you say yes to extra cookies. This helps us see which pages to improve.</p>
+  <h2 id="portal">Applications</h2>
+  <p>You apply on the e-Services portal, which is a separate website. It asks only for the details that your application needs.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>The Ministry follows the Data Protection Act, 2012 (Act 843). You can ask to see or correct what it holds about you. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</Interior>

@@ -1,0 +1,8 @@
+---
+import Gdnr from '../../../layouts/Gdnr.astro';
+import Accessibility from '../../../components/site/Accessibility.astro';
+import { contact } from '../../../lib/gdnr';
+---
+<Gdnr title="Accessibility" lede="We want as many people as possible to be able to use this website.">
+  <Accessibility email={contact.email} phone={contact.phone}><p>The registry's search is on another website. It may not work as well with a screen reader or a keyboard. The Act and the policies are PDF files. Ask us if you need one in another format.</p></Accessibility>
+</Gdnr>

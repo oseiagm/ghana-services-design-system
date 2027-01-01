@@ -1,0 +1,15 @@
+---
+import Gmet from '../../../../../layouts/Gmet.astro';
+import { Callout, SideNavigation } from '@gsds/astro';
+import { languages, type Local } from '../../../../../lib/gmet';
+import { inLanguage, hazardKeys, safe, type HazardKey } from '../../../../../lib/gmet-local';
+export const getStaticPaths = () => languages.flatMap((lang) => hazardKeys.map((slug) => ({ params: { lang, slug } })));
+const { lang } = Astro.params as { lang: Local };
+const { at, t, html } = inLanguage(lang);
+const slug = Astro.params.slug as HazardKey, p = t.prepare, hazard = p.hazards[slug];
+---
+<Gmet lang={lang} title={hazard.label} lede={hazard.lede} trail={[{ label: t.nav.prepare, path: 'prepare/' }]}>
+  {hazard.parts.map((part) => <><h2>{part.title}</h2>{part.text.map((l) => <p>{l}</p>)}{part.list.length > 0 && <ul>{part.list.map((l) => <li>{l}</li>)}</ul>}</>)}
+  <Callout title={p.danger}><p set:html={html(p.dangerText)} /></Callout>
+  <SideNavigation slot="side" label={p.more} items={safe(lang).map((s) => ({ label: s.label, href: at(s.path), current: s.slug === slug }))} />
+</Gmet>

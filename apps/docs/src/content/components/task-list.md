@@ -21,6 +21,7 @@ access:
     - "Use the same few status words everywhere."
 tokens: [success, info, danger, surface-strong, border, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Lines now only separate the rows. There is none on top or after the last row." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

@@ -1,0 +1,21 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button, StepList } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Your parcel is late" lede="Each courier sets its own delivery times. We approve them, and the courier has to keep to them." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <StepList>
+    <li><h2>Check the date you were given</h2><p>Look at your receipt or the message you got. There is no single time limit for every courier.</p></li>
+    <li><h2>Track it</h2><p>A licensed courier must be able to follow every item it collects. Ask where yours is now, and use the tracking number if you have one.</p></li>
+    <li><h2>Ask for a new date</h2><p>Get it in writing, such as in a text message. Ask what the courier does for customers when it is late.</p></li>
+    <li><h2>Tell us if nothing changes</h2><p>Complain to us if the new date passes, or if the courier stops answering.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={at('parcels/complain/')} iconEnd="arrow-right">Complain to us</Button></p>
+  <h2>Is it from another country?</h2>
+  <p>Customs may be checking it. A courier can hold a parcel if it thinks there is duty to pay. It has to tell you first, and <a href={at('parcels/opened/')}>open it while you are there</a>.</p>
+  <h2>Can the courier not find it?</h2>
+  <p>Then treat it as <a href={at('parcels/lost/')}>a lost parcel</a>.</p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>
+<style>:global(.gs-step-list) h2 { font-size: var(--gs-text-lg); }</style>

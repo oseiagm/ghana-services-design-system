@@ -1,0 +1,44 @@
+---
+import Nita from '../../../../layouts/Nita.astro';
+import More from '../../../../components/nita/More.astro';
+import { Button, Checkboxes, Radios } from '@gsds/astro';
+import { at, building, categories, company, companyRules, foreign, opening, portal } from '../../../../lib/nita';
+const people = categories.map((c) => ({ id: c.id, label: c.label, hint: c.hint, needs: c.needs, go: portal.professionals }));
+const kinds = [...people,
+  { id: 'sole', label: 'Sole proprietor', hint: 'You supply IT services or equipment on your own', needs: company.slice(0, 5), go: portal.companies },
+  { id: 'company', label: 'Company registered in Ghana', hint: 'You supply IT services or equipment to government', needs: [...company, companyRules], go: portal.companies },
+  { id: 'foreign', label: 'Company from another country', hint: 'You have a local partner or contractor', needs: [...company, companyRules, ...foreign], go: portal.companies },
+  { id: 'build', label: 'Data centre, before building', hint: 'You have not started construction', needs: building, go: portal.dataCentres },
+  { id: 'open', label: 'Data centre, before opening', hint: 'Your construction registration is approved', needs: opening, go: portal.dataCentres },
+];
+---
+<Nita title="What you need to apply" lede="Choose who is applying to see the documents NITA asks for." trail={[{ label: 'Services', path: 'services/' }]}>
+  <form data-who hidden><Radios id="who" legend="Who is applying?" options={kinds.map((k) => ({ value: k.id, label: k.label, hint: k.hint }))} /><Button type="submit">Show my list</Button></form>
+  <div class="lists">{kinds.map((k) => <section id={`list-${k.id}`} tabindex="-1" data-list>
+    <h2>{k.label}</h2>
+    <Checkboxes id={`have-${k.id}`} legend="Tick what you have ready" hint="Nothing you tick is saved or sent." options={k.needs.map((n, i) => ({ value: String(i), label: n }))} />
+    <p role="status" data-count></p>
+    <p class="site-go"><Button href={k.go} iconEnd="external">Apply on the NITA portal</Button><a href={at('services/what-you-need/')} data-again hidden>Choose again</a></p>
+  </section>)}</div>
+  <More section="services" slot="side" />
+</Nita>
+<style>form { display: grid; gap: var(--gs-space-6); justify-items: start; } form[hidden] { display: none; } section { display: grid; gap: var(--gs-space-5); } section[hidden] { display: none; } section + section { margin-block-start: var(--gs-space-8); } section:focus { outline: none; box-shadow: none; } [data-count] { font-weight: 600; } [data-count]:empty { display: none; }</style>
+<script>
+  // Without this script every list shows, one after the other.
+  const form = document.querySelector<HTMLFormElement>('[data-who]')!;
+  const lists = [...document.querySelectorAll<HTMLElement>('[data-list]')];
+  const show = (id?: string) => { lists.forEach((l) => { l.hidden = l.id !== `list-${id}`; }); form.hidden = Boolean(id); };
+  const read = () => { const id = new URLSearchParams(location.search).get('who') ?? undefined; show(lists.some((l) => l.id === `list-${id}`) ? id : undefined); };
+  form.querySelectorAll('input').forEach((i) => { i.required = true; });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const id = form.querySelector<HTMLInputElement>('input:checked')!.value;
+    history.pushState(null, '', `?who=${id}`); show(id); document.getElementById(`list-${id}`)!.focus();
+  });
+  lists.forEach((list) => {
+    list.querySelector<HTMLElement>('[data-again]')!.hidden = false;
+    const boxes = [...list.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    list.addEventListener('change', () => { const n = boxes.filter((b) => b.checked).length; list.querySelector('[data-count]')!.textContent = n === boxes.length ? 'You have everything. You are ready to apply.' : `${n} of ${boxes.length} ready`; });
+  });
+  addEventListener('popstate', read); read();
+</script>

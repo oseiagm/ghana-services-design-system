@@ -1,0 +1,25 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { StepList, Table } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="The fund" lede="Phone and internet companies pay into the fund. The law says what the money is for, and what comes first." trail={[{ label: 'About', path: 'about/' }]} toc={[{ id: 'in', label: 'Who pays in' }, { id: 'first', label: 'What comes first' }, { id: 'out', label: 'How money is given out' }, { id: 'checks', label: 'Who checks' }]}>
+  <h2 id="in">Who pays in</h2>
+  <ul><li><strong>Phone and internet companies</strong>, as their licences say. They now pay 1%.</li><li><strong>Parliament</strong>, when it votes money for the fund.</li><li><strong>Investments</strong> that the Board makes with the fund's money.</li><li><strong>Gifts and grants</strong>, such as from development partners.</li></ul>
+  <p>In October 2025, GIFEC told Parliament about a plan to raise the companies' share from 1% to 2%. It needs a new regulation.</p>
+  <h2 id="first">What comes first</h2>
+  <StepList>
+    <li><h3>Basic phone service in rural areas</h3></li>
+    <li><h3>More services, such as places to get online in a district</h3></li>
+    <li><h3>Other projects that the Minister chooses</h3></li>
+  </StepList>
+  <h2 id="out">How money is given out</h2>
+  <p>The fund pays to start a service, mostly as grants that applicants compete for. It is not a loan or a business investment.</p>
+  <Table id="how" caption="What the law says" columns={[{ label: 'Kind of project' }, { label: 'How it is chosen' }]} rows={[['Public phone projects', 'Open tender'], ['Internet access points, and training contracts', 'Open tender'], ['Rural areas with no service, for less than the value of US$50,000 in cedis', 'Paid directly, without a tender']]} />
+  <p><a href={at('tenders/')}>See tenders</a> or <a href={at('help/')}>ask for help</a>.</p>
+  <h2 id="checks">Who checks</h2>
+  <ul><li>The Board sends the accounts to the Auditor-General within three months after the year ends.</li><li>The Auditor-General checks them within three months.</li><li>The Board then sends a yearly report to the Minister, who gives it to Parliament.</li></ul>
+  <p>This is in sections 33 and 45 to 48 of the Electronic Communications Act, 2008 (Act 775). <a href={at('about/law/')}>Read about the law</a>.</p>
+  <More section="about" slot="side" />
+</Gifec>

@@ -1,0 +1,13 @@
+---
+import ForeignAffairs from '../../../layouts/ForeignAffairs.astro';
+import { at, contact } from '../../../lib/foreign-affairs';
+---
+<ForeignAffairs title="Privacy" lede="What this website collects, and why.">
+  <h2>What we collect</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies. If you search, your words are used only to show results.</p>
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>When you apply</h2>
+  <p>You apply for a passport or a visa on its own portal. You give your personal details, photo and payment there, never on this website.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) lets you ask what an organisation holds about you, and ask it to correct mistakes. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+</ForeignAffairs>

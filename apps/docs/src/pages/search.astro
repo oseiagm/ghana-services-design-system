@@ -47,6 +47,6 @@ import { url } from '../lib/url';
   .page { padding-block-start: var(--gs-space-7); } form { margin-block-end: var(--gs-space-6); }
   .row { display: flex; gap: var(--gs-space-3); margin-block-start: var(--gs-space-2); max-inline-size: 44rem; } .row :global(.gs-input) { max-inline-size: none; } .row :global(.gs-button) { min-block-size: 3rem; }
   .count { font-weight: 600; } .results { list-style: none; padding: 0; max-inline-size: 44rem; }
-  .results :global(li) { padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); } .results :global(a) { font-size: var(--gs-text-lg); font-weight: 700; } .results :global(mark) { background: var(--gs-color-warning-subtle); color: inherit; }
+  .results :global(li) { padding-block: var(--gs-space-5); border-block-end: 1px solid var(--gs-color-border); } .results :global(li:last-child) { border-block-end: 0; } .results :global(a) { font-size: var(--gs-text-lg); font-weight: 700; } .results :global(mark) { background: var(--gs-color-warning-subtle); color: inherit; }
   @media (max-width: 30rem) { .row { flex-direction: column; } }
 </style>

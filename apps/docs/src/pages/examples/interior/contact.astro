@@ -1,0 +1,20 @@
+---
+import Interior from '../../../layouts/Interior.astro';
+import { Notice, OfficeLocation } from '@gsds/astro';
+import { at, contact, lines, tel } from '../../../lib/interior';
+---
+<Interior title="Contact the Ministry" lede="Call the team you need, or send an email." toc={[{ id: 'call', label: 'Call' }, { id: 'write', label: 'Write' }, { id: 'visit', label: 'Visit' }, { id: 'agencies', label: 'Police, fire and other agencies' }]}>
+  <Notice kind="danger" title="In an emergency"><p>Do not use this page. Call <a href="tel:112">112</a>, or see <a href={at('safety/')}>all emergency numbers</a>.</p></Notice>
+  <h2 id="call">Call</h2>
+  <ul class="site-rows">{lines.map((l) => <li><h3>{l.title}</h3><p>{l.text}</p><p class="phones">{l.phones.map((p) => <a href={tel(p)}>{p}</a>)}</p></li>)}</ul>
+  <h2 id="write">Write</h2>
+  <p>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. You can write about a service, or tell us about a problem with this website.</p>
+  <p>Send letters to The Hon. Minister, Ministry of the Interior, {contact.post}.</p>
+  <h2 id="visit">Visit</h2>
+  <OfficeLocation name="Ministry of the Interior" address={contact.address} digitalAddress={contact.digital} />
+  <p>Call before you come, to check that the right person is there.</p>
+  <h2 id="agencies">Police, fire and other agencies</h2>
+  <p>Each agency has its own phone numbers. <a href={at('about/agencies/')}>Find an agency</a>.</p>
+  <p>If you are not happy with a service, you can <a href={at('complaints/')}>make a complaint</a>.</p>
+</Interior>
+<style>.phones { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); } .phones a { display: inline-flex; align-items: center; min-block-size: var(--gs-target); font-weight: 600; }</style>

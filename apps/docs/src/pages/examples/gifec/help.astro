@@ -1,0 +1,22 @@
+---
+import Gifec from '../../../layouts/Gifec.astro';
+import More from '../../../components/gifec/More.astro';
+import { ContactDetails, StepList } from '@gsds/astro';
+import { at, contact } from '../../../lib/gifec';
+---
+<Gifec title="Ask GIFEC for help" lede="A community, school, hospital, assembly or group can ask for a phone site, computers, internet or training.">
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Agree on what you need</h3><p>Choose the one thing that would help most. For a community, speak to the chief and the assembly member first, so that you ask together.</p></li>
+    <li><h3>Write a letter to the Administrator</h3><p>Use the list below. Keep it to one page.</p></li>
+    <li><h3>Send it or bring it</h3><p>Email it, post it or take it to the head office. Keep a copy.</p></li>
+    <li><h3>Follow up</h3><p>GIFEC does not say how long an answer takes. Call, and give the date of your letter.</p></li>
+  </StepList>
+  <h2>What to put in the letter</h2>
+  <ul><li>who you are, and a phone number</li><li>the community, district and region</li><li>what you need, and why</li><li>how many people it will help</li><li>what you have now, and if you have electricity</li><li>who will look after the equipment</li></ul>
+  <ContactDetails title="Where to send it" level={2} phone={contact.phone} email={contact.email} address={`${contact.address}. ${contact.post}`} digitalAddress={contact.digital} />
+  <h2>Who has asked before</h2>
+  <ul><li>Students at the University of Education, Winneba asked for support, and were given laptops in June 2026.</li><li>The Narcotics Control Commission wrote to the Minister. It was given 20 computers in January 2026.</li><li>The Obuasi Municipal Assembly asked for ICT labs and training for young people in March 2026.</li></ul>
+  <p>Asking does not mean that you will get help. GIFEC has only so much money, and <a href={at('about/fund/')}>the law says what comes first</a>.</p>
+  <More section="support" slot="side" />
+</Gifec>

@@ -1,0 +1,22 @@
+---
+// One festival: what it means, what happens, and how to behave.
+import Tourism from '../../layouts/Tourism.astro';
+import Cards from './Cards.astro';
+import Figure from './Figure.astro';
+import { Callout, SummaryList } from '@gsds/astro';
+import { place, type festivalPages } from '../../lib/tourism';
+import { say, wordsIn, type Tongue } from '../../lib/tourism-words';
+interface Props { f: (typeof festivalPages)[number]; lang?: Tongue }
+const { f, lang = 'en' } = Astro.props;
+const words = wordsIn(lang), t = words.festivals, here = words.festivalsText[f.id], g = here.page!;
+---
+<Tourism lang={lang} title={here.name} lede={here.text} trail={[{ label: t.label, path: 'festivals/' }]}>
+  {f.photo && <Figure lang={lang} name={f.photo} />}
+  <SummaryList rows={[{ label: t.when, value: here.when }, { label: t.where, value: `${here.where}${lang === 'zh' ? '，' : ', '}${words.regions[f.region]}` }]} />
+  {g.intro.map((x) => <p>{x}</p>)}
+  {g.parts.map((x) => <><h2>{x.title}</h2>{x.text.length > 3 ? <ul>{x.text.map((y) => <li>{y}</li>)}</ul> : x.text.map((y) => <p>{y}</p>)}</>)}
+  {g.see && <><h2>{t.see}</h2><ul>{g.see.map((x) => <li>{x}</li>)}</ul></>}
+  <Callout title={t.go} level={2}><p>{g.know ?? t.dress}{lang !== 'zh' && ' '}<Fragment set:html={say(lang, t.ask)} /></p></Callout>
+  <h2>{t.near}</h2>
+  <Cards lang={lang} places={f.page.near.map(place)} level={3} />
+</Tourism>

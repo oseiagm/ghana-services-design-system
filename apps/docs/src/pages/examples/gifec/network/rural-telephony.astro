@@ -1,0 +1,29 @@
+---
+import Gifec from '../../../../layouts/Gifec.astro';
+import More from '../../../../components/gifec/More.astro';
+import { Callout, Table } from '@gsds/astro';
+import { at } from '../../../../lib/gifec';
+---
+<Gifec title="How rural phone sites get built" lede="The Rural Telephony Project is GIFEC's biggest project. It puts up phone sites where the networks say there is no money to be made." trail={[{ label: 'Phone signal', path: 'network/' }]} toc={[{ id: 'how', label: 'How it works' }, { id: 'built', label: 'What has been built' }, { id: 'check', label: 'The check on every site' }, { id: 'satellite', label: 'Places a mast cannot reach' }]}>
+  <h2 id="how">How it works</h2>
+  <ul>
+    <li><strong>GIFEC</strong> pays for sites in communities with little or no signal.</li>
+    <li><strong>Partners</strong> such as Huawei, American Tower Corporation, Helios Towers and Ascend Digital Solutions supply or build them.</li>
+    <li><strong>The mobile networks</strong> connect the sites, so your usual SIM card works.</li>
+  </ul>
+  <p>About half of the sites are planned to run on solar power. They carry calls and mobile data, and the plan is to move them from 3G to 4G.</p>
+  <h2 id="built">What has been built</h2>
+  <p>The plan is for 2,016 sites. These figures were given at different times, so do not add them together.</p>
+  <Table id="sites" caption="Rural phone sites" columns={[{ label: 'When' }, { label: 'Sites' }, { label: 'Who said so' }]} rows={[
+    ['2008 to 2018', '120 built', 'GIFEC'],
+    ['2017 to 2019', '413 for places with fewer than 1,000 people', 'GIFEC, with Huawei and MTN'],
+    ['By October 2023', '1,010 built, and 500 of them working', 'GIFEC, to the ITU'],
+    ['During 2025', '224 finished, for more than 500 communities', 'The Minister, January 2026'],
+  ]} />
+  <h2 id="check">The check on every site</h2>
+  <p>In October 2026, the Minister announced a check of all the sites. It will show which ones are finished, and if sites that were reported as working really give a signal.</p>
+  <Callout title="Is there a site near you?"><p>There is no public list of working sites yet. <a href={at('network/places/')}>See the places visited in 2026</a>, or ask GIFEC about your community.</p></Callout>
+  <h2 id="satellite">Places a mast cannot reach</h2>
+  <p>Some communities and schools are too far away for the usual links. Since 2016, GIFEC has had a satellite hub that joins them, and some rural phone sites, to the network.</p>
+  <More section="network" slot="side" />
+</Gifec>

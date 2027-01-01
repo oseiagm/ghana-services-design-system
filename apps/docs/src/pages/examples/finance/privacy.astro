@@ -1,0 +1,17 @@
+---
+import Finance from '../../../layouts/Finance.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/finance';
+---
+<Finance title="Privacy" lede="What this website collects, and why.">
+  <h2>What we collect</h2>
+  <p>You do not need an account to use this website. We do not use advertising cookies, and we do not follow you to other websites.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2>Counting visits</h2>
+  <p>We only count visits if you say yes to extra cookies. This helps us see which pages to improve.</p>
+  <h2>When you write to us</h2>
+  <p>We use what you send only to answer you or to look into your complaint. Do not send bank details, passwords or a Ghana Card number by email.</p>
+  <h2>Your rights</h2>
+  <p>The Data Protection Act, 2012 (Act 843) protects your personal information. To ask what the ministry holds about you, or to correct it, email <a href={`mailto:${contact.email}`}>{contact.email}</a>. If you are not happy with the answer, you can complain to the Data Protection Commission.</p>
+</Finance>

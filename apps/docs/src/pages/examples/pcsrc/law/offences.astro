@@ -1,0 +1,19 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Details, Table } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Offences" lede="Act 649 makes these a crime. A court decides what happens, not us." trail={[{ label: 'The law', path: 'law/' }]}>
+  <Table id="most" caption="The most a court can give" columns={[{ label: 'Offence' }, { label: 'Fine, in penalty units' }, { label: 'Prison' }]} rows={[
+    ['Stealing or opening a mail bag, or taking something out of it', '500', '2\u00a0years'], ['Keeping mail from the person it is for', '100 to 500', '2\u00a0years'], ['Making false stamps', '500', '2\u00a0years'], ['Doing work that only Ghana Post can do', '250 to 1,000', '3\u00a0years'],
+    ['Interfering with mail', '50 to 250', '12\u00a0months'], ['Lying about what is in a parcel', '50 to 250', '12\u00a0months'], ['Breaking a letter box', '50 to 250', '12\u00a0months'], ['Using a stamp again, or changing one', '50 to 250', '12\u00a0months'], ['Telling others what is in someone\'s mail', '250', '12\u00a0months'],
+    ['Pretending to be a post office', '250', '12\u00a0months'], ['Anything else that breaks the Act, such as working without a licence', '250', '12\u00a0months'] ]} />
+  <p>A court can give a fine, prison or both. Where there are two numbers, the first is the least it can give.</p>
+  <Details summary="What is a penalty unit?"><p>It is an amount of money that the law sets for fines. The government can change it, so the same fine can go up over time. Ask a lawyer or the court what one unit is worth now.</p></Details>
+  <h2>If a company breaks the law</h2>
+  <p>Its directors, officers or partners can be charged as well. They are not guilty if they did not know and took proper care.</p>
+  <h2>Tell someone</h2>
+  <p>If your mail was stolen, go to the police, and <a href={at('parcels/complain/')}>complain to us</a>. If someone works without a licence, <a href={at('sending/report/')}>report it</a>.</p>
+  <Side section="law" slot="side" />
+</Pcsrc>

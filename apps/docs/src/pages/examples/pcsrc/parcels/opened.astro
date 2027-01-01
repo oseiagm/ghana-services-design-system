@@ -1,0 +1,20 @@
+---
+import Pcsrc from '../../../../layouts/Pcsrc.astro';
+import Side from '../../../../components/pcsrc/Side.astro';
+import { Button } from '@gsds/astro';
+import { at } from '../../../../lib/pcsrc';
+---
+<Pcsrc title="Your parcel was opened" lede="Your letters and parcels are private. A courier can open them only for two reasons." trail={[{ label: 'Parcel problems', path: 'parcels/' }]}>
+  <h2>When a courier can open a parcel</h2>
+  <h3>It may hold something banned</h3>
+  <p>A courier can hold and open a parcel if it has good reason to think there is <a href={at('sending/not-allowed/')}>something you cannot send</a> inside. If there is, the courier must destroy it or give it up to the State.</p>
+  <h3>It may hold goods with duty to pay</h3>
+  <p>The courier has to tell you first. It opens the parcel in front of you, or someone you choose. If nobody comes, it can go ahead. You then get the parcel, unless it is needed as evidence.</p>
+  <h2>When it is a crime</h2>
+  <ul><li>Someone opens or steals mail that is not theirs</li><li>Someone keeps or hides a parcel on purpose</li><li>Someone tells other people what was in your letter or parcel</li></ul>
+  <p>See <a href={at('law/offences/')}>the most that a court can give</a> for each of these.</p>
+  <h2>What to do</h2>
+  <ol><li>Take photos of the parcel, the tape and the label.</li><li>Write down what is missing.</li><li>Ask the courier who opened it, and why.</li><li>Complain to us. If something was stolen, go to the police too.</li></ol>
+  <p class="site-go"><Button href={at('parcels/complain/')} iconEnd="arrow-right">Complain to us</Button></p>
+  <Side section="parcels" slot="side" />
+</Pcsrc>

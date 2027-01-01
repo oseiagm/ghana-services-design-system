@@ -1,0 +1,25 @@
+---
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import { Button, StepList } from '@gsds/astro';
+import { at, contact, live } from '../../../../lib/gmet';
+---
+<Gmet title="Ask for weather data" lede="We keep records of past weather. You can ask for them for study, building, insurance or farming." toc={[{ id: 'what', label: 'What you can get' }, { id: 'how', label: 'How to ask' }, { id: 'time', label: 'How long it takes' }, { id: 'cost', label: 'What it costs' }]}>
+  <h2 id="what">What you can get</h2>
+  <ul><li>Rain and evaporation</li><li>Air and soil temperature</li><li>Damp in the air, and cloud</li><li>Wind speed and direction</li><li>Hours of sunshine, and energy from the sun</li></ul>
+  <p>We can also write a weather report, such as for an insurance claim, or make a forecast for an event.</p>
+  <h2 id="how">How to ask</h2>
+  <StepList>
+    <li><h3>Decide what you need</h3><p>Write down the kind of data, the place, the dates, and what you will use it for.</p></li>
+    <li><h3>Send your request</h3><p>Use the form on our data website, email <a href={`mailto:${contact.data}`}>{contact.data}</a>, or bring a letter to the Client Services Desk at {contact.address}.</p></li>
+    <li><h3>Tell us how to reach you</h3><p>Give your name, your organisation or school if you have one, your postal address, and a phone number or email.</p></li>
+    <li><h3>Pay the fee</h3><p>We tell you the price, and then prepare the data.</p></li>
+  </StepList>
+  <p class="site-go"><Button href={live.request}>Ask for data online</Button><a href={`mailto:${contact.data}`}>Ask by email</a></p>
+  <h2 id="time">How long it takes</h2>
+  <p>Between 24 hours and 7 working days. It depends on how much you ask for.</p>
+  <h2 id="cost">What it costs</h2>
+  <p>Students pay much less than companies. <a href={at('data/fees/')}>See the fees</a>.</p>
+  <p>Daily forecasts and severe weather warnings are free.</p>
+  <Aside slot="side" section="data" />
+</Gmet>

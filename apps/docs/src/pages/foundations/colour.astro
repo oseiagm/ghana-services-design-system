@@ -37,7 +37,7 @@ const use = Object.fromEntries(roles.map(([n, r]) => [n, r.use]));
 </Guide>
 <style>
   .roles { list-style: none; padding: 0; max-inline-size: none !important; border-block-start: 1px solid var(--gs-color-border); }
-  .roles li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: var(--gs-space-4); align-items: center; margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); }
+  .roles li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: var(--gs-space-4); align-items: center; margin: 0; padding-block: var(--gs-space-3); border-block-end: 1px solid var(--gs-color-border); } .roles li:last-child { border-block-end: 0; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; block-size: 3.5rem; border: 1px solid var(--gs-color-border-control); } .hex { font-size: var(--gs-text-sm); text-align: end; font-variant-numeric: tabular-nums; }
   @media (max-width: 36rem) { .roles li { grid-template-columns: 4rem minmax(0, 1fr); } .hex { display: none; } }
 </style>

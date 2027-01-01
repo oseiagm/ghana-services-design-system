@@ -1,0 +1,82 @@
+---
+// The home page, for every language. News and the English-only services show on the English page alone.
+import { Picture } from 'astro:assets';
+import nurses from '../../assets/health/nurses.webp';
+import team from '../../assets/health/heart-team.webp';
+import credits from '../../assets/health/credits.json';
+import { Button, ContactDetails, Icon, NewsList } from '@gsds/astro';
+import { levels, stories } from '../../lib/health';
+import { rich } from '../../lib/agency';
+import { words, type Lang } from '../../lib/words';
+interface Props {
+  lang?: Lang; at: (path?: string) => string;
+  t: { alt: string; h1: string; lede: string; go: string; urgent: { ask: string; call: string; more: string }; need: { title: string; items: string[][] }; ladder: { title: string; text: string; where?: string[]; free: string; pay: string; actions: string[][] }; contact: string; visit?: string };
+  card: { phone: string; hours: string; email: string; address: string; digitalAddress: string };
+}
+const { lang = 'en', at, t, card } = Astro.props;
+const local = lang !== 'en', foot = words[lang].footer, bare = (w?: string) => w?.replace(/:$/, '');
+const labels = local ? { phone: bare(foot?.phone), email: bare(foot?.email), digitalAddress: foot?.digitalAddress, visit: t.visit } : undefined;
+const [lead, ...rest] = stories;
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="hero">
+  <div class="photo"><Picture src={nurses} alt={t.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 56rem) 100vw, 60vw" quality={74} loading="eager" fetchpriority="high" /></div>
+  <div class="words">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <p class="site-go"><Button size="large" href={at('care/')} iconEnd="arrow-right">{t.go}</Button></p>
+  </div>
+</section>
+<p class="urgent"><span class="wrap"><strong>{t.urgent.ask}</strong> <span><Fragment set:html={rich(t.urgent.call, at)} /> <a href={at('care/emergency/')}>{t.urgent.more}</a></span></span></p>
+
+<section class="wrap part needs">
+  <h2>{t.need.title}</h2>
+  <ul>{t.need.items.map(([label, path]) => <li><a href={at(path)}><span>{label}</span><Icon name="arrow-right" /></a></li>)}</ul>
+</section>
+
+<section class="tint"><div class="wrap">
+  <div class="intro"><h2>{t.ladder.title}</h2><p>{t.ladder.text}</p></div>
+  <ol class="ladder">{levels.map((l, i) => <li class:list={[l.free && 'free']} style={`--step:${i}`}><h3>{l.name}</h3><p>{t.ladder.where?.[i] ?? l.where}</p><p class="pay">{l.free ? t.ladder.free : t.ladder.pay}</p></li>)}</ol>
+  <p class="site-go"><Button variant="secondary" href={at(t.ladder.actions[0][1])}>{t.ladder.actions[0][0]}</Button><a href={at(t.ladder.actions[1][1])}>{t.ladder.actions[1][0]}</a></p>
+</div></section>
+
+{!local && <>
+<section class="fund">
+  <div class="words"><h2>You do not have to face the cost of cancer alone</h2><p>The Ghana Medical Trust Fund, known as MahamaCares, helps to pay for the treatment of eight cancers. Five of them affect children. Your specialist applies for you.</p><p class="site-go"><Button size="large" href={at('programmes/mahamacares/')} iconEnd="arrow-right">See who can get help</Button></p></div>
+  <div class="photo"><Picture src={team} alt={credits.pictures['heart-team'].alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1024]} sizes="(max-width: 56rem) 100vw, 50vw" quality={72} /></div>
+</section>
+
+<section class="wrap part two">
+  <article><p class="when"><time datetime={lead.date}>{day(lead.date)}</time></p><h2><a href={at(`news/${lead.slug}/`)}>{lead.title}</a></h2><p class="lede">{lead.text}</p></article>
+  <div><NewsList items={rest.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date }))} /><p class="all"><a href={at('news/')}>All news</a></p></div>
+</section>
+
+</>}
+
+<section class="tint"><div class:list={['wrap', !local && 'two']}>
+  {!local && <div><h2>Stay safe</h2><ul class="site-rows">
+    <li><h3><a href={at('care/travel/')}>Flying to Ghana?</a></h3><p>Complete the free health declaration in the 48 hours before you leave.</p></li>
+    <li><h3><a href={at('care/alerts/')}>Mpox and Ebola</a></h3><p>Know the signs, and how to protect yourself.</p></li>
+    <li><h3><a href={at('complaint/')}>Asked to pay for free care?</a></h3><p>Find out who to tell.</p></li>
+  </ul></div>}
+  <ContactDetails title={t.contact} level={2} {...card} words={labels} />
+</div></section>
+<style>
+  .hero, .fund { display: grid; } /* The words keep their width on very wide screens, and the photo takes the rest. */ .hero { grid-template-columns: minmax(0, 1fr) max(40vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)); min-block-size: min(38rem, 76vh); background: var(--gs-color-page); } .fund { grid-template-columns: 1fr 1fr; background: var(--gs-color-block-deep); color: var(--gs-color-on-block); }
+  .photo { position: relative; min-block-size: 18rem; overflow: hidden; } .photo :global(picture) { position: absolute; inset: 0; } .photo :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 22%; }
+  .words { display: grid; align-content: center; justify-items: start; gap: var(--gs-space-5); padding-block: clamp(2.5rem, 6vw, 5.5rem); } .hero .words { padding-inline: clamp(1.5rem, 4vw, 4rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } .fund .words { padding-inline: max(var(--gs-gutter), (100vw - var(--gs-page)) / 2) clamp(1.5rem, 5vw, 5rem); }
+  h1 { font-size: var(--gs-text-display); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; } h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .fund :global(.gs-button) { --_bg: var(--gs-color-on-block); --_fg: var(--gs-color-block-deep); --_hover: var(--gs-color-block-gold); } .fund :global(.gs-button:hover) { --_fg: var(--gs-color-on-gold); }
+  .urgent { padding-block: var(--gs-space-4); background: var(--gs-color-block-red); color: var(--gs-color-on-block); } .urgent > .wrap { display: flex; flex-wrap: wrap; gap: var(--gs-space-1) var(--gs-space-5); } .urgent :global(a) { color: inherit; font-weight: 600; }
+  .part, .tint { padding-block: var(--gs-space-9); } .tint { background: var(--gs-color-surface); }
+  .needs { display: grid; grid-template-columns: 1fr 3fr; gap: var(--gs-space-5) var(--gs-space-8); } .needs h2 { padding-block-start: var(--gs-space-4); } .needs ul { padding: 0; list-style: none; }
+  .needs li { border-block-end: 1px solid var(--gs-color-border); } .needs li:last-child { border-block-end: 0; } .needs a { display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-5); padding-block: var(--gs-space-4); color: var(--gs-color-text); font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 600; line-height: 1.2; text-decoration: none; }
+  .needs a :global(.gs-icon) { flex: none; inline-size: 1.5rem; block-size: 1.5rem; color: var(--gs-color-action); transition: translate var(--gs-duration-base) var(--gs-ease); } .needs a:hover { color: var(--gs-color-action); text-decoration: underline; } .needs a:hover :global(.gs-icon) { translate: 0.25rem 0; }
+  .intro { display: grid; gap: var(--gs-space-4); max-inline-size: 44rem; }
+  /* Each step stands a little higher than the one before it. */
+  .ladder { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gs-space-2); align-items: end; margin-block: var(--gs-space-7) var(--gs-space-6); padding: 0; list-style: none; }
+  .ladder li { display: grid; grid-template-rows: auto auto 1fr; gap: var(--gs-space-2); min-block-size: calc(11rem + var(--step) * 1.5rem); padding: var(--gs-space-4); background: var(--gs-color-surface-strong); } .ladder li.free { background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .ladder h3 { font-size: var(--gs-text-lg); line-height: 1.2; } .ladder p { font-size: var(--gs-text-sm); } .pay { align-self: end; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gs-space-7) var(--gs-space-9); align-items: start; } .two .site-rows { margin-block-start: var(--gs-space-5); } article { display: grid; gap: var(--gs-space-3); } article h2 { font-size: var(--gs-text-3xl); line-height: 1.1; } article h2 a:not(:hover) { text-decoration: none; } .when { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } .all { margin-block-start: var(--gs-space-5); }
+  @media (max-width: 62rem) { .ladder { grid-template-columns: minmax(0, 1fr); gap: 2px; } .ladder li { grid-template: auto auto / 1fr auto; gap: 0 var(--gs-space-4); min-block-size: 0; } .ladder .pay { grid-area: 1 / 2 / span 2; align-self: center; max-inline-size: 9rem; text-align: end; } }
+  @media (max-width: 56rem) { .hero, .fund, .two, .needs { grid-template-columns: minmax(0, 1fr); } .hero { min-block-size: 0; } .photo { min-block-size: 0; aspect-ratio: 16 / 10; } .hero .words, .fund .words { padding-inline: var(--gs-gutter); } .part, .tint { padding-block: var(--gs-space-8); } .needs h2 { padding-block-start: 0; } .fund .photo { order: -1; } }
+</style>

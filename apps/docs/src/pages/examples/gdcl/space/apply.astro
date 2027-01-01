@@ -1,0 +1,21 @@
+---
+import Gdcl from '../../../../layouts/Gdcl.astro';
+import Side from '../../../../components/gdcl/Side.astro';
+import { Button, Callout, StepList } from '@gsds/astro';
+import { at, contact, letter, tel } from '../../../../lib/gdcl';
+const mail = letter('Application form for an office', ['Company', 'What the company does', 'How many people will work here']);
+---
+<Gdcl title="Apply for an office" lede="You start with a form, and finish with a lease." trail={[{ label: 'Rent space', path: 'space/' }]}>
+  <Callout title="Before you start"><p>Check that your company <a href={at('space/offices/')}>can rent an office</a>.</p></Callout>
+  <StepList>
+    <li><h2>Ask us for the form</h2><p>It is not on this website. Call or email, and we will send it.</p></li>
+    <li><h2>Send it back with your papers</h2><p>Include copies of your company registration. Show how you worked out the number of people you will employ.</p></li>
+    <li><h2>Meet us</h2><p>We check that your company meets the rules.</p></li>
+    <li><h2>Agree the space</h2><p>Tell us how much room you need, and how it should be set up.</p></li>
+    <li><h2>Sign the lease</h2><p>It is for two years. You pay at least one year of rent in advance.</p></li>
+  </StepList>
+  <p>These steps are from 2021. We do not say how long they take, so ask when you call.</p>
+  <p class="site-go"><Button href={mail} icon="mail">Ask for the form</Button><a href={tel(contact.phone)}>{contact.phone}</a></p>
+  <Side section="space" slot="side" />
+</Gdcl>
+<style>:global(.gs-step-list) h2 { font-size: var(--gs-text-lg); }</style>

@@ -1,0 +1,10 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { SideNavigation } from '@gsds/astro';
+import { at, beside, directorates } from '../../../../lib/health';
+---
+<Health title="Directorates" lede="Eleven directorates do the ministry's work. They report to the Chief Director." trail={[{ label: 'About', path: 'about/' }]}>
+  <ul class="site-rows">{directorates.map(([name, text]) => <li><h2>{name}</h2><p>{text}</p></li>)}</ul>
+  <p>Not sure which one you need? <a href={at('contact/')}>Contact the ministry</a> and say what it is about.</p>
+  <SideNavigation slot="side" label="In this section" groups={beside('about', Astro.url.pathname)} />
+</Health>

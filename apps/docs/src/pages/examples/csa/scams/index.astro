@@ -1,0 +1,13 @@
+---
+import Csa from '../../../../layouts/Csa.astro';
+import { Callout } from '@gsds/astro';
+import { at, report, scams, tel } from '../../../../lib/csa';
+---
+<Csa title="Scams" lede="See how each one works, how to avoid it, and what to do if it has happened to you.">
+  <ul class="site-rows">{scams.map((s) => <li><h2><a href={at(`scams/${s.slug}/`)}>{s.label}</a></h2><p>{s.text}</p></li>)}</ul>
+  <h2>Signs of every scam</h2>
+  <ul><li>You are told to act now, or something bad will happen.</li><li>It sounds too good to be true.</li><li>You must pay first.</li><li>Someone asks for a PIN, a password or a code.</li></ul>
+  <Callout title="Not sure if it is a scam?"><p>Call or text <a href={tel(report.short)}>{report.short}</a> and ask, before you pay.</p></Callout>
+  <div slot="side" class="aside"><h2>New warnings</h2><p>Scams change often. <a href={at('alerts/')}>Read the latest alerts</a>.</p></div>
+</Csa>
+<style>.aside { display: grid; gap: var(--gs-space-3); } .aside h2 { font-size: var(--gs-text-xl); }</style>

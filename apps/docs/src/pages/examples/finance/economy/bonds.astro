@@ -1,0 +1,22 @@
+---
+import Finance from '../../../../layouts/Finance.astro';
+import More from '../_More.astro';
+import { Callout, NewsList, Table, Timeline } from '@gsds/astro';
+import { at, contact, stories } from '../../../../lib/finance';
+const news = stories.filter((s) => s.body.some((b) => typeof b !== 'string' && 'path' in b && b.path === 'economy/bonds/'));
+---
+<Finance title="Bond repayments" lede="What government owes to people who hold its bonds, and when it is due." trail={[{ label: 'The economy in numbers', path: 'economy/' }]}>
+  <Callout title="If you hold a bond"><p>The Minister told Parliament on 12 November 2026 that every cedi owed on DDEP bonds will be paid, in full and on time. If you have a question about your own bond, ask the bank or broker you hold it with, or call the ministry free on <a href="tel:0800900104">{contact.free}</a>.</p></Callout>
+  <h2>Bonds from the debt exchange</h2>
+  <p>In 2023 many people, banks and pension funds swapped their bonds for new ones. This was the Domestic Debt Exchange Programme (DDEP). Government has paid them GH₵ 41.36 billion since 2025.</p>
+  <Table id="ddep" caption="DDEP payments due in 2027, in billions of cedis" columns={[{ label: 'Due' }, { label: 'The sum lent', number: true }, { label: 'Interest', number: true }, { label: 'Total', number: true }]} rows={[['16 February 2027', '29.0', '11.1', '40.1'], ['August 2027', '3.3', '9.2', '12.5']]} />
+  <p>Some of the February bonds have been paid early. In November 2026 government bought back bonds worth GH₵ 12.60 billion. A second buyback closed on 29 December 2026.</p>
+  <h2>Money set aside</h2>
+  <p>The Cedi Sinking Fund is an account for paying back debt. It held GH₵ 29 billion on 11 November 2026, before the first buyback. That was enough to pay back the whole sum lent that is due in February.</p>
+  <h2>Eurobonds</h2>
+  <p>These are bonds that Ghana sold to lenders abroad, in US dollars.</p>
+  <Timeline label="Eurobond payments" events={[{ title: 'US$ 700 million', date: '2 July 2026', state: 'done' }, { title: 'US$ 590 million', date: '2 January 2027', text: 'In November 2026 the Minister said government meant to pay this by 31 December 2026.', state: 'next' }, { title: 'US$ 580 million', date: '2 July 2027', state: 'next' }]} />
+  <h2>News for bondholders</h2>
+  <NewsList items={news.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, kind: s.kind }))} />
+  <More section="economy" slot="side" />
+</Finance>

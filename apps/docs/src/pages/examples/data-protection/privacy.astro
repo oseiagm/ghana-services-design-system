@@ -1,0 +1,16 @@
+---
+import DataProtection from '../../../layouts/DataProtection.astro';
+import { SummaryList } from '@gsds/astro';
+import { at, contact } from '../../../lib/data-protection';
+---
+<DataProtection title="Privacy" lede="What this website collects, and why." toc={[{ id: 'collect', label: 'What we collect' }, { id: 'others', label: 'When you contact us' }, { id: 'rights', label: 'Your rights' }]}>
+  <h2 id="collect">What we collect</h2>
+  <p>You do not need an account to read this website, and you do not have to tell us who you are.</p>
+  <SummaryList rows={[{ label: 'When you search', value: 'Your words are used to show results. They are not linked to you.' }, { label: 'When you say if a page was useful', value: 'Only "yes" or "no".' }, { label: 'When you choose about cookies', value: 'Your answer, kept on your own phone or computer.' }]} />
+  <p>We only count visits if you say yes to extra cookies. See <a href={at('cookies/')}>the cookies we use</a>.</p>
+  <h2 id="others">When you contact us</h2>
+  <p>If you call, write or complain, the Commission gets the details that you give. By law, it must not share facts about you that are not already public, unless it has a lawful reason.</p>
+  <p>Our registration website, app.dpc.gov.gh, is separate from this one. Read what it says before you make an account.</p>
+  <h2 id="rights">Your rights</h2>
+  <p>The Data Protection Act applies to us too. You can ask to see or correct what we hold about you. Email <a href={`mailto:${contact.email}`}>{contact.email}</a>. See <a href={at('your-rights/')}>all your rights</a>.</p>
+</DataProtection>

@@ -1,0 +1,16 @@
+---
+import { Notice } from '@gsds/astro';
+import Nia from '../../../../layouts/Nia.astro';
+import Offices from '../../../../components/nia/Offices.astro';
+import { at, contact, tel } from '../../../../lib/nia';
+const t = {
+  region: 'Region', allRegions: 'All regions', kind: 'Kind of office', allKinds: 'All kinds', kinds: { district: 'District offices', premium: 'Premium centres', '24-hour': '24-hour centres', 'non-citizen': 'For non-citizens' },
+  tags: { district: '', regional: 'Regional office', '24-hour': '24-hour centre', 'non-citizen': 'For non-citizens', premium: 'premium centre' }, name: 'Name of the place', one: '{n} office', many: '{n} offices', none: 'No office fits. Try another name or region.',
+  open: 'Most offices are open from Monday to Friday, 8am to 5pm. If the times are different, you see them with the office.', map: 'on a map',
+};
+---
+<Nia title="Find an office" lede="District offices, premium centres and centres for non-citizens, in all 16 regions.">
+  <Offices t={t} />
+  <Notice title="Call before you travel far" level={2}><p>An office can be closed, or its network can be down. No answer? Call the head office on <a href={tel(contact.phone)}>{contact.phone}</a>.</p></Notice>
+  <p>Do you need an evening or a weekend? See <a href={at('centres/premium/')}>premium and 24-hour centres</a>. Do you live abroad? See <a href={at('abroad/')}>where to go outside Ghana</a>.</p>
+</Nia>

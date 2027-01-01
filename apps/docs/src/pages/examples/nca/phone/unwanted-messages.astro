@@ -1,0 +1,18 @@
+---
+import Nca from '../../../../layouts/Nca.astro';
+import More from '../../../../components/nca/More.astro';
+import { FileDownload, StepList } from '@gsds/astro';
+import { at, doc } from '../../../../lib/nca';
+---
+<Nca title="Stop unwanted messages" lede="You do not have to put up with adverts on your phone." trail={[{ label: 'Phone and internet', path: 'phone/' }]} toc={[{ id: 'stop', label: 'How to stop them' }, { id: 'rules', label: 'What your network may do' }, { id: 'scam', label: 'If it looks like a scam' }]}>
+  <h2 id="stop">How to stop them</h2>
+  <StepList><li><h3>Reply STOP</h3><p>Send it to the same short code or number. It is free.</p></li><li><h3>Join the Do Not Disturb list</h3><p>Ask your network to add you. It is free. They must do it within 10 working days and tell you when it is done.</p></li><li><h3>Complain</h3><p>If the messages go on, tell your network the date, the time, the sender and what it said. If that does not work, <a href={at('complaints/')}>tell NCA</a>.</p></li></StepList>
+  <h2 id="rules">What your network may do</h2>
+  <p>These rules were published on 4 August 2026. Networks have 6 months from then to follow all of them.</p>
+  <ul><li>It can send you adverts only once a day, between 8 am and 6 pm.</li><li>It must use one of five sender names, so you know who it is.</li><li>It must let you opt out for free.</li><li>It can be fined up to GH₵ 50,000.00 if it breaks the rules, and GH₵ 20,000.00 for each day it goes on.</li></ul>
+  <p>Messages about your own account, such as a receipt or a low balance, are not adverts.</p>
+  <h2 id="scam">If it looks like a scam</h2>
+  <p>Do not reply, and do not open links. Never send money, a PIN or a code. Report it to the Cyber Security Authority on <a href="tel:292">292</a>.</p>
+  <FileDownload title="Guidelines on network promotional messages, 2026" href={doc('2026/09/GUIDELINES-ON-THE-MANAGEMENT-OF-NETWORK-PROMOTIONAL-MESSAGES-1.pdf')} type="PDF" size="2.4 MB" />
+  <More section="phone" slot="side" />
+</Nca>

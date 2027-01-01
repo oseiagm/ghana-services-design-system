@@ -1,0 +1,19 @@
+{
+  "note": "Pictures from parliament.gh, belonging to the Parliament of Ghana. They are here only to show the example. They are not covered by this repository's licence. Ask Parliament before you use them anywhere else.",
+  "taken": "2027-01-01",
+  "members": "The portraits in the members folder are from https://www.parliament.gh/cspics/mps/, cropped and made smaller.",
+  "pictures": {
+    "logo": { "alt": "", "from": "https://www.parliament.gh/img/logo.png" },
+    "mace": { "alt": "The golden mace of Parliament, with an eagle at the top.", "from": "https://www.parliament.gh/img/mace.jpg", "changed": "Cropped at the bottom." },
+    "chamber": { "alt": "The chamber of Parliament, with curved rows of desks and people watching from the gallery above.", "from": "https://www.parliament.gh/epanel/news/Screenshot-2026-02-05-at-5.03.33-AM-706x424.png" },
+    "speaker": { "alt": "Rt. Hon. Alban S. K. Bagbin in the Speaker's robes.", "from": "https://www.parliament.gh/cspics/speaker21.jpg" },
+    "mace-bearer": { "alt": "A person in white uniform carries the golden mace along a red carpet.", "from": "https://www.parliament.gh/cspics/gal/24.jpg" },
+    "committee-room": { "alt": "People sit along both sides of a long table in a committee room.", "from": "https://www.parliament.gh/epanel/news/germanybu.jpg" },
+    "media-awards": { "alt": "President John Dramani Mahama and the Speaker on a stage, holding a framed citation.", "from": "https://www.parliament.gh/epanel/news/896978808_1472622714975889_8176364008904186296_n.jpg" },
+    "afram-plains": { "alt": "A group of people in face masks listen to a person who speaks in front of stacked white sacks.", "from": "https://www.parliament.gh/epanel/news/831475054_1433440458894115_6927681310381686380_n.jpg" },
+    "nafco": { "alt": "Members of the committee and staff stand in front of a warehouse full of sacks.", "from": "https://www.parliament.gh/epanel/news/IMG_6835.jpeg" },
+    "peru": { "alt": "The First Deputy Speaker, in a striped smock, speaks at a table in front of the flags of Ghana and Parliament.", "from": "https://www.parliament.gh/epanel/news/787205834_1402798458624982_563261101549565239_n.jpg" },
+    "democracy-cup": { "alt": "The Speaker and former Black Stars captain John Mensah hold up a football shirt with the name Mensah and the number 5, beside the trophy.", "from": "https://www.parliament.gh/epanel/news/772947321_1390541089850719_688096353810757123_n.jpg" },
+    "digital-parliaments": { "alt": "The Clerk to Parliament, Ebenezer Ahumah Djietror, speaks at a lectern in front of a POPVOX Foundation banner.", "from": "https://www.parliament.gh/epanel/news/765158976_1385520273686134_3362368200920272000_n.jpg" }
+  }
+}

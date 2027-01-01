@@ -1,0 +1,16 @@
+---
+import Interior from '../../../../layouts/Interior.astro';
+import More from '../_More.astro';
+import { bodies, tel } from '../../../../lib/interior';
+const sets = [{ id: 'safe', title: 'Keep people safe' }, { id: 'border', title: 'Borders and identity' }, { id: 'rules', title: 'Rules and peace' }];
+---
+<Interior title="Agencies" lede="Eleven agencies work under the Ministry. Call them directly for anything they do." trail={[{ label: 'About', path: 'about/' }]}>
+  {sets.map((s) => <><h2>{s.title}</h2><ul class="site-rows">{bodies.filter((b) => b.group === s.id).map((b) => <li id={b.id}>
+    <h3>{b.name}</h3><p>{b.text}</p>
+    <dl>{b.call && <div><dt>Emergency</dt><dd><a href={tel(b.call)}><strong>{b.call}</strong></a></dd></div>}<div><dt>Office</dt><dd>{b.phones.map((p) => <a href={tel(p)}>{p}</a>)}</dd></div><div><dt>Email</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd></div>{b.site && <div><dt>Website</dt><dd><a href={b.site}>{b.site.replace(/^https:\/\/(www\.)?|\/$/g, '')}</a></dd></div>}<div><dt>Led by</dt><dd>{b.head}</dd></div></dl>
+  </li>)}</ul></>)}
+  <More section="about" slot="side" />
+</Interior>
+<style>
+  li { scroll-margin-block-start: var(--gs-space-5); } dl { display: grid; gap: var(--gs-space-1); margin: var(--gs-space-3) 0 0; } dl div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--gs-space-3); align-items: baseline; } dt { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); } dd { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-5); margin: 0; overflow-wrap: anywhere; } dd a { display: inline-flex; align-items: center; min-block-size: 2rem; }
+</style>

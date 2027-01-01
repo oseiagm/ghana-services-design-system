@@ -1,0 +1,12 @@
+---
+import Registrar from '../../../layouts/Registrar.astro';
+import More from './_More.astro';
+import { Accordion, AccordionItem } from '@gsds/astro';
+import { at, contact, questions } from '../../../lib/registrar';
+---
+<Registrar title="Common questions" lede="Short answers. If yours is not here, call or send a message.">
+  {questions.map((g) => <><h2>{g.title}</h2><Accordion>{g.items.map((i) => <AccordionItem title={i.q}>{i.a.map((p) => <p>{p}</p>)}{i.link && <p><a href={at(i.link.path)}>{i.link.label}</a></p>}</AccordionItem>)}</Accordion></>)}
+  <h2>Still stuck?</h2>
+  <p>Call <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>, or <a href={at('contact/')}>see every way to contact the Office</a>.</p>
+  <More section="help" slot="side" />
+</Registrar>

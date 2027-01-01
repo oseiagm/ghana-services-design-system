@@ -1,0 +1,17 @@
+---
+import Nita from '../../../layouts/Nita.astro';
+import { Notice } from '@gsds/astro';
+import { at } from '../../../lib/nita';
+---
+<Nita title="Disclaimer" lede="What you can rely on, and how you can use what is here.">
+  <Notice kind="warning" title="Never share your PIN or password"><p>This website never asks for your PIN, password or mobile money code, or asks you to pay a person. If someone does, it is not NITA. Report it to <a href={at('contact/')}>NITA</a> and to the Cyber Security Authority.</p></Notice>
+  <h2>Information on this website</h2>
+  <p>We publish this information in good faith, to help the public. We check it with care, but it can change, and a page may not show a recent change yet.</p>
+  <p>A summary here is not legal advice and does not replace the law. When it matters, rely on the official text of an Act, regulation or notice. Ask us if you are not sure.</p>
+  <h2>Links to other websites</h2>
+  <p>We link to other websites when they may help you. That does not mean NITA supports the site or its owner. We are not responsible for what it says, how it treats your privacy, or whether it works.</p>
+  <h2>Using this website</h2>
+  <p>We work to keep this website safe, working and free of mistakes, but cannot promise that it always will be. As far as the law allows, NITA is not liable for loss that comes from using it or relying on it.</p>
+  <h2>Copyright</h2>
+  <p>The content belongs to the National Information Technology Agency, unless a page says otherwise. You may share and quote it if you do not make money from it, name NITA as the source and link to the page.</p>
+</Nita>

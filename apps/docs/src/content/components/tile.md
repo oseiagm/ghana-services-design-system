@@ -27,8 +27,9 @@ access:
     - "Use heading levels that follow the rest of the page."
 words:
   - { good: "Work", bad: "Directorate of Labour Affairs", why: "Use the word people would look for." }
-tokens: [border-control, action, action-subtle, focus, focus-band]
+tokens: [surface, action, block-green, on-block, focus, focus-band]
 changes:
+  - { date: 2027-01-01, text: "Put the icon above the text, made the title bigger, and filled the tile with green on hover." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

@@ -21,9 +21,10 @@ access:
   you:
     - "Say how many results there are in the results heading."
 words:
-  - { good: "Search permits", bad: "Search...", why: "Say what is being searched." }
+  - { good: "Search services", bad: "Search...", why: "Say what is being searched." }
 tokens: [border-control, page, text, text-muted, danger, focus, focus-band, action, on-action]
 changes:
+  - { date: 2027-01-01, text: "You can now change the word on its button with button." }
   - { date: 2026-12-27, text: "Added a React version." }
   - { date: 2026-12-27, text: "First version." }
 ---

@@ -1,0 +1,19 @@
+---
+import Tourism from '../../../../layouts/Tourism.astro';
+import Side from '../../../../components/tourism/Side.astro';
+import { ContactDetails, StepList } from '@gsds/astro';
+import { contact } from '../../../../lib/tourism';
+---
+<Tourism title="Ask for information" lede="You have the right to ask for information that the Authority holds." trail={[{ label: 'About', path: 'about/' }]}>
+  <p>This right comes from the Right to Information Act, 2019 (Act 989). You do not have to say why you want the information.</p>
+  <h2>How to ask</h2>
+  <StepList>
+    <li><h3>Write to us</h3><p>Write a letter or an email to the Right to Information desk in Corporate Affairs.</p></li>
+    <li><h3>Say what you want</h3><p>Describe the information as clearly as you can, such as the report, the year or the region.</p></li>
+    <li><h3>Say how you want it</h3><p>You can ask to read it, or to have a copy on paper or by email. Add your name and how to reach you.</p></li>
+  </StepList>
+  <ContactDetails title="Right to Information desk" address={`${contact.address}. P.O. Box GP 3106, Accra`} phone={contact.phone} email={contact.email} hours={contact.hours} />
+  <h2>If you are not happy with the answer</h2>
+  <p>You can ask the head of the Authority to look at your request again. After that, you can go to the Right to Information Commission.</p>
+  <Side section="about" slot="side" />
+</Tourism>

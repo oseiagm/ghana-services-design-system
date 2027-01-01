@@ -1,0 +1,61 @@
+---
+import Gdcl from '../../../layouts/Gdcl.astro';
+import Shot from '../../../components/gdcl/Shot.astro';
+import { Button, Icon, NewsList } from '@gsds/astro';
+import { at, contact, programmes, stories, tel } from '../../../lib/gdcl';
+const kinds = [
+  { title: 'An office', path: 'space/offices/', for: 'For a technology or outsourcing company', list: ['Ready to use, and fitted to what you need', 'A lease of two years'] },
+  { title: 'A desk or a small suite', path: 'space/shared/', for: 'For a start-up or a small company', list: ['Shared desks and office suites', 'Virtual offices', 'Training to build your business'] },
+  { title: 'A room for a day', path: 'rooms/', for: 'For a meeting, a course or an event', list: ['An event centre', 'Training rooms', 'A board room'] },
+];
+const facts = [{ value: '12', label: 'old government warehouses, rebuilt as offices' }, { value: '735 m²', label: 'of floor in each building' }, { value: '8,820 m²', label: 'of space in all' }];
+---
+<Gdcl title="Work from the Accra Digital Centre" kind="home">
+  <section class="hero">
+    <div class="wrap words"><h1>Work from the Accra Digital Centre</h1><div><p>Offices, shared desks and meeting rooms for technology companies and start-ups, on Ring Road West.</p><p class="site-go"><Button href={at('space/')} size="large" iconEnd="arrow-right">Find a space</Button><a href={at('visit/')}>Getting here</a></p></div></div>
+    <ul class="plan">
+      <li class="big"><a href={at('centre/hubs/')}><Shot name="green" eager quiet sizes="(max-width: 60rem) 100vw, 42vw" position="40% 72%" /><span>Tech Lab and Innovation Hub<Icon name="arrow-right" /></span></a></li>
+      <li><a href={at('space/offices/')}><Shot name="floor" eager quiet sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 33vw" position="50% 70%" /><span>Offices<Icon name="arrow-right" /></span></a></li>
+      <li class="plain"><a href={at('rooms/')}><strong>Meeting rooms</strong><span>Hold an event here<Icon name="arrow-right" /></span></a></li>
+      <li><a href={at('programmes/skills/')}><Shot name="lesson" quiet sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 33vw" position="50% 38%" /><span>Training<Icon name="arrow-right" /></span></a></li>
+      <li><a href={at('tours/')}><Shot name="maker" quiet sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 25vw" position="72% 40%" /><span>Group visits<Icon name="arrow-right" /></span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap part" aria-labelledby="kinds">
+    <h2 id="kinds">What do you need?</h2>
+    <div class="kinds">{kinds.map((k) => <article><h3><a href={at(k.path)}>{k.title}</a></h3><p>{k.for}</p><ul>{k.list.map((l) => <li><Icon name="check" />{l}</li>)}</ul></article>)}</div>
+    <p class="ask">Prices are not on this website. Call <a href={tel(contact.phone)}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to ask what is free and what it costs.</p>
+  </section>
+
+  <section class="green"><div class="wrap">
+    <h2>Twelve warehouses, one place to work</h2>
+    <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    <p><a href={at('centre/')}>The story of the Centre</a></p>
+  </div></section>
+
+  <section class="wrap part two" aria-labelledby="learn">
+    <div class="pic"><Shot name="electronics" sizes="(max-width: 60rem) 100vw, 36rem" /></div>
+    <div><h2 id="learn">Learn here, or start something</h2><ul class="site-rows">{programmes.slice(1, 4).map((p) => <li><h3><a href={at(p.path)}>{p.label}</a></h3><p>{p.text}</p></li>)}</ul></div>
+  </section>
+
+  <section class="tint"><div class="wrap news"><div><h2>News</h2><p><a href={at('news/')}>All news</a></p></div><NewsList items={stories.slice(0, 3).map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} /></div></section>
+</Gdcl>
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gs-space-5) var(--gs-space-8); padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 3.5vw, 3rem); } .words > div { display: grid; gap: var(--gs-space-5); font-size: var(--gs-text-lg); text-wrap: pretty; } .words .site-go { font-size: var(--gs-text-md); font-weight: 600; }
+  h1 { font-size: var(--gs-text-display); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+  /* The rooms, edge to edge, like a floor plan. */
+  .plan { display: grid; grid-template-columns: 5fr 4fr 3fr; grid-auto-rows: clamp(14rem, 19vw, 26rem); margin: 0; padding: 0; list-style: none; } .plan li { min-inline-size: 0; } .big { grid-row: span 2; }
+  .plan a { position: relative; display: block; block-size: 100%; overflow: hidden; color: var(--gs-color-on-block); text-decoration: none; } .plan :global(.shot img) { transition: scale 400ms var(--gs-ease); } .plan a:hover :global(.shot img) { scale: 1.03; }
+  .plan span { position: absolute; inset-block-end: 0; inset-inline-start: 0; display: flex; align-items: center; gap: var(--gs-space-3); max-inline-size: 100%; padding: var(--gs-space-3) var(--gs-space-4); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); font-weight: 600; } .plan a:hover span { text-decoration: underline; text-underline-offset: 0.2em; } .plan span :global(.gs-icon) { flex: none; } .plan a:focus-visible { outline-offset: -4px; }
+  .plain a { padding: var(--gs-space-5); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .plain strong { font-size: clamp(1.75rem, 1rem + 1.9vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .part { padding-block: var(--gs-space-9); } .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block: var(--gs-space-6); } article { display: grid; align-content: start; gap: var(--gs-space-3); } article h3 { font-size: var(--gs-text-xl); } article ul { display: grid; gap: var(--gs-space-2); margin: 0; padding: 0; list-style: none; } article li { display: flex; gap: var(--gs-space-3); } article li :global(.gs-icon) { flex: none; margin-block-start: 0.2em; color: var(--gs-color-action); } .ask { max-inline-size: 46rem; }
+  .green { padding-block: var(--gs-space-9); background: var(--gs-color-block-green); color: var(--gs-color-on-block); } .green a { color: inherit; font-weight: 600; } dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gs-space-6) var(--gs-space-7); margin-block: var(--gs-space-6); } dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--gs-space-3); } dd { margin: 0; font-size: clamp(2.5rem, 1.4rem + 3.4vw, 4.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; } dt { max-inline-size: 18rem; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-6) var(--gs-space-8); align-items: center; } .two .pic { aspect-ratio: 4 / 3; } .two .site-rows { margin-block-start: var(--gs-space-5); }
+  .tint { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .news { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gs-space-5) var(--gs-space-7); } .news > div { display: grid; align-content: start; gap: var(--gs-space-3); }
+  @media (max-width: 60rem) { .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(12rem, 32vw, 19rem); } .big { grid-column: span 2; grid-row: auto; } .words, .two, .news { grid-template-columns: minmax(0, 1fr); } .part, .green, .tint { padding-block: var(--gs-space-8); } }
+  @media (max-width: 48rem) { .kinds, dl { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) { .plan { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 12.5rem; } .big { grid-column: auto; } .plain { order: 1; } .plan .plain { block-size: 8.5rem; } .plan { grid-auto-rows: auto; } .plan li:not(.plain) { block-size: 12.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .plan :global(.shot img) { transition: none; } .plan a:hover :global(.shot img) { scale: 1; } }
+</style>

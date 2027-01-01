@@ -1,0 +1,12 @@
+---
+import DataProtection from '../../../../layouts/DataProtection.astro';
+import { FileDownload, SideNavigation } from '@gsds/astro';
+import { at, docs, law, source, type Doc } from '../../../../lib/data-protection';
+const all: Doc[] = Object.values(docs);
+---
+<DataProtection title="Documents and forms" lede="Official files from the Commission. Each one opens from dpc.gov.gh." trail={[{ label: 'The law', path: 'law/' }]} toc={[{ id: 'law', label: 'The law' }, { id: 'guides', label: 'Guides' }, { id: 'forms', label: 'Forms' }]}>
+  {(['The law', 'Guides', 'Forms'] as const).map((k) => <><h2 id={k.split(' ').pop()!.toLowerCase()}>{k}</h2><div class="files">{all.filter((d) => d.kind === k).map((d) => <FileDownload title={d.title} href={d.href} type={d.type ?? 'PDF'} size={d.size} pages={d.pages} />)}</div></>)}
+  <p>You can find the draft Data Protection Bill, 2025 and other files on <a href={`${source}regulation/`}>dpc.gov.gh</a>.</p>
+  <SideNavigation slot="side" label="The law" items={law.map((x) => ({ label: x.label, href: at(x.path), current: x.path === 'law/documents/' }))} />
+</DataProtection>
+<style>.files { display: grid; gap: var(--gs-space-3); }</style>

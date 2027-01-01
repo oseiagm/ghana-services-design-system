@@ -1,0 +1,7 @@
+---
+import { Table } from '@gsds/astro';
+import type { Licence } from '../../lib/nca';
+interface Props { id: string; sets: Licence['fees'] }
+const { id, sets } = Astro.props;
+---
+{sets.map((f, i) => <><Table id={`${id}-${i + 1}`} caption={f.caption} columns={f.columns.map((label, c) => ({ label, number: c > 0 || undefined }))} rows={f.rows} />{f.after && <p>{f.after}</p>}</>)}

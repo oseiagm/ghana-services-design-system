@@ -4,8 +4,8 @@ export default function Example() {
   return (
     <Breadcrumbs label="Breadcrumb example" items={[
       { label: 'Home', href: '/' },
-      { label: 'Permits', href: '/permits/' },
-      { label: 'Market stall permit' },
+      { label: 'Vehicles', href: '/vehicles/' },
+      { label: 'Register a vehicle' },
     ]} />
   );
 }

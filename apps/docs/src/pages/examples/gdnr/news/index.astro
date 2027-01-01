@@ -1,0 +1,9 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import { NewsList } from '@gsds/astro';
+import { at, stories } from '../../../../lib/gdnr';
+---
+<Gdnr title="News" lede="What we have been doing.">
+  <NewsList level={2} items={stories.map((s) => ({ title: s.title, href: at(`news/${s.slug}/`), date: s.date, text: s.text }))} />
+  <p><a href="https://gdnr.org.gh/news-notices/">Older news is on gdnr.org.gh</a></p>
+</Gdnr>

@@ -1,0 +1,19 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import Side from '../../../../components/aiti-kace/Side.astro';
+import { Timeline } from '@gsds/astro';
+import { at } from '../../../../lib/aiti-kace';
+---
+<AitiKace title="About the Centre" lede="We teach digital skills, do research and give advice on technology.">
+  <p>The Governments of Ghana and India set up the Centre together in 2003. It was Ghana's first advanced institute for information technology. It is named after Kofi Annan, and many people still call it AITI-KACE.</p>
+  <p>We are part of the Ministry of Communication, Digital Technology and Innovations. Our team has worked in more than 10 African countries.</p>
+  <Photo name="class" ratio="16 / 9" />
+  <h2>What we do</h2>
+  <ul><li><a href={at('courses/')}>Teach digital skills</a>, to beginners and to professionals</li><li><a href={at('research/')}>Do research</a> on artificial intelligence, open source software and rural internet</li><li><a href={at('organisations/')}>Advise and support</a> public bodies, companies and partners</li></ul>
+  <h2>Our story</h2>
+  <Timeline label="Our story" events={[{ title: 'The Centre opens', date: '2003', text: 'Ghana and India set it up to help technology grow in West Africa.', state: 'done' }, { title: 'Research department and Bolgatanga centre', date: '2018', state: 'done' }, { title: 'NOSS', date: '2019', text: "Our Bolgatanga team makes Ghana's first GNU/Linux operating system.", state: 'done' }, { title: 'Election results', date: '2020', text: 'Ghana Broadcasting Corporation uses our system to report from every constituency.', state: 'done' }, { title: 'A new board, and a draft Bill', date: '2025', text: 'The Bill would give the Centre a law of its own.', state: 'done' }]} />
+  <h2>Work here</h2>
+  <p>We have no open jobs now. New jobs go on <a href="https://gi-kace.gov.gh/about/careers/">the careers page on gi-kace.gov.gh</a>, with a closing date.</p>
+  <Side section="about" slot="side" />
+</AitiKace>

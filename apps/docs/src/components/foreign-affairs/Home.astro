@@ -1,0 +1,48 @@
+---
+// The home page, for every language. Its words come from the page.
+import { Picture } from 'astro:assets';
+import flag from '../../assets/foreign-affairs/flag.webp';
+import { Button, Icon, NewsList, Select } from '@gsds/astro';
+interface Link { label: string; href: string }
+interface Props {
+  ask: string; intro: string;
+  /** Red, gold and green, in that order. */
+  places: { title: string; links: Link[] }[];
+  advice?: { label: string; title: string; href: string; text: string; more: Link };
+  embassy: { alt: string; title: string; text: string; action: string; label: string; placeholder?: string; countries: (string | { value: string; label: string })[]; button: string };
+  big: { number: string; title: string; text: string; link: Link };
+  news?: { title: string; all: Link; items: { title: string; href: string; date: string; kind?: string; text?: string }[] };
+}
+const { ask, intro, places, advice, embassy, big, news } = Astro.props;
+---
+<section class="wrap ask-where"><h1>{ask}</h1><p>{intro}</p></section>
+<div class="flag">{places.map((p, i) => <section class={['red', 'gold', 'green'][i]}><div class="wrap"><h2>{p.title}</h2><ul>{p.links.map((l) => <li><a href={l.href}>{l.label}<Icon name="arrow-right" /></a></li>)}</ul></div></section>)}</div>
+
+{advice && <section class="wrap advice"><p>{advice.label}</p><div><h2><a href={advice.href}>{advice.title}</a></h2><p>{advice.text} <a href={advice.more.href}>{advice.more.label}</a>.</p></div></section>}
+
+<section class="embassy">
+  <div class="image"><Picture src={flag} alt={embassy.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 56rem) 100vw, 60vw" quality={74} /></div>
+  <div class="words"><h2>{embassy.title}</h2><p>{embassy.text}</p>
+    <form action={embassy.action} method="get"><Select id="country" label={embassy.label} placeholder={embassy.placeholder} options={embassy.countries} /><Button type="submit">{embassy.button}</Button></form></div>
+</section>
+
+<section class="wrap free"><p class="big" aria-hidden="true">{big.number}</p><div><h2><span class="gs-visually-hidden">{big.number} </span>{big.title}</h2><p>{big.text}</p><p class="site-go"><a href={big.link.href}>{big.link.label}</a></p></div></section>
+
+{news && <section class="tint"><div class="wrap news"><div><h2>{news.title}</h2><p><a href={news.all.href}>{news.all.label}</a></p></div><NewsList items={news.items} /></div></section>}
+<style>
+  h2 { font-size: var(--gs-text-2xl); line-height: 1.15; text-wrap: balance; }
+  .ask-where { display: grid; grid-template-columns: auto minmax(0, 32rem); justify-content: space-between; align-items: end; gap: var(--gs-space-4) var(--gs-space-8); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem); } h1 { font-size: var(--gs-text-display); line-height: 1; letter-spacing: -0.03em; } .ask-where p { font-size: var(--gs-text-lg); text-wrap: pretty; }
+  /* Three bands in the colours of the flag, one for each answer. */
+  .flag section { color: var(--gs-color-on-block); } .red { background: var(--gs-color-block-red); } .flag .gold { background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); } .green { background: var(--gs-color-block-green); }
+  .flag .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: var(--gs-space-3) var(--gs-space-7); padding-block: clamp(1.5rem, 3vw, 2.5rem); } .flag h2 { font-size: var(--gs-text-3xl); line-height: 1.05; letter-spacing: -0.02em; }
+  .flag ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gs-space-6); margin: 0; padding: 0; list-style: none; } .flag a { box-sizing: border-box; block-size: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--gs-space-3); min-block-size: 4.5rem; padding-block: var(--gs-space-3); border-block-end: 2px solid; color: inherit; font-size: var(--gs-text-lg); font-weight: 600; line-height: 1.25; text-decoration: none; } .flag a:hover { text-decoration: underline; text-underline-offset: 0.2em; } .flag a :global(.gs-icon) { flex: none; transition: translate var(--gs-duration-base) var(--gs-ease); } .flag a:hover :global(.gs-icon) { translate: 0.25rem 0; } :global([dir="rtl"]) .flag a:hover :global(.gs-icon) { translate: -0.25rem 0; }
+  /* Arabic letters go further above and below the line. */
+  :is(h1, .flag h2):lang(ar) { line-height: 1.3; }
+  .advice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-3) var(--gs-space-7); padding-block: var(--gs-space-8); } .advice > p { font-weight: 600; } .advice > div { display: grid; gap: var(--gs-space-3); } .advice h2 { font-size: var(--gs-text-xl); }
+  .embassy { display: grid; grid-template-columns: minmax(0, 1fr) max(40vw, (100vw - var(--gs-page)) / 2 + 0.44 * var(--gs-page)); background: var(--gs-color-block-deep); color: var(--gs-color-on-block); } .image { position: relative; min-block-size: 36rem; } .image :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 70% 40%; } .image :global(picture) { position: absolute; inset: 0; }
+  .words { display: grid; align-content: center; gap: var(--gs-space-4); padding-block: var(--gs-space-8); padding-inline: clamp(1.5rem, 4vw, 4rem) max(var(--gs-gutter), (100vw - var(--gs-page)) / 2); } form { display: grid; gap: var(--gs-space-4); justify-items: start; margin-block-start: var(--gs-space-3); } form :global(.gs-field) { inline-size: 100%; } form :global(.gs-label) { color: inherit; } form :global(.gs-button) { --_bg: var(--gs-color-block-gold); --_fg: var(--gs-color-on-gold); --_hover: var(--gs-color-on-block); }
+  .free { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: var(--gs-space-4) var(--gs-space-7); padding-block: var(--gs-space-9); } .big { font-size: clamp(7rem, 16vw, 13rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em; color: var(--gs-color-action); } .free > div { display: grid; gap: var(--gs-space-3); max-inline-size: 34rem; } .free .site-go { font-weight: 600; }
+  .tint { padding-block: var(--gs-space-9); background: var(--gs-color-surface); } .news { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--gs-space-5) var(--gs-space-7); } .news > div { display: grid; align-content: start; gap: var(--gs-space-3); }
+  @media (max-width: 56rem) { .ask-where, .advice, .embassy, .free, .news, .flag .wrap { grid-template-columns: minmax(0, 1fr); } .image { min-block-size: 0; aspect-ratio: 16 / 10; } .words { padding-inline: var(--gs-gutter); } .tint, .free { padding-block: var(--gs-space-8); } }
+  @media (max-width: 44rem) { .flag ul { grid-template-columns: minmax(0, 1fr); } .flag a { min-block-size: 3.25rem; border-block-end-width: 1px; } .flag li:last-child a { border: 0; } }
+</style>

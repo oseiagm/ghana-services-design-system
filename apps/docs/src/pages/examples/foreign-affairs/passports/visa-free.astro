@@ -1,0 +1,18 @@
+---
+import ForeignAffairs from '../../../../layouts/ForeignAffairs.astro';
+import Side from '../../../../components/foreign-affairs/Side.astro';
+import { Details, Notice } from '@gsds/astro';
+import { officialOnly, visaFree } from '../../../../lib/foreign-affairs';
+const join = (list: string[]) => `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+---
+<ForeignAffairs title="Travel without a visa" lede="An ordinary Ghanaian passport lets you enter 41 countries without a visa." trail={[{ label: 'Passports', path: 'passports/' }]}>
+  <p>You can stay for up to 90 days, unless the list says something else. The list was last changed on 8 September 2026.</p>
+  {visaFree.map((g) => <><h2>{g.title}</h2><ul class="places">{g.places.map(([name, days]) => <li>{name}{days !== 90 && <small>{days} days</small>}</li>)}</ul></>)}
+  <Notice title="Going to Morocco?" level={2}><p>You do not need a visa, but you need a free travel authorisation before you leave. Apply on access-maroc.ma. It can take 24 to 72 hours.</p></Notice>
+  <h2>Before you travel</h2>
+  <p>Rules can change. Ask the embassy of the country, or your airline, before you buy a ticket. An officer at the border can still ask for a return ticket, or proof of where you will stay.</p>
+  <h2>Service and diplomatic passports</h2>
+  <Details summary="See the extra countries"><p>With a service or diplomatic passport, you can also enter {join(officialOnly.service)}.</p><p>Only a diplomatic passport lets you enter {join(officialOnly.diplomatic)}.</p></Details>
+  <Side section="passports" slot="side" />
+</ForeignAffairs>
+<style>ul.places.places.places { columns: 14rem 3; column-gap: var(--gs-space-6); padding: 0; list-style: none; } .places li { display: flex; flex-wrap: wrap; gap: 0 var(--gs-space-3); align-items: baseline; margin: 0; padding-block: var(--gs-space-2); break-inside: avoid; } small { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

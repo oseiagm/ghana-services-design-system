@@ -1,0 +1,18 @@
+---
+import Dvla from '../../../layouts/Dvla.astro';
+import Side from '../../../components/dvla/Side.astro';
+import { Filters, OfficeLocation } from '@gsds/astro';
+import { at, contact, offices } from '../../../lib/dvla';
+const kinds = [...new Set(offices.map((o) => o.kind))];
+---
+<Dvla title="Find an office" lede="DVLA has regional, district and small offices in all parts of Ghana.">
+  <OfficeLocation name="Head office" level={2} address={contact.address} digitalAddress={contact.digitalAddress} hours={contact.hours} mapHref="https://ghanapostgps.com/map/?search=GA-037-0248" />
+  <h2>Other offices</h2>
+  <p>Call <a href={`tel:${contact.free.replaceAll(' ', '')}`}>{contact.free}</a> before you travel, to check where to go and what the office offers. The call is free.</p>
+  <div data-filter hidden><Filters id="kind" legend="Show only" options={kinds.map((k) => ({ value: k, label: k.startsWith('New') ? k : `${k}s` }))} /></div>
+  <p role="status" class="count" data-count>{offices.length} places</p>
+  <ul class="towns">{offices.map((o) => <li data-kind={o.kind}><strong>{o.name}</strong><span>{o.kind}</span></li>)}</ul>
+  <Side section="find" slot="side" />
+</Dvla>
+<style>.count { font-weight: 600; } .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0 var(--gs-space-6); padding: 0; list-style: none; } .towns li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--gs-space-3); margin: 0; padding-block: var(--gs-space-3); } .towns li[hidden] { display: none; } .towns span { color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>
+<script>import { filterList } from '../../../lib/filter-list'; filterList('places', 'place');</script>

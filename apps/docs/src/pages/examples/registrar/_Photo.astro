@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import credits from '../../../assets/registrar/credits.json';
+interface Props { name: string; sizes: string; eager?: boolean; position?: string; alt?: string }
+const { name, sizes, eager, position = 'center', alt = (credits.pictures as Record<string, { alt: string }>)[name].alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../assets/registrar/*.webp', { eager: true });
+const file = files[`../../../assets/registrar/${name}.webp`].default;
+---
+<Picture src={file} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600].filter((w) => w <= file.width)} sizes={sizes} quality={72}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ class: 'orc-picture' }} style={`object-position:${position}`} />
+<style is:global>.orc-picture { display: block; block-size: 100%; } .orc-picture img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }</style>

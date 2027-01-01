@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import Gmet from '../../../../layouts/Gmet.astro';
+import Aside from '../../../../components/gmet/Aside.astro';
+import storm from '../../../../assets/gmet/storm.webp';
+import credits from '../../../../assets/gmet/credits.json';
+import { NavigationList } from '@gsds/astro';
+import { at, emergency, hazards, tel } from '../../../../lib/gmet';
+---
+<Gmet title="Get ready for bad weather" lede="A few simple steps can keep you and your family safe.">
+  <NavigationList items={hazards.map((h) => ({ title: h.label, text: h.text, href: at(`prepare/${h.slug}/`) }))} />
+  <figure><Picture src={storm} alt={credits.pictures.storm.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 100vw, 46rem" quality={74} /><figcaption>A storm in Ghana on 2 April 2025.</figcaption></figure>
+  <h2>In an emergency</h2>
+  <p>Call 112. You can also call NADMO, the disaster agency.</p>
+  <ul class="site-rows">{emergency.map((e) => <li><h3>{e.name}</h3><p><a href={tel(e.number)}>{e.number}</a></p></li>)}</ul>
+  <Aside slot="side" section="warnings" />
+</Gmet>
+<style>figure { margin: var(--gs-space-7) 0 0; } figure :global(img) { display: block; inline-size: 100%; block-size: auto; } figcaption { margin-block-start: var(--gs-space-2); color: var(--gs-color-text-muted); font-size: var(--gs-text-sm); }</style>

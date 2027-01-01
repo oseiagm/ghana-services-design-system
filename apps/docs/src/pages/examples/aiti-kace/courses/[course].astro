@@ -1,0 +1,29 @@
+---
+import AitiKace from '../../../../layouts/AitiKace.astro';
+import Ask from '../../../../components/aiti-kace/Ask.astro';
+import Photo from '../../../../components/aiti-kace/Photo.astro';
+import { SideNavigation, SummaryList, Table } from '@gsds/astro';
+import { at, levels, money, pages, say, startsOf, subjects, title, weekday, type Course } from '../../../../lib/aiti-kace';
+export const getStaticPaths = () => pages.map((c) => ({ params: { course: c.slug }, props: { c } }));
+const { c } = Astro.props as { c: Course };
+const next = startsOf(c.slug), more = pages.filter((x) => x.subject === c.subject);
+const photos: Record<string, string> = { 'software-development': 'laptop', 'power-bi': 'women-data', 'ai-productivity': 'writing', 'office-productivity': 'desktop', 'network-security': 'certificate' };
+const rows = [{ label: 'Subject', value: subjects[c.subject] }, c.length && { label: 'Length', value: c.length }, c.level && { label: 'Level', value: levels[c.level] }, c.how && { label: 'How you learn', value: c.how }].filter(Boolean) as { label: string; value: string }[];
+---
+<AitiKace title={title(c)} lede={c.text} trail={[{ label: 'Courses', path: 'courses/' }]}>
+  <SummaryList rows={rows} />
+  {next.length > 0 ? <><h2>Dates and fees</h2><Table id="starts" caption="Planned for January to March 2027" columns={[{ label: 'Starts' }, ...(next.some((n) => n.what) ? [{ label: 'Class' }] : []), { label: 'Length' }, { label: 'Fee', number: true }]} rows={next.map((n) => [`${weekday(n.date)} ${say(n.date, false)}`, ...(next.some((x) => x.what) ? [n.what ?? ''] : []), n.length, money(n.fee)])} />
+    <p>These can change. Call us to confirm them before you pay.</p>
+    {c.slug === 'ccna' && <p>This is the fee for the first semester. Ask us what the other two cost.</p>}</>
+    : <><h2>Dates and fees</h2><p>This course is not on our schedule for January to March 2027. Ask us when it runs next, and what it costs.</p></>}
+  {c.hours && <><h2>Class times</h2><ul>{c.hours.map((h) => <li>{h}</li>)}</ul>{next.length > 0 && c.hours.length > 1 && <p>Ask us which of these times run on the date you want.</p>}</>}
+  {photos[c.slug] && <Photo name={photos[c.slug]!} ratio="16 / 9" position="50% 25%" />}
+  {c.learn && <><h2>What you will learn to do</h2><ul>{c.learn.map((l) => <li>{l}</li>)}</ul></>}
+  {c.modules && <><h2>What we cover</h2><ul class:list={{ two: c.modules.length > 6 }}>{c.modules.map((m) => <li>{m}</li>)}</ul></>}
+  {(c.need || c.who) && <h2>Who can join</h2>}{c.need && <p>{c.need}</p>}{c.who && <><p>It suits:</p><ul>{c.who.map((w) => <li>{w}</li>)}</ul></>}
+  {c.exam && <><h2>The exam</h2><p>{c.exam} <a href={at('certificates/')}>More on certificates and exams</a>.</p></>}
+  {c.jobs && <><h2>Work it can lead to</h2><ul class:list={{ two: c.jobs.length > 4 }}>{c.jobs.map((j) => <li>{j}</li>)}</ul></>}
+  <Ask title="Join this course" subject={title(c)}><p>Call or email us. Ask for a place, how to pay and what to bring.</p></Ask>
+  {more.length > 1 && <SideNavigation slot="side" label={subjects[c.subject]} groups={[{ title: subjects[c.subject], items: more.map((m) => ({ label: m.short && m.name.length > 30 ? title(m) : m.name, href: at(`courses/${m.slug}/`), current: m === c })) }]} />}
+</AitiKace>
+<style>.two { columns: 2 15rem; column-gap: var(--gs-space-7); } .two li { break-inside: avoid; }</style>

@@ -1,0 +1,28 @@
+---
+import Health from '../../../../layouts/Health.astro';
+import { Notice, SideNavigation } from '@gsds/astro';
+import { at, beside, nhis, tel } from '../../../../lib/health';
+const yes = [
+  ['Seeing a doctor or nurse', 'Check-ups and return visits for illnesses such as malaria, diabetes, high blood pressure, asthma, typhoid and skin disease.'],
+  ['Tests', 'Laboratory tests, X-rays and ultrasound scans.'],
+  ['Medicines', 'Medicines on the NHIS Medicines List, when a health worker prescribes them.'],
+  ['Hospital stays', 'Treatment, a bed in a general ward, and food where the hospital has it.'],
+  ['Surgery', 'For example, for a hernia or an appendix. Most operations are covered. Ask first if you are not sure.'],
+  ['Having a baby', 'Normal births, assisted births and Caesarean sections.'],
+  ['Cancer', 'Treatment for breast cancer and cervical cancer.'],
+  ['Teeth and eyes', 'Pulling a tooth, simple fillings and some eye tests.'],
+  ['Emergencies', 'Medical and surgical emergencies, and accidents on the road or at work.'],
+];
+const no = ['Dialysis for chronic kidney failure', 'Other cancers, except for problems that they cause', 'Heart and brain surgery, unless it is because of an accident', 'Glasses, hearing aids, false teeth and artificial limbs', 'Cosmetic surgery. Repairing burns is covered', 'Fertility treatment', 'HIV antiretroviral medicines', 'A bed in a VIP ward', 'Medical checks for a job, school, visa or driving licence', 'Medicines that are not on the NHIS Medicines List', 'Treatment outside Ghana'];
+---
+<Health title="What insurance covers" lede="NHIS covers more than 95% of the health problems that people in Ghana have." trail={[{ label: 'Get care', path: 'care/' }, { label: 'Health insurance', path: 'care/insurance/' }]} toc={[{ id: 'covered', label: 'Covered' }, { id: 'not-covered', label: 'Not covered' }, { id: 'charged', label: 'If you are asked to pay' }]}>
+  <h2 id="covered">Covered</h2>
+  <ul class="site-rows">{yes.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+  <h2 id="not-covered">Not covered</h2>
+  <ul>{no.map((n) => <li>{n}.</li>)}</ul>
+  <Notice title="Help with cancers that NHIS does not cover" level={3}><p>MahamaCares helps to pay for eight cancers, for people with an active NHIS card. <a href={at('programmes/mahamacares/')}>See who can get help</a>.</p></Notice>
+  <h2 id="charged">If you are asked to pay</h2>
+  <p>First check that your card is active, and that the clinic takes NHIS. If you are asked to pay for something that is covered, call the NHIS on <a href={tel(nhis.phone)}>{nhis.phone}</a> or go to any district office.</p>
+  <ul><li><a href={nhis.medicines}>The NHIS Medicines List</a></li><li><a href={nhis.providers}>Clinics and hospitals that take NHIS</a></li></ul>
+  <SideNavigation slot="side" label="In this section" groups={beside('care', Astro.url.pathname)} />
+</Health>

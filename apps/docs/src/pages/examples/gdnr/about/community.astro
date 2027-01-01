@@ -1,0 +1,17 @@
+---
+import Gdnr from '../../../../layouts/Gdnr.astro';
+import Side from '../../../../components/gdnr/Side.astro';
+import Pic from '../../../../components/gdnr/Pic.astro';
+import { Accordion, AccordionItem, Media } from '@gsds/astro';
+import { contact, meetings, say } from '../../../../lib/gdnr';
+---
+<Gdnr title="Internet community" lede="We meet organisations that use and shape the internet in Ghana." trail={[{ label: 'About', path: 'about/' }]}>
+  <p>They come from government, universities, internet companies, registrars and civil society. Each one sends the same person every time. The group is called the Local Internet Community.</p>
+  <Media><Pic name="meeting" /></Media>
+  <h2>What was said</h2>
+  <Accordion>{meetings.map((m, i) => <AccordionItem title={say(m.date)} open={i === 0}>{m.text.map((t) => <p>{t}</p>)}<p><a href={m.href}>{m.kind}<span class="gs-visually-hidden"> of {say(m.date)}</span></a></p></AccordionItem>)}</Accordion>
+  <p>There is also <a href="https://gdnr.org.gh/news-notices/ghana-dns-forum-2023-report/">a report of the Ghana DNS Forum in 2023</a>.</p>
+  <h2>Join</h2>
+  <p>Does your organisation want to take part? Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <Side section="about" slot="side" />
+</Gdnr>

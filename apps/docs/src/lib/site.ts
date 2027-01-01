@@ -1,6 +1,6 @@
 export const site = {
   name: 'Ghana Services Design System',
-  version: '0.2.0',
+  version: '0.3.0',
   description: "An independent, open-source design system for Ghana's public services. Shared rules and ready-made components for services that are simple, accessible and easy to recognise.",
 };
 export const nav = [
@@ -37,11 +37,27 @@ export const sections = {
     { label: 'Confirmation', path: '/patterns/confirmation/', text: 'Tell people it worked, and what happens next.' },
     { label: 'Page not found', path: '/patterns/page-not-found/', text: 'Help people who reach a page that is not there.' },
   ] },
-  examples: { title: 'Example services', lede: 'Whole pages for an agency we made up, showing the parts working together.', items: [
-    { label: 'Agency home page', path: '/examples/agency/', text: 'A front door that puts the most used services first.' },
-    { label: 'Permit application', path: '/examples/permit/', text: 'From the start page to the confirmation, with errors, answers to check and a payment.' },
-    { label: 'Permit application in React', path: '/examples/permit-react/', text: 'The same application, built with the React components.' },
-    { label: 'Statistics announcement', path: '/examples/statistics/', text: 'New figures, with the main point first and the full table below.' },
+  examples: { title: 'Example services', lede: 'Ghanaian public services, built with the design system.', items: [
+    { label: 'National Identification Authority', path: '/examples/nia/', text: 'Get, replace or correct a Ghana Card. Also in Twi, Ewe and Hausa.' },
+    { label: 'Postal and Courier Services Regulatory Commission', path: '/examples/pcsrc/', text: 'Get help with a late, lost or damaged parcel, check a courier, or get a licence to deliver.' },
+    { label: 'Cyber Security Authority', path: '/examples/csa/', text: 'Report a scam and see how each one works. Also in Twi, Ewe and Hausa.' },
+    { label: 'Ghana Domain Name Registry', path: '/examples/gdnr/', text: 'Choose a .gh name, check it against the rules, and keep it.' },
+    { label: 'National Communications Authority', path: '/examples/nca/', text: 'Complain about a provider, check the network in your town, or find a licence.' },
+    { label: 'Ghana Investment Fund for Electronic Communications', path: '/examples/gifec/', text: 'Find an ICT centre, learn digital skills, or report a place with no signal.' },
+    { label: 'Ghana Meteorological Agency', path: '/examples/gmet/', text: 'The forecast, warnings and rainy seasons. Also in Twi, Ewe and Hausa.' },
+    { label: 'Data Protection Commission', path: '/examples/data-protection/', text: 'Know your rights over your data, complain, or register an organisation.' },
+    { label: 'Kofi Annan ICT Centre', path: '/examples/aiti-kace/', text: 'Find a digital skills course by subject and time, with start dates and fees.' },
+    { label: 'Ghana Digital Centres', path: '/examples/gdcl/', text: 'Rent an office, a desk or a room, or find help for a start-up.' },
+    { label: 'Driver and Vehicle Licensing Authority', path: '/examples/dvla/', text: 'Licences, number plates and roadworthy certificates, with fees and places to go.' },
+    { label: 'Office of the Registrar of Companies', path: '/examples/registrar/', text: 'Start, run or close a business.' },
+    { label: 'Ministry of the Interior', path: '/examples/interior/', text: 'Citizenship, permits, emergency numbers and public safety.' },
+    { label: 'Ministry of Foreign Affairs', path: '/examples/foreign-affairs/', text: 'Passports, visas and help abroad, in five languages.' },
+    { label: 'Ghana Tourism Authority', path: '/examples/tourism/', text: 'Places to visit and festivals. Also in French, German and Chinese.' },
+    { label: 'Ministry of Health', path: '/examples/health/', text: 'Getting care and health programmes. Also in Twi, Ewe and Hausa.' },
+    { label: 'Ministry of Finance', path: '/examples/finance/', text: 'The national budget, explained with key figures.' },
+    { label: 'Parliament of Ghana', path: '/examples/parliament/', text: 'How laws are made, who sits in Parliament, and how to take part.' },
+    { label: 'Ghana Statistical Service', path: '/examples/statistics-service/', text: 'Prices, growth and population, with charts and tables.' },
+    { label: 'National Information Technology Agency', path: '/examples/nita/', text: 'Certification, technology standards and digital services.' },
   ] },
 };
 export type Section = keyof typeof sections;

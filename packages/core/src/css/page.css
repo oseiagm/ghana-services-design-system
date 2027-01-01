@@ -1,5 +1,6 @@
 .gs-skip-link:not(:focus) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.gs-skip-link:focus { display: block; padding: 0.75rem var(--gs-gutter); background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; outline-offset: -3px; box-shadow: none; }
+/* It floats over the top corner, so the page does not move when it shows. */
+.gs-skip-link:focus { position: absolute; z-index: 20; inset-block-start: 1rem; inset-inline-start: 1rem; padding: 0.75rem 1.25rem; background: var(--gs-color-block-gold); color: var(--gs-color-on-gold); font-weight: 700; }
 
 /* The header and footer respond to their own width, so they work in any layout. */
 .gs-header { --_bg: var(--gs-color-block-green); --_fg: var(--gs-color-on-block); position: relative; z-index: 3; container-type: inline-size; background: var(--gs-color-block-green); color: var(--gs-color-on-block); }

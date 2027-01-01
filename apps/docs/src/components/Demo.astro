@@ -45,7 +45,7 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
   .tools :is(button, a), .copy { min-block-size: 2.25rem; padding-inline: 0.875rem; border: 0; border-radius: var(--gs-radius-field); background: transparent; color: var(--gs-color-action); font-size: var(--gs-text-sm); font-weight: 600; cursor: pointer; }
   .tools :is(button, a):hover, .copy:hover { background: var(--gs-color-action-subtle); }
   .tools button[aria-pressed="true"] { background: var(--gs-color-action); color: var(--gs-color-on-action); }
-  .stage { background: var(--gs-color-page); color: var(--gs-color-text); padding: clamp(1.25rem, 4vw, 3rem); transition: background-color var(--gs-duration-base); }
+  .stage { position: relative; background: var(--gs-color-page); color: var(--gs-color-text); padding: clamp(1.25rem, 4vw, 3rem); transition: background-color var(--gs-duration-base); }
   .frame { max-inline-size: 100%; transition: max-inline-size var(--gs-duration-slow) var(--gs-ease); }
   .stage[data-narrow] .frame { max-inline-size: 20rem; }
   .tabs { position: relative; border-block-start: 1px solid var(--gs-color-border); }

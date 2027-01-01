@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import credits from '../../assets/gra/credits.json';
-interface Props { name: 'crowd' | 'launch' | 'port' | 'airport'; sizes: string; eager?: boolean; alt?: string }
+interface Props { name: 'crowd' | 'launch' | 'port'; sizes: string; eager?: boolean; alt?: string }
 const { name, sizes, eager, alt = credits.pictures[name].alt } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/gra/*.webp', { eager: true });
 const file = files[`../../assets/gra/${name}.webp`].default;
